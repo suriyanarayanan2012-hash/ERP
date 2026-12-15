@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara Motors ERP - User Access Form</title>
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css?v=20261125_3">
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+        body { background-color: #f1f6fd !important; }
+        main.content, .content {
+            background-color: #f1f6fd !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 0 !important;
+        }
+        #erp-navbar-container {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1020 !important;
+        }
+        .sahara-topbar {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1020 !important;
+        }
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+        .form-card .card-header-custom {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 16px 16px 0 0;
+            padding: 20px 28px;
+            color: #fff;
+        }
+        .menu-perm-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .menu-perm-card.enabled {
+            border-color: #93c5fd;
+            background: #f8fafc;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+        }
+        .menu-perm-card .form-check-input:checked {
+            background-color: #0066ff;
+            border-color: #0066ff;
+        }
+        .crud-box {
+            display: none;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .menu-perm-card.enabled .crud-box {
+            display: flex;
+        }
+        .section-divider {
+            border-top: 1.5px dashed #e2e8f0;
+            margin: 24px 0 20px 0;
+        }
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+        }
+        .sticky-footer-bar {
+            position: sticky;
+            bottom: 0;
+            background: #fff;
+            border-top: 1px solid #e2e8f0;
+            padding: 14px 28px;
+            z-index: 100;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+        }
+    </style>
+</head>
+<body>
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261125"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-5 px-0" style="width: 100%;">
+
+            <!-- Page Header -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <i class="fas fa-user-shield fs-5" style="color: #fff;"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" id="pageTitle" style="font-size: 22px; letter-spacing: -0.3px;">Create User Login</h4>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;" id="pageSubtitle">Set up a new user account with menu access and CRUD permissions.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="admin-users.html" class="btn btn-sm btn-outline-secondary fw-semibold d-inline-flex align-items-center gap-1" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Users
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Form Card -->
+            <form id="userForm">
+                <input type="hidden" id="userIdField">
+                <input type="hidden" id="userStaffIdField">
+                <div class="form-card mb-4">
+                    <div class="card-header-custom d-flex align-items-center gap-3">
+                        <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-id-card text-white fs-6"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold mb-0" style="font-size:16px;">Account Details</div>
+                            <div style="font-size:12.5px;color:#94a3b8;">Employee selection, credentials and role access template</div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <!-- Employee Directory Selector & Profile Linker -->
+                        <div class="p-3 mb-4 rounded-3" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 1.5px dashed #cbd5e1;">
+                            <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+                                <label class="form-label small fw-bold text-dark mb-0 d-flex align-items-center gap-1.5" for="userEmployeeSelect">
+                                    <i class="fas fa-user-tie text-primary"></i> Select Employee (Staff Directory) <span class="text-danger">*</span>
+                                </label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge bg-white text-primary border shadow-xs" id="employeeSelectBadge" style="font-size: 11.5px; padding: 4px 10px;">
+                                        <i class="fas fa-magic me-1"></i>Auto-fills Name, Email, Username &amp; Role
+                                    </span>
+                                    <button type="button" class="btn btn-xs btn-outline-secondary py-0.5 px-2" style="font-size: 11px; border-radius: 6px;" onclick="resetToCustomEmployee()" title="Switch to manual data entry">
+                                        <i class="fas fa-pen me-1"></i>Manual Entry
+                                    </button>
+                                </div>
+                            </div>
+                            <select id="userEmployeeSelect" class="form-select" onchange="onEmployeeSelected(this.value)" style="border-radius: 8px; font-weight: 600; font-size: 13.5px; border-color: #94a3b8;">
+                                <option value="">-- Choose Employee to Create Login Account --</option>
+                            </select>
+                            <div class="form-text small text-muted mt-1.5" id="employeeSelectHint">
+                                <i class="fas fa-info-circle text-primary me-1"></i> Selecting an employee instantly links their staff record, auto-populates their full name, official email, suggested username, and matches their role permissions.
+                            </div>
+                            
+                            <!-- Existing Account Notice -->
+                            <div id="employeeExistingAccountNotice" class="alert alert-warning py-2 px-3 mt-2.5 small d-none d-flex align-items-center justify-content-between flex-wrap gap-2 mb-0" style="border-radius: 8px;">
+                                <div>
+                                    <i class="fas fa-exclamation-triangle text-warning me-1.5"></i>
+                                    <span id="existingAccountText">This employee already has a login account.</span>
+                                </div>
+                                <a href="#" id="existingAccountLink" class="btn btn-xs btn-outline-dark fw-semibold py-0.5 px-2" style="font-size: 11px; border-radius: 6px;">View Existing Account</a>
+                            </div>
+
+                            <!-- Employee Mini Preview Card -->
+                            <div id="employeePreviewCard" class="mt-3 p-3 rounded-2 bg-white border shadow-xs" style="display: none !important;">
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                    <div class="d-flex align-items-center gap-2.5">
+                                        <div style="width: 40px; height: 40px; border-radius: 10px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;" id="empPreviewAvatar">
+                                            E
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark" id="empPreviewName" style="font-size: 14px;">Employee Name</div>
+                                            <div class="text-muted" style="font-size: 12px;" id="empPreviewRole">Designation &bull; Sahara Motors W.L.L.</div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="badge bg-light text-dark border font-monospace" id="empPreviewId">STF-0000</span>
+                                        <span class="badge bg-light text-secondary border" id="empPreviewCpr"><i class="fas fa-id-card me-1"></i>CPR: -</span>
+                                        <span class="badge bg-light text-secondary border" id="empPreviewPhone"><i class="fas fa-phone me-1"></i>-</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold" id="empPreviewStatus">Active Staff</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-dark">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" id="userNameField" class="form-control" placeholder="e.g. Ahmed Al-Mahmoud" required style="border-radius: 8px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-dark">Username <span class="text-danger">*</span></label>
+                                <input type="text" id="userUsernameField" class="form-control" placeholder="e.g. ahmed.mahmoud" required style="border-radius: 8px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-dark">Email Address</label>
+                                <input type="email" id="userEmailField" class="form-control" placeholder="ahmed@saharamotors.bh" style="border-radius: 8px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-dark" id="userPasswordLabel">Password <span class="text-danger">*</span></label>
+                                <input type="password" id="userPasswordField" class="form-control" placeholder="Enter password (min 6 chars)" style="border-radius: 8px;">
+                                <div class="form-text small text-muted" id="userPasswordHint" style="display:none;">Leave blank to keep existing password.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-dark">Role Preset Template</label>
+                                <select id="userRoleField" class="form-select" onchange="applyRolePresetTemplate(this.value)" style="border-radius: 8px;">
+                                    <option value="sales_exec">Sales Executive</option>
+                                    <option value="accountant">Accountant</option>
+                                    <option value="sales_manager">Sales Manager</option>
+                                    <option value="clerk">Showroom Clerk</option>
+                                    <option value="auditor">External Auditor (Read-Only)</option>
+                                    <option value="super_admin">Super Admin (All Menus &amp; CRUD)</option>
+                                </select>
+                                <div class="form-text small text-info mt-1"><i class="fas fa-info-circle me-1"></i>Selecting a role auto-fills permissions below — you can customize further.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-dark">Account Status</label>
+                                <select id="userStatusField" class="form-select" style="border-radius: 8px;">
+                                    <option value="Active">Active</option>
+                                    <option value="Suspended">Suspended</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Permissions Card -->
+                <div class="form-card mb-4">
+                    <div class="card-header-custom d-flex align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-list-check text-white fs-6"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold mb-0" style="font-size:16px;">Step 1: Select Menus &bull; Step 2: Configure CRUD &amp; Approval</div>
+                                <div style="font-size:12.5px;color:#94a3b8;">Toggle sidebar menus, then customize read/write/delete rights and maker-checker gating.</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 flex-shrink-0">
+                            <button type="button" class="btn btn-sm btn-outline-light fw-semibold py-1 px-3" onclick="toggleAllMenus(true)" style="border-radius:7px;font-size:12.5px;">
+                                <i class="fas fa-check-double me-1"></i>Enable All
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-light fw-semibold py-1 px-3" onclick="toggleAllMenus(false)" style="border-radius:7px;font-size:12.5px;">
+                                <i class="fas fa-ban me-1"></i>Disable All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="row g-2" id="menuPermissionsContainer"></div>
+                    </div>
+                </div>
+
+                <!-- Sticky Save Footer -->
+                <div class="form-card">
+                    <div class="sticky-footer-bar d-flex align-items-center justify-content-between">
+                        <a href="admin-users.html" class="btn btn-sm btn-cancel-red fw-semibold px-4" style="border-radius:8px;">
+                            <i class="fas fa-times me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-sm btn-primary fw-bold px-5" style="border-radius:8px;font-size:14px;padding-top:9px;padding-bottom:9px;">
+                            <i class="fas fa-save me-2"></i><span id="saveBtnLabel">Save User Access</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-auth.js?v=20261125"></script>
+    <script>
+        const CATALOG = window.ErpAuth.MODULE_CATALOG;
+
+        // ── Read URL param ───────────────────────────────────────────────
+        const params = new URLSearchParams(window.location.search);
+        const editUserId = params.get('edit');
+        const isEdit = Boolean(editUserId);
+
+        // ── Build Menu Checkboxes ────────────────────────────────────────
+        function buildMenuCheckboxes(userPerms) {
+            const container = document.getElementById('menuPermissionsContainer');
+            container.innerHTML = CATALOG.map(m => {
+                const p = (userPerms && userPerms[m.key]) || { enabled: false, c: false, r: true, u: false, d: false, x: false, gated: [] };
+                const isEnabled = Boolean(p.enabled);
+                const gated = Array.isArray(p.gated) ? p.gated : [];
+
+                if (m.key === 'approvals') {
+                    const canApprove = p.approve !== false && p.approve !== undefined ? p.approve : (p.u !== false && p.u !== undefined ? p.u : false);
+                    const canReject = p.reject !== false && p.reject !== undefined ? p.reject : (p.d !== false && p.d !== undefined ? p.d : false);
+                    return `
+                    <div class="col-12">
+                        <div class="menu-perm-card ${isEnabled ? 'enabled' : ''}" id="menuCard_approvals" style="${isEnabled ? 'border-left: 4px solid #10b981;' : ''}">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input menu-toggle-switch" type="checkbox" id="menuToggle_approvals"
+                                        data-module="approvals" ${isEnabled ? 'checked' : ''}
+                                        onchange="onMenuToggleChange('approvals', this.checked)">
+                                    <label class="form-check-label fw-bold text-dark ms-2" for="menuToggle_approvals">
+                                        <i class="fas fa-check-double text-success me-2"></i>Approval Queue (Review &amp; Authority)
+                                    </label>
+                                </div>
+                                <span class="badge ${isEnabled ? 'bg-success' : 'bg-light text-muted'} fw-normal" id="menuStatusBadge_approvals">
+                                    ${isEnabled ? 'Checker Access Granted' : 'Hidden from Sidebar'}
+                                </span>
+                            </div>
+                            <div class="crud-box flex-wrap align-items-center justify-content-between gap-2" id="crudBox_approvals">
+                                <div class="d-flex align-items-center flex-wrap gap-3 small">
+                                    <span class="fw-bold text-secondary text-uppercase" style="font-size:11px;">Permissions:</span>
+                                    <div class="form-check form-check-inline mb-0">
+                                        <input class="form-check-input" type="checkbox" id="perm_r_approvals" data-perm-action="r" ${p.r !== false ? 'checked' : ''}>
+                                        <label class="form-check-label text-dark" for="perm_r_approvals">View Queue</label>
+                                    </div>
+                                    <div class="form-check form-check-inline mb-0">
+                                        <input class="form-check-input" type="checkbox" id="perm_approve_approvals" ${canApprove ? 'checked' : ''}>
+                                        <label class="form-check-label text-success fw-bold" for="perm_approve_approvals">
+                                            <i class="fas fa-check-circle me-1"></i>Accept / Approve Requests
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline mb-0">
+                                        <input class="form-check-input" type="checkbox" id="perm_reject_approvals" ${canReject ? 'checked' : ''}>
+                                        <label class="form-check-label text-danger fw-bold" for="perm_reject_approvals">
+                                            <i class="fas fa-times-circle me-1"></i>Reject Requests
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 small border-start ps-3">
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2.5">
+                                        <i class="fas fa-user-shield me-1"></i>Checker Power: Super Admin delegates approval authority
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                return `
+                <div class="col-12">
+                    <div class="menu-perm-card ${isEnabled ? 'enabled' : ''}" id="menuCard_${m.key}">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input menu-toggle-switch" type="checkbox" id="menuToggle_${m.key}"
+                                    data-module="${m.key}" ${isEnabled ? 'checked' : ''}
+                                    onchange="onMenuToggleChange('${m.key}', this.checked)">
+                                <label class="form-check-label fw-bold text-dark ms-2" for="menuToggle_${m.key}">
+                                    <i class="${m.icon} text-secondary me-2"></i>${m.label}
+                                </label>
+                            </div>
+                            <span class="badge ${isEnabled ? 'bg-success' : 'bg-light text-muted'} fw-normal" id="menuStatusBadge_${m.key}">
+                                ${isEnabled ? 'Access Granted' : 'Hidden from Sidebar'}
+                            </span>
+                        </div>
+                        <div class="crud-box flex-wrap align-items-center justify-content-between gap-2" id="crudBox_${m.key}">
+                            <div class="d-flex align-items-center flex-wrap gap-3 small">
+                                <span class="fw-bold text-secondary text-uppercase" style="font-size:11px;">Permissions:</span>
+                                <div class="form-check form-check-inline mb-0">
+                                    <input class="form-check-input" type="checkbox" id="perm_r_${m.key}" data-perm-action="r" ${p.r !== false ? 'checked' : ''}>
+                                    <label class="form-check-label text-dark" for="perm_r_${m.key}">View (Read)</label>
+                                </div>
+                                ${m.actions.includes('c') ? `
+                                <div class="form-check form-check-inline mb-0">
+                                    <input class="form-check-input" type="checkbox" id="perm_c_${m.key}" ${p.c ? 'checked' : ''}>
+                                    <label class="form-check-label text-dark" for="perm_c_${m.key}">Create</label>
+                                </div>` : ''}
+                                ${m.actions.includes('u') ? `
+                                <div class="form-check form-check-inline mb-0">
+                                    <input class="form-check-input" type="checkbox" id="perm_u_${m.key}" ${p.u ? 'checked' : ''}>
+                                    <label class="form-check-label text-dark" for="perm_u_${m.key}">Edit</label>
+                                </div>` : ''}
+                                ${m.actions.includes('d') ? `
+                                <div class="form-check form-check-inline mb-0">
+                                    <input class="form-check-input" type="checkbox" id="perm_d_${m.key}" ${p.d ? 'checked' : ''}>
+                                    <label class="form-check-label text-dark" for="perm_d_${m.key}">Delete</label>
+                                </div>` : ''}
+                                ${m.actions.includes('x') ? `
+                                <div class="form-check form-check-inline mb-0">
+                                    <input class="form-check-input" type="checkbox" id="perm_x_${m.key}" ${p.x ? 'checked' : ''}>
+                                    <label class="form-check-label text-dark" for="perm_x_${m.key}">Export / Print</label>
+                                </div>` : ''}
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small border-start ps-3">
+                                <span class="badge bg-warning text-dark"><i class="fas fa-lock me-1"></i>Maker-Checker:</span>
+                                <div class="form-check form-check-inline mb-0">
+                                    <input class="form-check-input" type="checkbox" id="gate_u_${m.key}" ${gated.includes('u') ? 'checked' : ''}>
+                                    <label class="form-check-label text-muted" for="gate_u_${m.key}">Edit Needs Approval</label>
+                                </div>
+                                <div class="form-check form-check-inline mb-0">
+                                    <input class="form-check-input" type="checkbox" id="gate_d_${m.key}" ${gated.includes('d') ? 'checked' : ''}>
+                                    <label class="form-check-label text-muted" for="gate_d_${m.key}">Delete Needs Approval</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function onMenuToggleChange(modKey, enabled) {
+            const card = document.getElementById('menuCard_' + modKey);
+            const badge = document.getElementById('menuStatusBadge_' + modKey);
+            if (card) card.classList.toggle('enabled', enabled);
+            if (badge) {
+                badge.className = 'badge ' + (enabled ? 'bg-success' : 'bg-light text-muted') + ' fw-normal';
+                badge.textContent = enabled ? (modKey === 'approvals' ? 'Checker Access Granted' : 'Access Granted') : 'Hidden from Sidebar';
+            }
+            if (enabled) {
+                const r = document.getElementById('perm_r_' + modKey);
+                if (r) r.checked = true;
+                if (modKey === 'approvals') {
+                    const app = document.getElementById('perm_approve_approvals');
+                    if (app) app.checked = true;
+                    const rej = document.getElementById('perm_reject_approvals');
+                    if (rej) rej.checked = true;
+                }
+            }
+        }
+
+        function toggleAllMenus(enable) {
+            CATALOG.forEach(m => {
+                const toggle = document.getElementById('menuToggle_' + m.key);
+                if (toggle) { toggle.checked = enable; onMenuToggleChange(m.key, enable); }
+            });
+        }
+
+        function applyRolePresetTemplate(roleKey) {
+            const perms = window.ErpAuth.buildPresetPermissions(roleKey);
+            CATALOG.forEach(m => {
+                const p = perms[m.key];
+                const toggle = document.getElementById('menuToggle_' + m.key);
+                if (toggle) { toggle.checked = Boolean(p && p.enabled); onMenuToggleChange(m.key, toggle.checked); }
+                if (m.key === 'approvals') {
+                    const rEl = document.getElementById('perm_r_approvals');
+                    if (rEl) rEl.checked = Boolean(p && p.r !== false);
+                    const appEl = document.getElementById('perm_approve_approvals');
+                    if (appEl) appEl.checked = Boolean(p && (p.approve !== false && p.approve !== undefined ? p.approve : p.u));
+                    const rejEl = document.getElementById('perm_reject_approvals');
+                    if (rejEl) rejEl.checked = Boolean(p && (p.reject !== false && p.reject !== undefined ? p.reject : p.d));
+                    return;
+                }
+                ['c', 'r', 'u', 'd', 'x'].forEach(act => {
+                    const el = document.getElementById(`perm_${act}_${m.key}`);
+                    if (el) el.checked = Boolean(p && p[act]);
+                });
+                ['u', 'd'].forEach(act => {
+                    const el = document.getElementById(`gate_${act}_${m.key}`);
+                    if (el) el.checked = Boolean(p && Array.isArray(p.gated) && p.gated.includes(act));
+                });
+            });
+        }
+
+        // ── Staff Directory & Employee Flow ──────────────────────────────
+        const DEFAULT_STAFF_DIRECTORY = [];
+
+        function getStaffDirectory() {
+            let list = [];
+            try {
+                const raw = localStorage.getItem('staff_data');
+                if (raw) list = JSON.parse(raw);
+            } catch (e) {}
+            return Array.isArray(list) ? list : [];
+        }
+
+        function mapStaffRoleToPreset(roleStr) {
+            if (!roleStr) return 'sales_exec';
+            const r = roleStr.toLowerCase();
+            if (r.includes('account') || r.includes('finance') || r.includes('cfo')) return 'accountant';
+            if (r.includes('director') || r.includes('general manager') || r.includes('sales manager') || r.includes('gm')) return 'sales_manager';
+            if (r.includes('audit')) return 'auditor';
+            if (r.includes('clerk') || r.includes('reception') || r.includes('coordinator') || r.includes('logistics') || r.includes('driver')) return 'clerk';
+            return 'sales_exec';
+        }
+
+        function generateSuggestedUsername(fullName, staffId, existingUsers) {
+            if (!fullName) return '';
+            const taken = new Set((existingUsers || []).map(u => (u.username || '').toLowerCase()));
+            const clean = fullName.toLowerCase().replace(/[^a-z0-9]/g, '.').replace(/\.+/g, '.').replace(/^\.|\.$/g, '');
+            if (!taken.has(clean)) return clean;
+
+            // Try first name + last name initial or staff id suffix
+            const parts = clean.split('.');
+            if (parts.length >= 2) {
+                const candidate1 = `${parts[0]}.${parts[parts.length - 1]}`;
+                if (!taken.has(candidate1)) return candidate1;
+            }
+            const digits = (staffId || '').replace(/\D/g, '') || Math.floor(100 + Math.random() * 900);
+            return `${parts[0]}${digits}`;
+        }
+
+        function populateEmployeeDropdown(selectedStaffId) {
+            const select = document.getElementById('userEmployeeSelect');
+            if (!select) return;
+            const staffList = getStaffDirectory();
+            const users = window.ErpAuth.getUsers(false);
+
+            // Group: employees without accounts first, then employees with accounts
+            let optionsHtml = '<option value="">-- Choose Employee to Create Login Account --</option>';
+            optionsHtml += '<optgroup label="Available Employees (No Login Account Yet)">';
+            
+            const withoutAcc = [];
+            const withAcc = [];
+
+            staffList.forEach(s => {
+                const st = String(s.status || 'Active').trim().toLowerCase();
+                const sId = s.staff_id || s.id;
+                const existing = users.find(u => u.staff_id === sId && (!isEdit || u.user_id !== editUserId));
+                if (existing) {
+                    withAcc.push({ staff: s, user: existing });
+                } else if (st !== 'terminated' && st !== 'runaway' && st !== 'inactive') {
+                    withoutAcc.push({ staff: s });
+                }
+            });
+
+            if (withoutAcc.length === 0) {
+                optionsHtml += '<option disabled>All staff directory employees have login accounts</option>';
+            } else {
+                withoutAcc.forEach(item => {
+                    const s = item.staff;
+                    const sId = s.staff_id || s.id;
+                    const isSel = (sId === selectedStaffId) ? 'selected' : '';
+                    optionsHtml += `<option value="${sId}" ${isSel}>${s.name} (${sId}) — ${s.role || 'Staff'}</option>`;
+                });
+            }
+            optionsHtml += '</optgroup>';
+
+            if (withAcc.length > 0) {
+                optionsHtml += '<optgroup label="Employees with Existing Login Accounts">';
+                withAcc.forEach(item => {
+                    const s = item.staff;
+                    const sId = s.staff_id || s.id;
+                    const isSel = (sId === selectedStaffId) ? 'selected' : '';
+                    optionsHtml += `<option value="${sId}" ${isSel}>${s.name} (${sId}) [Account: @${item.user.username}]</option>`;
+                });
+                optionsHtml += '</optgroup>';
+            }
+
+            optionsHtml += '<optgroup label="External / Non-Staff Account">';
+            optionsHtml += '<option value="__custom__">+ Create External / Non-Staff Account (Manual Entry)</option>';
+            optionsHtml += '</optgroup>';
+
+            select.innerHTML = optionsHtml;
+        }
+
+        function onEmployeeSelected(staffId) {
+            const notice = document.getElementById('employeeExistingAccountNotice');
+            const preview = document.getElementById('employeePreviewCard');
+            const staffIdField = document.getElementById('userStaffIdField');
+
+            if (!staffId || staffId === '__custom__') {
+                staffIdField.value = '';
+                if (notice) notice.classList.add('d-none');
+                if (preview) preview.setAttribute('style', 'display: none !important;');
+                return;
+            }
+
+            const staffList = getStaffDirectory();
+            const staff = staffList.find(s => (s.staff_id || s.id) === staffId);
+            if (!staff) return;
+
+            const sId = staff.staff_id || staff.id;
+            staffIdField.value = sId;
+
+            // Check if existing user account exists
+            const users = window.ErpAuth.getUsers(false);
+            const existing = users.find(u => u.staff_id === sId && (!isEdit || u.user_id !== editUserId));
+            if (existing && notice) {
+                notice.classList.remove('d-none');
+                document.getElementById('existingAccountText').innerHTML = `<strong>${staff.name}</strong> already has an active login account: <span class="badge bg-light text-dark font-monospace">@${existing.username}</span> (${existing.user_id}).`;
+                const link = document.getElementById('existingAccountLink');
+                if (link) {
+                    link.href = `admin-user-detail.html?id=${encodeURIComponent(existing.user_id)}`;
+                }
+            } else if (notice) {
+                notice.classList.add('d-none');
+            }
+
+            // Auto-fill full name
+            document.getElementById('userNameField').value = staff.name || '';
+
+            // Auto-fill official email
+            const defaultEmail = staff.email || `${(staff.name || '').toLowerCase().replace(/[^a-z0-9]/g, '.')}@saharamotors.bh`;
+            document.getElementById('userEmailField').value = defaultEmail;
+
+            // Auto-fill username if not already in edit mode
+            if (!isEdit || !document.getElementById('userUsernameField').value) {
+                document.getElementById('userUsernameField').value = generateSuggestedUsername(staff.name, sId, users);
+            }
+
+            // Auto-map role preset & trigger menu checkboxes
+            const matchedRole = mapStaffRoleToPreset(staff.role);
+            const roleSelect = document.getElementById('userRoleField');
+            if (roleSelect) {
+                roleSelect.value = matchedRole;
+                applyRolePresetTemplate(matchedRole);
+            }
+
+            // Show Employee Mini Preview Card
+            if (preview) {
+                preview.setAttribute('style', 'display: block !important;');
+                const initials = (staff.name || 'E').split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase() || 'E';
+                document.getElementById('empPreviewAvatar').textContent = initials;
+                document.getElementById('empPreviewName').textContent = staff.name || 'Employee';
+                document.getElementById('empPreviewRole').textContent = `${staff.role || 'Staff Member'} \u2022 Sahara Motors W.L.L.`;
+                document.getElementById('empPreviewId').textContent = sId;
+                document.getElementById('empPreviewCpr').innerHTML = `<i class="fas fa-id-card me-1"></i>CPR: ${staff.cpr || 'N/A'}`;
+                document.getElementById('empPreviewPhone').innerHTML = `<i class="fas fa-phone me-1"></i>${staff.phone || 'N/A'}`;
+                document.getElementById('empPreviewStatus').textContent = staff.status || 'Active Staff';
+            }
+        }
+
+        function resetToCustomEmployee() {
+            const select = document.getElementById('userEmployeeSelect');
+            if (select) select.value = '__custom__';
+            document.getElementById('userStaffIdField').value = '';
+            const preview = document.getElementById('employeePreviewCard');
+            if (preview) preview.setAttribute('style', 'display: none !important;');
+            const notice = document.getElementById('employeeExistingAccountNotice');
+            if (notice) notice.classList.add('d-none');
+        }
+
+        function collectPermissionsFromForm() {
+            const out = {};
+            CATALOG.forEach(m => {
+                const enabled = Boolean(document.getElementById('menuToggle_' + m.key)?.checked);
+                if (m.key === 'approvals') {
+                    if (enabled) {
+                        out.approvals = {
+                            enabled: true,
+                            r: Boolean(document.getElementById('perm_r_approvals')?.checked),
+                            approve: Boolean(document.getElementById('perm_approve_approvals')?.checked),
+                            reject: Boolean(document.getElementById('perm_reject_approvals')?.checked),
+                            c: false, u: false, d: false, x: false, gated: []
+                        };
+                    } else {
+                        out.approvals = { enabled: false, r: false, approve: false, reject: false, c: false, u: false, d: false, x: false, gated: [] };
+                    }
+                    return;
+                }
+                if (enabled) {
+                    const gated = [];
+                    if (document.getElementById(`gate_u_${m.key}`)?.checked) gated.push('u');
+                    if (document.getElementById(`gate_d_${m.key}`)?.checked) gated.push('d');
+                    out[m.key] = {
+                        enabled: true,
+                        r: Boolean(document.getElementById(`perm_r_${m.key}`)?.checked),
+                        c: Boolean(document.getElementById(`perm_c_${m.key}`)?.checked),
+                        u: Boolean(document.getElementById(`perm_u_${m.key}`)?.checked),
+                        d: Boolean(document.getElementById(`perm_d_${m.key}`)?.checked),
+                        x: Boolean(document.getElementById(`perm_x_${m.key}`)?.checked),
+                        gated
+                    };
+                } else {
+                    out[m.key] = { enabled: false, c: false, r: false, u: false, d: false, x: false, gated: [] };
+                }
+            });
+            return out;
+        }
+
+        // ── Form submit ──────────────────────────────────────────────────
+        document.getElementById('userForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('userNameField').value.trim();
+            const username = document.getElementById('userUsernameField').value.trim();
+            const password = document.getElementById('userPasswordField').value;
+            const role = document.getElementById('userRoleField').value;
+            const status = document.getElementById('userStatusField').value;
+            if (!fullName || !username || !role || !status) {
+                Swal.fire({ icon: 'warning', title: 'Required Fields Missing', text: 'Please fill Full Name, Username, Role, and Status.' });
+                return;
+            }
+            if (!isEdit && (!password || password.trim().length < 4)) {
+                Swal.fire({ icon: 'warning', title: 'Password Required', text: 'Please enter a password (at least 4 characters) for the new user.' });
+                return;
+            }
+            const btn = document.querySelector('[type=submit]');
+            btn.disabled = true;
+            const perms = collectPermissionsFromForm();
+            const input = {
+                user_id:     document.getElementById('userIdField').value || undefined,
+                staff_id:    document.getElementById('userStaffIdField').value || undefined,
+                full_name:   document.getElementById('userNameField').value.trim(),
+                username:    document.getElementById('userUsernameField').value.trim(),
+                email:       document.getElementById('userEmailField').value.trim(),
+                password:    document.getElementById('userPasswordField').value || undefined,
+                role:        document.getElementById('userRoleField').value,
+                status:      document.getElementById('userStatusField').value,
+                permissions: perms
+            };
+            try {
+                await window.ErpAuth.saveUser(input);
+                await Swal.fire({ icon: 'success', title: 'Saved!', text: 'User access configuration saved successfully.', timer: 1400, showConfirmButton: false });
+                window.location.href = 'admin-users.html';
+            } catch (err) {
+                btn.disabled = false;
+                Swal.fire({ icon: 'error', title: 'Save Failed', text: err.message });
+            }
+        });
+
+        // ── Page Init ────────────────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!window.ErpAuth.isSuperAdmin()) {
+                Swal.fire({ icon: 'error', title: 'Super Admin Only', text: 'You do not have access to this page.' })
+                    .then(() => window.location.href = 'index.html');
+                return;
+            }
+
+            if (isEdit) {
+                // Load existing user
+                const users = window.ErpAuth.getUsers(false);
+                const u = users.find(x => x.user_id === editUserId);
+                if (!u) {
+                    Swal.fire({ icon: 'error', title: 'User Not Found' }).then(() => window.location.href = 'admin-users.html');
+                    return;
+                }
+                document.getElementById('pageTitle').textContent = `Edit User: ${u.full_name}`;
+                document.getElementById('pageSubtitle').textContent = `Manage permissions and account settings for @${u.username}`;
+                document.getElementById('saveBtnLabel').textContent = 'Update User Access';
+                document.getElementById('userIdField').value = u.user_id;
+                document.getElementById('userStaffIdField').value = u.staff_id || '';
+                document.getElementById('userNameField').value = u.full_name;
+                document.getElementById('userUsernameField').value = u.username;
+                document.getElementById('userEmailField').value = u.email || '';
+                document.getElementById('userPasswordField').value = '';
+                document.getElementById('userPasswordField').required = false;
+                document.getElementById('userPasswordLabel').innerHTML = 'Change Password';
+                document.getElementById('userPasswordHint').style.display = 'block';
+                document.getElementById('userRoleField').value = u.role;
+                document.getElementById('userStatusField').value = u.status;
+                buildMenuCheckboxes(u.permissions || window.ErpAuth.buildPresetPermissions(u.role));
+
+                // Populate employee dropdown with current staff selected
+                populateEmployeeDropdown(u.staff_id);
+                if (u.staff_id) {
+                    onEmployeeSelected(u.staff_id);
+                    // Re-set user specifics that might differ
+                    document.getElementById('userNameField').value = u.full_name;
+                    document.getElementById('userUsernameField').value = u.username;
+                    if (u.email) document.getElementById('userEmailField').value = u.email;
+                    document.getElementById('userRoleField').value = u.role;
+                    buildMenuCheckboxes(u.permissions || window.ErpAuth.buildPresetPermissions(u.role));
+                }
+            } else {
+                // New user flow
+                document.getElementById('userRoleField').value = 'sales_exec';
+                document.getElementById('userStatusField').value = 'Active';
+                buildMenuCheckboxes(window.ErpAuth.buildPresetPermissions('sales_exec'));
+                populateEmployeeDropdown('');
+            }
+        });
+    </script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - ERP Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP Dashboard">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Sweet Alert -->
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Notyf -->
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+</head>
+<style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+    </style>
+
+<body>
+       <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content">
+        <div class="py-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden; background: #fff;">
+                <div class="p-4" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); color: #0f172a; border-bottom: 2px solid #dbeafe;">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h4 class="mb-1 fw-bold text-white"><i class="fas fa-bell me-2 text-info"></i> Notification Center</h4>
+                            <p class="mb-0 text-muted-light small" style="opacity: 0.85;">System-wide real-time alerts, policy expiry warnings, and lead follow-up reminders.</p>
+                        </div>
+                        <button id="markAllReadBtn" type="button" class="btn btn-sm btn-outline-light px-3" style="border-color: rgba(255,255,255,0.4);">
+                            <i class="fas fa-check-double me-1"></i> Mark All as Read
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div id="notificationList" class="list-group list-group-flush"></div>
+                </div>
+            </div>
+        </div>
+       
+        <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+        <script>
+            (function () {
+                function read(key) {
+                    try {
+                        return JSON.parse(localStorage.getItem(key)) || [];
+                    } catch (e) {
+                        return [];
+                    }
+                }
+
+                function write(key, value) {
+                    localStorage.setItem(key, JSON.stringify(value));
+                }
+
+                function daysBetween(today, targetDate) {
+                    const a = new Date(today);
+                    const b = new Date(targetDate);
+                    if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return NaN;
+                    a.setHours(0, 0, 0, 0);
+                    b.setHours(0, 0, 0, 0);
+                    return Math.ceil((b - a) / (1000 * 60 * 60 * 24));
+                }
+
+                function buildAutoNotifications() {
+                    const notifications = [];
+                    const now = new Date();
+                    const vehicles = read('vehicle_data');
+                    const leads = read('lead_data');
+                    const sales = read('sale_data');
+                    const ads = read('ad_data');
+                    const documents = read('document_data');
+                    const inventory = read('inventory_data');
+                    const vatReturns = read('vat_return_data');
+                    const salaries = read('salary_data');
+
+                    vehicles.forEach((v) => {
+                        const expiry =
+                            v?.insurance?.expiry_date ||
+                            v?.insurance?.end_date ||
+                            v?.insurance_expiry_date ||
+                            v?.policy_expiry_date ||
+                            v?.available_details?.insurance_expiry ||
+                            '';
+                        if (!expiry) return;
+                        const diff = daysBetween(now, expiry);
+                        if (Number.isNaN(diff)) return;
+                        if (diff <= 90) {
+                            let priority = 'info';
+                            if (diff <= 30) priority = 'warning';
+                            if (diff <= 0) priority = 'danger';
+                            notifications.push({
+                                id: 'INS-' + (v.vehicle_id || v.stock_no || 'VEH') + '-' + expiry,
+                                title: 'Insurance Reminder',
+                                message: `${v.vehicle_id || v.stock_no || 'Vehicle'} insurance ${diff <= 0 ? 'expired' : 'expires in ' + diff + ' day(s)'}`,
+                                timestamp: new Date().toISOString(),
+                                read: false,
+                                priority
+                            });
+                        }
+                    });
+
+                    vehicles.forEach((v) => {
+                        const vehicleKey = v.vehicle_id || v.stock_no || 'VEH';
+                        const docExpiryFields = [
+                            { type: 'Registration', date: v?.registration_expiry_date || '' },
+                            { type: 'Fitness', date: v?.fitness_expiry_date || '' }
+                        ];
+
+                        docExpiryFields.forEach((doc) => {
+                            if (!doc.date) return;
+                            const diff = daysBetween(now, doc.date);
+                            if (Number.isNaN(diff) || diff > 90) return;
+                            let priority = 'info';
+                            if (diff <= 30) priority = 'warning';
+                            if (diff <= 0) priority = 'danger';
+                            notifications.push({
+                                id: `DOC-${doc.type}-${vehicleKey}-${doc.date}`,
+                                title: 'Vehicle Document Expiry',
+                                message: `${vehicleKey} ${doc.type.toLowerCase()} document ${diff <= 0 ? 'expired' : 'expires in ' + diff + ' day(s)'}`,
+                                timestamp: new Date().toISOString(),
+                                read: false,
+                                priority
+                            });
+                        });
+                    });
+
+                    vehicles.forEach((v) => {
+                        const consignmentExpiry =
+                            v?.consignment_details?.consignment_end_date ||
+                            v?.consignment_end_date ||
+                            '';
+                        if (!consignmentExpiry) return;
+                        const diff = daysBetween(now, consignmentExpiry);
+                        if (Number.isNaN(diff) || diff > 90) return;
+                        let priority = 'info';
+                        if (diff <= 30) priority = 'warning';
+                        if (diff <= 0) priority = 'danger';
+                        notifications.push({
+                            id: 'PARKSALE-' + (v.vehicle_id || v.stock_no || 'VEH') + '-' + consignmentExpiry,
+                            title: 'Park & Sale Agreement Expiry',
+                            message: `${v.vehicle_id || v.stock_no || 'Vehicle'} consignment agreement ${diff <= 0 ? 'expired' : 'expires in ' + diff + ' day(s)'}`,
+                            timestamp: new Date().toISOString(),
+                            read: false,
+                            priority
+                        });
+                    });
+
+                    leads.forEach((l) => {
+                        const followupDate = l.next_followup_date || l.followup_date || '';
+                        if (!followupDate) return;
+                        const diff = daysBetween(now, followupDate);
+                        if (Number.isNaN(diff)) return;
+                        if (diff <= 0) {
+                            notifications.push({
+                                id: 'LEAD-' + (l.lead_id || Math.random().toString(36).slice(2)),
+                                title: 'Lead Follow-up Due',
+                                message: `${l.customer_name || l.customer_id || 'Lead'} follow-up is due`,
+                                timestamp: new Date().toISOString(),
+                                read: false,
+                                priority: 'warning'
+                            });
+                        }
+                    });
+
+                    sales.forEach((s) => {
+                        const dStatus = (s.delivery_status || '').toLowerCase();
+                        if (!s.delivery_date || dStatus === 'delivered' || dStatus === 'cancelled') return;
+                        const diff = daysBetween(now, s.delivery_date);
+                        if (diff <= 2) {
+                            notifications.push({
+                                id: 'DELIVERY-' + (s.sale_id || Math.random().toString(36).slice(2)) + '-' + s.delivery_date,
+                                title: 'Delivery Reminder',
+                                message: `${s.invoice_number || s.sale_id || 'Sale'} delivery ${diff < 0 ? 'is overdue' : 'is due in ' + diff + ' day(s)'}`,
+                                timestamp: new Date().toISOString(),
+                                read: false,
+                                priority: diff < 0 ? 'danger' : 'warning'
+                            });
+                        }
+                    });
+
+                    ads.forEach((ad) => {
+                        if (!ad.re_ad_date) return;
+                        const diff = daysBetween(now, ad.re_ad_date);
+                        if (diff <= 7) {
+                            notifications.push({
+                                id: 'AD-' + (ad.ad_id || Math.random().toString(36).slice(2)) + '-' + ad.re_ad_date,
+                                title: 'Ad Re-post Reminder',
+                                message: `${ad.ad_id || 'Campaign'} on ${ad.platform || 'platform'} ${diff <= 0 ? 'is overdue for repost' : 'is due for repost in ' + diff + ' day(s)'}`,
+                                timestamp: new Date().toISOString(),
+                                read: false,
+                                priority: diff <= 0 ? 'danger' : 'warning'
+                            });
+                        }
+                    });
+
+                    documents.forEach((doc) => {
+                        const expiry = doc.expiry_date || '';
+                        if (!expiry) return;
+                        const diff = daysBetween(now, expiry);
+                        if (Number.isNaN(diff) || diff > 30) return;
+                        const name = doc.document_number || doc.document_id || doc.file_name || 'Document';
+                        const title = `${doc.document_type || 'Document'} Expiry Reminder`;
+                        const priority = diff <= 0 ? 'danger' : diff <= 7 ? 'warning' : 'info';
+                        notifications.push({
+                            id: `DOC-UPLOAD-${doc.document_id || name}-${expiry}`,
+                            title,
+                            message: `${name} ${diff <= 0 ? 'has expired' : 'expires in ' + diff + ' day(s)'}`,
+                            timestamp: new Date().toISOString(),
+                            read: false,
+                            priority
+                        });
+                    });
+
+                    inventory.forEach((item) => {
+                        const status = (item.stock_status || '').toLowerCase();
+                        const stockDays = parseInt(item.stock_days || item.stock_age || '0', 10);
+                        if (status.includes('in stock') && stockDays >= 60) {
+                            notifications.push({
+                                id: 'AGING-' + (item.stock_no || item.inventory_id || Math.random().toString(36).slice(2)),
+                                title: 'Unsold Vehicle Alert',
+                                message: `${item.stock_no || 'Vehicle'} is unsold for ${stockDays} days. Consider re-ad campaign.`,
+                                timestamp: new Date().toISOString(),
+                                read: false,
+                                priority: stockDays >= 90 ? 'danger' : 'warning'
+                            });
+                        }
+                    });
+
+                    vatReturns.forEach((ret) => {
+                        if (!ret.filing_date) return;
+                        const status = (ret.status || '').toLowerCase();
+                        if (status === 'filed') return;
+                        const diff = daysBetween(now, ret.filing_date);
+                        if (diff <= 15) {
+                            notifications.push({
+                                id: 'VATRET-' + (ret.return_id || Math.random().toString(36).slice(2)) + '-' + ret.filing_date,
+                                title: 'VAT Filing Reminder',
+                                message: `${ret.return_id || 'VAT Return'} ${diff <= 0 ? 'is overdue for filing' : 'is due in ' + diff + ' day(s)'}`,
+                                timestamp: new Date().toISOString(),
+                                read: false,
+                                priority: diff <= 0 ? 'danger' : 'warning'
+                            });
+                        }
+                    });
+
+                    salaries.forEach((sal) => {
+                        if (!sal.salary_due_date || sal.is_paid) return;
+                        const diff = daysBetween(now, sal.salary_due_date);
+                        if (diff <= 5) {
+                            notifications.push({
+                                id: 'SALARY-' + (sal.salary_id || Math.random().toString(36).slice(2)),
+                                title: 'Salary Payment Reminder',
+                                message: `${sal.staff_name || sal.staff_id || 'Staff'} salary ${diff < 0 ? 'is overdue' : 'due in ' + diff + ' day(s)'}`,
+                                timestamp: new Date().toISOString(),
+                                read: false,
+                                priority: diff < 0 ? 'danger' : 'warning'
+                            });
+                        }
+                    });
+
+                    return notifications;
+                }
+
+                function getDefaultNotifications() {
+                    return [];
+                }
+
+                function upsertAutoNotifications() {
+                    const existing = read('notification_data');
+                    const auto = buildAutoNotifications();
+                    const defaultNotifications = getDefaultNotifications();
+                    const map = new Map();
+                    existing.forEach((n) => map.set(n.id || ('N-' + Math.random()), n));
+                    defaultNotifications.forEach((n) => {
+                        const prev = map.get(n.id);
+                        map.set(n.id, prev ? { ...n, read: prev.read } : n);
+                    });
+                    auto.forEach((n) => {
+                        const prev = map.get(n.id);
+                        map.set(n.id, prev ? { ...n, read: prev.read } : n);
+                    });
+                    write('notification_data', Array.from(map.values()));
+                }
+
+                function renderNotificationBell(options) {
+                    const bell = document.getElementById(options?.bellId || 'erpBellBtn');
+                    const badge = document.getElementById(options?.badgeId || 'erpBellBadge');
+                    const panel = document.getElementById(options?.panelId || 'erpNotificationPanel');
+                    const list = document.getElementById(options?.listId || 'erpNotificationList');
+                    if (!bell || !badge || !panel || !list) return;
+
+                    upsertAutoNotifications();
+                    const notifications = read('notification_data').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                    const unreadCount = notifications.filter((n) => !n.read).length;
+                    badge.textContent = unreadCount;
+                    badge.style.display = unreadCount ? 'inline-flex' : 'none';
+
+                    if (!notifications.length) {
+                        list.innerHTML = '<div class="px-3 py-2 text-muted small">No notifications</div>';
+                    } else {
+                        list.innerHTML = notifications.slice(0, 8).map((n, idx) => {
+                            const rowClass = n.read ? 'opacity-50' : 'fw-bold bg-light';
+                            return `
+                                <button type="button" class="dropdown-item py-2 ${rowClass}" data-index="${idx}">
+                                    <div class="small text-${n.priority === 'danger' ? 'danger' : n.priority === 'warning' ? 'warning' : 'primary'}">${n.title}</div>
+                                    <div class="small text-muted">${n.message}</div>
+                                </button>
+                            `;
+                        }).join('');
+                    }
+
+                    if (!bell.dataset.erpBellInitialized) {
+                        bell.dataset.erpBellInitialized = 'true';
+                        bell.addEventListener('click', () => {
+                            panel.classList.toggle('show');
+                        });
+                        document.addEventListener('click', (e) => {
+                            if (!panel.contains(e.target) && e.target !== bell) {
+                                panel.classList.remove('show');
+                            }
+                        });
+                        list.addEventListener('click', (e) => {
+                            const btn = e.target.closest('[data-index]');
+                            if (!btn) return;
+                            const idx = Number(btn.getAttribute('data-index'));
+                            const data = read('notification_data').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                            if (data[idx]) {
+                                data[idx].read = true;
+                                write('notification_data', data);
+                                renderNotificationBell(options);
+                            }
+                        });
+                    }
+                }
+
+                function markAllNotificationsRead() {
+                    const notifications = read('notification_data').map((n) => ({ ...n, read: true }));
+                    write('notification_data', notifications);
+                }
+
+                window.SaharaERP = window.SaharaERP || {};
+                Object.assign(window.SaharaERP, {
+                    buildAutoNotifications,
+                    getDefaultNotifications,
+                    upsertAutoNotifications,
+                    renderNotificationBell,
+                    markAllNotificationsRead
+                });
+            })();
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const notyf = new Notyf({
+                    duration: 4000,
+                    position: { x: 'right', y: 'top' },
+                    types: [
+                        {
+                            type: 'success',
+                            background: '#28a745',
+                            dismissible: true
+                        }
+                    ]
+                });
+
+                const notifForm = document.querySelector('form');
+                const prototypeRows = document.getElementById('prototypeNotificationRows');
+                const staticNotificationRows = [];
+
+                if (notifForm) {
+                    notifForm.addEventListener('submit', function (e) {
+                        e.preventDefault();
+
+                        const formData = new FormData(this);
+                        const notifEntry = Object.fromEntries(formData.entries());
+
+                        let notifList = JSON.parse(localStorage.getItem('notification_data')) || [];
+                        notifEntry.read = false;
+                        notifEntry.timestamp = new Date().toISOString();
+                        notifList.push(notifEntry);
+                        localStorage.setItem('notification_data', JSON.stringify(notifList));
+                        SaharaERP.upsertAutoNotifications();
+                        renderNotifications();
+
+                        notyf.success('Notification Scheduled Successfully!');
+
+                        this.reset();
+                    });
+                }
+
+                function renderNotifications() {
+                    const list = document.getElementById('notificationList');
+                    const data = (JSON.parse(localStorage.getItem('notification_data')) || [])
+                        .sort((a, b) => new Date(b.timestamp || b.notification_date) - new Date(a.timestamp || a.notification_date));
+                    if (!data.length) {
+                        list.innerHTML = '<div class="text-muted p-3">No notifications available.</div>';
+                        return;
+                    }
+                    list.innerHTML = data.slice(0, 15).map((n, index) => `
+                        <button type="button" class="list-group-item list-group-item-action ${n.read ? 'opacity-50' : 'fw-bold'}" data-index="${index}">
+                            <div class="d-flex justify-content-between">
+                                <span>${n.title || n.notification_id || 'Notification'}</span>
+                                <small class="text-muted">${(n.timestamp || n.notification_date || '').toString().slice(0, 10)}</small>
+                            </div>
+                            <small class="text-muted">${n.message || 'No message'}</small>
+                        </button>
+                    `).join('');
+                    list.querySelectorAll('[data-index]').forEach(btn => {
+                        btn.addEventListener('click', function () {
+                            const idx = Number(this.getAttribute('data-index'));
+                            const sorted = (JSON.parse(localStorage.getItem('notification_data')) || [])
+                                .sort((a, b) => new Date(b.timestamp || b.notification_date) - new Date(a.timestamp || a.notification_date));
+                            if (sorted[idx]) {
+                                const targetUrl = (window.SaharaERP && typeof window.SaharaERP.resolveNotificationLink === 'function')
+                                    ? window.SaharaERP.resolveNotificationLink(sorted[idx])
+                                    : (sorted[idx].link || '');
+                                sorted[idx].read = true;
+                                localStorage.setItem('notification_data', JSON.stringify(sorted));
+                                if (targetUrl && targetUrl !== 'notification.html') {
+                                    window.location.href = targetUrl;
+                                    return;
+                                }
+                                renderNotifications();
+                            }
+                        });
+                    });
+                }
+
+                SaharaERP.upsertAutoNotifications();
+                renderNotifications();
+
+                const markAllReadBtn = document.getElementById('markAllReadBtn');
+                if (markAllReadBtn) {
+                    markAllReadBtn.addEventListener('click', function () {
+                        SaharaERP.markAllNotificationsRead();
+                        renderNotifications();
+                    });
+                }
+
+                if (prototypeRows) {
+                    prototypeRows.innerHTML = staticNotificationRows.map((row) => `
+                        <tr>
+                            <td class="fw-semibold">${row.id}</td>
+                            <td>${row.module}</td>
+                            <td>${row.trigger}</td>
+                            <td>${row.channel}</td>
+                            <td><span class="badge bg-primary">${row.status}</span></td>
+                        </tr>
+                    `).join('');
+                }
+            });
+        </script>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script><!-- Vendor JS -->
+    <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script><!-- Slider -->
+    <script src="vendor/nouislider/dist/nouislider.min.js"></script><!-- Smooth scroll -->
+    <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script><!-- Charts -->
+    <script src="vendor/chartist/dist/chartist.min.js"></script>
+    <script src="vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script><!-- Datepicker -->
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script><!-- Sweet Alerts 2 -->
+    <script src="vendor/sweetalert2/dist/sweetalert2.all.min.js"></script><!-- Moment JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.27.0/moment.min.js"></script>
+    <!-- Vanilla JS Datepicker -->
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script><!-- Notyf -->
+    <script src="vendor/notyf/notyf.min.js"></script><!-- Simplebar -->
+    <script src="vendor/simplebar/dist/simplebar.min.js"></script><!-- Github buttons -->
+    <script async defer="defer" src="https://buttons.github.io/buttons.js"></script><!-- Volt JS -->
+    <script src="assets/js/volt.js"></script>
+</body>
+
+</html>

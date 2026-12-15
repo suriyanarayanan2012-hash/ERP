@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sahara Motors - Customer Directory</title>
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+    <!-- Vendor & Custom CSS -->
+    <link rel="stylesheet" href="../vendor/sweetalert2/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="../vendor/notyf/notyf.min.css">
+    <link rel="stylesheet" href="../css/volt.css">
+    <link rel="stylesheet" href="../css/erp-custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        body {
+            background-color: #f1f6fd !important;
+        }
+
+        main.content,
+        .content {
+            background-color: #f1f6fd !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 0 !important;
+        }
+
+        #erp-navbar-container {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1020 !important;
+        }
+
+        .customer-id-badge {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            background-color: #eff6ff;
+            color: #0066ff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .clickable-customer-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .clickable-customer-row:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- Page Header -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Customer Directory</h4>
+                            <span class="badge rounded-pill fw-bold" id="customerCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">0 Customers</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Manage and track customer master profiles, commercial contacts, CPR identity, and KYC verification.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="../customer.html" class="btn btn-sm btn-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-user-plus me-1"></i> Register Customer
+                    </a>
+                </div>
+            </div>
+
+            <!-- Unified Search & Filter Bar (Matching Vehicles Directory) -->
+            <div class="sales-unified-toolbar">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="customerSearchInput" placeholder="Search customer name, CPR, phone, email, ID...">
+                    </div>
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-person-badge text-primary me-1"></i> Type:</span>
+                        <select id="customerTypeFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 120px;">
+                            <option value="all">All Types</option>
+                            <option value="Buyer">Buyer</option>
+                            <option value="Seller">Seller</option>
+                            <option value="Both">Both</option>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-shield-check text-success me-1"></i> KYC:</span>
+                        <select id="customerKycFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 140px;">
+                            <option value="all">All KYC Status</option>
+                            <option value="verified">✅ Verified</option>
+                            <option value="pending">⏳ Pending</option>
+                            <option value="rejected">❌ Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn-export-excel-modern" onclick="exportCustomersToExcel()">
+                        <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                    </button>
+                    <select id="customerPageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Customer Records Master Table (Matching Vehicles Directory) -->
+            <div class="sahara-main-card mb-4">
+                <div class="table-responsive">
+                    <table class="table sahara-records-table align-middle mb-0" id="customerTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">CUSTOMER ID</th>
+                                <th>CUSTOMER NAME</th>
+                                <th>CPR / ID NUMBER</th>
+                                <th>CONTACT INFO</th>
+                                <th>TYPE / VAT</th>
+                                <th class="text-center">KYC STATUS</th>
+                                <th>LOCATION</th>
+                                <th class="text-end pe-4" style="min-width: 180px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer: Pagination & Counts -->
+                <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                    <div id="customerTablePaginationInfo" class="fw-medium text-secondary">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <nav aria-label="Customer page navigation">
+                        <ul class="pagination pagination-sm mb-0 align-items-center gap-1" id="customerPaginationControls">
+                            <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">&lt; Previous</a></li>
+                            <li class="page-item active"><a class="page-link text-white fw-bold d-flex align-items-center justify-content-center" style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;" href="#">1</a></li>
+                            <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">Next &gt;</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+
+    <script>
+        let _customerRenderTimeout = null;
+        let currentPage = 1;
+
+        function scheduleLoadCustomers() {
+            clearTimeout(_customerRenderTimeout);
+            _customerRenderTimeout = setTimeout(() => loadCustomers(), 40);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const cached = localStorage.getItem('customer_data');
+            if (!cached || JSON.parse(cached || '[]').length === 0) {
+                if (window.ErpApi && typeof window.ErpApi.showTableLoader === 'function') {
+                    window.ErpApi.showTableLoader('customerTableBody', 8, 'Loading Customer Directory...');
+                }
+            } else {
+                loadCustomers();
+            }
+
+            const typeFilter = document.getElementById('customerTypeFilter');
+            const kycFilter = document.getElementById('customerKycFilter');
+            const searchInput = document.getElementById('customerSearchInput');
+            const pageSizeSelect = document.getElementById('customerPageSize');
+
+            function applyFilters() {
+                currentPage = 1;
+                loadCustomers();
+            }
+
+            if (typeFilter) typeFilter.addEventListener('change', applyFilters);
+            if (kycFilter) kycFilter.addEventListener('change', applyFilters);
+            if (searchInput) searchInput.addEventListener('input', applyFilters);
+            if (pageSizeSelect) pageSizeSelect.addEventListener('change', applyFilters);
+
+            window.addEventListener('sahara:data-synced', function (e) {
+                const detail = e.detail || {};
+                const target = detail.url || detail.page || '';
+                if (!target || target.includes('customer') || detail.source === 'laravel-backend-full') {
+                    scheduleLoadCustomers();
+                }
+            });
+        });
+
+        window.loadCustomers = loadCustomers;
+
+        function loadCustomers() {
+            const typeFilter = document.getElementById('customerTypeFilter')?.value || 'all';
+            const kycFilter = document.getElementById('customerKycFilter')?.value || 'all';
+            const searchTerm = (document.getElementById('customerSearchInput')?.value || '').trim().toLowerCase();
+            const pageSize = parseInt(document.getElementById('customerPageSize')?.value || '10', 10);
+
+            let allCustomers = JSON.parse(localStorage.getItem('customer_data')) || [];
+
+            // Update badge total
+            const countBadge = document.getElementById('customerCountBadge');
+            if (countBadge) {
+                countBadge.textContent = `${allCustomers.length} Customers`;
+            }
+
+            // Filtering
+            let filtered = allCustomers.filter(c => {
+                if (typeFilter !== 'all' && (c.customer_type || '').toLowerCase() !== typeFilter.toLowerCase()) {
+                    return false;
+                }
+                if (kycFilter !== 'all' && (c.kyc_status || 'pending').toLowerCase() !== kycFilter.toLowerCase()) {
+                    return false;
+                }
+                if (searchTerm) {
+                    const idStr = (c.customer_id || c.customer_code || '').toLowerCase();
+                    const nameStr = (c.name || c.full_name || '').toLowerCase();
+                    const cprStr = (c.cpr_id || c.cpr || c.cpr_no || '').toLowerCase();
+                    const phoneStr = (c.phone || c.contact_no || '').toLowerCase();
+                    const emailStr = (c.email || '').toLowerCase();
+                    const locationStr = (c.city || '' + ' ' + (c.state || '')).toLowerCase();
+                    return idStr.includes(searchTerm) || nameStr.includes(searchTerm) || cprStr.includes(searchTerm) || phoneStr.includes(searchTerm) || emailStr.includes(searchTerm) || locationStr.includes(searchTerm);
+                }
+                return true;
+            });
+
+            const tableBody = document.getElementById('customerTableBody');
+            if (!tableBody) return;
+
+            if (filtered.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="8" class="text-center py-5 text-muted fw-semibold">No customers found matching the search and filters.</td></tr>';
+                updatePagination(0, 0, 0);
+                return;
+            }
+
+            // Pagination slice
+            const total = filtered.length;
+            const totalPages = Math.ceil(total / pageSize) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const startIndex = (currentPage - 1) * pageSize;
+            const endIndex = Math.min(startIndex + pageSize, total);
+            const pageData = filtered.slice(startIndex, endIndex);
+
+            const rowsHtml = pageData.map((customer, pIndex) => {
+                const origIndex = allCustomers.indexOf(customer);
+                // Format location
+                const location = `${customer.city || '-'}${customer.state ? ', ' + customer.state : ''}`;
+
+                // Format contact
+                const contact = `<div class="fw-semibold text-dark">${customer.phone || '-'}</div><small class="text-muted">${customer.email || 'No email'}</small>`;
+                
+                // Format type and VAT badge
+                let typeBadgeClass = 'bg-secondary text-white';
+                if (customer.customer_type === 'Buyer') typeBadgeClass = 'bg-primary text-white';
+                else if (customer.customer_type === 'Seller') typeBadgeClass = 'bg-warning text-dark';
+                else if (customer.customer_type === 'Both') typeBadgeClass = 'bg-info text-white';
+                
+                let vatBadgeClass = customer.vat_registration_status === 'Registered' ? 'bg-success text-white' : 'bg-light text-secondary border';
+                
+                return `
+                    <tr class="clickable-customer-row">
+                        <td class="ps-4">
+                            <span class="customer-id-badge">${customer.customer_id ? customer.customer_id.slice(-2) : 'CU'}</span>
+                            <span class="fw-bold text-primary">${customer.customer_id || customer.customer_code || '-'}</span>
+                        </td>
+                        <td>
+                            <strong class="text-dark">${customer.name || customer.full_name || '-'}</strong>
+                            ${customer.identification_type ? `<br><small class="text-muted">${customer.identification_type}: ${customer.identification_number || ''}</small>` : ''}
+                        </td>
+                        <td>
+                            <span class="fw-semibold text-dark">${customer.cpr_id || customer.cpr || customer.cpr_no || '-'}</span>
+                        </td>
+                        <td>${contact}</td>
+                        <td>
+                            <span class="badge ${typeBadgeClass} mb-1" style="border-radius: 6px; font-size: 11.5px; padding: 4px 8px;">${customer.customer_type || '-'}</span>
+                            <br>
+                            <span class="badge ${vatBadgeClass}" style="border-radius: 6px; font-size: 11px; padding: 3px 6px;">VAT: ${customer.vat_registration_status || 'Not Reg.'}</span>
+                            ${customer.vat_number ? `<br><small class="text-muted">#${customer.vat_number}</small>` : ''}
+                        </td>
+                        <td class="text-center">
+                            <span class="badge ${customer.kyc_status === 'verified' ? 'bg-success' : customer.kyc_status === 'rejected' ? 'bg-danger' : 'bg-warning text-dark'}" style="border-radius: 20px; font-size: 11.5px; padding: 4px 10px; font-weight: 700;">${(customer.kyc_status || 'pending').toUpperCase()}</span>
+                            ${customer.kyc_doc_type ? `<br><small class="text-muted">${customer.kyc_doc_type}</small>` : ''}
+                        </td>
+                        <td>
+                            <span class="text-secondary">${location}</span>
+                            ${customer.pincode ? `<br><small class="text-muted">${customer.pincode}</small>` : ''}
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="d-flex align-items-center justify-content-end gap-1">
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewCustomer(${origIndex})" style="padding: 5px 10px; font-size: 12.5px; border-radius: 6px; font-weight: 600;" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableBody.innerHTML = rowsHtml.join('');
+            updatePagination(startIndex + 1, endIndex, total);
+        }
+
+        function updatePagination(start, end, total) {
+            const infoEl = document.getElementById('customerTablePaginationInfo');
+            if (infoEl) {
+                infoEl.textContent = `Showing ${start} to ${end} of ${total} entries (Total: ${total})`;
+            }
+
+            const controlsEl = document.getElementById('customerPaginationControls');
+            if (!controlsEl) return;
+
+            const pageSize = parseInt(document.getElementById('customerPageSize')?.value || '10', 10);
+            const totalPages = Math.ceil(total / pageSize) || 1;
+
+            let html = `
+                <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
+                    <a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changeCustomerPage(${currentPage - 1}); return false;" style="font-size: 13px;">&lt; Previous</a>
+                </li>
+            `;
+
+            for (let p = 1; p <= totalPages; p++) {
+                if (p === currentPage) {
+                    html += `<li class="page-item active"><a class="page-link text-white fw-bold d-flex align-items-center justify-content-center" style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;" href="#">${p}</a></li>`;
+                } else if (p === 1 || p === totalPages || (p >= currentPage - 1 && p <= currentPage + 1)) {
+                    html += `<li class="page-item"><a class="page-link text-dark fw-semibold d-flex align-items-center justify-content-center border-0 bg-transparent" onclick="changeCustomerPage(${p}); return false;" style="border-radius: 8px; width: 32px; height: 32px; font-size: 13px;" href="#">${p}</a></li>`;
+                }
+            }
+
+            html += `
+                <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
+                    <a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changeCustomerPage(${currentPage + 1}); return false;" style="font-size: 13px;">Next &gt;</a>
+                </li>
+            `;
+
+            controlsEl.innerHTML = html;
+        }
+
+        window.changeCustomerPage = function(p) {
+            currentPage = p;
+            loadCustomers();
+        };
+
+        // Export Customers to Excel / CSV
+        window.exportCustomersToExcel = function() {
+            let customers = JSON.parse(localStorage.getItem('customer_data')) || [];
+            if (!customers.length) {
+                alert('No customer records to export.');
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Customer ID,Customer Name,CPR/ID,Phone,Email,Type,VAT Status,VAT Number,KYC Status,City,State\n";
+
+            customers.forEach(c => {
+                const row = [
+                    `"${c.customer_id || ''}"`,
+                    `"${(c.name || c.full_name || '').replace(/"/g, '""')}"`,
+                    `"${c.cpr_id || c.cpr || ''}"`,
+                    `"${c.phone || ''}"`,
+                    `"${c.email || ''}"`,
+                    `"${c.customer_type || ''}"`,
+                    `"${c.vat_registration_status || ''}"`,
+                    `"${c.vat_number || ''}"`,
+                    `"${c.kyc_status || ''}"`,
+                    `"${c.city || ''}"`,
+                    `"${c.state || ''}"`
+                ];
+                csvContent += row.join(",") + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Sahara_Customers_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        // View Customer Details in Landscape Mode with Print Engine
+        window.viewCustomer = function (index) {
+            let customers = JSON.parse(localStorage.getItem('customer_data')) || [];
+            const c = customers[index];
+            if (!c) return;
+
+            const leftFields = [
+                ['Customer ID', c.customer_id || '-'],
+                ['Full Name', c.name || '-'],
+                ['CPR / CR ID', c.cpr_id || '-'],
+                ['Customer Type', c.customer_type || '-'],
+                ['ID Type & Number', `${c.identification_type || '-'}: ${c.identification_number || '-'}`],
+                ['KYC Status', (c.kyc_status || 'pending').toUpperCase()]
+            ];
+
+            const custKey = c.customer_id || c.customer_code || c.id || '';
+            if (custKey) {
+                try {
+                    sessionStorage.setItem('sahara_record_return_url', window.location.href);
+                } catch (e) {}
+                window.location.href = `../record-detail.html?type=customer&id=${encodeURIComponent(custKey)}`;
+                return;
+            }
+
+            const docName = c.buyer_doc_filename || c.seller_doc_filename || '';
+            const docData = c.buyer_doc_url || c.seller_doc_url || c.buyer_doc_data || c.seller_doc_data || '';
+            const docDisplay = docName
+                ? `<button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="SaharaERP.viewStoredDocument('${String(docName).replace(/'/g, "\\'")}', '${String(docData).replace(/'/g, "\\'")}', 'Customer Document')"><i class="fas fa-eye me-1"></i>View / Download (${docName})</button>`
+                : (c.kyc_doc_type || 'None Attached');
+
+            const rightFields = [
+                ['Phone Number', c.phone || '-'],
+                ['Email Address', c.email || '-'],
+                ['Location', `${c.city || '-'}${c.state ? ', ' + c.state : ''}${c.pincode ? ' - ' + c.pincode : ''}`],
+                ['VAT Status', c.vat_registration_status || 'Not Registered'],
+                ['VAT Number', c.vat_number || '-'],
+                ['KYC Document', docDisplay]
+            ];
+
+            const editCustomerHref = `../customer.html?edit_id=${encodeURIComponent(c.customer_id || c.customer_code || c.id || '')}`;
+            const actionButtonsHtml = `
+                <div class="d-flex justify-content-end align-items-center gap-2 mt-3 pt-3 border-top">
+                    <a href="${editCustomerHref}" class="btn btn-sm btn-warning text-dark fw-bold px-3">
+                        <i class="fas fa-edit me-1"></i> Edit Profile
+                    </a>
+                    <button type="button" class="btn btn-sm btn-danger fw-bold px-3" onclick="const m = document.querySelector('.modal.show'); if(m && bootstrap.Modal.getInstance(m)) bootstrap.Modal.getInstance(m).hide(); deleteCustomer(${index});">
+                        <i class="fas fa-trash me-1"></i> Delete Customer
+                    </button>
+                </div>
+            `;
+
+            if (window.SaharaERP && window.SaharaERP.showLandscapeModal) {
+                SaharaERP.showLandscapeModal({
+                    title: 'Customer Details: ' + (c.name || c.customer_id),
+                    subtitle: 'Official Sahara Motors Customer Master File • Kingdom of Bahrain',
+                    badge: (c.customer_type || 'Customer').toUpperCase(),
+                    badgeClass: c.customer_type === 'Buyer' ? 'bg-primary text-white' : 'bg-warning text-dark',
+                    sections: [
+                        {
+                            title: 'Profile & KYC Identification',
+                            fields: leftFields
+                        },
+                        {
+                            title: 'Contact & Commercial Tax Data',
+                            fields: rightFields
+                        }
+                    ],
+                    extraHtml: actionButtonsHtml
+                });
+            } else {
+                Swal.fire({
+                    title: 'Customer Details',
+                    width: 980,
+                    html: `
+                        <div class="row g-3 text-start">
+                            <div class="col-md-6">
+                                <table class="table table-sm table-bordered">
+                                    <tbody>${leftFields.map(([k, v]) => `<tr><th class="bg-light" style="width:42%;">${k}</th><td>${v}</td></tr>`).join('')}</tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-sm table-bordered">
+                                    <tbody>${rightFields.map(([k, v]) => `<tr><th class="bg-light" style="width:42%;">${k}</th><td>${v}</td></tr>`).join('')}</tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    confirmButtonText: 'Close',
+                    confirmButtonColor: '#2563eb'
+                });
+            }
+        };
+
+        // Delete Customer with Maker-Checker Super Admin Approval
+        window.deleteCustomer = function (index) {
+            let customers = JSON.parse(localStorage.getItem('customer_data')) || [];
+            let target = customers[index];
+            if (!target) return;
+
+            Swal.fire({
+                title: 'Delete Customer?',
+                text: 'Are you sure you want to delete "' + (target.name || target.customer_name || target.customer_id) + '"?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, Delete',
+                cancelButtonText: 'Cancel',
+                customClass: {
+                    cancelButton: 'btn btn-cancel-red px-4 py-2'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (window.ErpAuth && typeof window.ErpAuth.guardAction === 'function') {
+                        window.ErpAuth.guardAction({
+                            module: 'customers',
+                            action: 'd',
+                            target_id: target.customer_id || ('CUST-' + index),
+                            target_name: target.name || target.customer_name || target.customer_id,
+                            summary: 'Delete Customer "' + (target.name || target.customer_name) + '" (' + (target.customer_id || index) + ')',
+                            before_data: target,
+                            payload: { customer_id: target.customer_id, recordId: target.customer_id, db_id: target.id },
+                            executor_key: 'delete_customer',
+                            executeDirectFn: function () {
+                                let list = JSON.parse(localStorage.getItem('customer_data')) || [];
+                                list.splice(index, 1);
+                                localStorage.setItem('customer_data', JSON.stringify(list));
+                                if (target.id && window.ErpApi && typeof window.ErpApi.customers?.delete === 'function') {
+                                    window.ErpApi.customers.delete(target.id).catch(e => console.warn(e.message));
+                                }
+                            },
+                            onFinished: function () {
+                                loadCustomers();
+                            }
+                        });
+                    } else {
+                        customers.splice(index, 1);
+                        localStorage.setItem('customer_data', JSON.stringify(customers));
+                        loadCustomers();
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+
+</html>

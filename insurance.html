@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - Insurance Policy Registration</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP - Vehicle Insurance Policy Registration">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- FontAwesome & Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Sweet Alert & Notyf -->
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS & Sahara Styles -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+    <style>
+        #sidebarMenu,
+        .sidebar,
+        #sidebarMenu .sidebar-inner,
+        .sidebar .sidebar-inner,
+        #sidebarMenu .simplebar-content-wrapper,
+        .sidebar .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        #sidebarMenu .simplebar-track.simplebar-horizontal,
+        .sidebar .simplebar-track.simplebar-horizontal {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+        }
+
+        .sidebar .multi-level .nav-link,
+        #sidebarMenu .multi-level .nav-link {
+            white-space: normal !important;
+        }
+
+        body {
+            background-color: #f1f6fd !important;
+        }
+
+        main.content,
+        .content {
+            background-color: #f1f6fd !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 0 !important;
+        }
+
+        #erp-navbar-container {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1020 !important;
+        }
+
+        .sahara-topbar {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1020 !important;
+            width: calc(100% + 28px) !important;
+            max-width: calc(100% + 28px) !important;
+            margin-top: 0 !important;
+            margin-left: -14px !important;
+            margin-right: -14px !important;
+            margin-bottom: 16px !important;
+            border-radius: 0 !important;
+            border-top: none !important;
+            border-left: none !important;
+            border-right: none !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            padding: 10px 24px !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+            background: #ffffff !important;
+        }
+
+        /* Insurance Header Banner matching Vehicle Stock Registration */
+        .insurance-header-banner {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
+            border: 1.5px solid #dbeafe;
+            border-radius: 18px;
+            padding: 22px 28px !important;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
+        }
+
+        .insurance-icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            flex-shrink: 0;
+        }
+
+        .insurance-header-title {
+            font-size: 21px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 2px;
+            letter-spacing: -0.02em;
+        }
+
+        .insurance-header-subtitle {
+            font-size: 13.5px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Form Outer & Inner Cards matching vehicle.html */
+        .insurance-form-outer-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 32px 34px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            margin-bottom: 40px;
+        }
+
+        .insurance-form-card {
+            background: #ffffff;
+            border: 1.5px solid #dbeafe;
+            border-radius: 16px;
+            padding: 26px 28px;
+            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
+            margin-bottom: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .insurance-form-card:hover {
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
+        }
+
+        .insurance-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #f1f5f9;
+        }
+
+        .insurance-card-header h5 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .insurance-card-header i {
+            font-size: 18px;
+            color: #2563eb;
+        }
+
+        /* Modern Input Groups matching Vehicle Form */
+        .modern-input-group {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            height: 42px;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .modern-input-group:focus-within {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .modern-input-group .input-group-text {
+            background-color: #ffffff !important;
+            border: none;
+            color: #2563eb;
+            padding: 0 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modern-input-group .form-control,
+        .modern-input-group .form-select {
+            border: none;
+            font-size: 13.5px;
+            height: 100%;
+            color: #1e293b;
+            padding-left: 4px;
+            padding-right: 12px;
+            box-shadow: none !important;
+        }
+
+        .modern-input-group .form-control::placeholder,
+        .form-control::placeholder,
+        input::placeholder,
+        textarea::placeholder {
+            font-size: 12.5px !important;
+            color: #94a3b8 !important;
+            font-weight: 400 !important;
+            opacity: 0.9 !important;
+        }
+
+        .modern-file-input {
+            border-radius: 8px;
+            border: 1.5px dashed #cbd5e1;
+            padding: 10px 14px;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .modern-file-input:hover {
+            border-color: #2563eb;
+            background: #f0f7ff;
+        }
+
+        .form-label {
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            color: #1e293b !important;
+            margin-bottom: 6px !important;
+        }
+
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content">
+        <!-- Sticky Navbar Container -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- Header Banner -->
+            <div class="insurance-header-banner mb-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="insurance-icon-circle">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h1 class="insurance-header-title mb-1" id="formTitle">Vehicle Insurance Policy Registration</h1>
+                            <p class="insurance-header-subtitle mb-0">Register and manage vehicle insurance policies with auto calculations, provider commissions & expiry tracking</p>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="tables/insurance-tables.html" class="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2" style="border-radius: 10px; background: #ffffff;">
+                            <i class="fas fa-list"></i> View Insurance Policies
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Outer Card -->
+            <div class="insurance-form-outer-card">
+                <form id="insuranceForm">
+                    <!-- SECTION 0: Master Data Quick Lookups -->
+                    <div class="insurance-form-card" style="border: 1.5px dashed #93c5fd; background: #f8fbff;">
+                        <div class="insurance-card-header">
+                            <i class="fas fa-search text-primary"></i>
+                            <h5 style="color: #1e40af;">Quick Master Data Lookup (Auto-Fill Form)</h5>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Select Existing Customer</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user-check"></i></span>
+                                    <select id="customerSelect" class="form-select">
+                                        <option value="">-- Choose Customer --</option>
+                                    </select>
+                                </div>
+                                <small class="text-muted" style="font-size: 12px;">Select a profile to auto-fill Customer Details below.</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Select Existing Vehicle</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-car"></i></span>
+                                    <select id="vehicleSelect" class="form-select">
+                                        <option value="">-- Choose Vehicle --</option>
+                                    </select>
+                                </div>
+                                <small class="text-muted" style="font-size: 12px;">Select a stock vehicle to auto-fill Technical Details below.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 1: Customer Information -->
+                    <div class="insurance-form-card">
+                        <div class="insurance-card-header">
+                            <i class="fas fa-user-shield"></i>
+                            <h5>1. Customer & Policy Identification</h5>
+                        </div>
+                        <div class="row g-3">
+                            <!-- Policy ID -->
+                            <div class="col-md-4">
+                                <label class="form-label">Insurance Policy ID</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-fingerprint"></i></span>
+                                    <input type="text" name="insurance_id" class="form-control" placeholder="Auto-generated" readonly style="background-color: #f1f5f9; font-weight: bold; color: #475569;">
+                                </div>
+                            </div>
+                            <!-- Customer Name -->
+                            <div class="col-md-4">
+                                <label class="form-label">Customer Name <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <input type="text" name="customer_name" class="form-control" placeholder="Enter Full Name" required>
+                                </div>
+                            </div>
+                            <!-- CPR Number -->
+                            <div class="col-md-4">
+                                <label class="form-label">CPR Number <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                    <input type="text" name="cpr_number" class="form-control" placeholder="9-Digit CPR No" required>
+                                </div>
+                            </div>
+                            <!-- Contact Number -->
+                            <div class="col-md-6">
+                                <label class="form-label">Contact Number <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                    <input type="tel" name="contact_number" class="form-control" placeholder="e.g. +973 39999999" required>
+                                </div>
+                            </div>
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <label class="form-label">E-Mail Address <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" name="email" class="form-control" placeholder="customer@domain.com" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: Vehicle Specifications -->
+                    <div class="insurance-form-card">
+                        <div class="insurance-card-header">
+                            <i class="fas fa-car-side"></i>
+                            <h5>2. Vehicle Specifications</h5>
+                        </div>
+                        <div class="row g-3">
+                            <!-- Make -->
+                            <div class="col-md-3">
+                                <label class="form-label">Make <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-industry"></i></span>
+                                    <input type="text" name="make" class="form-control" placeholder="e.g. Toyota" required>
+                                </div>
+                            </div>
+                            <!-- Model -->
+                            <div class="col-md-3">
+                                <label class="form-label">Model <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-car"></i></span>
+                                    <input type="text" name="model" class="form-control" placeholder="e.g. Land Cruiser" required>
+                                </div>
+                            </div>
+                            <!-- Year -->
+                            <div class="col-md-3">
+                                <label class="form-label">Year <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                    <input type="number" name="year" class="form-control" placeholder="YYYY" min="1950" max="2030" required>
+                                </div>
+                            </div>
+                            <!-- Reg Number -->
+                            <div class="col-md-3">
+                                <label class="form-label">Registration Number <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-hashtag"></i></span>
+                                    <input type="text" name="reg_number" class="form-control" placeholder="Plate Number / Custom" required>
+                                </div>
+                            </div>
+                            <!-- Chassis Number -->
+                            <div class="col-md-4">
+                                <label class="form-label">Chassis / VIN Number <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-barcode"></i></span>
+                                    <input type="text" name="chassis_number" class="form-control" placeholder="17-Digit Chassis Code" required style="text-transform: uppercase;">
+                                </div>
+                            </div>
+                            <!-- Engine Size -->
+                            <div class="col-md-4">
+                                <label class="form-label">Engine Size (CC) <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-tachometer-alt"></i></span>
+                                    <input type="number" name="engine_size" class="form-control" placeholder="e.g. 2400" min="0" required>
+                                </div>
+                            </div>
+                            <!-- Seat Capacity -->
+                            <div class="col-md-4">
+                                <label class="form-label">Seat Capacity <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-chair"></i></span>
+                                    <input type="number" name="seat_capacity" class="form-control" placeholder="e.g. 5, 7" min="1" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: Policy Coverage & Timing -->
+                    <div class="insurance-form-card">
+                        <div class="insurance-card-header">
+                            <i class="fas fa-file-contract"></i>
+                            <h5>3. Policy Coverage & Expiry Controls</h5>
+                        </div>
+                        <div class="row g-3">
+                            <!-- Type of Cover -->
+                            <div class="col-md-4">
+                                <label class="form-label">Type Of Cover <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-shield-virus"></i></span>
+                                    <select name="type_of_cover" class="form-select" required>
+                                        <option value="">-- Choose Cover --</option>
+                                        <option value="Third Party">Third Party</option>
+                                        <option value="Gold">Gold</option>
+                                        <option value="Platinum">Platinum</option>
+                                        <option value="Silver">Silver</option>
+                                        <option value="Comprehensive">Comprehensive</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Insurance Company -->
+                            <div class="col-md-4">
+                                <label class="form-label">Insurance Co <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                    <select name="insurance_co" class="form-select" required>
+                                        <option value="">-- Choose Provider --</option>
+                                        <option value="GIG Bahrain">GIG Bahrain (Gulf Insurance Group)</option>
+                                        <option value="bni">bni (Bahrain National Insurance)</option>
+                                        <option value="Solidarity">Solidarity Bahrain</option>
+                                        <option value="BKIC">BKIC (Bahrain Kuwait Insurance)</option>
+                                        <option value="SNIC">SNIC Insurance</option>
+                                        <option value="Takaful International">Takaful International</option>
+                                        <option value="AXA Gulf">AXA Gulf / GIG</option>
+                                        <option value="Medgulf">Medgulf Bahrain</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Status -->
+                            <div class="col-md-4">
+                                <label class="form-label">Status <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-toggle-on"></i></span>
+                                    <select name="status" class="form-select" required>
+                                        <option value="active">Active</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="cancelled">Cancelled</option>
+                                        <option value="expired">Expired</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Start Date -->
+                            <div class="col-md-4">
+                                <label class="form-label">Start Date <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-calendar-plus"></i></span>
+                                    <input type="date" name="start_date" id="startDate" class="form-control" required>
+                                </div>
+                                <small class="text-muted" style="font-size: 12px;">Auto-calculates 1-year policy coverage.</small>
+                            </div>
+                            <!-- End Date -->
+                            <div class="col-md-4">
+                                <label class="form-label">End Date <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-calendar-check"></i></span>
+                                    <input type="date" name="end_date" id="endDate" class="form-control" required>
+                                </div>
+                            </div>
+                            <!-- Document Attachment -->
+                            <div class="col-md-4">
+                                <label class="form-label">Document Attachment (PDF/JPG/PNG)</label>
+                                <div class="modern-file-input">
+                                    <input type="file" name="document_attachment" class="form-control form-control-sm border-0 bg-transparent p-0" accept=".pdf,.jpg,.jpeg,.png">
+                                </div>
+                                <small class="text-muted" id="fileAttachmentHint" style="font-size: 12px;">Upload policy scan for verification.</small>
+                            </div>
+                            <!-- Automated Expiry Reminders -->
+                            <div class="col-12 mt-3">
+                                <div class="p-3 bg-light rounded" style="border: 1px solid #e2e8f0;">
+                                    <label class="form-label fw-bold text-dark mb-2"><i class="fas fa-bell text-warning me-1"></i> Automated Expiry Alerts</label>
+                                    <div class="d-flex flex-wrap gap-4">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="notify90" name="notify_90" checked>
+                                            <label class="form-check-label fw-semibold" for="notify90">90 Days Reminder</label>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="notify30" name="notify_30" checked>
+                                            <label class="form-check-label fw-semibold" for="notify30">30 Days Reminder</label>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="notify10" name="notify_10" checked>
+                                            <label class="form-check-label fw-semibold" for="notify10">10 Days Reminder (Urgent)</label>
+                                        </div>
+                                    </div>
+                                    <small class="text-muted" style="font-size: 12px;">Automatically pushes alerts to the Notification Center and highlights expiring policies in the registry.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4: Financials & Commission -->
+                    <div class="insurance-form-card">
+                        <div class="insurance-card-header">
+                            <i class="fas fa-calculator"></i>
+                            <h5>4. Premium & Commission Breakdown</h5>
+                        </div>
+                        <div class="row g-3">
+                            <!-- Premium Amount -->
+                            <div class="col-md-4">
+                                <label class="form-label">Gross Premium (BHD) <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text">BHD</span>
+                                    <input type="number" step="0.001" name="premium_amount" id="premiumAmount" class="form-control" placeholder="0.000" required min="0">
+                                </div>
+                            </div>
+                            <!-- Vehicle Value -->
+                            <div class="col-md-4">
+                                <label class="form-label">Vehicle Insured Value (BHD)</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text">BHD</span>
+                                    <input type="number" step="0.001" name="vehicle_value" id="vehicleValue" class="form-control" placeholder="0.000" min="0">
+                                </div>
+                            </div>
+                            <!-- Net Amount -->
+                            <div class="col-md-4">
+                                <label class="form-label">Net Payable to Company (BHD)</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text">BHD</span>
+                                    <input type="number" step="0.001" name="net_amount" id="netAmount" class="form-control" placeholder="0.000" readonly style="background-color: #f1f5f9; font-weight: 700; color: #0f172a;">
+                                </div>
+                            </div>
+                            <!-- Commission (%) -->
+                            <div class="col-md-6">
+                                <label class="form-label">Commission Rate (%)</label>
+                                <div class="input-group modern-input-group">
+                                    <input type="number" step="0.01" id="commissionPercent" class="form-control" placeholder="0.00" min="0">
+                                    <span class="input-group-text bg-white text-muted">%</span>
+                                </div>
+                            </div>
+                            <!-- Commission (BHD) -->
+                            <div class="col-md-6">
+                                <label class="form-label">Commission Amount (BHD) <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text">BHD</span>
+                                    <input type="number" step="0.001" name="commission" id="commissionAmount" class="form-control" placeholder="0.000" required min="0" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons Footer -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap pt-3 mt-4 border-top" style="gap: 14px;">
+                        <div class="d-flex align-items-center" style="gap: 14px;">
+                            <button type="submit" id="submitBtn" class="btn btn-primary px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2" style="border-radius: 8px; font-size: 14.5px;">
+                                <i class="fas fa-check-circle"></i> <span id="submitBtnText">Save Insurance Policy</span>
+                            </button>
+                            <button type="reset" id="resetBtn" class="btn btn-outline-secondary px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2" style="border-radius: 8px; font-size: 14.5px; background: #ffffff;">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                        <div>
+                            <a href="tables/insurance-tables.html" class="btn btn-cancel-red px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2" style="border-radius: 8px; font-size: 14.5px;">
+                                <i class="fas fa-times-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripting logic -->
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initializing Notification Service
+            const notyf = new Notyf({
+                duration: 4000,
+                position: { x: 'right', y: 'top' },
+                types: [
+                    {
+                        type: 'success',
+                        background: '#10b981',
+                        dismissible: true
+                    },
+                    {
+                        type: 'error',
+                        background: '#ef4444',
+                        dismissible: true
+                    }
+                ]
+            });
+
+            const insForm = document.getElementById('insuranceForm');
+            const premiumInput = document.getElementById('premiumAmount');
+            const vehicleValueInput = document.getElementById('vehicleValue');
+            const commissionPercentInput = document.getElementById('commissionPercent');
+            const commissionInput = document.getElementById('commissionAmount');
+            const netInput = document.getElementById('netAmount');
+
+            // Live Calculation: Premium - Commission = Net
+            function calculateNetPremium() {
+                const premium = parseFloat(premiumInput.value) || 0;
+                const commission = parseFloat(commissionInput.value) || 0;
+                const net = premium - commission;
+                netInput.value = net.toFixed(3);
+            }
+
+            // Calculate Commission from Gross Premium & Percentage
+            function calculateCommissionFromPercentage() {
+                const premium = parseFloat(premiumInput.value) || 0;
+                const commPercent = parseFloat(commissionPercentInput.value) || 0;
+                if (premium > 0 && commPercent > 0) {
+                    const commission = premium * (commPercent / 100);
+                    commissionInput.value = commission.toFixed(3);
+                } else if (commissionPercentInput.value !== '' && commPercent === 0) {
+                    commissionInput.value = '0.000';
+                }
+                calculateNetPremium();
+            }
+
+            premiumInput.addEventListener('input', function () {
+                if ((parseFloat(commissionPercentInput.value) || 0) > 0) {
+                    calculateCommissionFromPercentage();
+                } else {
+                    calculateNetPremium();
+                }
+            });
+            commissionInput.addEventListener('input', calculateNetPremium);
+            commissionPercentInput.addEventListener('input', calculateCommissionFromPercentage);
+
+            // Auto 1-Year End Date calculation from Start Date
+            const startDateInput = document.getElementById('startDate') || document.querySelector('input[name="start_date"]');
+            const endDateInput = document.getElementById('endDate') || document.querySelector('input[name="end_date"]');
+            if (startDateInput && endDateInput) {
+                startDateInput.addEventListener('change', function () {
+                    if (this.value && (!endDateInput.value || !isEditMode)) {
+                        const start = new Date(this.value);
+                        if (!isNaN(start.getTime())) {
+                            const end = new Date(start);
+                            end.setFullYear(end.getFullYear() + 1);
+                            end.setDate(end.getDate() - 1);
+                            endDateInput.value = end.toISOString().split('T')[0];
+                        }
+                    }
+                });
+            }
+
+            // Populate Customer Select from localStorage
+            function populateLookups() {
+                const customerSelect = document.getElementById('customerSelect');
+                const vehicleSelect = document.getElementById('vehicleSelect');
+
+                const customers = SaharaERP.read("customer_data") || [];
+                const vehicles = SaharaERP.read("vehicle_data") || [];
+                const sales = SaharaERP.read("sale_data") || [];
+                const policies = SaharaERP.read("insurance_data") || [];
+
+                const soldKeys = new Set();
+                sales.forEach(s => {
+                    [s.vehicle_stock_no, s.vehicle_id, s.chassis_no, s.vin, s.vehicle_reg_no, s.plate_number].forEach(val => {
+                        const k = String(val || '').trim().toLowerCase();
+                        if (k) soldKeys.add(k);
+                    });
+                });
+
+                const insuredKeys = new Set();
+                if (!isEditMode) {
+                    const todayStr = new Date().toISOString().slice(0, 10);
+                    policies.forEach(p => {
+                        const pst = String(p.status || 'Active').trim().toLowerCase();
+                        const exp = String(p.end_date || p.expiry_date || '').slice(0, 10);
+                        if (pst === 'cancelled' || pst === 'expired' || (exp && exp < todayStr)) return;
+                        [p.chassis_number, p.vin, p.reg_number, p.plate_number, p.vehicle_id, p.stock_no].forEach(val => {
+                            const k = String(val || '').trim().toLowerCase();
+                            if (k) insuredKeys.add(k);
+                        });
+                    });
+                }
+
+                customers.forEach(cust => {
+                    const opt = document.createElement('option');
+                    opt.value = cust.customer_id || cust.id;
+                    opt.textContent = `${cust.full_name || cust.name || 'Unknown'} (${cust.cpr || cust.cpr_id || cust.cpr_no || cust.cpr_number || 'No CPR'})`;
+                    opt.dataset.cust = JSON.stringify(cust);
+                    customerSelect.appendChild(opt);
+                });
+
+                vehicles.forEach(veh => {
+                    const vst = String(veh.status || '').trim().toLowerCase();
+                    const vsst = String(veh.stock_status || '').trim().toLowerCase();
+                    if (!isEditMode && (vst === 'sold' || vst === 'returned' || vsst === 'sold')) return;
+                    const vKeys = [veh.stock_no, veh.vehicle_id, veh.chassis_no, veh.chassis_number, veh.vin, veh.plate_number, veh.registration_no]
+                        .map(val => String(val || '').trim().toLowerCase())
+                        .filter(Boolean);
+                    if (!isEditMode && vKeys.some(k => soldKeys.has(k) || insuredKeys.has(k))) return;
+
+                    const opt = document.createElement('option');
+                    opt.value = veh.vehicle_id || veh.id;
+                    opt.textContent = `${veh.make} ${veh.model} (${veh.year}) - VIN: ${veh.chassis_no || veh.chassis_number || 'N/A'}`;
+                    opt.dataset.veh = JSON.stringify(veh);
+                    vehicleSelect.appendChild(opt);
+                });
+            }
+
+            populateLookups();
+
+            // Customer selection handler
+            document.getElementById('customerSelect').addEventListener('change', function() {
+                if (this.value) {
+                    const cust = JSON.parse(this.options[this.selectedIndex].dataset.cust);
+                    document.querySelector('input[name="customer_name"]').value = cust.full_name || cust.name || '';
+                    document.querySelector('input[name="cpr_number"]').value = cust.cpr || cust.cpr_id || cust.cpr_no || cust.cpr_number || '';
+                    document.querySelector('input[name="contact_number"]').value = cust.phone || cust.contact_no || cust.contact_number || '';
+                    document.querySelector('input[name="email"]').value = cust.email || '';
+                    notyf.success('Customer Details loaded into form!');
+                }
+            });
+
+            // Vehicle selection handler
+            document.getElementById('vehicleSelect').addEventListener('change', function() {
+                if (this.value) {
+                    const veh = JSON.parse(this.options[this.selectedIndex].dataset.veh);
+                    document.querySelector('input[name="make"]').value = veh.make || '';
+                    document.querySelector('input[name="model"]').value = veh.model || '';
+                    document.querySelector('input[name="year"]').value = veh.year || '';
+                    document.querySelector('input[name="reg_number"]').value = veh.registration_no || veh.plate_number || veh.plate_no || veh.reg_no || veh.reg_number || veh.stock_no || '';
+                    document.querySelector('input[name="chassis_number"]').value = veh.chassis_no || veh.chassis_number || '';
+                    document.querySelector('input[name="engine_size"]').value = veh.engine_size || veh.engine_size_cc || '1600';
+                    document.querySelector('input[name="seat_capacity"]').value = veh.seat_capacity || veh.seating_capacity || '5';
+                    notyf.success('Vehicle Technical specifications loaded into form!');
+                }
+            });
+
+            // Auto-generate unique ID on startup (if not editing)
+            function generateInsuranceID() {
+                const date = new Date();
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const random = Math.floor(Math.random() * 9000 + 1000);
+                return `INS-${year}${month}-${random}`;
+            }
+
+            // Edit query router
+            const urlParams = new URLSearchParams(window.location.search);
+            const editId = urlParams.get('edit_id');
+            let isEditMode = false;
+            let existingFile = null;
+
+            if (editId) {
+                isEditMode = true;
+                document.getElementById('formTitle').innerHTML = '<i class="fas fa-edit me-2 text-warning"></i> Edit Insurance Policy';
+                document.getElementById('submitBtnText').textContent = 'Update Insurance Policy';
+                document.getElementById('submitBtn').className = 'btn btn-warning px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 text-dark';
+                
+                const insList = JSON.parse(localStorage.getItem('insurance_data')) || [];
+                const policy = insList.find(item => item.insurance_id === editId);
+                
+                if (policy) {
+                    // Populate fields
+                    document.querySelector('input[name="insurance_id"]').value = policy.insurance_id;
+                    document.querySelector('input[name="customer_name"]').value = policy.customer_name || '';
+                    document.querySelector('input[name="cpr_number"]').value = policy.cpr_number || '';
+                    document.querySelector('input[name="contact_number"]').value = policy.contact_number || '';
+                    document.querySelector('input[name="email"]').value = policy.email || '';
+                    
+                    document.querySelector('input[name="make"]').value = policy.make || '';
+                    document.querySelector('input[name="model"]').value = policy.model || '';
+                    document.querySelector('input[name="year"]').value = policy.year || '';
+                    document.querySelector('input[name="reg_number"]').value = policy.reg_number || '';
+                    document.querySelector('input[name="chassis_number"]').value = policy.chassis_number || '';
+                    document.querySelector('input[name="engine_size"]').value = policy.engine_size || '';
+                    document.querySelector('input[name="seat_capacity"]').value = policy.seat_capacity || '';
+                    
+                    document.querySelector('select[name="type_of_cover"]').value = policy.type_of_cover || '';
+                    document.querySelector('select[name="insurance_co"]').value = policy.insurance_co || '';
+                    document.querySelector('select[name="status"]').value = policy.status || 'active';
+                    document.querySelector('input[name="start_date"]').value = policy.start_date || '';
+                    document.querySelector('input[name="end_date"]').value = policy.end_date || '';
+                    
+                    document.querySelector('input[name="premium_amount"]').value = policy.premium_amount || '';
+                    document.querySelector('input[name="commission"]').value = policy.commission || '0';
+                    document.querySelector('input[name="net_amount"]').value = policy.net_amount || '';
+                    
+                    const n90El = document.getElementById('notify90') || document.querySelector('input[name="notify_90"]');
+                    const n30El = document.getElementById('notify30') || document.querySelector('input[name="notify_30"]');
+                    const n10El = document.getElementById('notify10') || document.querySelector('input[name="notify_10"]');
+                    if (n90El) n90El.checked = policy.notify_90 !== false;
+                    if (n30El) n30El.checked = policy.notify_30 !== false;
+                    if (n10El) n10El.checked = policy.notify_10 !== false;
+
+                    existingFile = policy.policy_document_filename || policy.document_attachment || null;
+                    if (existingFile) {
+                        document.getElementById('fileAttachmentHint').innerHTML = `Currently: <strong class="text-success">${existingFile}</strong>. Select a new file to overwrite.`;
+                    }
+                } else {
+                    notyf.error('Requested Insurance policy ID not found.');
+                }
+            } else {
+                document.querySelector('input[name="insurance_id"]').value = generateInsuranceID();
+
+                // Quick Action Pre-fill from URL parameters (Sale, Vehicle, Customer)
+                const saleIdParam = urlParams.get('sale_id');
+                const vehicleIdParam = urlParams.get('vehicle_id');
+                const customerIdParam = urlParams.get('customer_id');
+
+                if (saleIdParam) {
+                    const saleList = JSON.parse(localStorage.getItem('sale_data')) || [];
+                    const sale = saleList.find(s => s.sale_id === saleIdParam || s.invoice_number === saleIdParam);
+                    if (sale) {
+                        // Pre-fill customer details
+                        if (sale.customer_name) document.querySelector('input[name="customer_name"]').value = sale.customer_name;
+                        if (sale.customer_cpr) document.querySelector('input[name="cpr_number"]').value = sale.customer_cpr;
+                        if (sale.customer_phone) document.querySelector('input[name="contact_number"]').value = sale.customer_phone;
+                        if (sale.customer_email) document.querySelector('input[name="email"]').value = sale.customer_email;
+                        if (sale.customer_id) {
+                            const custSel = document.getElementById('customerSelect');
+                            if (custSel) custSel.value = sale.customer_id;
+                        }
+
+                        // Pre-fill vehicle details
+                        let vMake = sale.vehicle_make || '';
+                        let vModel = sale.vehicle_model || '';
+                        let vYear = sale.vehicle_year || '';
+                        if (!vMake && sale.vehicle_details) {
+                            const parts = sale.vehicle_details.split(' ');
+                            vMake = parts[0] || '';
+                            const ym = sale.vehicle_details.match(/\b(19\d\d|20\d\d)\b/);
+                            if (ym) vYear = ym[0];
+                            vModel = parts.slice(1).filter(p => !p.match(/\b(19\d\d|20\d\d)\b/) && !p.startsWith('(') && !p.endsWith(')')).join(' ');
+                        }
+                        if (vMake) document.querySelector('input[name="make"]').value = vMake;
+                        if (vModel) document.querySelector('input[name="model"]').value = vModel;
+                        if (vYear) document.querySelector('input[name="year"]').value = vYear;
+                        if (sale.vehicle_reg_no || sale.plate_no) document.querySelector('input[name="reg_number"]').value = sale.vehicle_reg_no || sale.plate_no;
+                        if (sale.vehicle_chassis_no || sale.chassis_no) document.querySelector('input[name="chassis_number"]').value = sale.vehicle_chassis_no || sale.chassis_no;
+
+                        if (sale.vehicle_id) {
+                            const vehSel = document.getElementById('vehicleSelect');
+                            if (vehSel) vehSel.value = sale.vehicle_id;
+                        }
+                        notyf.success(`Pre-filled insurance from Sale #${sale.invoice_number || sale.sale_id}`);
+                    }
+                } else {
+                    if (vehicleIdParam) {
+                        const vehSelect = document.getElementById('vehicleSelect');
+                        if (vehSelect) {
+                            vehSelect.value = vehicleIdParam;
+                            if (vehSelect.value) {
+                                vehSelect.dispatchEvent(new Event('change'));
+                            } else {
+                                const vehList = JSON.parse(localStorage.getItem('vehicle_data')) || [];
+                                const v = vehList.find(x => x.vehicle_id === vehicleIdParam || x.stock_no === vehicleIdParam || x.id === vehicleIdParam);
+                                if (v) {
+                                    document.querySelector('input[name="make"]').value = v.make || '';
+                                    document.querySelector('input[name="model"]').value = v.model || '';
+                                    document.querySelector('input[name="year"]').value = v.year || '';
+                                    document.querySelector('input[name="reg_number"]').value = v.reg_no || v.stock_no || '';
+                                    document.querySelector('input[name="chassis_number"]').value = v.chassis_no || '';
+                                    document.querySelector('input[name="engine_size"]').value = v.engine_size || '1600';
+                                    document.querySelector('input[name="seat_capacity"]').value = v.seat_capacity || '5';
+                                    notyf.success(`Pre-filled vehicle ${v.make} ${v.model}`);
+                                }
+                            }
+                        }
+                    }
+                    if (customerIdParam) {
+                        const custSelect = document.getElementById('customerSelect');
+                        if (custSelect) {
+                            custSelect.value = customerIdParam;
+                            if (custSelect.value) {
+                                custSelect.dispatchEvent(new Event('change'));
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Handle submission
+            if (insForm) {
+                insForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const formData = new FormData(this);
+                    const insuranceEntry = Object.fromEntries(formData.entries());
+
+                    const requiredInsFields = [
+                        { key: 'customer_name', label: 'Customer Name' },
+                        { key: 'cpr_number', label: 'CPR Number' },
+                        { key: 'contact_number', label: 'Contact Number' },
+                        { key: 'email', label: 'Email' },
+                        { key: 'make', label: 'Vehicle Make' },
+                        { key: 'model', label: 'Vehicle Model' },
+                        { key: 'year', label: 'Year' },
+                        { key: 'reg_number', label: 'Registration Number' },
+                        { key: 'chassis_number', label: 'Chassis Number' },
+                        { key: 'engine_size', label: 'Engine Size' },
+                        { key: 'seat_capacity', label: 'Seat Capacity' },
+                        { key: 'type_of_cover', label: 'Type of Cover' },
+                        { key: 'insurance_co', label: 'Insurance Company' },
+                        { key: 'status', label: 'Policy Status' },
+                        { key: 'start_date', label: 'Start Date' },
+                        { key: 'end_date', label: 'End Date' }
+                    ];
+                    const missingIns = requiredInsFields.filter(f => !(insuranceEntry[f.key] || '').trim());
+                    if (missingIns.length > 0) {
+                        notyf.error('Please fill all required fields: ' + missingIns.map(f => f.label).join(', '));
+                        return;
+                    }
+                    if ((parseFloat(insuranceEntry.premium_amount) || 0) <= 0) {
+                        notyf.error('Premium Amount must be greater than 0.');
+                        return;
+                    }
+                    if ((parseFloat(insuranceEntry.commission) || 0) > (parseFloat(insuranceEntry.premium_amount) || 0)) {
+                        notyf.error('Commission Amount cannot exceed Gross Premium.');
+                        return;
+                    }
+                    if (insuranceEntry.end_date < insuranceEntry.start_date) {
+                        notyf.error('Policy End Date cannot be earlier than Start Date.');
+                        return;
+                    }
+
+                    // Handle check states safely
+                    const n90 = document.getElementById('notify90');
+                    const n30 = document.getElementById('notify30');
+                    const n10 = document.getElementById('notify10');
+                    insuranceEntry.notify_90 = n90 ? n90.checked : true;
+                    insuranceEntry.notify_30 = n30 ? n30.checked : true;
+                    insuranceEntry.notify_10 = n10 ? n10.checked : true;
+
+                    // Ensure ID is populated
+                    if (!insuranceEntry.insurance_id) {
+                        insuranceEntry.insurance_id = generateInsuranceID();
+                    }
+
+                    // Upload file to server and store URL
+                    const fileInput = document.querySelector('input[name="document_attachment"]');
+                    if (fileInput && fileInput.files.length > 0) {
+                        const attachedFile = fileInput.files[0];
+                        insuranceEntry.policy_document_filename = attachedFile.name;
+                        const uploaded = window.SaharaAPI?.uploadFile
+                            ? await window.SaharaAPI.uploadFile(attachedFile, 'insurance').catch(() => null)
+                            : null;
+                        insuranceEntry.policy_document_url = uploaded ? uploaded.url : null;
+                        insuranceEntry.policy_document_data = null;
+                    } else if (isEditMode) {
+                        insuranceEntry.policy_document_filename = existingFile;
+                        const prev = (JSON.parse(localStorage.getItem('insurance_data')) || []).find(item => item.insurance_id === editId);
+                        insuranceEntry.policy_document_data = prev ? (prev.policy_document_data || null) : null;
+                    } else {
+                        insuranceEntry.policy_document_filename = null;
+                        insuranceEntry.policy_document_data = null;
+                    }
+
+                    insuranceEntry.updated_at = new Date().toISOString();
+
+                    let insList = JSON.parse(localStorage.getItem('insurance_data')) || [];
+
+                    if (isEditMode) {
+                        // Find index and update
+                        const targetIdx = insList.findIndex(item => item.insurance_id === editId);
+                        if (targetIdx !== -1) {
+                            // Preserve created timestamp
+                            insuranceEntry.created_at = insList[targetIdx].created_at || new Date().toISOString();
+                            insList[targetIdx] = insuranceEntry;
+                            localStorage.setItem('insurance_data', JSON.stringify(insList));
+                            // ── Backend sync (update) ──────────────────────
+                            if (window.ErpApi || window.SaharaAPI) {
+                                const _api = window.ErpApi || window.SaharaAPI;
+                                const dbId = insList[targetIdx].db_id || insList[targetIdx].id;
+                                if (dbId) {
+                                    const custMatch = (JSON.parse(localStorage.getItem('customer_data') || '[]')).find(c => (c.cpr || c.cpr_id) === insuranceEntry.cpr_number || (c.full_name || c.name) === insuranceEntry.customer_name);
+                                    const vehMatch = (JSON.parse(localStorage.getItem('vehicle_data') || '[]')).find(v => (v.vin || v.chassis_no) === insuranceEntry.chassis_number || (v.registration_no || v.plate_number) === insuranceEntry.reg_number);
+                                    _api.insurance.update(dbId, {
+                                        policy_number: insuranceEntry.insurance_id,
+                                        vehicle_id: vehMatch?.id || null,
+                                        customer_id: custMatch?.id || null,
+                                        customer_name: insuranceEntry.customer_name || null,
+                                        cpr_number: insuranceEntry.cpr_number || null,
+                                        contact_number: insuranceEntry.contact_number || null,
+                                        email: insuranceEntry.email || null,
+                                        make: insuranceEntry.make || null,
+                                        model: insuranceEntry.model || null,
+                                        year: parseInt(insuranceEntry.year) || null,
+                                        reg_number: insuranceEntry.reg_number || null,
+                                        chassis_number: insuranceEntry.chassis_number || null,
+                                        engine_size: insuranceEntry.engine_size || null,
+                                        seat_capacity: parseInt(insuranceEntry.seat_capacity) || null,
+                                        vehicle_value: parseFloat(insuranceEntry.vehicle_value) || null,
+                                        insurance_company: insuranceEntry.insurance_co,
+                                        insurance_type: insuranceEntry.type_of_cover,
+                                        premium_amount: parseFloat(insuranceEntry.premium_amount) || 0,
+                                        commission_earned: parseFloat(insuranceEntry.commission) || 0,
+                                        net_amount: parseFloat(insuranceEntry.net_amount) || 0,
+                                        start_date: insuranceEntry.start_date,
+                                        expiry_date: insuranceEntry.end_date,
+                                        status: String(insuranceEntry.status || 'active').toLowerCase(),
+                                        notify_90: !!insuranceEntry.notify_90,
+                                        notify_30: !!insuranceEntry.notify_30,
+                                        notify_10: !!insuranceEntry.notify_10,
+                                        policy_document_filename: insuranceEntry.policy_document_filename || null,
+                                        policy_document_url: insuranceEntry.policy_document_url || null
+                                    }).catch(e => console.warn('[Insurance] Backend update failed:', e.message));
+                                }
+                            }
+                            notyf.success('Insurance policy updated successfully!');
+                            
+                            // Redirect back after a tiny delay
+                            setTimeout(() => {
+                                window.location.href = 'tables/insurance-tables.html';
+                            }, 1200);
+                        } else {
+                            notyf.error('Error occurred updating the record.');
+                        }
+                    } else {
+                        // Create action
+                        insuranceEntry.created_at = new Date().toISOString();
+                        insList.push(insuranceEntry);
+                        localStorage.setItem('insurance_data', JSON.stringify(insList));
+                        // ── Backend sync (create) ──────────────────────────
+                        if (window.ErpApi || window.SaharaAPI) {
+                            const _api = window.ErpApi || window.SaharaAPI;
+                            const custMatch = (JSON.parse(localStorage.getItem('customer_data') || '[]')).find(c => (c.cpr || c.cpr_id) === insuranceEntry.cpr_number || (c.full_name || c.name) === insuranceEntry.customer_name);
+                            const vehMatch = (JSON.parse(localStorage.getItem('vehicle_data') || '[]')).find(v => (v.vin || v.chassis_no) === insuranceEntry.chassis_number || (v.registration_no || v.plate_number) === insuranceEntry.reg_number);
+                            _api.insurance.create({
+                                policy_number: insuranceEntry.insurance_id,
+                                vehicle_id: vehMatch?.id || null,
+                                customer_id: custMatch?.id || null,
+                                customer_name: insuranceEntry.customer_name || null,
+                                cpr_number: insuranceEntry.cpr_number || null,
+                                contact_number: insuranceEntry.contact_number || null,
+                                email: insuranceEntry.email || null,
+                                make: insuranceEntry.make || null,
+                                model: insuranceEntry.model || null,
+                                year: parseInt(insuranceEntry.year) || null,
+                                reg_number: insuranceEntry.reg_number || null,
+                                chassis_number: insuranceEntry.chassis_number || null,
+                                engine_size: insuranceEntry.engine_size || null,
+                                seat_capacity: parseInt(insuranceEntry.seat_capacity) || null,
+                                vehicle_value: parseFloat(insuranceEntry.vehicle_value) || null,
+                                insurance_company: insuranceEntry.insurance_co,
+                                insurance_type: insuranceEntry.type_of_cover,
+                                premium_amount: parseFloat(insuranceEntry.premium_amount) || 0,
+                                commission_earned: parseFloat(insuranceEntry.commission) || 0,
+                                net_amount: parseFloat(insuranceEntry.net_amount) || 0,
+                                start_date: insuranceEntry.start_date,
+                                expiry_date: insuranceEntry.end_date,
+                                status: String(insuranceEntry.status || 'active').toLowerCase(),
+                                notify_90: !!insuranceEntry.notify_90,
+                                notify_30: !!insuranceEntry.notify_30,
+                                notify_10: !!insuranceEntry.notify_10,
+                                policy_document_filename: insuranceEntry.policy_document_filename || null,
+                                policy_document_url: insuranceEntry.policy_document_url || null
+                            })
+                                .then(res => {
+                                    if (res?.data?.id) {
+                                        const ls = JSON.parse(localStorage.getItem('insurance_data')) || [];
+                                        const idx = ls.findIndex(r => r.insurance_id === insuranceEntry.insurance_id);
+                                        if (idx !== -1) { ls[idx].db_id = res.data.id; localStorage.setItem('insurance_data', JSON.stringify(ls)); }
+                                    }
+                                })
+                                .catch(e => console.warn('[Insurance] Backend create failed:', e.message));
+                        }
+                        notyf.success('New insurance policy saved successfully!');
+                        
+                        // Clear details or reset
+                        this.reset();
+                        document.querySelector('input[name="insurance_id"]').value = generateInsuranceID();
+                        document.getElementById('customerSelect').value = '';
+                        document.getElementById('vehicleSelect').value = '';
+                        calculateNetPremium();
+                    }
+
+                    // Automatic Accounting Commission Entry
+                    const commAmount = parseFloat(insuranceEntry.commission) || 0;
+                    if (commAmount > 0) {
+                        try {
+                            let txns = JSON.parse(localStorage.getItem('transaction_data')) || [];
+                            const refId = insuranceEntry.insurance_id;
+                            const existingTxnIdx = txns.findIndex(t => t.reference_id === refId && t.related_module === 'Insurance');
+                            
+                            const txnData = {
+                                transaction_id: existingTxnIdx !== -1 ? txns[existingTxnIdx].transaction_id : ('TXN-INS-' + Date.now().toString().slice(-6)),
+                                transaction_date: insuranceEntry.start_date || new Date().toISOString().split('T')[0],
+                                transaction_type: 'Credit',
+                                method: 'Bank Transfer',
+                                related_module: 'Insurance',
+                                related_record: insuranceEntry.insurance_id,
+                                related_label: `Policy: ${insuranceEntry.insurance_id} (${insuranceEntry.insurance_co || 'Underwriter'})`,
+                                vat: '0.000',
+                                amount: commAmount.toFixed(3),
+                                reference_id: insuranceEntry.insurance_id,
+                                description: `Insurance Commission earned from policy ${insuranceEntry.insurance_id} for client ${insuranceEntry.customer_name || 'Customer'} (${insuranceEntry.make || ''} ${insuranceEntry.model || ''})`,
+                                proof_filename: insuranceEntry.policy_document_filename || '',
+                                created_at: existingTxnIdx !== -1 ? txns[existingTxnIdx].created_at : new Date().toISOString()
+                            };
+
+                            if (existingTxnIdx !== -1) {
+                                txns[existingTxnIdx] = txnData;
+                            } else {
+                                txns.push(txnData);
+                            }
+                            localStorage.setItem('transaction_data', JSON.stringify(txns));
+                            notyf.success(`Commission entry of BHD ${commAmount.toFixed(3)} posted to Accounting!`);
+                        } catch (txnErr) {
+                            console.warn('Accounting commission auto-entry error:', txnErr);
+                        }
+                    }
+
+                    // Two-way sync: update vehicle record if matching vehicle found in vehicle_data
+                    if (insuranceEntry.chassis_number || insuranceEntry.reg_number) {
+                        try {
+                            let vehList = JSON.parse(localStorage.getItem('vehicle_data')) || [];
+                            const iChassis = (insuranceEntry.chassis_number || '').trim().toUpperCase();
+                            const iReg = (insuranceEntry.reg_number || '').trim().toUpperCase();
+
+                            const vIdx = vehList.findIndex(v => {
+                                const vChassis = (v.chassis_no || v.vin || '').trim().toUpperCase();
+                                const vReg = (v.plate_number || v.reg_no || v.registration_no || v.plate_no || '').trim().toUpperCase();
+                                const vStock = (v.stock_no || v.vehicle_id || '').trim().toUpperCase();
+                                return (iChassis && vChassis && (iChassis === vChassis || iChassis.includes(vChassis) || vChassis.includes(iChassis))) ||
+                                       (iReg && vReg && (iReg === vReg)) ||
+                                       (iReg && vStock && (iReg === vStock));
+                            });
+
+                            if (vIdx !== -1) {
+                                const isValid = insuranceEntry.status === 'active' || new Date(insuranceEntry.end_date) > new Date();
+                                vehList[vIdx].insurance_provider = insuranceEntry.insurance_co || '';
+                                vehList[vIdx].insurance_expiry_date = insuranceEntry.end_date || '';
+                                vehList[vIdx].insurance_status = isValid ? 'Active' : 'Expired';
+                                vehList[vIdx].legal_status = isValid ? 'valid' : 'expired';
+                                vehList[vIdx].insurance = {
+                                    provider: insuranceEntry.insurance_co || '',
+                                    expiry_date: insuranceEntry.end_date || '',
+                                    legal_status: isValid ? 'valid' : 'expired'
+                                };
+                                localStorage.setItem('vehicle_data', JSON.stringify(vehList));
+                            }
+                        } catch (syncErr) {
+                            console.warn('Vehicle sync error:', syncErr);
+                        }
+                    }
+
+                    // Two-way sync: update sale record if matching sale or vehicle found in sale_data
+                    try {
+                        let saleList = JSON.parse(localStorage.getItem('sale_data')) || [];
+                        let saleModified = false;
+                        const targetSaleId = urlParams.get('sale_id');
+                        saleList.forEach(s => {
+                            const isDirectMatch = targetSaleId && (s.sale_id === targetSaleId || s.invoice_number === targetSaleId);
+                            const isVehicleMatch = (insuranceEntry.chassis_number && s.chassis_no && s.chassis_no.toUpperCase() === insuranceEntry.chassis_number.toUpperCase()) ||
+                                                   (insuranceEntry.reg_number && s.vehicle_reg_no && s.vehicle_reg_no.toUpperCase() === insuranceEntry.reg_number.toUpperCase());
+                            if (isDirectMatch || isVehicleMatch) {
+                                s.insurance_company = insuranceEntry.insurance_co || s.insurance_company;
+                                s.policy_number = insuranceEntry.insurance_id || insuranceEntry.policy_number || s.policy_number;
+                                s.policy_expiry_date = insuranceEntry.end_date || s.policy_expiry_date;
+                                s.check_insurance_issued = 'yes';
+                                saleModified = true;
+                            }
+                        });
+                        if (saleModified) {
+                            localStorage.setItem('sale_data', JSON.stringify(saleList));
+                        }
+                    } catch (saleSyncErr) {
+                        console.warn('Sale sync error:', saleSyncErr);
+                    }
+
+                    // Dynamic Notification updates
+                    if (window.SaharaERP && SaharaERP.upsertAutoNotifications) {
+                        SaharaERP.upsertAutoNotifications();
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="vendor/chartist/dist/chartist.min.js"></script>
+    <script src="vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script>
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script>
+    <script src="vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.27.0/moment.min.js"></script>
+    <script src="vendor/simplebar/dist/simplebar.min.js"></script>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="assets/js/volt.js"></script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+
+</html>

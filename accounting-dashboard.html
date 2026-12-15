@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - ERP Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP Dashboard">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Sweet Alert -->
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Notyf -->
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+</head>
+<style>
+    #sidebarMenu,
+    #sidebarMenu .sidebar-inner,
+    #sidebarMenu .simplebar-content,
+    #sidebarMenu .simplebar-content-wrapper {
+        overflow-x: hidden !important;
+    }
+</style>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <main class="content">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <!-- Page Header -->
+        <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <div class="sales-header-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                        <path d="M7 21h10"/>
+                        <path d="M12 3v18"/>
+                        <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Financial Accounting &amp; Ledger Hub</h4>
+                    <p class="text-muted mb-0" style="font-size: 13px; margin-top: 2px;">Sahara Motors W.L.L. &bull; Kingdom of Bahrain &bull; Commercial Vehicle Sales, Margin Accounting &amp; Consignor Settlements.</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center flex-wrap gap-2">
+                <!-- Secret Vault Status Pill & Panic Lock (Shown only when unlocked) -->
+                <div id="vaultStatusIndicator" style="display: none;" class="align-items-center gap-2">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 fw-bold" style="font-size: 12.5px;">
+                        <i class="fas fa-lock-open me-1"></i> Executive Vault Active
+                    </span>
+                    <button type="button" class="btn btn-sm btn-danger px-2.5 py-1 fw-bold shadow-sm" onclick="window.ErpVault.lockVault()" title="Emergency Panic Lock (or press ESC)" style="border-radius: 8px; font-size: 12px;">
+                        <i class="fas fa-shield-alt me-1"></i> Lock (ESC)
+                    </button>
+                </div>
+
+                <a href="sale.html" class="btn-scenario-new-sale" style="border-radius: 8px; padding: 7px 18px; font-size: 13.5px; font-weight: 700; white-space: nowrap;">
+                    <i class="fas fa-plus me-1.5"></i> New Vehicle Sale
+                </a>
+                <button type="button" class="btn btn-sm d-inline-flex align-items-center shadow-sm" onclick="openAddPettyCashModal()" style="border-radius: 8px; font-size: 13px; padding: 7px 16px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; font-weight: 600;">
+                    <i class="bi bi-wallet2 me-1.5 text-success" style="font-size: 14px;"></i> Petty Cash
+                </button>
+            </div>
+        </div>
+
+        <!-- 4 Pastel Stat Cards Row -->
+        <div class="row g-3 mb-4">
+            <!-- Metric 1A: Our Account Internal Profit (Hidden by default, shown when Vault is Unlocked) -->
+            <div class="col-12 col-sm-6 col-xl-3" id="kpiOurProfitCard" style="display: none;">
+                <div class="stat-card-accounting">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                    </svg>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center justify-content-center rounded-2" style="width: 34px; height: 34px; background-color: #dcfce7; color: #16a34a;">
+                                    <i class="bi bi-stack fs-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-uppercase fw-bold text-dark" style="font-size: 11.5px; letter-spacing: 0.3px;">Internal Realized Profit</div>
+                                    <span class="stat-badge-pill" style="background:#ecfdf5; color:#059669; border: 1px solid #a7f3d0;">OUR ACCOUNT</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fw-bold text-dark my-2" id="kpiInternalProfit" style="font-size: 24px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2;">BHD 0.000</div>
+                    </div>
+                    <div class="small d-flex align-items-center gap-1.5 text-muted" style="font-size: 12px; font-weight: 500; z-index: 2;">
+                        <i class="bi bi-arrow-up-circle-fill text-success" style="font-size: 13px;"></i> After owner reserve &amp; vehicle prep costs
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 1B: Taxable Sales Margin (Shown by default in Standard Mode) -->
+            <div class="col-12 col-sm-6 col-xl-3" id="kpiGovMarginCard">
+                <div class="stat-card-accounting">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                    </svg>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center justify-content-center rounded-2" style="width: 34px; height: 34px; background-color: #e0f2fe; color: #0284c7;">
+                                    <i class="bi bi-calculator-fill fs-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-uppercase fw-bold text-dark" style="font-size: 11.5px; letter-spacing: 0.3px;">Taxable Sales Margin</div>
+                                    <span class="stat-badge-pill" style="background:#eff6ff; color:#2563eb; border: 1px solid #bfdbfe;">VAT Margin Scheme</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fw-bold text-dark my-2" id="kpiGovMargin" style="font-size: 24px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2;">BHD 0.000</div>
+                    </div>
+                    <div class="small d-flex align-items-center gap-1.5 text-muted" style="font-size: 12px; font-weight: 500; z-index: 2;">
+                        <i class="bi bi-check-circle-fill text-primary" style="font-size: 13px;"></i> Calculated margin on vehicle supplies
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 2: VAT Output (10%) -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card-accounting">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                    </svg>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center justify-content-center rounded-2" style="width: 34px; height: 34px; background-color: #e0f2fe; color: #0284c7;">
+                                    <i class="bi bi-file-earmark-text fs-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-uppercase fw-bold text-dark" style="font-size: 11.5px; letter-spacing: 0.3px;">VAT Output (10%)</div>
+                                    <span class="stat-badge-pill" style="background:#eff6ff; color:#2563eb; border: 1px solid #bfdbfe;">Standard Rate</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fw-bold text-dark my-2" id="kpiGovVat" style="font-size: 24px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2;">BHD 0.000</div>
+                    </div>
+                    <div class="small d-flex align-items-center gap-1.5 text-muted" style="font-size: 12px; font-weight: 500; z-index: 2;">
+                        <i class="bi bi-file-earmark-text text-primary" style="font-size: 13px;"></i> Tax collected on qualifying margin supply
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 3: Consignor Liabilities -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card-accounting">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(253, 230, 138, 0.45)"/>
+                    </svg>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center justify-content-center rounded-2" style="width: 34px; height: 34px; background-color: #fef3c7; color: #d97706;">
+                                    <i class="bi bi-people-fill fs-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-uppercase fw-bold text-dark" style="font-size: 11.5px; letter-spacing: 0.3px;">Consignor Liabilities</div>
+                                    <span class="stat-badge-pill" style="background:#fffbeb; color:#d97706; border: 1px solid #fde68a;">PARK &amp; SALE</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fw-bold text-dark my-2" id="kpiOwnerPayables" style="font-size: 24px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2;">BHD 0.000</div>
+                    </div>
+                    <div class="small d-flex align-items-center gap-1.5 text-muted" style="font-size: 12px; font-weight: 500; z-index: 2;">
+                        <i class="bi bi-people-fill text-warning" style="font-size: 13px;"></i> Outstanding balance due to car owners
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 4: Petty Cash in Till -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card-accounting">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(221, 214, 254, 0.45)"/>
+                    </svg>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center justify-content-center rounded-2" style="width: 34px; height: 34px; background-color: #ede9fe; color: #7c3aed;">
+                                    <i class="bi bi-fuel-pump fs-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-uppercase fw-bold text-dark" style="font-size: 11.5px; letter-spacing: 0.3px;">Petty Cash In Till</div>
+                                    <span class="stat-badge-pill" style="background:#f5f3ff; color:#7c3aed; border: 1px solid #ddd6fe;">RUNNING TILL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fw-bold text-dark my-2" id="kpiPettyCash" style="font-size: 24px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2;">BHD 0.000</div>
+                    </div>
+                    <div class="small d-flex align-items-center gap-1.5 text-muted" style="font-size: 12px; font-weight: 500; z-index: 2;">
+                        <i class="bi bi-fuel-pump" style="font-size: 13px; color: #7c3aed;"></i> Fuel, traffic fees, daily imprest records
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Segmented Navigation Pill Tabs -->
+        <ul class="nav nav-pills d-flex align-items-center flex-wrap gap-2 mb-3 list-unstyled" id="accountingTabs" role="tablist">
+            <!-- Secret Executive P&L Tab (Strictly hidden by default; revealed only via Master Logo PIN) -->
+            <li class="nav-item" id="tab-our-account-item" role="presentation" style="display: none !important;">
+                <button class="nav-link tab-pill-btn" id="tab-our-account-btn" data-bs-target="#tab-our-account" type="button" role="tab" style="display: none !important;">
+                    <i class="bi bi-shield-check text-success me-1"></i> Executive Commercial P&amp;L
+                    <span class="tab-counter-badge" id="badgeOurCount">0</span>
+                </button>
+            </li>
+            <!-- Standard Tab 1: Vehicle Sales & VAT Ledger (Default Active Tab) -->
+            <li class="nav-item" role="presentation">
+                <button class="nav-link tab-pill-btn active" id="tab-gov-vat-btn" data-bs-target="#tab-gov-vat" type="button" role="tab">
+                    <i class="bi bi-receipt me-1 text-primary"></i> 1. Vehicle Sales &amp; VAT Ledger
+                    <span class="tab-counter-badge" id="badgeGovCount">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link tab-pill-btn" id="tab-settlements-btn" data-bs-target="#tab-settlements" type="button" role="tab">
+                    <i class="bi bi-handshake me-1 text-warning"></i> 2. Consignor Settlements
+                    <span class="tab-counter-badge" id="badgeSettleCount">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link tab-pill-btn" id="tab-petty-overheads-btn" data-bs-target="#tab-petty-overheads" type="button" role="tab">
+                    <i class="bi bi-wallet2 me-1" style="color: #6366f1;"></i> 3. Petty Cash &amp; Overheads
+                </button>
+            </li>
+        </ul>
+
+        <!-- Search & Date Filter Card -->
+        <div class="filter-toolbar-card mb-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div class="sales-search-box flex-grow-1" style="min-width: 280px; max-width: 520px;">
+                    <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                    <input type="text" id="accountingLedgerSearch" placeholder="Search across current ledger...">
+                </div>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-calendar3 text-muted" style="font-size: 14px;"></i>
+                        <input type="date" id="accountingDateFrom" class="date-filter-box" placeholder="dd-mm-yyyy" title="From Date">
+                        <span class="text-muted" style="font-size: 13px;">to</span>
+                        <input type="date" id="accountingDateTo" class="date-filter-box" placeholder="dd-mm-yyyy" title="To Date">
+                        <button type="button" id="accountingDateReset" class="btn-clear-date-filter" title="Reset date filter">✕</button>
+                    </div>
+                    <button type="button" id="accountingExportXlBtn" class="btn-export-excel-modern" onclick="exportActiveAccountingLedger()">
+                        <i class="bi bi-file-earmark-excel-fill text-success me-1.5" style="font-size: 14px;"></i> Export Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Ledger Card -->
+        <div class="sahara-main-card mb-4">
+            <div class="tab-content" id="accountingTabContent">
+                
+                <!-- ================= TAB 1: OUR ACCOUNT (SECRET EXECUTIVE VAULT) ================= -->
+                <div class="tab-pane fade" id="tab-our-account" role="tabpanel" style="display: none;">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3" style="width: 38px; height: 38px; background-color: #eff6ff; color: #0066ff;">
+                                <i class="bi bi-card-checklist fs-5"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 16px;">Internal Business Ledger (Our Purposes)</h6>
+                                <p class="text-muted mb-0" style="font-size: 12.5px;">Direct tracking of Gross Sales, Owner Reserved Payouts, Preparation Expenses, and True Company Net Profit.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge rounded-pill fw-bold" id="ourAccountSummaryTotal" style="background:#f0fdf4; color:#15803d; border: 1px solid #bbf7d0; font-size: 12.5px; padding: 7px 16px;">
+                                <i class="bi bi-cash-stack me-1.5"></i> Total Internal Profit: BHD 0.000
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="ourAccountTable" class="table sahara-records-table align-middle mb-0">
+                            <thead>
+                                <tr style="background-color: #eef2fa;">
+                                    <th class="ps-4">ENTRY ID <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>DATE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>SCENARIO <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>VEHICLE / REG <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>BUYER <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">SOLD PRICE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">FOR OWNER / CONSIGNOR <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">EXPENSES <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end fw-bold text-success">NET PROFIT <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">PROFIT + VAT <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-center">PAYMENT <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-center pe-4">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ourAccountTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 2: GOVERNMENT VAT ACCOUNT (NBR) ================= -->
+                <div class="tab-pane fade show active" id="tab-gov-vat" role="tabpanel" style="display: block;">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3" style="width: 38px; height: 38px; background-color: #eff6ff; color: #0066ff;">
+                                <i class="bi bi-receipt fs-5"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 16px;">Vehicle Sales &amp; VAT Ledger</h6>
+                                <p class="text-muted mb-0" style="font-size: 12.5px;">Showroom vehicle sales, profit margin scheme &amp; statutory 10% VAT &bull; Kingdom of Bahrain</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge rounded-pill fw-bold" id="govVatSummaryTotal" style="background:#eff6ff; color:#1d4ed8; border: 1px solid #bfdbfe; font-size: 12.5px; padding: 7px 16px;">
+                                <i class="bi bi-file-earmark-text me-1.5"></i> Total VAT (10%): BHD 0.000
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="govVatTable" class="table sahara-records-table align-middle mb-0">
+                            <thead>
+                                <tr style="background-color: #eef2fa;">
+                                    <th class="ps-4">SALE ID <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>DATE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>VEHICLE / REG <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>BUYER <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">SOLD PRICE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">FOR OWNER <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end fw-bold text-primary">TAXABLE MARGIN <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end text-danger fw-bold">VAT (10%) <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">TRANSFER FEE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end text-muted">ADDITION EX <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end fw-bold text-dark">INCL VAT (MARGIN + 10%) <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-center">STATUS <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-center pe-4">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="govVatTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 3: CONSIGNOR SETTLEMENTS ================= -->
+                <div class="tab-pane fade" id="tab-settlements" role="tabpanel" style="display: none;">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3" style="width: 38px; height: 38px; background-color: #fffbeb; color: #d97706;">
+                                <i class="bi bi-handshake fs-5"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 16px;">Consignor Owner Settlements (Park &amp; Sale Payables)</h6>
+                                <p class="text-muted mb-0" style="font-size: 12.5px;">Track disbursements owed to customer car owners after deducting showroom prep charges.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge rounded-pill fw-bold" id="settlementSummaryTotal" style="background:#fef2f2; color:#b91c1c; border: 1px solid #fecaca; font-size: 12.5px; padding: 7px 16px;">
+                                <i class="bi bi-exclamation-circle me-1.5"></i> Balance Due: BHD 0.000
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="settlementsTable" class="table sahara-records-table align-middle mb-0">
+                            <thead>
+                                <tr style="background-color: #eef2fa;">
+                                    <th class="ps-4">SETTLEMENT ID <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>CONSIGNOR (OWNER) <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>CPR / CONTACT <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>VEHICLE / REG <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th>INVOICE NO <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">AGREED RESERVE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end">DEDUCTIONS <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end fw-bold">NET PAYABLE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end text-success">PAID <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-end text-danger fw-bold">BALANCE DUE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-center">STATUS <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                                    <th class="text-center pe-4">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="settlementsTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 4: PETTY CASH & OVERHEADS ================= -->
+                <div class="tab-pane fade" id="tab-petty-overheads" role="tabpanel" style="display: none;">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3" style="width: 38px; height: 38px; background-color: #ede9fe; color: #7c3aed;">
+                                <i class="bi bi-wallet2 fs-5"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold text-dark" style="font-size: 16px;">Petty Cash &amp; Monthly Overheads Register</h6>
+                                <p class="text-muted mb-0" style="font-size: 12.5px;">Imprest till register, commercial showroom lease facility, and recurring monthly expenses.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <div class="row g-4">
+                            <!-- Left: Petty Cash Register (SEPTEMBER 3) -->
+                            <div class="col-12 col-lg-7">
+                                <div class="card border border-light shadow-sm h-100" style="border-radius: 10px;">
+                                    <div class="card-header bg-light py-2.5 px-3 d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-0 fw-bold text-dark"><i class="fas fa-cash-register text-success me-1"></i> Petty Cash Register (Imprest Till)</h6>
+                                            <small class="text-muted">Daily petrol, stationery, and traffic charges</small>
+                                        </div>
+                                        <button type="button" class="btn btn-xs btn-success d-inline-flex align-items-center gap-1" onclick="openAddPettyCashModal()">
+                                            <i class="fas fa-plus"></i> New Entry
+                                        </button>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
+                                            <table id="pettyCashTable" class="table table-sm table-hover table-nowrap mb-0 align-middle">
+                                                <thead class="table-light sticky-top" style="font-size: 13px;">
+                                                    <tr>
+                                                        <th class="ps-3">DATE</th>
+                                                        <th>PURPOSE / RECIPIENT</th>
+                                                        <th class="text-end text-success">CASH IN</th>
+                                                        <th class="text-end text-danger">CASH OUT</th>
+                                                        <th class="text-end pe-3 fw-bold">BALANCE</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="pettyCashTableBody">
+                                                    <!-- Dynamic rows -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Business Overheads (SEPTEMBER 2 Sheet 2) -->
+                            <div class="col-12 col-lg-5">
+                                <div class="card border border-light shadow-sm h-100" style="border-radius: 10px;">
+                                    <div class="card-header bg-light py-2.5 px-3">
+                                        <h6 class="mb-0 fw-bold text-dark"><i class="fas fa-building text-primary me-1"></i> Monthly Operating Overheads</h6>
+                                        <small class="text-muted">Fixed showroom commitments</small>
+                                    </div>
+                                    <div class="card-body p-3">
+                                        <div class="list-group list-group-flush mb-3">
+                                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                                <div>
+                                                    <div class="fw-bold text-dark">Showroom Rent</div>
+                                                    <small class="text-muted">Commercial lease facility</small>
+                                                </div>
+                                                <span class="fw-bold font-monospace text-dark">BHD 400.000</span>
+                                            </div>
+                                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                                <div>
+                                                    <div class="fw-bold text-dark">Staff Salaries</div>
+                                                    <small class="text-muted">Showroom sales and management staff</small>
+                                                </div>
+                                                <span class="fw-bold font-monospace text-dark">BHD 570.000</span>
+                                            </div>
+                                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                                <div>
+                                                    <div class="fw-bold text-dark">Tamkeen Support</div>
+                                                    <small class="text-muted">Government labour agent fees</small>
+                                                </div>
+                                                <span class="fw-bold font-monospace text-dark">BHD 150.000</span>
+                                            </div>
+                                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                                <div>
+                                                    <div class="fw-bold text-dark">EWA Utility Bill</div>
+                                                    <small class="text-muted">Electricity &amp; Water Authority</small>
+                                                </div>
+                                                <span class="fw-bold font-monospace text-dark">BHD 143.650</span>
+                                            </div>
+                                            <div class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                                                <div>
+                                                    <div class="fw-bold text-dark">LMRA Monthly Fees</div>
+                                                    <small class="text-muted">Labour Market Regulatory Authority</small>
+                                                </div>
+                                                <span class="fw-bold font-monospace text-dark">BHD 30.000</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center p-2.5 bg-light rounded border">
+                                            <span class="fw-bold text-uppercase small text-dark">Total Monthly Overheads</span>
+                                            <span class="fw-bold fs-6 text-primary font-monospace">BHD 1,293.650</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Reconciliation Comparator Modal (Side-by-Side) -->
+        <div class="modal fade" id="reconciliationModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+                    <div class="modal-header bg-light text-dark py-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-warning text-dark fw-bold">DUAL-LEDGER RECONCILIATION</span>
+                            <h5 class="modal-title mb-0 fw-bold text-white">Side-by-Side Accounting Audit</h5>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4 bg-light">
+                        <div class="alert alert-secondary border-0 mb-4">
+                            <strong>Golden Benchmark Case:</strong> Toyota Corolla 2022 (Sale Date: 25/10/2026). 
+                            Below demonstrates how a single customer transaction resolves into two distinct financial realities.
+                        </div>
+                        <div class="row g-4">
+                            <!-- Left: Our Account -->
+                            <div class="col-12 col-md-6">
+                                <div class="card border-0 shadow-sm h-100" style="border-radius: 10px;">
+                                    <div class="card-header bg-success text-dark py-2.5 px-3">
+                                        <h6 class="mb-0 fw-bold"><i class="fas fa-chart-line me-1"></i> Our Account (Internal P&L)</h6>
+                                    </div>
+                                    <div class="card-body p-3">
+                                        <table class="table table-sm table-bordered mb-0">
+                                            <tbody>
+                                                <tr><th class="bg-light w-50">Gross Sold Price</th><td class="text-end font-monospace">7,000.000 BHD</td></tr>
+                                                <tr><th class="bg-light">Less: Payable for Owner</th><td class="text-end font-monospace text-danger">(6,500.000 BHD)</td></tr>
+                                                <tr><th class="bg-light">Less: Vehicle Prep Expenses</th><td class="text-end font-monospace text-danger">(31.000 BHD)</td></tr>
+                                                <tr class="table-success"><th class="fw-bold">True Dealership Net Profit</th><td class="text-end font-monospace fw-bold text-success">504.000 BHD</td></tr>
+                                                <tr><th class="bg-light">Output VAT (10% on Margin)</th><td class="text-end font-monospace">15.000 BHD</td></tr>
+                                                <tr class="table-light"><th class="fw-bold">Net Profit Incl. VAT</th><td class="text-end font-monospace fw-bold">519.000 BHD</td></tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="mt-3 p-2 bg-light rounded text-muted small">
+                                            <strong>Accounting Reality:</strong> Reflects true showroom earnings after paying Tariq Mahmood (Owner) and workshop detailing charges.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Government VAT -->
+                            <div class="col-12 col-md-6">
+                                <div class="card border-0 shadow-sm h-100" style="border-radius: 10px;">
+                                    <div class="card-header bg-primary text-dark py-2.5 px-3">
+                                        <h6 class="mb-0 fw-bold"><i class="fas fa-receipt me-1"></i> Official Vehicle Sales &amp; VAT Ledger</h6>
+                                    </div>
+                                    <div class="card-body p-3">
+                                        <table class="table table-sm table-bordered mb-0">
+                                            <tbody>
+                                                <tr><th class="bg-light w-50">Gross Sold Price</th><td class="text-end font-monospace">7,000.000 BHD</td></tr>
+                                                <tr><th class="bg-light">Agreed Amount for Owner</th><td class="text-end font-monospace">6,500.000 BHD</td></tr>
+                                                <tr class="table-primary"><th class="fw-bold">Taxable Service Margin</th><td class="text-end font-monospace fw-bold text-primary">150.000 BHD</td></tr>
+                                                <tr><th class="bg-light">Output VAT (10%)</th><td class="text-end font-monospace text-danger">15.000 BHD</td></tr>
+                                                <tr class="table-warning"><th class="fw-bold">Addition EX for Owner</th><td class="text-end font-monospace fw-bold">350.000 BHD</td></tr>
+                                                <tr class="table-light"><th class="fw-bold">Statutory Net Profit (+VAT)</th><td class="text-end font-monospace fw-bold">165.000 BHD</td></tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="mt-3 p-2 bg-light rounded text-muted small">
+                                            <strong>Formula:</strong> <span class="font-monospace">Addition EX = Sold Price (7,000) - For Owner (6,500) - Taxable (150) = 350.000 BHD</span>.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-2.5 px-4 bg-white border-top">
+                        <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+        <!-- Add Petty Cash Modal -->
+        <div class="modal fade" id="addPettyCashModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+                    <div class="modal-header bg-light text-dark py-3 px-4">
+                        <h5 class="modal-title mb-0 fw-bold">Log Petty Cash Transaction</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form id="pettyCashForm">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">TRANSACTION TYPE</label>
+                                <select class="form-select" id="pettyType" required>
+                                    <option value="out">Cash Out / Disbursed (Expense)</option>
+                                    <option value="in">Cash In / Imprest Replenishment</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">AMOUNT (BHD)</label>
+                                <input type="number" step="0.001" min="0.001" class="form-control" id="pettyAmount" placeholder="e.g. 15.000" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">PURPOSE / PARTICULARS</label>
+                                <input type="text" class="form-control" id="pettyPurpose" placeholder="e.g. Fuel for Toyota Land Cruiser test drive" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">RECEIVED BY / PAID TO</label>
+                                <input type="text" class="form-control" id="pettyPerson" placeholder="e.g. Driver Ali / Petrol Station" required>
+                            </div>
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button" class="btn btn-cancel-red btn-sm px-3" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i> Cancel</button>
+                                <button type="submit" class="btn btn-success btn-sm px-4 fw-bold">Save Transaction</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="vendor/chartist/dist/chartist.min.js"></script>
+    <script src="vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script>
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script>
+    <script src="vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.27.0/moment.min.js"></script>
+    <script src="vendor/notyf/notyf.min.js"></script>
+    <script src="vendor/simplebar/dist/simplebar.min.js"></script>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="assets/js/volt.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-auth.js"></script>
+    <script src="assets/js/erp-vault.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+    <!-- Modular Accounting Dashboard Engine (Phase 3 Decoupling) -->
+    <script src="assets/js/accounting/accounting-dashboard.js"></script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+
+</html>

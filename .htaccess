@@ -1,0 +1,37 @@
+# Sahara Motors ERP - Apache / cPanel Production Configuration
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Block direct web access to sensitive backend, config, and tool files
+    RewriteRule ^backend/\.env - [F,L]
+    RewriteRule ^backend/(?:app|bootstrap|config|database|resources|routes|storage|tests|vendor)/ - [F,L]
+    RewriteRule ^tools/ - [F,L]
+    RewriteRule ^docs/ - [F,L]
+    RewriteRule ^archive/ - [F,L]
+    RewriteRule ^(?:composer\.(?:json|lock)|package(?:-lock)?\.json|gulpfile\.js|START_ERP_LAN\.bat|.*\.md)$ - [F,L]
+
+    # 2. Default entry point -> login.html
+    DirectoryIndex login.html index.html
+
+    # 3. Route /api/* and /sanctum/* to Laravel Backend (backend/public/index.php)
+    RewriteCond %{REQUEST_URI} ^/(api|sanctum)(/.*)?$ [NC]
+    RewriteRule ^(.*)$ backend/public/index.php [L,QSA]
+
+    # 4. Alias legacy nouislider/distribute path to dist
+    RewriteRule ^vendor/nouislider/distribute/(.*)$ vendor/nouislider/dist/$1 [L]
+</IfModule>
+
+# Security & Anti-Indexing Headers (Private Internal ERP Tool)
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "no-referrer"
+</IfModule>
+
+# Gzip Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>

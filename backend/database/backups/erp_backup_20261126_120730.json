@@ -1,0 +1,130 @@
+{
+    "advertisement_campaigns": [],
+    "approval_requests": [],
+    "audit_logs": [],
+    "cache": [],
+    "cache_locks": [],
+    "consignor_settlements": [],
+    "customers": [
+        {
+            "id": 1,
+            "customer_code": "CUST-TEST-001",
+            "full_name": "Test Customer",
+            "cpr": "990112233",
+            "phone": "+973 3999 8888",
+            "secondary_phone": null,
+            "email": "test@example.com",
+            "nationality": "Bahraini",
+            "address": null,
+            "created_at": "2026-11-26 12:06:38",
+            "updated_at": "2026-11-26 12:06:38"
+        }
+    ],
+    "failed_jobs": [],
+    "gov_vat_ledgers": [],
+    "insurance_policies": [],
+    "job_batches": [],
+    "jobs": [],
+    "leads": [],
+    "migrations": [
+        {
+            "id": 1,
+            "migration": "0001_01_01_000000_create_users_table",
+            "batch": 1
+        },
+        {
+            "id": 2,
+            "migration": "0001_01_01_000001_create_cache_table",
+            "batch": 1
+        },
+        {
+            "id": 3,
+            "migration": "0001_01_01_000002_create_jobs_table",
+            "batch": 1
+        },
+        {
+            "id": 4,
+            "migration": "2026_11_19_054636_create_personal_access_tokens_table",
+            "batch": 1
+        },
+        {
+            "id": 5,
+            "migration": "2026_11_19_060001_create_vehicles_and_expenses_tables",
+            "batch": 1
+        },
+        {
+            "id": 6,
+            "migration": "2026_11_19_060002_create_customers_and_leads_tables",
+            "batch": 1
+        },
+        {
+            "id": 7,
+            "migration": "2026_11_19_060003_create_staff_and_salaries_tables",
+            "batch": 1
+        },
+        {
+            "id": 8,
+            "migration": "2026_11_19_060004_create_sales_table",
+            "batch": 1
+        },
+        {
+            "id": 9,
+            "migration": "2026_11_19_060005_create_accounting_ledgers_and_settlements_tables",
+            "batch": 1
+        },
+        {
+            "id": 10,
+            "migration": "2026_11_19_060006_create_petty_cash_and_insurance_tables",
+            "batch": 1
+        },
+        {
+            "id": 11,
+            "migration": "2026_11_19_085155_add_vehicle_id_to_vehicles_table",
+            "batch": 2
+        },
+        {
+            "id": 12,
+            "migration": "2026_11_19_092513_add_lead_details_to_leads_table",
+            "batch": 3
+        },
+        {
+            "id": 13,
+            "migration": "2026_11_19_141557_add_technical_and_commercial_fields_to_vehicles_table",
+            "batch": 4
+        },
+        {
+            "id": 14,
+            "migration": "2026_11_25_000001_create_admin_rbac_approvals_and_audit_logs",
+            "batch": 5
+        }
+    ],
+    "operating_overheads": [],
+    "our_account_ledgers": [],
+    "password_reset_tokens": [],
+    "personal_access_tokens": [],
+    "petty_cash_entries": [],
+    "salary_records": [],
+    "sales": [],
+    "sessions": [],
+    "staff": [],
+    "users": [
+        {
+            "id": 1,
+            "username": "admin",
+            "name": "Suriya",
+            "email": "admin@saharamotors.bh",
+            "role": "super_admin",
+            "phone": null,
+            "status": "active",
+            "permissions": "{\"dashboard\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"vehicles\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"customers\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"sales\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"ads\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"accounts\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"insurance\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"staff\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"reports\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]}}",
+            "maker_checker_enabled": 0,
+            "email_verified_at": null,
+            "password": "$2y$12$3xvQK6Jigs8Y5ij9e8Y7kulPvbpv7jWjKGh\/y.OBiy60uu8mOh.2y",
+            "remember_token": null,
+            "created_at": "2026-11-25 07:59:41",
+            "updated_at": "2026-11-25 07:59:41"
+        }
+    ],
+    "vehicle_expenses": [],
+    "vehicles": []
+}

@@ -1,0 +1,276 @@
+{
+    "advertisement_campaigns": [],
+    "approval_requests": [],
+    "audit_logs": [
+        {
+            "id": 1,
+            "event_id": "EVT-1795778346-123",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_CREATED",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Created new staff \\\"Test Salesperson\\\" (STF-1001) [sales]\",\"before\":null,\"after\":{\"staff_id\":\"STF-1001\",\"name\":\"Test Salesperson\",\"phone\":\"8248988390\",\"email\":\"test.sales@example.com\",\"role\":\"sales\",\"address\":\"test address\",\"basic_salary\":300,\"allowances\":50,\"sio_deduction\":20,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":13.5,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-01\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:18:51.506Z\"}}",
+            "ip_address": "192.168.1.10",
+            "status": "Success",
+            "created_at": "2026-11-27 11:19:06",
+            "updated_at": "2026-11-27 11:19:06"
+        },
+        {
+            "id": 2,
+            "event_id": "EVT-1795778610-523",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_CREATED",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Created new staff \\\"\\tTest Salesperson\\\" (STF-1001) [sales]\",\"before\":null,\"after\":{\"staff_id\":\"STF-1001\",\"name\":\"Test Salesperson\",\"phone\":\"8248988390\",\"email\":\"test.sales@example.com\",\"role\":\"sales\",\"address\":\"test address\",\"basic_salary\":300,\"allowances\":50,\"sio_deduction\":20,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-01\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:23:26.004Z\"}}",
+            "ip_address": "192.168.1.10",
+            "status": "Success",
+            "created_at": "2026-11-27 11:23:30",
+            "updated_at": "2026-11-27 11:23:30"
+        },
+        {
+            "id": 3,
+            "event_id": "EVT-1795778718-679",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_CREATED",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Created new staff \\\"tester\\\" (STF-1001) [sales]\",\"before\":null,\"after\":{\"staff_id\":\"STF-1001\",\"name\":\"tester\",\"phone\":\"8248988390\",\"email\":\"test@gmail.com\",\"role\":\"sales\",\"address\":\"test address\",\"basic_salary\":300,\"allowances\":50,\"sio_deduction\":20,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-01\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:25:19.762Z\"}}",
+            "ip_address": "192.168.1.10",
+            "status": "Success",
+            "created_at": "2026-11-27 11:25:18",
+            "updated_at": "2026-11-27 11:25:18"
+        },
+        {
+            "id": 4,
+            "event_id": "EVT-1795778862-215",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_CREATED",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Created new staff \\\"tester\\\" (STF-1001) [sales]\",\"before\":null,\"after\":{\"staff_id\":\"STF-1001\",\"name\":\"tester\",\"phone\":\"8248988390\",\"email\":\"test@gmail.com\",\"role\":\"sales\",\"address\":\"test address\",\"basic_salary\":300,\"allowances\":50,\"sio_deduction\":19.99,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-01\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:27:43.261Z\"}}",
+            "ip_address": "192.168.1.10",
+            "status": "Success",
+            "created_at": "2026-11-27 11:27:42",
+            "updated_at": "2026-11-27 11:27:42"
+        },
+        {
+            "id": 5,
+            "event_id": "EVT-1795780412-214",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_CREATED",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Created new staff \\\"suriya\\\" (STF-1001) [sales]\",\"before\":null,\"after\":{\"staff_id\":\"STF-1001\",\"name\":\"suriya\",\"phone\":\"01231232131\",\"email\":\"suriya@gmail.com\",\"role\":\"sales\",\"address\":\"asjd\",\"basic_salary\":8,\"allowances\":6.976,\"sio_deduction\":0,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-27\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:53:23.680Z\"}}",
+            "ip_address": "192.168.1.6",
+            "status": "Success",
+            "created_at": "2026-11-27 11:53:32",
+            "updated_at": "2026-11-27 11:53:32"
+        },
+        {
+            "id": 6,
+            "event_id": "EVT-1795780432-457",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_DELETE",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Delete Staff record \\\"suriya\\\" (STF-1001)\",\"before\":{\"staff_id\":\"STF-1001\",\"name\":\"suriya\",\"phone\":\"01231232131\",\"email\":\"suriya@gmail.com\",\"role\":\"sales\",\"address\":\"asjd\",\"basic_salary\":8,\"allowances\":6.976,\"sio_deduction\":0,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-27\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:53:23.680Z\"},\"after\":{\"staff_id\":\"STF-1001\",\"recordId\":\"STF-1001\",\"name\":\"suriya\"}}",
+            "ip_address": "192.168.1.6",
+            "status": "Success",
+            "created_at": "2026-11-27 11:53:52",
+            "updated_at": "2026-11-27 11:53:52"
+        },
+        {
+            "id": 7,
+            "event_id": "EVT-1795780609-122",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_CREATED",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Created new staff \\\"tester\\\" (STF-1001) [sales]\",\"before\":null,\"after\":{\"staff_id\":\"STF-1001\",\"name\":\"tester\",\"phone\":\"8248988390\",\"email\":\"test@gmail.com\",\"role\":\"sales\",\"address\":\"test address\",\"basic_salary\":300,\"allowances\":50,\"sio_deduction\":20,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-01\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:56:40.528Z\"}}",
+            "ip_address": "192.168.1.10",
+            "status": "Success",
+            "created_at": "2026-11-27 11:56:49",
+            "updated_at": "2026-11-27 11:56:49"
+        },
+        {
+            "id": 8,
+            "event_id": "EVT-1795780708-488",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_CREATED",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Created new staff \\\"tester\\\" (STF-1001) [sales]\",\"before\":null,\"after\":{\"staff_id\":\"STF-1001\",\"name\":\"tester\",\"phone\":\"8248988390\",\"email\":\"test@gmail.com\",\"role\":\"sales\",\"address\":\"test address\",\"basic_salary\":300,\"allowances\":50,\"sio_deduction\":20,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-01\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:58:18.193Z\"}}",
+            "ip_address": "192.168.1.10",
+            "status": "Success",
+            "created_at": "2026-11-27 11:58:29",
+            "updated_at": "2026-11-27 11:58:29"
+        },
+        {
+            "id": 9,
+            "event_id": "EVT-1795780868-263",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_DELETE",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Delete Staff record \\\"suriya\\\" (STF-1001)\",\"before\":{\"staff_id\":\"STF-1001\",\"name\":\"suriya\",\"phone\":\"01231232131\",\"email\":\"suriya@gmail.com\",\"role\":\"sales\",\"address\":\"asjd\",\"basic_salary\":45,\"allowances\":0,\"sio_deduction\":0,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-27\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T11:59:37.544Z\"},\"after\":{\"staff_id\":\"STF-1001\",\"recordId\":\"STF-1001\",\"name\":\"suriya\"}}",
+            "ip_address": "192.168.1.6",
+            "status": "Success",
+            "created_at": "2026-11-27 12:01:08",
+            "updated_at": "2026-11-27 12:01:08"
+        },
+        {
+            "id": 10,
+            "event_id": "EVT-1795780903-593",
+            "user_id": null,
+            "username": "admin",
+            "user_role": "super_admin",
+            "module": "staff",
+            "action": "STAFF_CREATED",
+            "record_ref": "STF-1001",
+            "details": "{\"summary\":\"Created new staff \\\"shalini selvam\\\" (STF-1001) [sales]\",\"before\":null,\"after\":{\"staff_id\":\"STF-1001\",\"name\":\"shalini selvam\",\"phone\":\"8248988390\",\"email\":\"shaliniselvamit@gmail.com\",\"role\":\"sales\",\"address\":\"test address\",\"basic_salary\":300,\"allowances\":20,\"sio_deduction\":10,\"commission_type\":\"tiered\",\"commission_value\":25,\"tier1_rate\":20,\"tier2_rate\":25,\"tier3_rate\":30,\"join_date\":\"2026-11-01\",\"status\":\"Active\",\"payroll_month\":\"2026-11\",\"salary_due_date\":\"2026-11-28\",\"visa_number\":null,\"rp_expiry_date\":null,\"bank_name\":null,\"iban_number\":null,\"is_active\":true,\"created_at\":\"2026-11-27T12:01:41.302Z\"}}",
+            "ip_address": "192.168.1.10",
+            "status": "Success",
+            "created_at": "2026-11-27 12:01:44",
+            "updated_at": "2026-11-27 12:01:44"
+        }
+    ],
+    "cache": [],
+    "cache_locks": [],
+    "consignor_settlements": [],
+    "customers": [],
+    "failed_jobs": [],
+    "gov_vat_ledgers": [],
+    "insurance_policies": [],
+    "job_batches": [],
+    "jobs": [],
+    "leads": [],
+    "migrations": [
+        {
+            "id": 1,
+            "migration": "0001_01_01_000000_create_users_table",
+            "batch": 1
+        },
+        {
+            "id": 2,
+            "migration": "0001_01_01_000001_create_cache_table",
+            "batch": 1
+        },
+        {
+            "id": 3,
+            "migration": "0001_01_01_000002_create_jobs_table",
+            "batch": 1
+        },
+        {
+            "id": 4,
+            "migration": "2026_11_19_054636_create_personal_access_tokens_table",
+            "batch": 1
+        },
+        {
+            "id": 5,
+            "migration": "2026_11_19_060001_create_vehicles_and_expenses_tables",
+            "batch": 1
+        },
+        {
+            "id": 6,
+            "migration": "2026_11_19_060002_create_customers_and_leads_tables",
+            "batch": 1
+        },
+        {
+            "id": 7,
+            "migration": "2026_11_19_060003_create_staff_and_salaries_tables",
+            "batch": 1
+        },
+        {
+            "id": 8,
+            "migration": "2026_11_19_060004_create_sales_table",
+            "batch": 1
+        },
+        {
+            "id": 9,
+            "migration": "2026_11_19_060005_create_accounting_ledgers_and_settlements_tables",
+            "batch": 1
+        },
+        {
+            "id": 10,
+            "migration": "2026_11_19_060006_create_petty_cash_and_insurance_tables",
+            "batch": 1
+        },
+        {
+            "id": 11,
+            "migration": "2026_11_19_085155_add_vehicle_id_to_vehicles_table",
+            "batch": 2
+        },
+        {
+            "id": 12,
+            "migration": "2026_11_19_092513_add_lead_details_to_leads_table",
+            "batch": 3
+        },
+        {
+            "id": 13,
+            "migration": "2026_11_19_141557_add_technical_and_commercial_fields_to_vehicles_table",
+            "batch": 4
+        },
+        {
+            "id": 14,
+            "migration": "2026_11_25_000001_create_admin_rbac_approvals_and_audit_logs",
+            "batch": 5
+        }
+    ],
+    "operating_overheads": [],
+    "our_account_ledgers": [],
+    "password_reset_tokens": [],
+    "personal_access_tokens": [],
+    "petty_cash_entries": [],
+    "salary_records": [],
+    "sales": [],
+    "sessions": [
+        {
+            "id": "0THCRauz5A1ZwZX7UtfXZp0M6aT3EuQRp0zpN930",
+            "user_id": null,
+            "ip_address": "127.0.0.1",
+            "user_agent": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/158.0.0.0 Safari\/537.36",
+            "payload": "YTozOntzOjY6Il90b2tlbiI7czo0MDoiT0hjV09uUExxV1A2RlV0RFJPVmZaUHNCbEhOeU9YN09EaHN2UkV3UyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==",
+            "last_activity": 1795780062
+        }
+    ],
+    "staff": [],
+    "users": [
+        {
+            "id": 1,
+            "username": "admin",
+            "name": "Suriya",
+            "email": "admin@saharamotors.bh",
+            "role": "super_admin",
+            "phone": null,
+            "status": "active",
+            "permissions": "{\"dashboard\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"vehicles\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"customers\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"sales\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"ads\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"accounts\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"insurance\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"staff\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]},\"reports\":{\"enabled\":true,\"c\":true,\"r\":true,\"u\":true,\"d\":true,\"x\":true,\"gated\":[]}}",
+            "maker_checker_enabled": 0,
+            "email_verified_at": null,
+            "password": "$2y$12$3xvQK6Jigs8Y5ij9e8Y7kulPvbpv7jWjKGh\/y.OBiy60uu8mOh.2y",
+            "remember_token": null,
+            "created_at": "2026-11-25 07:59:41",
+            "updated_at": "2026-11-25 07:59:41"
+        }
+    ],
+    "vehicle_expenses": [],
+    "vehicles": []
+}

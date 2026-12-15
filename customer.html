@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - ERP Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP Dashboard">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- FontAwesome, Bootstrap Icons, SweetAlert, Notyf -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS, Custom ERP, and Sahara Split View Design System -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+    <style>
+        #sidebarMenu,
+        .sidebar,
+        #sidebarMenu .sidebar-inner,
+        .sidebar .sidebar-inner,
+        #sidebarMenu .simplebar-content-wrapper,
+        .sidebar .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        #sidebarMenu .simplebar-track.simplebar-horizontal,
+        .sidebar .simplebar-track.simplebar-horizontal {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+        }
+
+        .sidebar .multi-level .nav-link,
+        #sidebarMenu .multi-level .nav-link {
+            white-space: normal !important;
+        }
+
+        body {
+            background-color: #f1f6fd !important;
+        }
+        main.content,
+        .content {
+            background-color: #f1f6fd !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 0 !important;
+        }
+        .customer-header-banner {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
+            border: 1.5px solid #dbeafe;
+            border-radius: 18px;
+            padding: 22px 28px !important;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
+        }
+        #erp-navbar-container {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1020 !important;
+        }
+        .customer-form-outer-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 32px 34px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            margin-bottom: 40px;
+        }
+        .customer-form-card {
+            background: #ffffff;
+            border: 1.5px solid #dbeafe;
+            border-radius: 16px;
+            padding: 26px 28px;
+            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
+            margin-bottom: 24px;
+            transition: all 0.2s ease;
+        }
+        .customer-form-card:hover {
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
+        }
+        .modern-input-group {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            height: 42px;
+            display: flex;
+            align-items: stretch;
+        }
+        .modern-input-group .input-group-text {
+            background-color: #ffffff !important;
+            border: none;
+            color: #2563eb;
+            padding: 0 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modern-input-group .form-control,
+        .modern-input-group .form-select {
+            border: none;
+            font-size: 13.5px;
+            height: 100%;
+            color: #1e293b;
+            padding-left: 4px;
+            padding-right: 12px;
+            box-shadow: none !important;
+        }
+        .modern-input-group .form-control::placeholder,
+        .form-control::placeholder,
+        input::placeholder,
+        textarea::placeholder {
+            font-size: 12.5px !important;
+            color: #94a3b8 !important;
+            font-weight: 400 !important;
+            opacity: 0.9 !important;
+        }
+        .modern-input-group:focus-within {
+            border-color: #2563eb !important;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+        }
+        .modern-file-input {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            height: 42px;
+            padding: 5px 12px;
+            background-color: #ffffff;
+            color: #64748b;
+            transition: all 0.2s ease;
+        }
+        .modern-file-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .modern-file-input::file-selector-button {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #1e293b;
+            margin-right: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .modern-file-input::file-selector-button:hover {
+            background: #e2e8f0;
+        }
+        .vehicle-id-field {
+            background-color: #e8f1fd !important;
+            border: 1px solid #cfe0fc !important;
+            color: #0f172a !important;
+            font-weight: 700;
+            font-size: 14px;
+            height: 42px;
+            border-radius: 8px !important;
+            padding: 0 14px;
+        }
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            padding: 9px 22px !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            text-decoration: none !important;
+            transition: all 0.2s ease !important;
+        }
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+        <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- Header Card Banner matching Vehicle Stock Registration -->
+            <div class="customer-header-banner d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3.5 z-1">
+                    <div class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm" style="width: 48px; height: 48px; background: #2563eb; flex-shrink: 0; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);">
+                        <i class="fas fa-user-plus fs-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1 fw-bold" style="color: #0f172a; font-size: 21px; letter-spacing: -0.3px;">Customer &amp; Lead Registration</h4>
+                        <p class="mb-0 text-muted" style="font-size: 13.5px; font-weight: 500;">Register and manage buyer/seller profiles, CPR verification, sales pipeline requirements, and linked showroom stock.</p>
+                    </div>
+                </div>
+                <div class="z-1">
+                    <a href="tables/customer-tables.html" class="btn btn-white bg-white border fw-bold d-inline-flex align-items-center gap-2 rounded-3 shadow-xs" style="border-color: #bfdbfe !important; font-size: 13.5px; padding: 9px 20px; color: #1e40af;">
+                        <i class="fas fa-list-ul"></i> View Customer Directory
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Customer Form in Beautiful White Background Box -->
+            <div class="customer-form-outer-card card border-0 shadow-sm mb-5">
+                <form id="customerForm">
+                    <!-- ============================================ -->
+                    <!-- 1. CORE CUSTOMER PROFILE & IDENTITY CARD -->
+                    <!-- ============================================ -->
+                    <div class="customer-form-card mb-4">
+                        <div class="d-flex align-items-center gap-2.5 mb-4">
+                            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 17.5px;">1. Core Customer Profile &amp; Identity</h5>
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Customer ID -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Customer ID</label>
+                                <input type="text" name="customer_id" id="customerId" class="form-control vehicle-id-field" placeholder="Auto-generated" readonly>
+                            </div>
+
+                            <!-- Customer Name -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Customer Name <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user text-primary"></i></span>
+                                    <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                                </div>
+                            </div>
+
+                            <!-- Owner CPR Number -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Customer CPR Number <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-id-card text-primary"></i></span>
+                                    <input type="text" name="cpr_id" class="form-control" placeholder="Enter Owner CPR Number" required>
+                                </div>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Phone Number <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone text-primary"></i></span>
+                                    <input type="tel" name="phone" class="form-control" placeholder="e.g. +973 39999999" required>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Email Address</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope text-primary"></i></span>
+                                    <input type="email" name="email" class="form-control" placeholder="email@example.com">
+                                </div>
+                            </div>
+
+                            <!-- Customer Type -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Customer Type <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user-tag text-primary"></i></span>
+                                    <select name="customer_type" id="customerType" class="form-select" required>
+                                        <option value="Buyer">Buyer (Looking to Buy a Car)</option>
+                                        <option value="Seller">Seller (Looking to Sell / Consign Car)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- VAT Registration Status -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">VAT Registration Status</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-percent text-primary"></i></span>
+                                    <select name="vat_registration_status" class="form-select">
+                                        <option value="Not Registered">Not Registered</option>
+                                        <option value="Registered">Registered</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- VAT Number (Shows only if VAT Registered) -->
+                            <div class="col-md-4" id="vatNumberDiv" style="display: none;">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">VAT Number</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-hashtag text-primary"></i></span>
+                                    <input type="text" name="vat_number" class="form-control" placeholder="Enter VAT Number">
+                                </div>
+                            </div>
+
+                            <!-- Customer Type-based Documents -->
+                            <div class="col-md-4" id="buyerDocWrap">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Buyer ID / CPR Document Upload</label>
+                                <input type="file" name="buyer_doc_file" id="buyerDocFile" class="form-control modern-file-input" accept=".pdf,.jpg,.jpeg,.png">
+                                <small class="text-muted" style="font-size: 11.5px;">Optional upload for Buyer customer profile.</small>
+                            </div>
+                            <div class="col-md-4" id="sellerDocWrap" style="display: none;">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Ownership / Vehicle Registration Upload</label>
+                                <input type="file" name="seller_doc_file" id="sellerDocFile" class="form-control modern-file-input" accept=".pdf,.jpg,.jpeg,.png">
+                                <small class="text-muted" style="font-size: 11.5px;">Upload car RC / title document for Seller.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!-- 2. LEAD INQUIRY & VEHICLE REQUIREMENTS CARD -->
+                    <!-- ============================================ -->
+                    <div class="customer-form-card mb-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 17.5px;"><i class="fas fa-bullhorn text-warning me-2"></i>2. Lead Inquiry &amp; Vehicle Requirements</h5>
+                           
+                        </div>
+                        <p class="text-muted small mb-4">Directly registers prospective buyer/seller lead requirements into the sales pipeline with a unique, collision-secured Lead ID.</p>
+
+                        <div class="row g-3">
+                            <!-- Lead ID -->
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Lead ID (Auto-Generated)</label>
+                                <input type="text" name="lead_id" id="leadId" class="form-control vehicle-id-field" placeholder="Auto-generated" readonly>
+                            </div>
+
+                            <!-- Lead Source -->
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Lead Source <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-bullhorn text-primary"></i></span>
+                                    <select name="lead_source" class="form-select" required>
+                                        <option value="Walk-in">Showroom Walk-in</option>
+                                        <option value="WhatsApp">WhatsApp Inquiry</option>
+                                        <option value="Phone Call">Direct Phone Call</option>
+                                        <option value="Instagram">Instagram / Social Media</option>
+                                        <option value="Dubizzle">Dubizzle / Classifieds</option>
+                                        <option value="Website">Website Portal</option>
+                                        <option value="Reference">Customer Reference</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Assigned Salesperson -->
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Assigned Sales Executive</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user-tie text-primary"></i></span>
+                                    <select name="assigned_staff_id" id="leadAssignedStaff" class="form-select">
+                                        <option value="">Select Salesperson</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Next Follow-up Date -->
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Next Follow-up Date</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="far fa-calendar-alt text-primary"></i></span>
+                                    <input type="date" name="followup_date" id="leadFollowupDate" class="form-control">
+                                </div>
+                            </div>
+
+                            <!-- DYNAMIC BUYER INQUIRY SUBSECTION -->
+                            <div class="col-12" id="buyerInquirySection">
+                                <div class="p-3.5 rounded-3 border" style="background: #f8fafc; border-color: #dbeafe !important;">
+                                    <h6 class="fw-bold text-primary mb-3" style="font-size: 14.5px;">
+                                        <i class="fas fa-search me-2"></i>Buyer Requirements: Car Inquiry &amp; Budget
+                                    </h6>
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Interested Vehicle (Make / Model / Year)</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-car text-primary"></i></span>
+                                                <input type="text" name="interested_vehicle" id="buyerInterestedVehicle" class="form-control" placeholder="e.g. Toyota Land Cruiser 300 / Lexus LX600">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Target Budget (BHD)</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-money-bill-wave text-primary"></i></span>
+                                                <input type="number" step="0.001" name="budget_limit" class="form-control" placeholder="e.g. 30000.000">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Payment Mode Preference</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-credit-card text-primary"></i></span>
+                                                <select name="payment_preference" class="form-select">
+                                                    <option value="Cash">Cash / Full Payment</option>
+                                                    <option value="Bank Finance">Bank Auto Loan / Finance</option>
+                                                    <option value="Installment">Direct Company Installment</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Match Currently Available Showroom Stock (Optional)</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-warehouse text-primary"></i></span>
+                                                <select name="linked_vehicle_stock_no" id="linkedVehicleStockNo" class="form-select">
+                                                    <option value="">Select Vehicle Stock No (Optional)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Matched Vehicle Details</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-info-circle text-primary"></i></span>
+                                                <input type="text" id="linkedVehicleDetails" class="form-control" placeholder="Make / Model / Year" readonly style="background-color: #f8fafc;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- DYNAMIC SELLER INQUIRY SUBSECTION -->
+                            <div class="col-12" id="sellerInquirySection" style="display: none;">
+                                <div class="p-3.5 rounded-3 border" style="background: #fffdf5; border-color: #fde68a !important;">
+                                    <h6 class="fw-bold text-warning-emphasis mb-3" style="font-size: 14.5px;">
+                                        <i class="fas fa-hand-holding-usd me-2 text-warning"></i>Seller Vehicle Details: What car does the customer want to sell?
+                                    </h6>
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Car to Sell (Make &amp; Model)</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-car text-primary"></i></span>
+                                                <input type="text" name="vehicle_to_sell" id="sellerVehicleToSell" class="form-control" placeholder="e.g. BMW X5 xDrive40i M-Sport">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Manufacture Year</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="far fa-calendar-alt text-primary"></i></span>
+                                                <input type="number" name="vehicle_year" class="form-control" placeholder="e.g. 2022" min="1990" max="2030">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Plate Number</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-id-badge text-primary"></i></span>
+                                                <input type="text" name="vehicle_plate_no" class="form-control" placeholder="e.g. 332211">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Mileage (km)</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-tachometer-alt text-primary"></i></span>
+                                                <input type="number" name="vehicle_mileage" class="form-control" placeholder="e.g. 35000">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Expected Price (BHD)</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-money-bill-wave text-primary"></i></span>
+                                                <input type="number" step="0.001" name="expected_price" class="form-control" placeholder="e.g. 21000.000">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Preferred Arrangement</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-handshake text-primary"></i></span>
+                                                <select name="seller_arrangement" class="form-select">
+                                                    <option value="park_and_sale">Park &amp; Sale (Consignment - Showroom Sells on Commission)</option>
+                                                    <option value="direct_buy">Direct Buyout (Showroom Purchases Car Immediately)</option>
+                                                    <option value="trade_in">Trade-In Exchange for Another Car</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Car Condition / Passing Status</label>
+                                            <div class="input-group modern-input-group">
+                                                <span class="input-group-text"><i class="fas fa-clipboard-check text-primary"></i></span>
+                                                <input type="text" name="car_condition" class="form-control" placeholder="e.g. Valid passing till Dec 2026, agency maintained">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!-- 3. ADDRESS & LOCATION CARD -->
+                    <!-- ============================================ -->
+                    <div class="customer-form-card mb-4">
+                        <div class="d-flex align-items-center gap-2.5 mb-4">
+                            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 17.5px;"><i class="fas fa-map-marker-alt text-primary me-2"></i>3. Address &amp; Location Details</h5>
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Building Number -->
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Building No. <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-building text-primary"></i></span>
+                                    <input type="text" name="building_number" class="form-control" placeholder="Building No." required>
+                                </div>
+                            </div>
+
+                            <!-- Road Number -->
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Road No. <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-road text-primary"></i></span>
+                                    <input type="text" name="road_number" class="form-control" placeholder="Road No." required>
+                                </div>
+                            </div>
+
+                            <!-- Block Number -->
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Block No. <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-th-large text-primary"></i></span>
+                                    <input type="text" name="block_number" class="form-control" placeholder="Block No." required>
+                                </div>
+                            </div>
+
+                            <!-- Address: Flat or Villa -->
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Property Type <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-home text-primary"></i></span>
+                                    <select name="address_type" class="form-select" required>
+                                        <option value="Flat">Flat</option>
+                                        <option value="Villa">Villa</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Area -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Area / City <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-map-marker-alt text-primary"></i></span>
+                                    <select name="area" class="form-select" required>
+                                        <option value="">-- Select Bahrain Area --</option>
+                                        <option value="Manama">Manama</option>
+                                        <option value="Salmaniya">Salmaniya</option>
+                                        <option value="Seef">Seef</option>
+                                        <option value="Sanabis">Sanabis</option>
+                                        <option value="Juffair">Juffair</option>
+                                        <option value="Adliya">Adliya</option>
+                                        <option value="Diplomatic Area">Diplomatic Area</option>
+                                        <option value="Hoora">Hoora</option>
+                                        <option value="Gudaibiya">Gudaibiya</option>
+                                        <option value="Zinj">Zinj</option>
+                                        <option value="Mahooz">Mahooz</option>
+                                        <option value="Umm Al Hassam">Umm Al Hassam</option>
+                                        <option value="Muharraq">Muharraq</option>
+                                        <option value="Amwaj Islands">Amwaj Islands</option>
+                                        <option value="Diyar Al Muharraq">Diyar Al Muharraq</option>
+                                        <option value="Busaiteen">Busaiteen</option>
+                                        <option value="Arad">Arad</option>
+                                        <option value="Hidd">Hidd</option>
+                                        <option value="Riffa">Riffa</option>
+                                        <option value="East Riffa">East Riffa</option>
+                                        <option value="West Riffa">West Riffa</option>
+                                        <option value="Isa Town">Isa Town</option>
+                                        <option value="Salmabad">Salmabad</option>
+                                        <option value="Tubli">Tubli</option>
+                                        <option value="Sitra">Sitra</option>
+                                        <option value="Hamad Town">Hamad Town</option>
+                                        <option value="A'ali">A'ali</option>
+                                        <option value="Saar">Saar</option>
+                                        <option value="Janabiya">Janabiya</option>
+                                        <option value="Budaiya">Budaiya</option>
+                                        <option value="Diraz">Diraz</option>
+                                        <option value="Barbar">Barbar</option>
+                                        <option value="Sanad">Sanad</option>
+                                        <option value="Jurdab">Jurdab</option>
+                                        <option value="Zallaq">Zallaq</option>
+                                        <option value="Askar">Askar</option>
+                                        <option value="Jaw">Jaw</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Notes -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Additional Notes</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-sticky-note text-primary"></i></span>
+                                    <input type="text" name="notes" class="form-control" placeholder="Additional notes about customer...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!-- BOTTOM ACTION TOOLBAR matching vehicle.html -->
+                    <!-- ============================================ -->
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mt-4 pt-1 mb-2">
+                        <div class="d-flex align-items-center gap-3" style="gap: 14px;">
+                            <button type="submit" class="btn btn-primary px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2 rounded-3 shadow-sm" style="background: #1d4ed8; border: none; font-size: 14.5px;">
+                                <i class="fas fa-check-circle"></i> Save Customer Profile
+                            </button>
+                            <button type="reset" class="btn btn-white bg-white border px-4 py-2.5 fw-semibold d-inline-flex align-items-center gap-2 rounded-3 text-dark shadow-xs" style="border-color: #cbd5e1 !important; font-size: 14.5px;">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                        <div>
+                            <a href="tables/customer-tables.html" class="btn btn-cancel-red">
+                                <i class="fas fa-times-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="submitMsg" class="mt-3 px-4 pb-3" style="display:none; border-radius: 8px;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let notyf;
+            try {
+                notyf = new Notyf({
+                    duration: 4000,
+                    position: { x: 'right', y: 'top' },
+                    types: [
+                        {
+                            type: 'success',
+                            background: '#28a745',
+                            dismissible: true
+                        },
+                        {
+                            type: 'error',
+                            background: '#dc3545',
+                            dismissible: true
+                        }
+                    ]
+                });
+            } catch (e) {
+                notyf = { success: (msg) => alert(msg), error: (msg) => alert(msg) };
+            }
+
+            const customerForm = document.getElementById('customerForm');
+            const successMessage = document.getElementById('submitMsg');
+            const customerIdField = document.getElementById('customerId');
+            const leadIdField = document.getElementById('leadId');
+            const customerTypeSelect = document.getElementById('customerType');
+            const vatStatusSelect = document.querySelector('select[name="vat_registration_status"]');
+            const vatNumberDiv = document.getElementById('vatNumberDiv');
+            const linkedVehicleStockNo = document.getElementById('linkedVehicleStockNo');
+            const linkedVehicleDetails = document.getElementById('linkedVehicleDetails');
+            const buyerDocWrap = document.getElementById('buyerDocWrap');
+            const sellerDocWrap = document.getElementById('sellerDocWrap');
+            const buyerDocFile = document.getElementById('buyerDocFile');
+            const sellerDocFile = document.getElementById('sellerDocFile');
+            const buyerInquirySection = document.getElementById('buyerInquirySection');
+            const sellerInquirySection = document.getElementById('sellerInquirySection');
+            const leadAssignedStaff = document.getElementById('leadAssignedStaff');
+            let vehicleIndexByStock = {};
+
+            // Generate Customer ID (Sequential, e.g. CUST-1011)
+            function generateCustomerId() {
+                let customers = JSON.parse(localStorage.getItem('customer_data')) || [];
+                let maxNum = 1000;
+
+                customers.forEach(customer => {
+                    const cid = (customer.customer_id || customer.customer_code || '').trim();
+                    if (cid.startsWith('CUST-')) {
+                        let num = parseInt(cid.substring(5), 10);
+                        if (!isNaN(num) && num > maxNum) maxNum = num;
+                    } else if (cid.startsWith('CUST')) {
+                        let num = parseInt(cid.substring(4), 10);
+                        if (!isNaN(num) && num > maxNum) maxNum = num;
+                    }
+                });
+
+                let nextId = maxNum + 1;
+                return 'CUST-' + String(nextId);
+            }
+
+            // Generate Lead ID (Auto-generated with Date, Month, Year and sequence starting with 1, duplicate-secured)
+            function generateLeadId() {
+                const date = new Date();
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const prefix = `LD-${day}${month}${year}-`;
+
+                let leads = JSON.parse(localStorage.getItem('lead_data')) || [];
+                let maxNum = 0;
+
+                if (Array.isArray(leads)) {
+                    leads.forEach(l => {
+                        const lid = (l.lead_id || '').trim();
+                        if (lid.startsWith(prefix)) {
+                            const seqStr = lid.slice(prefix.length);
+                            const num = parseInt(seqStr, 10);
+                            if (!isNaN(num) && num > maxNum) maxNum = num;
+                        }
+                    });
+                }
+
+                let nextNum = maxNum + 1;
+                let nextId = `${prefix}${nextNum}`;
+
+                if (Array.isArray(leads)) {
+                    while (leads.some(l => (l.lead_id || '').trim() === nextId)) {
+                        nextNum++;
+                        nextId = `${prefix}${nextNum}`;
+                    }
+                }
+
+                return nextId;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const editCustomerId = urlParams.get('edit_id');
+
+            // Set IDs on page load (only when not in edit mode)
+            if (customerIdField && !editCustomerId) customerIdField.value = generateCustomerId();
+            if (leadIdField && !editCustomerId) leadIdField.value = generateLeadId();
+
+            // Asynchronously sync Next Lead ID with Backend (only when not in edit mode)
+            async function syncNextIdsFromBackend() {
+                if (editCustomerId) return;
+                if (window.SaharaAPI && typeof window.SaharaAPI.customers?.nextLeadId === 'function') {
+                    try {
+                        const res = await window.SaharaAPI.customers.nextLeadId();
+                        if (res && res.success && res.next_lead_id && leadIdField) {
+                            leadIdField.value = res.next_lead_id;
+                        }
+                    } catch (e) {}
+                }
+            }
+            if (!editCustomerId) setTimeout(syncNextIdsFromBackend, 350);
+
+            // Edit Customer Mode Initialization
+            function initEditCustomerMode(editId) {
+                if (!editId) return;
+
+                const submitBtn = document.querySelector('#customerForm button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.innerHTML = '<i class="fas fa-save me-1"></i> Update Customer Profile';
+                    submitBtn.className = 'btn btn-warning text-dark px-4 py-2 fw-bold shadow-sm';
+                }
+
+                // Add banner indication
+                const formCard = document.getElementById('customerForm');
+                if (formCard) {
+                    let banner = document.getElementById('editCustomerBanner');
+                    if (!banner) {
+                        banner = document.createElement('div');
+                        banner.id = 'editCustomerBanner';
+                        banner.className = 'alert alert-info d-flex align-items-center justify-content-between mb-4 shadow-sm';
+                        banner.style.borderRadius = '8px';
+                        formCard.parentNode.insertBefore(banner, formCard);
+                    }
+                    banner.innerHTML = `
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-user-edit fs-4 text-primary me-3"></i>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Editing Customer Profile: <span class="text-primary" id="editCustomerBannerName">${editId}</span></h6>
+                                <small class="text-muted">Update contact details, address, or customer classification and click "Update Customer Profile".</small>
+                            </div>
+                        </div>
+                        <a href="tables/customer-tables.html" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Customers Table
+                        </a>
+                    `;
+                }
+
+                let customers = JSON.parse(localStorage.getItem('customer_data')) || [];
+                let c = customers.find(item =>
+                    (item.customer_id && item.customer_id.toLowerCase() === editId.toLowerCase()) ||
+                    (item.customer_code && item.customer_code.toLowerCase() === editId.toLowerCase()) ||
+                    (item.id && String(item.id) === String(editId)) ||
+                    (item.cpr_id && item.cpr_id.toLowerCase() === editId.toLowerCase()) ||
+                    (item.cpr && item.cpr.toLowerCase() === editId.toLowerCase())
+                );
+
+                function fillCustomerForm(data) {
+                    if (!data) return;
+                    if (customerIdField) customerIdField.value = data.customer_id || data.customer_code || editId;
+                    
+                    const nameSpan = document.getElementById('editCustomerBannerName');
+                    if (nameSpan) nameSpan.textContent = (data.name || data.full_name || editId) + ' (' + (data.customer_id || data.customer_code || '') + ')';
+
+                    const setVal = (name, val) => {
+                        const el = document.querySelector(`[name="${name}"]`);
+                        if (el && val !== undefined && val !== null) {
+                            el.value = val;
+                        }
+                    };
+
+                    setVal('name', data.name || data.full_name || '');
+                    setVal('cpr_id', data.cpr_id || data.cpr || '');
+                    setVal('phone', data.phone || '');
+                    setVal('email', data.email || '');
+                    setVal('address_type', data.address_type || 'Flat');
+                    setVal('building_number', data.building_number || '');
+                    setVal('road_number', data.road_number || '');
+                    setVal('block_number', data.block_number || '');
+                    const areaVal = data.area || '';
+                    const areaSel = document.querySelector('select[name="area"]');
+                    if (areaSel && areaVal && !Array.from(areaSel.options).some(o => o.value === areaVal)) {
+                        const opt = document.createElement('option');
+                        opt.value = areaVal;
+                        opt.textContent = areaVal;
+                        areaSel.appendChild(opt);
+                    }
+                    setVal('area', areaVal);
+                    setVal('customer_type', data.customer_type || 'Buyer');
+                    setVal('linked_vehicle_stock_no', data.linked_vehicle_stock_no || '');
+                    setVal('vat_registration_status', data.vat_registration_status || 'Not Registered');
+                    setVal('vat_number', data.vat_number || '');
+                    setVal('notes', data.notes || '');
+
+                    // Check if there is an existing linked lead (prefer API-loaded data.leads, fallback to lead_data)
+                    let leads = JSON.parse(localStorage.getItem('lead_data')) || [];
+                    let linkedLead = (Array.isArray(data.leads) && data.leads.length > 0)
+                        ? data.leads[0]
+                        : leads.find(l =>
+                            (l.customer_id && String(l.customer_id) === String(data.customer_id || data.customer_code || data.id)) ||
+                            (l.customer_name && l.customer_name.toLowerCase() === (data.name || data.full_name || '').toLowerCase())
+                        );
+
+                    if (linkedLead) {
+                        if (leadIdField) leadIdField.value = linkedLead.lead_id || '';
+                        setVal('interested_vehicle', linkedLead.interested_vehicle || '');
+                        setVal('budget_limit', linkedLead.budget_limit || '');
+                        setVal('payment_preference', linkedLead.payment_preference || 'Cash');
+                        if (linkedLead.linked_vehicle_stock_no) setVal('linked_vehicle_stock_no', linkedLead.linked_vehicle_stock_no);
+                        setVal('vehicle_to_sell', linkedLead.vehicle_to_sell || '');
+                        setVal('vehicle_year', linkedLead.vehicle_year || '');
+                        setVal('vehicle_plate_no', linkedLead.vehicle_plate_no || '');
+                        setVal('vehicle_mileage', linkedLead.vehicle_mileage || '');
+                        setVal('expected_price', linkedLead.expected_price || '');
+                        setVal('seller_arrangement', linkedLead.seller_arrangement || 'park_and_sale');
+                        setVal('car_condition', linkedLead.car_condition || '');
+                        setVal('lead_source', linkedLead.source || 'Walk-in');
+                        const fDate = linkedLead.followup_date || linkedLead.next_followup_date || '';
+                        setVal('followup_date', fDate ? String(fDate).slice(0, 10) : '');
+                        if (linkedLead.linked_ad_id) {
+                            setVal('linked_ad_id', linkedLead.linked_ad_id);
+                        }
+                        if (linkedLead.assigned_staff_id) {
+                            setVal('assigned_staff_id', linkedLead.assigned_staff_id);
+                        }
+                    }
+
+                    window._currentEditingCustomerDocs = {
+                        buyer_doc_filename: data.buyer_doc_filename || '',
+                        buyer_doc_url: data.buyer_doc_url || '',
+                        seller_doc_filename: data.seller_doc_filename || '',
+                        seller_doc_url: data.seller_doc_url || ''
+                    };
+                    const showExistingDoc = (inputId, fname, url) => {
+                        const inp = document.getElementById(inputId);
+                        if (!inp || !fname) return;
+                        const prev = inp.parentElement.querySelector('.cust-existing-doc');
+                        if (prev) prev.remove();
+                        const note = document.createElement('small');
+                        note.className = 'd-block mt-1 text-info fw-semibold cust-existing-doc';
+                        note.innerHTML = `<i class="fas fa-file-alt me-1"></i>Current: ${fname}` +
+                            (url ? ` <a href="${url}" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-underline ms-1">View</a>` : '');
+                        inp.insertAdjacentElement('afterend', note);
+                    };
+                    showExistingDoc('buyerDocFile', data.buyer_doc_filename, data.buyer_doc_url);
+                    showExistingDoc('sellerDocFile', data.seller_doc_filename, data.seller_doc_url);
+
+                    toggleVatNumber();
+                    toggleCustomerTypeSections();
+                    updateVehicleDetails();
+                }
+
+                if (window.SaharaAPI && typeof window.SaharaAPI.customers?.get === 'function') {
+                    window.SaharaAPI.customers.get(editId).then(res => {
+                        if (res && res.success && res.data) {
+                            fillCustomerForm(res.data);
+                        } else if (c) {
+                            fillCustomerForm(c);
+                        }
+                    }).catch(e => {
+                        console.warn('Could not fetch customer from API, falling back to localStorage:', e);
+                        if (c) fillCustomerForm(c);
+                    });
+                } else if (c) {
+                    fillCustomerForm(c);
+                }
+            }
+            if (editCustomerId) setTimeout(() => initEditCustomerMode(editCustomerId), 150);
+
+            // Populate Sales Staff Options (strictly sales-related personnel only)
+            function isSalesStaffRole(s) {
+                if (!s || s.is_active === false) return false;
+                const role = (s.role || '').toLowerCase();
+                // Exclude non-sales departments
+                if (role.includes('account') || 
+                    role.includes('finance') || 
+                    role.includes('mechanic') || 
+                    role.includes('driver') || 
+                    role.includes('workshop') || 
+                    role.includes('logistics') ||
+                    role.includes('cleaner') ||
+                    role.includes('security') ||
+                    role === 'admin' ||
+                    role === 'super_admin') {
+                    return false;
+                }
+                return role.includes('sale') || 
+                       role.includes('showroom') || 
+                       role.includes('crm') || 
+                       role.includes('consultant') || 
+                       role.includes('executive') || 
+                       role.includes('manager') || 
+                       role === 'sales';
+            }
+
+            function loadStaffOptions() {
+                const staffList = JSON.parse(localStorage.getItem('staff_data')) || [];
+                if (!leadAssignedStaff) return;
+                const prevVal = leadAssignedStaff.value;
+                leadAssignedStaff.innerHTML = '<option value="">Select Salesperson</option>';
+
+                const salesStaffList = staffList.filter(s => {
+                    const st = String(s.status || 'Active').trim().toLowerCase();
+                    if (st === 'terminated' || st === 'runaway' || st === 'inactive') return false;
+                    return isSalesStaffRole(s);
+                });
+                salesStaffList.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.id || s.staff_id || '';
+                    opt.dataset.staffId = s.id || '';
+                    opt.dataset.name = s.name || s.full_name || '';
+                    opt.textContent = `${s.name || s.full_name || 'Staff'} (${s.role || 'Sales'})`;
+                    leadAssignedStaff.appendChild(opt);
+                });
+                if (prevVal) leadAssignedStaff.value = prevVal;
+            }
+            loadStaffOptions();
+
+            function loadCampaignOptions() {
+                const select = document.getElementById('linkedAdCampaignSelect');
+                if (!select) return;
+                const prevVal = select.value;
+                select.innerHTML = '<option value="">-- No Ad Campaign Attribution (Direct / Organic Inquiry) --</option>';
+                const ads = JSON.parse(localStorage.getItem('advertisement_data') || localStorage.getItem('ad_data') || '[]');
+                ads.forEach(ad => {
+                    const st = String(ad.status || 'Active').trim().toLowerCase();
+                    if (st === 'sold (close ad)' || st === 'sold (closed)' || st === 'cancelled' || st === 'expired') return;
+                    const opt = document.createElement('option');
+                    opt.value = ad.ad_id || '';
+                    const platText = Array.isArray(ad.platforms) ? ad.platforms.join(', ') : (ad.platform || 'All');
+                    opt.textContent = `${ad.ad_id} — ${ad.display_name || ad.vehicle_stock_no || 'Campaign'} [${platText}] (${ad.status || 'Active'})`;
+                    select.appendChild(opt);
+                });
+                if (prevVal) select.value = prevVal;
+            }
+            loadCampaignOptions();
+
+            // Auto-hydrate staff data from backend if empty or when backend syncs
+            if (window.SaharaAPI && typeof window.SaharaAPI.hydrateLocal === 'function') {
+                window.SaharaAPI.hydrateLocal().then(() => {
+                    loadStaffOptions();
+                    loadCampaignOptions();
+                });
+            }
+            window.addEventListener('sahara:data-synced', () => {
+                loadStaffOptions();
+                loadCampaignOptions();
+                loadVehicleOptions();
+            });
+
+            // Asynchronously sync Next Lead ID with Backend
+            async function syncNextIdsFromBackend() {
+                if (window.SaharaAPI && typeof window.SaharaAPI.customers?.nextLeadId === 'function') {
+                    try {
+                        const res = await window.SaharaAPI.customers.nextLeadId();
+                        if (res && res.success && res.next_lead_id && leadIdField) {
+                            leadIdField.value = res.next_lead_id;
+                        }
+                    } catch (e) {}
+                }
+            }
+            setTimeout(syncNextIdsFromBackend, 350);
+
+            // Show/Hide VAT Number field based on VAT status
+            function toggleVatNumber() {
+                if (vatStatusSelect && vatStatusSelect.value === 'Registered') {
+                    if (vatNumberDiv) vatNumberDiv.style.display = 'block';
+                } else {
+                    if (vatNumberDiv) vatNumberDiv.style.display = 'none';
+                }
+            }
+            if (vatStatusSelect) {
+                vatStatusSelect.addEventListener('change', toggleVatNumber);
+                toggleVatNumber();
+            }
+
+            function loadVehicleOptions() {
+                const allVehicles = JSON.parse(localStorage.getItem('vehicle_data')) || [];
+                const sales = JSON.parse(localStorage.getItem('sale_data') || '[]') || [];
+                const soldKeys = new Set();
+                sales.forEach(s => {
+                    [s.vehicle_stock_no, s.vehicle_id, s.chassis_no, s.vin, s.vehicle_reg_no, s.plate_number].forEach(val => {
+                        const k = String(val || '').trim().toLowerCase();
+                        if (k) soldKeys.add(k);
+                    });
+                });
+
+                vehicleIndexByStock = {};
+                if (!linkedVehicleStockNo) return;
+                const prevVal = linkedVehicleStockNo.value;
+                linkedVehicleStockNo.innerHTML = '<option value="">Select Vehicle Stock No (Optional)</option>';
+
+                allVehicles.forEach(vehicle => {
+                    const stock = (vehicle.stock_no || '').trim();
+                    if (!stock) return;
+                    const vst = String(vehicle.status || '').trim().toLowerCase();
+                    const vsst = String(vehicle.stock_status || '').trim().toLowerCase();
+                    if (vst === 'sold' || vst === 'returned' || vsst === 'sold') return;
+                    const isSold = [vehicle.stock_no, vehicle.vehicle_id, vehicle.chassis_no, vehicle.vin, vehicle.plate_number, vehicle.registration_no]
+                        .some(val => { const k = String(val || '').trim().toLowerCase(); return k && soldKeys.has(k); });
+                    if (isSold) return;
+
+                    vehicleIndexByStock[stock] = vehicle;
+                    const option = document.createElement('option');
+                    option.value = stock;
+                    option.textContent = `${stock} - ${(vehicle.make || '')} ${(vehicle.model || '')} (${vehicle.year || ''})`.trim();
+                    linkedVehicleStockNo.appendChild(option);
+                });
+                if (prevVal) linkedVehicleStockNo.value = prevVal;
+            }
+
+            function updateVehicleDetails() {
+                if (!linkedVehicleDetails || !linkedVehicleStockNo) return;
+                const stock = linkedVehicleStockNo.value;
+                const vehicle = vehicleIndexByStock[stock];
+                if (!vehicle) {
+                    linkedVehicleDetails.value = '';
+                    return;
+                }
+                const details = [
+                    vehicle.make || '',
+                    vehicle.model || '',
+                    vehicle.year ? `(${vehicle.year})` : '',
+                    vehicle.color || '',
+                    vehicle.selling_price ? `• BHD ${Number(vehicle.selling_price).toFixed(3)}` : ''
+                ].filter(Boolean).join(' ');
+                linkedVehicleDetails.value = details || stock;
+            }
+
+            // Dynamic Switch for Buyer vs Seller Lead Section
+            function toggleCustomerTypeSections() {
+                const selectedType = customerTypeSelect ? customerTypeSelect.value : 'Buyer';
+                const isBuyer = selectedType.startsWith('Buyer');
+                const isSeller = selectedType.startsWith('Seller');
+
+                if (buyerInquirySection) buyerInquirySection.style.display = isBuyer ? 'block' : 'none';
+                if (sellerInquirySection) sellerInquirySection.style.display = isSeller ? 'block' : 'none';
+                if (buyerDocWrap) buyerDocWrap.style.display = isBuyer ? 'block' : 'none';
+                if (sellerDocWrap) sellerDocWrap.style.display = isSeller ? 'block' : 'none';
+            }
+
+            if (customerTypeSelect) {
+                customerTypeSelect.addEventListener('change', toggleCustomerTypeSections);
+                toggleCustomerTypeSections();
+            }
+            if (linkedVehicleStockNo) {
+                linkedVehicleStockNo.addEventListener('change', updateVehicleDetails);
+            }
+            loadVehicleOptions();
+            updateVehicleDetails();
+
+            // Form Submission
+            if (customerForm) {
+                customerForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const formData = new FormData(this);
+                    const formObject = Object.fromEntries(formData.entries());
+                    const buyerFile = buyerDocFile && buyerDocFile.files ? buyerDocFile.files[0] : null;
+                    const sellerFile = sellerDocFile && sellerDocFile.files ? sellerDocFile.files[0] : null;
+                    const storedBuyerDoc = (buyerFile && window.SaharaERP?.readFileAsStoredObject)
+                        ? await SaharaERP.readFileAsStoredObject(buyerFile) : null;
+                    const storedSellerDoc = (sellerFile && window.SaharaERP?.readFileAsStoredObject)
+                        ? await SaharaERP.readFileAsStoredObject(sellerFile) : null;
+
+                    // Validate required customer & address fields
+                    this.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+                    const requiredFields = [
+                        { key: 'name', label: 'Customer Name' },
+                        { key: 'cpr_id', label: 'Customer CPR Number' },
+                        { key: 'phone', label: 'Phone Number' },
+                        { key: 'customer_type', label: 'Customer Type' },
+                        { key: 'lead_source', label: 'Lead Source' },
+                        { key: 'building_number', label: 'Building No.' },
+                        { key: 'road_number', label: 'Road No.' },
+                        { key: 'block_number', label: 'Block No.' },
+                        { key: 'address_type', label: 'Property Type' },
+                        { key: 'area', label: 'Area / City' }
+                    ];
+                    if ((formObject.vat_registration_status || '') === 'Registered') {
+                        requiredFields.push({ key: 'vat_number', label: 'VAT Number' });
+                    }
+                    const missingFields = [];
+                    requiredFields.forEach(f => {
+                        const val = (formObject[f.key] || '').trim();
+                        if (!val) {
+                            missingFields.push(f);
+                            const el = this.querySelector(`[name="${f.key}"]`);
+                            if (el) {
+                                el.classList.add('is-invalid');
+                                el.addEventListener('input', () => el.classList.remove('is-invalid'), { once: true });
+                                el.addEventListener('change', () => el.classList.remove('is-invalid'), { once: true });
+                            }
+                        } else {
+                            formObject[f.key] = val;
+                        }
+                    });
+                    if (missingFields.length > 0) {
+                        const firstEl = this.querySelector(`[name="${missingFields[0].key}"]`);
+                        if (firstEl) {
+                            firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            firstEl.focus();
+                        }
+                        notyf.error('Please fill all required fields including Address: ' + missingFields.map(f => f.label).join(', '));
+                        return;
+                    }
+
+                    const selectedType = formObject.customer_type || 'Buyer';
+                    const isBuyer = selectedType.startsWith('Buyer');
+                    const isSeller = selectedType.startsWith('Seller');
+
+                    // Check duplicate CPR or Phone in local cache (exclude current customer when editing)
+                    let customers = JSON.parse(localStorage.getItem('customer_data')) || [];
+                    const duplicateCpr = customers.some(c => {
+                        if (editCustomerId) {
+                            const isSelf = (c.customer_id && c.customer_id.toLowerCase() === editCustomerId.toLowerCase()) ||
+                                           (c.customer_code && c.customer_code.toLowerCase() === editCustomerId.toLowerCase()) ||
+                                           (c.id && String(c.id) === String(editCustomerId));
+                            if (isSelf) return false;
+                        }
+                        return (c.cpr_id || c.cpr || '').toLowerCase() === (formObject.cpr_id || '').toLowerCase();
+                    });
+
+                    if (duplicateCpr) {
+                        notyf.error('This CPR/ID already exists in another customer record!');
+                        return;
+                    }
+
+                    const linkedVehicle = vehicleIndexByStock[formObject.linked_vehicle_stock_no] || null;
+
+                    const prevDocs = (editCustomerId && window._currentEditingCustomerDocs) ? window._currentEditingCustomerDocs : {};
+                    const uploadedBuyerUrl = (buyerFile && window.SaharaAPI?.uploadFile) ? ((await window.SaharaAPI.uploadFile(buyerFile, 'customers').catch(() => null))?.url || null) : null;
+                    const uploadedSellerUrl = (sellerFile && window.SaharaAPI?.uploadFile) ? ((await window.SaharaAPI.uploadFile(sellerFile, 'customers').catch(() => null))?.url || null) : null;
+
+                    // 1. Create or Update Customer Entry
+                    const customerEntry = {
+                        customer_id: customerIdField.value,
+                        customer_code: customerIdField.value,
+                        name: formObject.name,
+                        full_name: formObject.name,
+                        cpr_id: formObject.cpr_id,
+                        cpr: formObject.cpr_id,
+                        phone: formObject.phone,
+                        email: formObject.email || '',
+                        address_type: formObject.address_type || 'Flat',
+                        building_number: formObject.building_number || '',
+                        road_number: formObject.road_number || '',
+                        block_number: formObject.block_number || '',
+                        area: formObject.area || '',
+                        customer_type: isBuyer ? 'Buyer' : 'Seller',
+                        linked_vehicle_stock_no: formObject.linked_vehicle_stock_no || '',
+                        vat_registration_status: formObject.vat_registration_status || 'Not Registered',
+                        vat_number: formObject.vat_number || '',
+                        notes: formObject.notes || '',
+                        buyer_doc_filename: buyerFile ? buyerFile.name : (prevDocs.buyer_doc_filename || ''),
+                        buyer_doc_url: uploadedBuyerUrl || prevDocs.buyer_doc_url || null,
+                        buyer_doc_data: null,
+                        seller_doc_filename: sellerFile ? sellerFile.name : (prevDocs.seller_doc_filename || ''),
+                        seller_doc_url: uploadedSellerUrl || prevDocs.seller_doc_url || null,
+                        seller_doc_data: null,
+                        is_active: true,
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString()
+                    };
+
+                    // 2. Prepare Lead Entry (for new registrations or inquiry update)
+                    const staffList = JSON.parse(localStorage.getItem('staff_data')) || [];
+                    const assignedStaff = staffList.find(s => String(s.id || s.staff_id) === String(formObject.assigned_staff_id));
+                    const assignedStaffName = assignedStaff ? (assignedStaff.name || assignedStaff.full_name) : '';
+
+                    const leadEntry = {
+                        id: Date.now(),
+                        lead_id: leadIdField.value || generateLeadId(),
+                        customer_id: customerEntry.customer_id,
+                        customer_name: customerEntry.name,
+                        customer_phone: customerEntry.phone,
+                        lead_type: isBuyer ? 'buyer' : 'seller',
+                        interested_vehicle: isBuyer ? (formObject.interested_vehicle || (linkedVehicle ? `${linkedVehicle.make} ${linkedVehicle.model}` : '')) : '',
+                        budget_limit: isBuyer ? (parseFloat(formObject.budget_limit) || 0) : 0,
+                        payment_preference: formObject.payment_preference || 'Cash',
+                        vehicle_to_sell: isSeller ? (formObject.vehicle_to_sell || '') : '',
+                        vehicle_year: isSeller ? (parseInt(formObject.vehicle_year) || null) : null,
+                        vehicle_plate_no: isSeller ? (formObject.vehicle_plate_no || '') : '',
+                        vehicle_mileage: isSeller ? (parseInt(formObject.vehicle_mileage) || null) : null,
+                        expected_price: isSeller ? (parseFloat(formObject.expected_price) || 0) : 0,
+                        seller_arrangement: formObject.seller_arrangement || 'park_and_sale',
+                        car_condition: isSeller ? (formObject.car_condition || '') : '',
+                        source: formObject.lead_source || 'Walk-in',
+                        linked_ad_id: formObject.linked_ad_id || '',
+                        status: 'new',
+                        assigned_to: assignedStaffName,
+                        assigned_staff_id: assignedStaff ? (assignedStaff.id || assignedStaff.staff_id) : (formObject.assigned_staff_id || null),
+                        followup_date: formObject.followup_date || '',
+                        next_followup_date: formObject.followup_date || '',
+                        notes: '',
+                        created_at: new Date().toISOString()
+                    };
+
+                    // Credit linked Ad Campaign lead counter
+                    if (formObject.linked_ad_id) {
+                        try {
+                            const rawAds = localStorage.getItem('advertisement_data') || localStorage.getItem('ad_data') || '[]';
+                            const ads = JSON.parse(rawAds);
+                            const matchedAd = ads.find(a => a.ad_id === formObject.linked_ad_id);
+                            if (matchedAd) {
+                                matchedAd.leads_generated = (parseInt(matchedAd.leads_generated) || 0) + 1;
+                                localStorage.setItem('advertisement_data', JSON.stringify(ads));
+                                localStorage.setItem('ad_data', JSON.stringify(ads));
+                            }
+                        } catch (adErr) {
+                            console.warn('[Customer] Could not update campaign lead counter:', adErr);
+                        }
+                    }
+
+                    // Save to localStorage
+                    let existingIdx = -1;
+                    if (editCustomerId) {
+                        existingIdx = customers.findIndex(item =>
+                            (item.customer_id && item.customer_id.toLowerCase() === editCustomerId.toLowerCase()) ||
+                            (item.customer_code && item.customer_code.toLowerCase() === editCustomerId.toLowerCase()) ||
+                            (item.id && String(item.id) === String(editCustomerId))
+                        );
+                    }
+
+                    if (existingIdx !== -1) {
+                        customerEntry.id = customers[existingIdx].id || undefined;
+                        customerEntry.created_at = customers[existingIdx].created_at || new Date().toISOString();
+                        customers[existingIdx] = Object.assign({}, customers[existingIdx], customerEntry);
+                    } else {
+                        customers.push(customerEntry);
+                    }
+                    localStorage.setItem('customer_data', JSON.stringify(customers));
+
+                    // Save to backend API
+                    if (window.SaharaAPI) {
+                        const targetId = (existingIdx !== -1 && customers[existingIdx].id) ? customers[existingIdx].id : (customerEntry.customer_id || editCustomerId);
+                        const customerPayload = {
+                            customer_code: customerEntry.customer_id,
+                            full_name: customerEntry.name,
+                            name: customerEntry.name,
+                            cpr: customerEntry.cpr_id,
+                            cpr_id: customerEntry.cpr_id,
+                            phone: customerEntry.phone,
+                            secondary_phone: null,
+                            email: customerEntry.email || null,
+                            nationality: 'Bahraini',
+                            customer_type: customerEntry.customer_type,
+                            vat_registration_status: customerEntry.vat_registration_status,
+                            vat_number: customerEntry.vat_number || null,
+                            address: `${customerEntry.address_type || 'Flat'} ${customerEntry.building_number || ''}, Rd ${customerEntry.road_number || ''}, Blk ${customerEntry.block_number || ''}, ${customerEntry.area || ''}`.replace(/\s+/g, ' ').trim() || null,
+                            address_type: customerEntry.address_type || 'Flat',
+                            building_number: customerEntry.building_number || null,
+                            road_number: customerEntry.road_number || null,
+                            block_number: customerEntry.block_number || null,
+                            area: customerEntry.area || null,
+                            linked_vehicle_stock_no: customerEntry.linked_vehicle_stock_no || null,
+                            notes: customerEntry.notes || null,
+                            buyer_doc_filename: customerEntry.buyer_doc_filename || null,
+                            buyer_doc_url: customerEntry.buyer_doc_url || null,
+                            seller_doc_filename: customerEntry.seller_doc_filename || null,
+                            seller_doc_url: customerEntry.seller_doc_url || null,
+                            lead_type: leadEntry.lead_type,
+                            interested_vehicle: leadEntry.interested_vehicle || null,
+                            budget_limit: leadEntry.budget_limit || null,
+                            payment_preference: leadEntry.payment_preference || null,
+                            vehicle_to_sell: leadEntry.vehicle_to_sell || null,
+                            vehicle_plate_no: leadEntry.vehicle_plate_no || null,
+                            vehicle_year: leadEntry.vehicle_year || null,
+                            vehicle_mileage: leadEntry.vehicle_mileage || null,
+                            expected_price: leadEntry.expected_price || null,
+                            seller_arrangement: leadEntry.seller_arrangement || null,
+                            car_condition: leadEntry.car_condition || null,
+                            lead_source: leadEntry.source,
+                            linked_ad_id: leadEntry.linked_ad_id || null,
+                            assigned_staff_id: parseInt(formObject.assigned_staff_id) || null,
+                            followup_date: leadEntry.followup_date || null,
+                            lead_notes: customerEntry.notes || null
+                        };
+
+                        if (existingIdx !== -1 && typeof window.SaharaAPI.customers?.update === 'function') {
+                            try {
+                                await window.SaharaAPI.customers.update(targetId, customerPayload);
+                            } catch (e) {
+                                console.warn('[CustomerForm] API update error:', e.message);
+                            }
+                        } else if (typeof window.SaharaAPI.customers?.create === 'function') {
+                            customerPayload.create_lead = true;
+                            customerPayload.lead_id = leadEntry.lead_id;
+                            customerPayload.lead_status = 'new';
+                            try {
+                                await window.SaharaAPI.customers.create(customerPayload);
+                            } catch (e) {
+                                console.warn('[CustomerForm] API create error:', e.message);
+                            }
+                        }
+                    }
+
+                    if (window.SaharaERP) SaharaERP.upsertAutoNotifications();
+
+                    if (existingIdx !== -1) {
+                        notyf.success(`✅ Customer Profile (${customerEntry.customer_id}) updated successfully!`);
+                        if (successMessage) {
+                            successMessage.className = "alert alert-success mt-3 shadow-sm d-flex align-items-center";
+                            successMessage.innerHTML = `<strong>✅ Updated!</strong> &nbsp; Customer <strong>${customerEntry.name}</strong> updated successfully. Returning to table...`;
+                            successMessage.style.display = 'block';
+                        }
+                        setTimeout(() => {
+                            window.location.href = 'tables/customer-tables.html';
+                        }, 1200);
+                    } else {
+                        let leads = JSON.parse(localStorage.getItem('lead_data')) || [];
+                        leads.unshift(leadEntry);
+                        localStorage.setItem('lead_data', JSON.stringify(leads));
+
+                        notyf.success(`✅ Customer (${customerEntry.customer_id}) and Lead (${leadEntry.lead_id}) registered successfully!`);
+                        if (successMessage) {
+                            successMessage.className = "alert alert-success mt-3 shadow-sm d-flex align-items-center";
+                            successMessage.innerHTML = `<strong>✅ Success!</strong> &nbsp; Customer <strong>${customerEntry.name}</strong> created and linked with Lead <strong>${leadEntry.lead_id}</strong>.`;
+                            successMessage.style.display = 'block';
+                            setTimeout(() => {
+                                successMessage.style.display = 'none';
+                            }, 4500);
+                        }
+
+                        // Reset form and generate fresh IDs
+                        this.reset();
+                        customerIdField.value = generateCustomerId();
+                        leadIdField.value = generateLeadId();
+                        loadVehicleOptions();
+                        loadStaffOptions();
+                        syncNextIdsFromBackend();
+
+                        if (vatStatusSelect) vatStatusSelect.value = 'Not Registered';
+                        toggleVatNumber();
+                        toggleCustomerTypeSections();
+                        updateVehicleDetails();
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script><!-- Vendor JS -->
+    <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script><!-- Slider -->
+    <script src="vendor/nouislider/dist/nouislider.min.js"></script><!-- Smooth scroll -->
+    <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script><!-- Charts -->
+    <script src="vendor/chartist/dist/chartist.min.js"></script>
+    <script src="vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script><!-- Datepicker -->
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script><!-- Sweet Alerts 2 -->
+    <script src="vendor/sweetalert2/dist/sweetalert2.all.min.js"></script><!-- Moment JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.27.0/moment.min.js"></script>
+    <!-- Vanilla JS Datepicker -->
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script><!-- Notyf -->
+    <script src="vendor/notyf/notyf.min.js"></script><!-- Simplebar -->
+    <script src="vendor/simplebar/dist/simplebar.min.js"></script><!-- Github buttons -->
+    <script async defer="defer" src="https://buttons.github.io/buttons.js"></script><!-- Volt JS -->
+    <script src="assets/js/volt.js"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+</html>

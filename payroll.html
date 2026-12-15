@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Monthly Staff Payroll &amp; Commission | Sahara Motors ERP</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP - Monthly Staff Payroll & Commission Processing">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- FontAwesome, Bootstrap Icons, SweetAlert, Notyf -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS, Custom ERP, and Sahara Split View Design System -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+</head>
+
+<style>
+    #sidebarMenu,
+    #sidebarMenu .sidebar-inner,
+    #sidebarMenu .simplebar-content,
+    #sidebarMenu .simplebar-content-wrapper {
+        overflow-x: hidden !important;
+    }
+    .payroll-header-icon-box {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        background-color: #2563eb;
+        border-radius: 13px;
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+    }
+    .sahara-records-table thead th {
+        white-space: nowrap !important;
+        font-size: 11.5px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        color: #0f172a !important;
+        background-color: #eef2fa !important;
+        padding: 12px 14px !important;
+    }
+    .btn-cancel-red {
+        background-color: #dc2626 !important;
+        border-color: #dc2626 !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        transition: all 0.2s ease !important;
+    }
+    .btn-cancel-red:hover {
+        background-color: #b91c1c !important;
+        border-color: #b91c1c !important;
+        color: #ffffff !important;
+    }
+    .modal-footer {
+        gap: 14px !important;
+    }
+</style>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- 1. Header Card Banner (Sahara Standard) -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="payroll-header-icon-box">
+                        <i class="fas fa-money-check-alt fs-5"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Monthly Staff Payroll &amp; Commission</h4>
+                            <span class="badge rounded-pill fw-bold" id="payrollCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">0 Records</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Automated Bahrain WPS-compliant salary processing, volume-tier commissions, disbursal vouchers, and ledger integration.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="tables/salesperson-tables.html" class="btn btn-sm btn-white bg-white text-dark border px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1.5 rounded-3 shadow-xs" style="border-color: #cbd5e1 !important; font-size: 13.5px;">
+                        <i class="fas fa-users text-primary"></i> Staff Directory
+                    </a>
+                    <a href="salesperson.html" class="btn-scenario-new-sale">
+                        <i class="fas fa-user-plus me-1.5"></i> Register Staff
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Four Modern Pastel Stat Cards with Wave SVG -->
+            <div class="row g-3 mb-4" id="payrollStatCardsRow">
+                <!-- Card 1: Total Net Payroll -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #edf5ff 0%, #dbeafe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #cce3fe; color: #0066ff;">
+                            <i class="fas fa-wallet fs-5" style="color: #0066ff;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Total Net Payroll</div>
+                            <div class="fw-bold text-dark font-monospace" id="kpiTotalPayroll" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                            <small class="text-muted" id="kpiMonthLabel" style="font-size: 11.5px;">Month</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Active Staff -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #a7f3d0; color: #10b981;">
+                            <i class="fas fa-user-tie fs-5" style="color: #10b981;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Active Staff</div>
+                            <div class="fw-bold text-success font-monospace" id="kpiActiveStaff" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted" id="kpiBasicTotal" style="font-size: 11.5px;">Basic: 0.000 BHD</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Volume Commission -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(253, 230, 138, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #fde68a; color: #d97706;">
+                            <i class="fas fa-car-side fs-5" style="color: #d97706;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Volume Commission</div>
+                            <div class="fw-bold text-warning font-monospace" id="kpiTotalCommission" style="font-size: 20px; line-height: 1; color: #b45309 !important;">BHD 0.000</div>
+                            <small class="text-muted" style="font-size: 11.5px;"><span id="kpiCarsSold" class="fw-bold">0</span> cars under tier slabs</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Disbursal Status -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(221, 214, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #ddd6fe; color: #8b5cf6;">
+                            <i class="fas fa-file-invoice-dollar fs-5" style="color: #8b5cf6;"></i>
+                        </div>
+                        <div class="stat-info-group" style="width: 100%;">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Disbursal Status</div>
+                            <div class="fw-bold text-dark" style="font-size: 15px; line-height: 1.2;">
+                                <span class="text-success font-monospace" id="kpiPaidCount">0</span> Paid &bull; <span class="text-danger font-monospace" id="kpiPendingCount">0</span> Due
+                            </div>
+                            <div class="progress mt-1.5" style="height: 5px; width: 100%; background-color: #e2e8f0; border-radius: 999px;">
+                                <div class="progress-bar bg-success rounded-pill" id="kpiProgressBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Top Action Buttons Row (Sahara Standard) -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <!-- Left: Period Stepper and Refresh -->
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="scenario-label text-uppercase fw-bold text-muted" style="font-size: 11.5px; letter-spacing: 0.5px;">PERIOD:</span>
+                    <div class="d-inline-flex align-items-center bg-white border rounded-3 p-1 shadow-xs" style="border-color: #cbd5e1 !important;">
+                        <button type="button" class="btn btn-sm btn-light border-0 px-2.5 py-1 text-secondary" id="btnPrevMonth" title="Previous Month" style="border-radius: 6px;">
+                            <i class="fas fa-chevron-left" style="font-size: 12px;"></i>
+                        </button>
+                        <input type="month" id="payrollMonthPicker" class="form-control form-control-sm border-0 fw-bold text-center px-2 py-1" style="width: 140px; font-size: 13.5px; background: transparent; color: #0f172a;">
+                        <button type="button" class="btn btn-sm btn-light border-0 px-2.5 py-1 text-secondary" id="btnNextMonth" title="Next Month" style="border-radius: 6px;">
+                            <i class="fas fa-chevron-right" style="font-size: 12px;"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-white bg-white text-dark border px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1.5 rounded-3 shadow-xs" onclick="refreshPayrollView()" title="Recalculate with live sales records" style="border-color: #cbd5e1 !important; font-size: 13px;">
+                        <i class="fas fa-sync-alt text-primary" style="font-size: 12px;"></i> Refresh
+                    </button>
+                </div>
+
+                <!-- Right: Action Buttons -->
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button type="button" class="btn btn-sm btn-info text-white px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1.5 rounded-3 shadow-xs" onclick="downloadWPSFile()" title="Download Bahrain Wages Protection System CSV" style="font-size: 13px;">
+                        <i class="fas fa-download"></i> WPS (SIF)
+                    </button>
+                    <button type="button" class="btn-export-excel-modern" onclick="exportPayrollToExcel()" title="Export monthly payroll register">
+                        <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                    </button>
+                    <button type="button" class="btn btn-sm btn-primary px-3 py-2 fw-bold d-inline-flex align-items-center gap-1.5 rounded-3 shadow-xs" onclick="openBulkDisbursalModal()" title="Process bulk bank/cash salary payout" style="font-size: 13px; background-color: #2563eb; border-color: #2563eb;">
+                        <i class="fas fa-money-check-alt"></i> Disburse All
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. Single Unified Search & Filter Toolbar -->
+            <div class="sales-unified-toolbar mb-4">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <!-- Search Box -->
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="payrollSearchInput" placeholder="Search staff name, CPR, staff ID, IBAN...">
+                    </div>
+
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+
+                    <!-- Status Filter Dropdown -->
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-funnel text-primary" style="font-size: 14px;"></i>
+                        <span class="fw-bold text-dark" style="font-size: 13px;">Status:</span>
+                        <select id="payrollStatusFilter" class="form-select form-select-sm" style="border-radius: 8px; width: 175px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; height: 35px; color: #1e293b; background-color: #ffffff; cursor: pointer;">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending Payment</option>
+                            <option value="paid">Disbursed (Paid)</option>
+                            <option value="active">Active Staff</option>
+                            <option value="medical">Medical / Sick</option>
+                            <option value="terminated">Terminated</option>
+                            <option value="runaway">Runaway</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Monthly Staff Payroll Ledger Table -->
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0 !important;">
+                <div class="card-header bg-white py-3 px-3.5 d-flex align-items-center justify-content-between flex-wrap gap-2 border-bottom" style="border-color: #eef2fa !important;">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex align-items-center justify-content-center text-primary rounded-circle" style="width: 28px; height: 28px; background-color: #eff6ff;">
+                            <i class="fas fa-table" style="font-size: 13px;"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold text-dark" id="payrollTableTitle" style="font-size: 15.5px; letter-spacing: -0.2px;">Monthly Staff Payroll Ledger</h5>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table id="payrollTable" class="table sahara-records-table table-centered table-nowrap mb-0 align-middle">
+                            <thead>
+                                <tr>
+                                    <th class="ps-3.5 py-3 text-start">Staff Member</th>
+                                    <th class="py-3 text-start">Role / Status</th>
+                                    <th class="py-3 text-center">Cars Sold</th>
+                                    <th class="py-3 text-end">Basic Salary</th>
+                                    <th class="py-3 text-end">Commission</th>
+                                    <th class="py-3 text-end">Allowances</th>
+                                    <th class="py-3 text-end">SIO (Co. Paid) / Ded.</th>
+                                    <th class="py-3 text-end fw-bold">Net Payable</th>
+                                    <th class="py-3 text-center">Status</th>
+                                    <th class="py-3 text-start">Disbursal Details</th>
+                                    <th class="pe-3.5 py-3 text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payrollTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disbursal Modal (Single Staff Payment) -->
+        <div class="modal fade" id="disburseModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow:hidden;">
+                    <div class="modal-header text-white p-3" style="background-color: #0f172a;">
+                        <h5 class="modal-title fw-bold mb-0 text-white"><i class="fas fa-hand-holding-usd text-warning me-2"></i>Process Salary Disbursal</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="disburseForm" onsubmit="submitSingleDisbursal(event)">
+                        <div class="modal-body p-4 bg-light">
+                            <input type="hidden" id="disburseSalaryId">
+                            <div class="card border-0 shadow-sm p-3 mb-3 bg-white" style="border-radius: 8px;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="fw-bold mb-0 text-dark" id="disburseStaffName">-</h6>
+                                        <small class="text-muted" id="disburseStaffIdRole">-</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted d-block">Net Payable</small>
+                                        <h4 class="fw-bold text-primary mb-0 font-monospace" id="disburseAmountDisplay">BHD 0.000</h4>
+                                    </div>
+                                </div>
+                                <hr class="my-2">
+                                <div class="small text-muted">
+                                    <div><strong>CPR:</strong> <span id="disburseStaffCpr">-</span></div>
+                                    <div><strong>IBAN:</strong> <span id="disburseStaffIban" class="font-monospace">-</span></div>
+                                    <div><strong>Bank:</strong> <span id="disburseStaffBank">-</span></div>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Payment Method <span class="text-danger">*</span></label>
+                                    <select id="disbursePaymentMethod" class="form-select" required>
+                                        <option value="Bank Transfer (IBAN / WPS)">Bank Transfer (IBAN / WPS)</option>
+                                        <option value="Cash (Showroom Cash Drawer)">Cash (Showroom Cash Drawer)</option>
+                                        <option value="Company Cheque">Company Cheque</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Payment Date <span class="text-danger">*</span></label>
+                                    <input type="date" id="disbursePaymentDate" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Reference / Voucher No.</label>
+                                    <input type="text" id="disburseReferenceNo" class="form-control" placeholder="e.g. PAY-202611-001">
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check form-switch mt-2">
+                                        <input class="form-check-input" type="checkbox" id="disbursePostAccounting" checked>
+                                        <label class="form-check-label fw-semibold text-dark" for="disbursePostAccounting">
+                                            Post Debit Entry to Accounting Ledger &amp; Expenses automatically
+                                        </label>
+                                    </div>
+                                    <small class="text-muted d-block ps-4">Creates a Debit transaction under "Salaries &amp; Wages" in the accounting journal.</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-white p-3">
+                            <button type="button" class="btn btn-cancel-red" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i> Cancel</button>
+                            <button type="submit" class="btn btn-success fw-bold px-4">
+                                <i class="fas fa-check-circle me-1"></i> Confirm &amp; Disburse
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulk Disbursal Modal -->
+        <div class="modal fade" id="bulkDisburseModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow:hidden;">
+                    <div class="modal-header text-white p-3" style="background-color: #0f172a;">
+                        <h5 class="modal-title fw-bold mb-0 text-white"><i class="fas fa-users-cog me-2 text-warning"></i>Disburse All Pending Salaries</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="bulkDisburseForm" onsubmit="submitBulkDisbursal(event)">
+                        <div class="modal-body p-4 bg-light">
+                            <div class="alert alert-info border-0 shadow-sm mb-3">
+                                <i class="fas fa-info-circle me-1"></i> This will mark all pending active staff salaries as <strong>PAID</strong> for <strong id="bulkMonthLabel">-</strong> and record the total salary expense in the financial ledger.
+                            </div>
+                            <div class="card border-0 shadow-sm p-3 mb-3 bg-white" style="border-radius: 8px;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted small mb-0 text-uppercase">Total Pending Staff</h6>
+                                        <h3 class="fw-bold mb-0 text-dark" id="bulkPendingCountText">0 Staff</h3>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted d-block">Total Payout Required</small>
+                                        <h3 class="fw-bold text-primary mb-0 font-monospace" id="bulkPendingAmountText">BHD 0.000</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Payment Disbursal Method</label>
+                                    <select id="bulkPaymentMethod" class="form-select">
+                                        <option value="Bank Transfer (IBAN / WPS)">Bulk Bank Transfer (WPS)</option>
+                                        <option value="Cash (Showroom Cash Drawer)">Cash Payout</option>
+                                        <option value="Company Cheque">Company Cheque</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Disbursal Date</label>
+                                    <input type="date" id="bulkPaymentDate" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Batch Reference</label>
+                                    <input type="text" id="bulkBatchRef" class="form-control" placeholder="e.g. BATCH-PAY-202611">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-white p-3">
+                            <button type="button" class="btn btn-cancel-red" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i> Cancel</button>
+                            <button type="submit" class="btn btn-primary fw-bold px-4" style="background-color: #2563eb; border-color: #2563eb;">
+                                <i class="fas fa-check-double me-1"></i> Confirm Bulk Disbursal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle Sales Count Audit Modal -->
+        <div class="modal fade" id="vehicleSalesAuditModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow:hidden;">
+                    <div class="modal-header text-white p-3" style="background-color: #0f172a;">
+                        <h5 class="modal-title fw-bold mb-0 text-white"><i class="fas fa-car me-2 text-warning"></i>Monthly Vehicles Sold Breakdown</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4 bg-light">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h6 class="fw-bold mb-0 text-dark" id="auditStaffName">-</h6>
+                                <small class="text-muted" id="auditStaffPeriod">-</small>
+                            </div>
+                            <span class="badge bg-primary" id="auditCarsBadge">0 Cars</span>
+                        </div>
+                        <div class="table-responsive bg-white rounded shadow-sm">
+                            <table class="table table-sm table-bordered mb-0 align-middle">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Invoice No</th>
+                                        <th>Sale Date</th>
+                                        <th>Vehicle Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="auditCarsTableBody">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-white p-3">
+                        <button type="button" class="btn btn-cancel-red px-3" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i> Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Core Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="vendor/simplebar/dist/simplebar.min.js"></script>
+    <script src="assets/js/volt.js"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+
+    <!-- LIVE PAYROLL CONTROLLER SCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize Month Picker to current month (e.g. 2026-11)
+            var now = new Date();
+            var currentMonthStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+            var monthPicker = document.getElementById('payrollMonthPicker');
+            if (monthPicker) {
+                monthPicker.value = currentMonthStr;
+                monthPicker.addEventListener('change', function () {
+                    loadMonthlyPayrollData(this.value);
+                });
+            }
+
+            // Month Steppers
+            document.getElementById('btnPrevMonth')?.addEventListener('click', function () {
+                stepMonth(-1);
+            });
+            document.getElementById('btnNextMonth')?.addEventListener('click', function () {
+                stepMonth(1);
+            });
+
+            function stepMonth(delta) {
+                var val = monthPicker.value || currentMonthStr;
+                var parts = val.split('-');
+                var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1 + delta, 1);
+                var newStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+                monthPicker.value = newStr;
+                loadMonthlyPayrollData(newStr);
+            }
+
+            // Search & Status filters
+            document.getElementById('payrollSearchInput')?.addEventListener('input', filterPayrollRows);
+            document.getElementById('payrollStatusFilter')?.addEventListener('change', filterPayrollRows);
+
+            // Initial Load
+            loadMonthlyPayrollData(currentMonthStr);
+        });
+
+        var currentPayrollData = [];
+
+        function loadMonthlyPayrollData(monthStr) {
+            if (!monthStr) {
+                var now = new Date();
+                monthStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+            }
+
+            // Update Month Labels
+            var parts = monthStr.split('-');
+            var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1);
+            var monthName = d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+            
+            var labelEl = document.getElementById('kpiMonthLabel');
+            if (labelEl) labelEl.textContent = monthName;
+            var tableTitle = document.getElementById('payrollTableTitle');
+            if (tableTitle) tableTitle.innerHTML = `Monthly Staff Payroll Ledger &bull; ${monthName}`;
+
+            // Fetch live payroll from SaharaERP Engine
+            var result = window.SaharaERP && window.SaharaERP.getMonthlyPayroll ? SaharaERP.getMonthlyPayroll(monthStr) : { payrolls: [], summary: {} };
+            currentPayrollData = result.payrolls || [];
+            var summary = result.summary || {};
+
+            // Render KPIs
+            document.getElementById('kpiTotalPayroll').textContent = 'BHD ' + Number(summary.totalPayroll || 0).toFixed(3);
+            document.getElementById('kpiActiveStaff').textContent = summary.totalStaff || 0;
+            document.getElementById('kpiBasicTotal').textContent = 'Basic: ' + Number(summary.totalBasic || 0).toFixed(3) + ' BHD';
+            document.getElementById('kpiTotalCommission').textContent = 'BHD ' + Number(summary.totalCommission || 0).toFixed(3);
+            document.getElementById('kpiCarsSold').textContent = summary.totalCarsSold || 0;
+            document.getElementById('kpiPaidCount').textContent = summary.paidCount || 0;
+            document.getElementById('kpiPendingCount').textContent = summary.pendingCount || 0;
+
+            var pct = summary.totalStaff > 0 ? Math.round((summary.paidCount / summary.totalStaff) * 100) : 0;
+            var bar = document.getElementById('kpiProgressBar');
+            if (bar) bar.style.width = pct + '%';
+
+            var badge = document.getElementById('payrollCountBadge');
+            if (badge) badge.textContent = `${currentPayrollData.length} Staff Records`;
+
+            // Render Table Rows
+            renderPayrollTableRows(currentPayrollData);
+        }
+
+        function renderPayrollTableRows(payrolls) {
+            var tbody = document.getElementById('payrollTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (payrolls.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="11" class="text-center py-4 text-muted">No staff records found for this period. Please add staff in Staff Directory.</td></tr>';
+                return;
+            }
+
+            payrolls.forEach(function (p, idx) {
+                // Live commission calculation fallback based on cars sold
+                var carsCount = parseInt(p.cars_sold_count || 0, 10);
+                var commVal = parseFloat(p.total_commission !== undefined ? p.total_commission : (p.sales_commission !== undefined ? p.sales_commission : 0)) || 0;
+                if (carsCount > 0 && commVal <= 0) {
+                    if (carsCount <= 5) p.total_commission = carsCount * 20;
+                    else if (carsCount <= 10) p.total_commission = carsCount * 25;
+                    else p.total_commission = carsCount * 30;
+                    p.sales_commission = p.total_commission;
+                    p.net_salary = Math.max(0, (parseFloat(p.basic_salary) || 0) + p.total_commission + (parseFloat(p.allowances) || 0) - (parseFloat(p.total_deductions) || 0));
+                } else if (carsCount > 0 && commVal > 0) {
+                    p.total_commission = commVal;
+                    p.sales_commission = commVal;
+                }
+
+                var statusBadge = '<span class="badge bg-success">Active</span>';
+                var st = (p.status || 'Active').toLowerCase();
+                if (st === 'inactive') statusBadge = '<span class="badge bg-secondary text-dark">Inactive</span>';
+                else if (st === 'terminated') statusBadge = '<span class="badge bg-danger">Terminated</span>';
+                else if (st === 'medical') statusBadge = '<span class="badge bg-warning text-dark">Medical</span>';
+                else if (st === 'runaway') statusBadge = '<span class="badge bg-secondary text-dark border">Runaway</span>';
+
+                var paymentBadge = p.is_paid 
+                    ? '<span class="badge bg-success"><i class="fas fa-check me-1"></i>Paid</span>' 
+                    : '<span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>Pending</span>';
+
+                var disbursalInfo = p.is_paid 
+                    ? `<small class="text-muted d-block">Date: <strong>${p.payment_date || '-'}</strong></small><small class="text-muted d-block">${p.payment_method || 'Bank'}</small>` 
+                    : `<small class="text-danger d-block">Due: <strong>${p.salary_due_date || '-'}</strong></small><small class="text-muted font-monospace">${p.iban_number ? p.iban_number.slice(0, 10) + '...' : 'No IBAN'}</small>`;
+
+                var carsCountBadge = `<button class="btn btn-xs btn-outline-primary py-1 px-2.5 fw-bold" onclick="showCarsSoldAudit(${idx})" style="font-size: 13px; border-radius: 6px;">
+                    ${p.cars_sold_count || 0} Cars <i class="fas fa-external-link-alt ms-1" style="font-size: 12px;"></i>
+                </button>`;
+
+                var payActionBtn = p.is_paid
+                    ? `<button class="btn btn-xs btn-outline-success" onclick="viewDisbursalVoucher(${idx})" style="padding: 5px 11px; font-size: 12.5px; font-weight: 600; border-radius: 6px;"><i class="fas fa-receipt me-1"></i> Voucher</button>`
+                    : `<button class="btn btn-xs btn-success text-white" onclick="openDisburseModal('${p.salary_id}')" style="padding: 5px 11px; font-size: 12.5px; font-weight: 600; border-radius: 6px;"><i class="fas fa-dollar-sign me-1"></i> Pay Now</button>`;
+
+                var payslipBtn = `<button class="btn btn-xs btn-outline-info" onclick="openPayrollPayslip(${idx})" style="padding: 5px 11px; font-size: 12.5px; font-weight: 600; border-radius: 6px;"><i class="fas fa-file-invoice me-1"></i> Payslip</button>`;
+
+                var viewBtn = `<a href="tables/staff-details.html?staff_id=${encodeURIComponent(p.staff_id)}" class="btn btn-xs btn-outline-primary" style="padding: 5px 10px; font-size: 12.5px; font-weight: 600; border-radius: 6px;" title="View Full Staff Dossier"><i class="fas fa-eye me-1"></i> View</a>`;
+
+                var tr = document.createElement('tr');
+                tr.dataset.status = st;
+                tr.dataset.paid = p.is_paid ? 'paid' : 'pending';
+                tr.dataset.search = (p.staff_name + ' ' + p.staff_id + ' ' + (p.cpr || '') + ' ' + (p.iban_number || '')).toLowerCase();
+
+                tr.innerHTML = `
+                    <td class="ps-3.5 py-2.5 text-start">
+                        <div class="fw-bold text-dark" style="font-size: 13.5px;">${p.staff_name}</div>
+                        <div class="text-muted font-monospace" style="font-size: 11.5px;">${p.staff_id} &bull; CPR: ${p.cpr || '-'}</div>
+                    </td>
+                    <td class="py-2.5 text-start">
+                        <div class="d-flex flex-column align-items-start gap-1">
+                            <span class="badge bg-light text-dark border" style="font-size: 11px;">${p.role || 'Staff'}</span>
+                            ${statusBadge}
+                        </div>
+                    </td>
+                    <td class="py-2.5 text-center">${carsCountBadge}</td>
+                    <td class="py-2.5 text-end fw-semibold font-monospace" style="font-size: 13px;">${Number(p.basic_salary || 0).toFixed(3)}</td>
+                    <td class="py-2.5 text-end fw-bold text-success font-monospace" style="font-size: 13px;">+ ${Number(p.total_commission || 0).toFixed(3)}</td>
+                    <td class="py-2.5 text-end text-muted font-monospace" style="font-size: 13px;">+ ${Number(p.allowances || 0).toFixed(3)}</td>
+                    <td class="py-2.5 text-end font-monospace" style="font-size: 12px;">
+                        <div class="text-danger fw-semibold">- ${Number(p.other_deductions || 0).toFixed(3)}</div>
+                        <div class="text-primary" title="Paid by Sahara Motors (not deducted from salary)">SIO: ${Number(p.sio_deduction || 0).toFixed(3)}</div>
+                    </td>
+                    <td class="py-2.5 text-end fw-bold text-primary font-monospace" style="font-size: 14px;">
+                        ${Number(p.net_salary || 0).toFixed(3)} BHD
+                    </td>
+                    <td class="py-2.5 text-center">${paymentBadge}</td>
+                    <td class="py-2.5 text-start">${disbursalInfo}</td>
+                    <td class="pe-3.5 py-2.5 text-end text-nowrap">
+                        <div class="d-inline-flex align-items-center gap-1.5 justify-content-end">
+                            ${viewBtn}
+                            ${payActionBtn}
+                            ${payslipBtn}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterPayrollRows() {
+            var q = (document.getElementById('payrollSearchInput')?.value || '').toLowerCase().trim();
+            var stFilter = (document.getElementById('payrollStatusFilter')?.value || '').toLowerCase();
+            var rows = document.querySelectorAll('#payrollTableBody tr');
+
+            rows.forEach(function (r) {
+                var searchHaystack = r.dataset.search || '';
+                var status = r.dataset.status || '';
+                var paid = r.dataset.paid || '';
+
+                var textMatch = !q || searchHaystack.includes(q);
+                var statusMatch = true;
+
+                if (stFilter === 'pending') statusMatch = (paid === 'pending');
+                else if (stFilter === 'paid') statusMatch = (paid === 'paid');
+                else if (stFilter) statusMatch = (status === stFilter);
+
+                r.style.display = (textMatch && statusMatch) ? '' : 'none';
+            });
+        }
+
+        function refreshPayrollView() {
+            var m = document.getElementById('payrollMonthPicker')?.value;
+            loadMonthlyPayrollData(m);
+            if (window.notyf) notyf.success('Payroll recalculated with live sales & commissions');
+        }
+
+        // Show cars sold audit modal
+        window.showCarsSoldAudit = function (idx) {
+            var p = currentPayrollData[idx];
+            if (!p) return;
+            document.getElementById('auditStaffName').textContent = `${p.staff_name} (${p.staff_id})`;
+            document.getElementById('auditStaffPeriod').textContent = `Month: ${p.month_str || document.getElementById('payrollMonthPicker').value}`;
+            document.getElementById('auditCarsBadge').textContent = `${p.cars_sold_count || 0} Units Sold`;
+
+            var tbody = document.getElementById('auditCarsTableBody');
+            tbody.innerHTML = '';
+            var list = p.cars_sold_list || [];
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center py-3 text-muted">No vehicle sales registered for this salesperson this month.</td></tr>';
+            } else {
+                list.forEach(function (c, i) {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td class="font-monospace fw-bold text-primary">${c.invoice || '-'}</td>
+                            <td>${c.date || '-'}</td>
+                            <td><strong>${c.vehicle || 'Vehicle'}</strong></td>
+                        </tr>
+                    `;
+                });
+            }
+
+            var modal = new bootstrap.Modal(document.getElementById('vehicleSalesAuditModal'));
+            modal.show();
+        };
+
+        // Open Single Disbursal Modal
+        window.openDisburseModal = function (salaryId) {
+            var p = currentPayrollData.find(function (s) { return s.salary_id === salaryId; });
+            if (!p) return;
+
+            document.getElementById('disburseSalaryId').value = p.salary_id;
+            document.getElementById('disburseStaffName').textContent = p.staff_name;
+            document.getElementById('disburseStaffIdRole').textContent = `${p.staff_id} &bull; ${p.role}`;
+            document.getElementById('disburseAmountDisplay').textContent = `BHD ${Number(p.net_salary || 0).toFixed(3)}`;
+            document.getElementById('disburseStaffCpr').textContent = p.cpr || '-';
+            document.getElementById('disburseStaffIban').textContent = p.iban_number || 'N/A';
+            document.getElementById('disburseStaffBank').textContent = p.bank_name || 'National Bank of Bahrain';
+            document.getElementById('disbursePaymentDate').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('disburseReferenceNo').value = `PAY-${Date.now().toString().slice(-6)}`;
+
+            var modal = new bootstrap.Modal(document.getElementById('disburseModal'));
+            modal.show();
+        };
+
+        window.submitSingleDisbursal = function (e) {
+            e.preventDefault();
+            var salaryId = document.getElementById('disburseSalaryId').value;
+            var paymentMethod = document.getElementById('disbursePaymentMethod').value;
+            var paymentDate = document.getElementById('disbursePaymentDate').value;
+            var referenceNo = document.getElementById('disburseReferenceNo').value;
+            var postToAccounting = document.getElementById('disbursePostAccounting').checked;
+
+            if (window.SaharaERP && window.SaharaERP.disburseSalary) {
+                var res = SaharaERP.disburseSalary(salaryId, {
+                    payment_method: paymentMethod,
+                    payment_date: paymentDate,
+                    reference_no: referenceNo,
+                    post_to_accounting: postToAccounting
+                });
+
+                if (res.success) {
+                    // ── Async backend sync for single disbursal ───────────
+                    if ((window.SaharaAPI || window.ErpApi) && res.salary && res.salary.salary_id) {
+                        const _api = window.SaharaAPI || window.ErpApi;
+                        const salaries = JSON.parse(localStorage.getItem('salary_data')) || [];
+                        const matched = salaries.find(s => s.salary_id === res.salary.salary_id);
+                        if (matched && matched.id) {
+                            _api.payroll.disburse(matched.id, paymentDate)
+                                .catch(e => console.warn('[Payroll] Backend disburse failed:', e.message));
+                        }
+                    }
+                    bootstrap.Modal.getInstance(document.getElementById('disburseModal')).hide();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Salary Disbursed Successfully!',
+                        html: `<p class="mb-1">Payment of <strong>BHD ${Number(res.salary.net_salary).toFixed(3)}</strong> processed.</p>
+                               <small class="text-muted">Debit entry recorded in Accounting Journal & Expenses.</small>`,
+                        confirmButtonColor: '#0f172a'
+                    });
+                    refreshPayrollView();
+                } else {
+                    Swal.fire({ icon: 'error', title: 'Error', text: res.message });
+                }
+            }
+        };
+
+        // Open Bulk Disbursal Modal
+        window.openBulkDisbursalModal = function () {
+            var pending = currentPayrollData.filter(function (p) { return !p.is_paid && p.status !== 'Terminated' && p.status !== 'Runaway'; });
+            if (pending.length === 0) {
+                Swal.fire({ icon: 'info', title: 'All Paid!', text: 'There are no pending staff salaries to disburse for this month.' });
+                return;
+            }
+
+            var totalPending = pending.reduce(function (sum, p) { return sum + (p.net_salary || 0); }, 0);
+            document.getElementById('bulkMonthLabel').textContent = document.getElementById('kpiMonthLabel').textContent;
+            document.getElementById('bulkPendingCountText').textContent = `${pending.length} Staff Members`;
+            document.getElementById('bulkPendingAmountText').textContent = `BHD ${totalPending.toFixed(3)}`;
+            document.getElementById('bulkPaymentDate').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('bulkBatchRef').value = `BATCH-PAY-${Date.now().toString().slice(-6)}`;
+
+            var modal = new bootstrap.Modal(document.getElementById('bulkDisburseModal'));
+            modal.show();
+        };
+
+        window.submitBulkDisbursal = function (e) {
+            e.preventDefault();
+            var monthStr = document.getElementById('payrollMonthPicker').value;
+            var paymentMethod = document.getElementById('bulkPaymentMethod').value;
+            var paymentDate = document.getElementById('bulkPaymentDate').value;
+            var batchRef = document.getElementById('bulkBatchRef').value;
+
+            if (window.SaharaERP && window.SaharaERP.disburseAllPendingSalaries) {
+                var count = SaharaERP.disburseAllPendingSalaries(monthStr, {
+                    payment_method: paymentMethod,
+                    payment_date: paymentDate,
+                    reference_no: batchRef,
+                    post_to_accounting: true
+                });
+
+                // ── Async backend sync for bulk disbursal ────────────────
+                if ((window.SaharaAPI || window.ErpApi) && monthStr) {
+                    const _api = window.SaharaAPI || window.ErpApi;
+                    _api.payroll.disburseBatch(monthStr)
+                        .catch(e => console.warn('[Payroll] Backend batch disburse failed:', e.message));
+                }
+                bootstrap.Modal.getInstance(document.getElementById('bulkDisburseModal')).hide();
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Batch Payout Complete!',
+                    text: `Successfully disbursed ${count} staff salaries and posted expenses to the ledger.`,
+                    confirmButtonColor: '#0f172a'
+                });
+                refreshPayrollView();
+            }
+        };
+
+        // View Disbursal Voucher for Paid Salary
+        window.viewDisbursalVoucher = function (idx) {
+            var p = currentPayrollData[idx];
+            if (!p) return;
+
+            Swal.fire({
+                title: 'Official Payment Voucher',
+                width: 600,
+                html: `
+                    <div class="text-start p-3 bg-light rounded font-monospace" style="font-size: 14px;">
+                        <div class="border-bottom pb-2 mb-2 d-flex justify-content-between">
+                            <strong>SAHARA MOTORS W.L.L.</strong>
+                            <span class="text-success fw-bold">DISBURSED</span>
+                        </div>
+                        <p class="mb-1"><strong>Voucher No:</strong> ${p.reference_no || 'PAY-' + p.salary_id}</p>
+                        <p class="mb-1"><strong>Payment Date:</strong> ${p.payment_date || '-'}</p>
+                        <p class="mb-1"><strong>Employee:</strong> ${p.staff_name} (${p.staff_id})</p>
+                        <p class="mb-1"><strong>CPR / ID:</strong> ${p.cpr || '-'}</p>
+                        <p class="mb-1"><strong>Payment Method:</strong> ${p.payment_method || 'Bank Transfer'}</p>
+                        <p class="mb-1"><strong>Bank / IBAN:</strong> ${p.bank_name || 'NBB'} &bull; ${p.iban_number || '-'}</p>
+                        <hr class="my-2">
+                        <div class="d-flex justify-content-between fs-6 fw-bold text-dark">
+                            <span>TOTAL NET PAID:</span>
+                            <span class="text-primary">BHD ${Number(p.net_salary || 0).toFixed(3)}</span>
+                        </div>
+                    </div>
+                `,
+                confirmButtonText: '<i class="fas fa-print me-1"></i> Print Voucher',
+                showCancelButton: true,
+                cancelButtonText: 'Close',
+                confirmButtonColor: '#0f172a'
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    window.print();
+                }
+            });
+        };
+
+        // Branded Payslip Viewer & Print Engine
+        window.openPayrollPayslip = function (idx) {
+            var p = currentPayrollData[idx];
+            if (!p) return;
+
+            var monthStr = document.getElementById('payrollMonthPicker').value;
+            var html = `
+                <div id="printPayrollPayslipDossier" style="background:#fff; padding:20px; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color:#1e293b; text-align:left;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:16px;">
+                        <div>
+                            <h4 style="margin:0; font-weight:800; color:#0f172a; text-transform:uppercase;">Sahara Motors W.L.L.</h4>
+                            <p style="margin:2px 0 0; font-size: 14px; color:#64748b;">Kingdom of Bahrain &bull; CR: 78219-1 &bull; Auto Dealership Showroom</p>
+                        </div>
+                        <div style="text-align:right;">
+                            <span class="badge ${p.is_paid ? 'bg-success' : 'bg-warning text-dark'}" style="font-size: 14px; padding:6px 12px;">${p.is_paid ? 'SALARY DISBURSED (PAID)' : 'PAYMENT PENDING'}</span>
+                            <div style="font-size: 14px; color:#64748b; margin-top:4px;">Period: <strong>${monthStr}</strong></div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0; font-size: 14px;">
+                        <div>
+                            <p style="margin:3px 0;"><strong>Staff Name:</strong> ${p.staff_name}</p>
+                            <p style="margin:3px 0;"><strong>Staff ID:</strong> <span style="font-family:monospace; color:#2563eb;">${p.staff_id}</span></p>
+                            <p style="margin:3px 0;"><strong>Designation:</strong> ${p.role || 'Sales Associate'}</p>
+                            <p style="margin:3px 0;"><strong>CPR / ID:</strong> ${p.cpr || '-'}</p>
+                        </div>
+                        <div>
+                            <p style="margin:3px 0;"><strong>Bank Name:</strong> ${p.bank_name || 'National Bank of Bahrain'}</p>
+                            <p style="margin:3px 0;"><strong>IBAN:</strong> <span style="font-family:monospace;">${p.iban_number || 'N/A'}</span></p>
+                            <p style="margin:3px 0;"><strong>Payment Date:</strong> ${p.payment_date || p.salary_due_date || '-'}</p>
+                            <p style="margin:3px 0;"><strong>Cars Sold This Month:</strong> <span class="badge bg-primary">${p.cars_sold_count || 0} Units</span></p>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+                        <div>
+                            <table style="width:100%; border-collapse:collapse; font-size: 14px; border:1px solid #e2e8f0;">
+                                <thead>
+                                    <tr style="background:#0f172a; color:#fff;">
+                                        <th style="padding:8px 12px; text-align:left;">Earnings Component</th>
+                                        <th style="padding:8px 12px; text-align:right;">Amount (BHD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">Basic Salary</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:600;">${Number(p.basic_salary || 0).toFixed(3)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">
+                                            Vehicle Volume Commission<br>
+                                            <small style="color:#64748b;">${p.cars_sold_count || 0} unit(s) under tiered slabs</small>
+                                        </td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:600; color:#16a34a;">+ ${Number(p.total_commission || 0).toFixed(3)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">Monthly Allowances</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right;">+ ${Number(p.allowances || 0).toFixed(3)}</td>
+                                    </tr>
+                                    <tr style="background:#f1f5f9; font-weight:bold;">
+                                        <td style="padding:8px 12px;">Gross Earnings</td>
+                                        <td style="padding:8px 12px; text-align:right; color:#0f172a;">${(Number(p.basic_salary || 0) + Number(p.total_commission || 0) + Number(p.allowances || 0)).toFixed(3)} BHD</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <table style="width:100%; border-collapse:collapse; font-size: 14px; border:1px solid #e2e8f0;">
+                                <thead>
+                                    <tr style="background:#0f172a; color:#fff;">
+                                        <th style="padding:8px 12px; text-align:left;">Deductions & Statutory</th>
+                                        <th style="padding:8px 12px; text-align:right;">Amount (BHD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">SIO Social Insurance (Company Paid)</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; color:#0369a1; font-weight:600;">${Number(p.sio_deduction || 0).toFixed(3)} (Co. Paid)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">Salary Advances / Loans</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; color:#dc2626;">- 0.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">Unpaid Leave / Other Deductions</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; color:#dc2626;">- ${Number(p.other_deductions || 0).toFixed(3)}</td>
+                                    </tr>
+                                    <tr style="background:#f1f5f9; font-weight:bold;">
+                                        <td style="padding:8px 12px;">Total Deductions</td>
+                                        <td style="padding:8px 12px; text-align:right; color:#dc2626;">- ${Number(p.other_deductions || 0).toFixed(3)} BHD</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="background:#eff6ff; border:2px solid #2563eb; border-radius:8px; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                        <div>
+                            <span style="font-size: 14px; font-weight:700; text-transform:uppercase; color:#1e40af; letter-spacing:0.5px;">Net Salary Payable</span>
+                            <div style="font-size: 14px; color:#64748b;">Formula: Gross Earnings - Statutory Deductions</div>
+                        </div>
+                        <div style="font-size:22px; font-weight:800; color:#1e3a8a;">
+                            BHD ${Number(p.net_salary || 0).toFixed(3)}
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; margin-top:30px; padding-top:16px; border-top:1px dashed #cbd5e1; font-size: 14px; color:#64748b;">
+                        <div style="text-align:center; width:30%;">
+                            <div style="border-bottom:1px solid #94a3b8; height:35px;"></div>
+                            <div style="margin-top:4px;">Prepared by (Accounts)</div>
+                        </div>
+                        <div style="text-align:center; width:30%;">
+                            <div style="border-bottom:1px solid #94a3b8; height:35px;"></div>
+                            <div style="margin-top:4px;">Verified by (HR Manager)</div>
+                        </div>
+                        <div style="text-align:center; width:30%;">
+                            <div style="border-bottom:1px solid #94a3b8; height:35px;"></div>
+                            <div style="margin-top:4px;">Employee Signature & Date</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            Swal.fire({
+                title: 'Official Salary Payslip',
+                width: 850,
+                html: html,
+                showCancelButton: true,
+                confirmButtonText: '<i class="fas fa-print me-1"></i> Print Payslip',
+                cancelButtonText: 'Close',
+                confirmButtonColor: '#0f172a'
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    var printWin = window.open('', '_blank', 'width=900,height=700');
+                    if (!printWin) return;
+                    printWin.document.title = 'Payslip - ' + p.staff_name;
+                    var style = printWin.document.createElement('style');
+                    style.textContent = '@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; padding: 20px; } table { width: 100%; border-collapse: collapse; } }';
+                    printWin.document.head.appendChild(style);
+                    printWin.document.body.innerHTML = document.getElementById('printPayrollPayslipDossier').outerHTML;
+                    setTimeout(function () {
+                        printWin.focus();
+                        printWin.print();
+                        printWin.close();
+                    }, 300);
+                }
+            });
+        };
+
+        // Export Bahrain WPS (SIF) File
+        window.downloadWPSFile = function () {
+            var m = document.getElementById('payrollMonthPicker')?.value;
+            if (window.SaharaERP && window.SaharaERP.generateWPSFile) {
+                SaharaERP.generateWPSFile(m);
+            }
+        };
+
+        // Export Monthly Payroll to Excel
+        window.exportPayrollToExcel = function () {
+            var m = document.getElementById('payrollMonthPicker')?.value || 'current';
+            if (window.SaharaERP && window.SaharaERP.exportTableToExcel) {
+                SaharaERP.exportTableToExcel('payrollTable', `Sahara_Payroll_Register_${m}.xls`);
+            }
+        };
+    </script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+
+</html>

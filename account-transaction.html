@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - ERP Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP Dashboard">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Sweet Alert -->
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Notyf -->
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+</head>
+<style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+    </style>
+
+<body>
+        <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Accounts & VAT Control Center</h2>
+                <p class="text-muted mb-0">Daily cash/bank, receivable/payable, VAT return and audit control.</p>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">Daily Cash Flow</small><h4 id="kpiDailyCash" class="mb-0 fw-bold mt-1">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">Daily Bank Flow</small><h4 id="kpiDailyBank" class="mb-0 fw-bold mt-1">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">Receivable</small><h4 id="kpiReceivable" class="mb-0 fw-bold mt-1">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">Payable</small><h4 id="kpiPayable" class="mb-0 fw-bold mt-1">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">VAT Collected (Output)</small><h4 id="kpiVatCollected" class="mb-0 fw-bold mt-1">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">VAT Paid (Input)</small><h4 id="kpiVatPaid" class="mb-0 fw-bold mt-1">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">VAT Payable</small><h4 id="kpiVatPayable" class="mb-0 fw-bold mt-1">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">Net Profit</small><h4 id="kpiNetProfit" class="mb-0 fw-bold mt-1 text-success">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">Net Loss</small><h4 id="kpiNetLoss" class="mb-0 fw-bold mt-1 text-danger">BHD 0.000</h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex flex-column justify-content-between p-3"><small class="text-muted fw-bold">Total Revenue</small><h4 id="kpiRevenue" class="mb-0 fw-bold mt-1">BHD 0.000</h4></div></div></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-xl-6">
+                <div class="card border-0 shadow p-4">
+                    <h5 class="fw-bold mb-3">Record Transaction</h5>
+                    <form id="txnForm">
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label fw-semibold">Transaction ID</label><input type="text" name="transaction_id" id="transactionId" class="form-control" readonly required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Date</label><input type="date" name="transaction_date" id="transactionDate" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Type</label><select name="transaction_type" class="form-select" required><option value="Credit">Credit</option><option value="Debit">Debit</option></select></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Related Module</label><select name="related_module" id="transactionRelatedModule" class="form-select"><option value="">Select Module</option><option value="Vehicle">Vehicle</option><option value="Customer">Customer</option><option value="Sale">Sale</option><option value="Transaction">Transaction</option></select></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Related Record</label><select name="related_record" id="transactionRelatedRecord" class="form-select" disabled><option value="">Select record</option></select></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Method</label><select name="method" class="form-select"><option value="Cash">Cash</option><option value="Bank">Bank</option></select></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Amount (BHD)</label><input type="number" step="0.001" name="amount" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">VAT (BHD)</label><input type="number" step="0.001" name="vat" class="form-control" value="0"></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Reference ID</label><input type="text" name="reference_id" class="form-control" placeholder="Sale/Invoice Ref"></div>
+                            <div class="col-12"><label class="form-label fw-semibold">Description</label><input type="text" name="description" class="form-control" placeholder="Transaction description"></div>
+                            <div class="col-12"><label class="form-label fw-semibold">Proof Document</label><input type="file" name="proof_file" class="form-control" accept=".pdf,.jpg,.jpeg,.png"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1.5px solid #1e40af;">Save Transaction</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-6">
+                <div class="card border-0 shadow p-4 mb-4">
+                    <h5 class="fw-bold mb-3">VAT Return Register</h5>
+                    <form id="vatReturnForm">
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label fw-semibold">Return ID</label><input type="text" name="return_id" id="vatReturnId" class="form-control" readonly></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Filing Date</label><input type="date" name="filing_date" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Period From</label><input type="date" name="period_from" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Period To</label><input type="date" name="period_to" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Related Module</label><select name="related_module" id="vatReturnRelatedModule" class="form-select"><option value="">Select Module</option><option value="Vehicle">Vehicle</option><option value="Customer">Customer</option><option value="Sale">Sale</option><option value="Transaction">Transaction</option></select></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Related Record</label><select name="related_record" id="vatReturnRelatedRecord" class="form-select" disabled><option value="">Select record</option></select></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Output VAT</label><input type="number" step="0.001" name="output_vat" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Input VAT</label><input type="number" step="0.001" name="input_vat" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Net VAT</label><input type="number" step="0.001" name="net_vat" class="form-control" readonly></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Status</label><select name="status" class="form-select"><option value="draft">Draft</option><option value="filed">Filed</option><option value="paid">Paid</option></select></div>
+                            <div class="col-12"><label class="form-label fw-semibold">Audit File</label><input type="file" name="audit_file" class="form-control" accept=".pdf,.jpg,.jpeg,.png"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3">Save VAT Return</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const notyf = new Notyf({ duration: 3500, position: { x: 'right', y: 'top' } });
+
+            const toBhd = (n) => `BHD ${Number(n || 0).toFixed(3)}`;
+            const today = new Date();
+            document.getElementById('transactionDate').value = today.toISOString().slice(0, 10);
+
+            const transactionRelatedModule = document.getElementById('transactionRelatedModule');
+            const transactionRelatedRecord = document.getElementById('transactionRelatedRecord');
+            const vatReturnRelatedModule = document.getElementById('vatReturnRelatedModule');
+            const vatReturnRelatedRecord = document.getElementById('vatReturnRelatedRecord');
+
+            if (transactionRelatedModule && transactionRelatedRecord) {
+                transactionRelatedModule.addEventListener('change', function () {
+                    populateRelatedRecords(transactionRelatedModule, transactionRelatedRecord);
+                });
+                populateRelatedRecords(transactionRelatedModule, transactionRelatedRecord);
+            }
+
+            if (vatReturnRelatedModule && vatReturnRelatedRecord) {
+                vatReturnRelatedModule.addEventListener('change', function () {
+                    populateRelatedRecords(vatReturnRelatedModule, vatReturnRelatedRecord);
+                });
+                populateRelatedRecords(vatReturnRelatedModule, vatReturnRelatedRecord);
+            }
+
+            function nextId(prefix, key, field) {
+                const list = JSON.parse(localStorage.getItem(key)) || [];
+                return `${prefix}-${String(list.length + 1).padStart(5, '0')}`;
+            }
+
+            function getMasterData() {
+                return {
+                    vehicles: JSON.parse(localStorage.getItem('vehicle_data')) || [],
+                    customers: JSON.parse(localStorage.getItem('customer_data')) || [],
+                    sales: JSON.parse(localStorage.getItem('sale_data')) || [],
+                    insurances: JSON.parse(localStorage.getItem('insurance_data')) || [],
+                    transactions: JSON.parse(localStorage.getItem('transaction_data')) || []
+                };
+            }
+
+            function getStaticVehicles() {
+                return [];
+            }
+
+            function formatRelatedOption(module, item) {
+                switch (module) {
+                    case 'Vehicle':
+                        return `${item.vehicle_id || item.stock_no || 'VEH'} — ${item.make || ''} ${item.model || ''}`.trim();
+                    case 'Customer':
+                        return `${item.customer_id || 'CUST'} — ${item.name || item.company || ''}`.trim();
+                    case 'Sale':
+                        return `${item.invoice_number || item.sale_id || 'SALE'} — ${item.customer_name || item.vehicle_stock_no || ''}`.trim();
+                    case 'Insurance':
+                        return `${item.policy_number || 'POLICY'} — ${item.provider || item.insurer || ''}`.trim();
+                    case 'Transaction':
+                        return `${item.transaction_id || 'TXN'} — ${item.description || item.category || ''}`.trim();
+                    default:
+                        return item.label || 'Related Record';
+                }
+            }
+
+            function populateRelatedRecords(moduleSelect, recordSelect) {
+                if (!moduleSelect || !recordSelect) return;
+                const moduleType = moduleSelect.value;
+                const masterData = getMasterData();
+                let options = [];
+
+                if (moduleType === 'Vehicle') {
+                    const staticVehicles = getStaticVehicles();
+                    const dynamicVehicles = masterData.vehicles || [];
+                    const allVehicles = [...staticVehicles];
+                    dynamicVehicles.forEach((item) => {
+                        const stock = item.stock_no || item.vehicle_id;
+                        const exists = allVehicles.some(v => (v.stock_no || v.vehicle_id) === stock);
+                        if (!exists) {
+                            allVehicles.push(item);
+                        }
+                    });
+                    options = allVehicles.map((item, index) => ({ value: item.vehicle_id || item.stock_no || `vehicle-${index}`, label: formatRelatedOption('Vehicle', item) }));
+                } else if (moduleType === 'Customer') {
+                    options = masterData.customers.map((item, index) => ({ value: item.customer_id || `customer-${index}`, label: formatRelatedOption('Customer', item) }));
+                } else if (moduleType === 'Sale') {
+                    options = masterData.sales.map((item, index) => ({ value: item.invoice_number || item.sale_id || `sale-${index}`, label: formatRelatedOption('Sale', item) }));
+                } else if (moduleType === 'Insurance') {
+                    options = masterData.insurances.map((item, index) => ({ value: item.policy_number || `insurance-${index}`, label: formatRelatedOption('Insurance', item) }));
+                } else if (moduleType === 'Transaction') {
+                    options = masterData.transactions.map((item, index) => ({ value: item.transaction_id || `txn-${index}`, label: formatRelatedOption('Transaction', item) }));
+                }
+
+                recordSelect.innerHTML = '<option value="">Select record</option>';
+                options.forEach(opt => {
+                    recordSelect.innerHTML += `<option value="${opt.value}">${opt.label}</option>`;
+                });
+
+                recordSelect.disabled = options.length === 0;
+                if (options.length === 0) {
+                    recordSelect.innerHTML = '<option value="">No records available</option>';
+                }
+            }
+
+            function refreshKPIs() {
+                const sales = JSON.parse(localStorage.getItem('sale_data')) || [];
+                const payments = JSON.parse(localStorage.getItem('payment_data')) || [];
+                const txns = JSON.parse(localStorage.getItem('transaction_data')) || [];
+
+                const saleTotal = sales.reduce((s, x) => s + (parseFloat(x.total_amount || x.sale_price) || 0), 0);
+                const paidTotal = payments.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+                const receivable = Math.max(0, saleTotal - paidTotal);
+                const payable = txns.filter(t => t.transaction_type === 'Debit').reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+
+                const vatCollectedFromSales = sales.reduce((s, x) => s + (parseFloat(x.vat_amount) || 0), 0);
+                const vatCollectedTx = txns.filter(t => t.transaction_type === 'Credit').reduce((s, x) => s + (parseFloat(x.vat) || 0), 0);
+                const vatPaidTx = txns.filter(t => t.transaction_type === 'Debit').reduce((s, x) => s + (parseFloat(x.vat) || 0), 0);
+                const vatCollected = vatCollectedFromSales + vatCollectedTx;
+                const vatPaid = vatPaidTx;
+                const vatPayable = vatCollected - vatPaid;
+
+                const dailyDate = today.toISOString().slice(0, 10);
+                const dailyCash = txns.filter(t => t.transaction_type === 'Credit' && (t.method || '').toLowerCase() === 'cash' && t.transaction_date === dailyDate)
+                    .reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+                const dailyBank = txns.filter(t => t.transaction_type === 'Credit' && (t.method || '').toLowerCase() === 'bank' && t.transaction_date === dailyDate)
+                    .reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+                const totalRevenue = txns.filter(t => t.transaction_type === 'Credit').reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+                const totalExpense = txns.filter(t => t.transaction_type === 'Debit').reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+                const netProfit = Math.max(0, totalRevenue - totalExpense);
+                const netLoss = Math.max(0, totalExpense - totalRevenue);
+
+                document.getElementById('kpiReceivable').textContent = toBhd(receivable);
+                document.getElementById('kpiPayable').textContent = toBhd(payable);
+                document.getElementById('kpiVatCollected').textContent = toBhd(vatCollected);
+                document.getElementById('kpiVatPaid').textContent = toBhd(vatPaid);
+                document.getElementById('kpiVatPayable').textContent = toBhd(vatPayable);
+                document.getElementById('kpiDailyCash').textContent = toBhd(dailyCash);
+                document.getElementById('kpiDailyBank').textContent = toBhd(dailyBank);
+                document.getElementById('kpiRevenue').textContent = toBhd(totalRevenue);
+                document.getElementById('kpiNetProfit').textContent = toBhd(netProfit);
+                document.getElementById('kpiNetLoss').textContent = toBhd(netLoss);
+            }
+
+            function refreshReminders() {
+                const list = document.getElementById('vatReminderList');
+                const returns = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+                if (!returns.length) {
+                    list.innerHTML = '<li class="list-group-item text-muted">No VAT return reminders available.</li>';
+                    return;
+                }
+                list.innerHTML = returns.map(r => {
+                    const periodTo = new Date(r.period_to);
+                    const due = new Date(periodTo);
+                    due.setDate(due.getDate() + 30);
+                    const diff = Math.ceil((due - new Date()) / (1000 * 60 * 60 * 24));
+                    const cls = diff <= 7 ? 'list-group-item-danger' : diff <= 30 ? 'list-group-item-warning' : 'list-group-item-light';
+                    return `<li class="list-group-item ${cls}"><strong>${r.return_id}</strong> - VAT due in ${diff} day(s), status: ${r.status}</li>`;
+                }).join('');
+            }
+
+            const txnForm = document.getElementById('txnForm');
+            document.getElementById('transactionId').value = nextId('TXN', 'transaction_data', 'transaction_id');
+            txnForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const entry = Object.fromEntries(formData.entries());
+                if (!(entry.transaction_date || '').trim() || !(entry.transaction_type || '').trim()) {
+                    notyf.error('Please select Transaction Date and Transaction Type.');
+                    return;
+                }
+                if ((parseFloat(entry.amount) || 0) <= 0) {
+                    notyf.error('Transaction amount must be greater than 0.');
+                    return;
+                }
+                const relatedModuleSelect = document.getElementById('transactionRelatedModule');
+                const relatedRecordSelect = document.getElementById('transactionRelatedRecord');
+                entry.related_module = relatedModuleSelect?.value || '';
+                entry.related_record = relatedRecordSelect?.value || '';
+                entry.related_label = relatedRecordSelect?.selectedOptions[0]?.text || '';
+                const proofFile = (this.querySelector('input[name="proof_file"]')?.files || [])[0] || null;
+                const uploadedProof = (proofFile && window.SaharaAPI?.uploadFile)
+                    ? await window.SaharaAPI.uploadFile(proofFile, 'accounting/proofs').catch(() => null) : null;
+                entry.proof_filename = proofFile ? proofFile.name : '';
+                entry.proof_file_url = uploadedProof ? uploadedProof.url : null;
+                entry.proof_file_data = null;
+                entry.created_at = new Date().toISOString();
+                let txns = JSON.parse(localStorage.getItem('transaction_data')) || [];
+                txns.push(entry);
+                localStorage.setItem('transaction_data', JSON.stringify(txns));
+                SaharaERP.upsertAutoNotifications();
+                notyf.success('Transaction saved.');
+                this.reset();
+                document.getElementById('transactionDate').value = today.toISOString().slice(0, 10);
+                document.getElementById('transactionId').value = nextId('TXN', 'transaction_data', 'transaction_id');
+                populateRelatedRecords(transactionRelatedModule, transactionRelatedRecord);
+                refreshKPIs();
+            });
+
+            const vatForm = document.getElementById('vatReturnForm');
+            const netInput = vatForm.querySelector('input[name="net_vat"]');
+            const outInput = vatForm.querySelector('input[name="output_vat"]');
+            const inInput = vatForm.querySelector('input[name="input_vat"]');
+            const calcNet = () => {
+                netInput.value = ((parseFloat(outInput.value) || 0) - (parseFloat(inInput.value) || 0)).toFixed(3);
+            };
+            outInput.addEventListener('input', calcNet);
+            inInput.addEventListener('input', calcNet);
+
+            let vatReturnPage = 1;
+            let vatReturnPageSize = 5;
+            let vatReturnSearchQuery = '';
+
+            function loadVatReturns() {
+                const tableBody = document.getElementById('vatReturnTableBody');
+                const paginationContainer = document.getElementById('vatReturnPagination');
+                const infoLabel = document.getElementById('vatReturnRecordsInfo');
+                const returns = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+                if (!tableBody) return;
+
+                const query = (vatReturnSearchQuery || '').toLowerCase();
+                const filtered = returns.filter((r) => {
+                    const period = `${r.period_from || ''} ${r.period_to || ''}`.toLowerCase();
+                    return query === '' ||
+                        (r.return_id || '').toLowerCase().includes(query) ||
+                        (r.filing_date || '').toLowerCase().includes(query) ||
+                        period.includes(query) ||
+                        (r.related_module || '').toLowerCase().includes(query) ||
+                        (r.related_record || '').toLowerCase().includes(query) ||
+                        (r.related_label || '').toLowerCase().includes(query) ||
+                        (r.status || '').toLowerCase().includes(query) ||
+                        (r.audit_filename || '').toLowerCase().includes(query);
+                });
+
+                const total = filtered.length;
+                const totalPages = Math.max(1, Math.ceil(total / vatReturnPageSize));
+                vatReturnPage = Math.min(Math.max(1, vatReturnPage), totalPages);
+                const startIndex = (vatReturnPage - 1) * vatReturnPageSize;
+                const pageItems = filtered.slice(startIndex, startIndex + vatReturnPageSize);
+
+                if (!total) {
+                    tableBody.innerHTML = '<tr><td colspan="11" class="text-center py-4 text-muted">No VAT return records available.</td></tr>';
+                } else {
+                    tableBody.innerHTML = pageItems.map((r, index) => {
+                        const period = `${r.period_from || '-'} to ${r.period_to || '-'}`;
+                        return `
+                            <tr>
+                                <td class="ps-4 fw-bold text-primary" style="padding-left: 1.5rem;">${r.return_id || 'N/A'}</td>
+                                <td>${r.filing_date || 'N/A'}</td>
+                                <td>${period}</td>
+                                <td>${r.related_module || '-'}</td>
+                                <td>${r.related_record ? r.related_label || r.related_record : '-'}</td>
+                                <td class="fw-bold text-secondary">BHD ${(parseFloat(r.output_vat) || 0).toFixed(3)}</td>
+                                <td class="fw-bold text-secondary">BHD ${(parseFloat(r.input_vat) || 0).toFixed(3)}</td>
+                                <td class="fw-bold text-secondary">BHD ${(parseFloat(r.net_vat) || 0).toFixed(3)}</td>
+                                <td>${(r.status || 'Draft').toUpperCase()}</td>
+                                <td>${r.audit_filename || '-'}</td>
+                                <td class="text-end pe-4" style="padding-right: 1.5rem;">
+                                    <button class="btn btn-sm btn-outline-primary me-2" onclick="viewVatReturn('${r.return_id}')" style="padding: 6px 12px; font-size: 13.5px; border-radius: 6px; font-weight: 600; border: 1.5px solid #0d6efd; background-color: transparent; border-radius: 4px; cursor: pointer; color: #0d6efd;">View</button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteVatReturn('${r.return_id}')" style="padding: 6px 12px; font-size: 13.5px; border-radius: 6px; font-weight: 600; border: 1.5px solid #dc3545; background-color: transparent; border-radius: 4px; cursor: pointer; color: #dc3545;">Delete</button>
+                                </td>
+                            </tr>`;
+                    }).join('');
+                }
+
+                if (infoLabel) {
+                    const displayStart = total === 0 ? 0 : startIndex + 1;
+                    const displayEnd = total === 0 ? 0 : startIndex + pageItems.length;
+                    infoLabel.textContent = `Showing ${displayStart} to ${displayEnd} of ${total} entries`;
+                }
+
+                if (paginationContainer) {
+                    if (totalPages <= 1) {
+                        paginationContainer.innerHTML = '';
+                    } else {
+                        const pages = [];
+                        pages.push(`<li class="page-item ${vatReturnPage === 1 ? 'disabled' : ''}"><button class="page-link" type="button" onclick="changeVatReturnPage(${vatReturnPage - 1})">Previous</button></li>`);
+                        for (let p = 1; p <= totalPages; p++) {
+                            pages.push(`<li class="page-item ${vatReturnPage === p ? 'active' : ''}"><button class="page-link" type="button" onclick="changeVatReturnPage(${p})">${p}</button></li>`);
+                        }
+                        pages.push(`<li class="page-item ${vatReturnPage === totalPages ? 'disabled' : ''}"><button class="page-link" type="button" onclick="changeVatReturnPage(${vatReturnPage + 1})">Next</button></li>`);
+                        paginationContainer.innerHTML = `<nav><ul class="pagination pagination-sm mb-0">${pages.join('')}</ul></nav>`;
+                    }
+                }
+            }
+
+            window.viewVatReturn = function (returnId) {
+                const list = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+                const item = list.find((r) => r.return_id === returnId);
+                if (!item) {
+                    return notyf.error('VAT return not found.');
+                }
+                const period = `${item.period_from || '-'} to ${item.period_to || '-'}`;
+                if (window.SaharaERP && window.SaharaERP.showLandscapeModal) {
+                    SaharaERP.showLandscapeModal({
+                        title: `VAT Filing Return: ${item.return_id || 'N/A'}`,
+                        subtitle: `Filing Date: ${item.filing_date || 'N/A'} &bull; Period: ${period} &bull; Sahara Motors ERP`,
+                        badge: (item.status || 'Draft').toUpperCase(),
+                        badgeClass: item.status === 'Submitted' ? 'bg-success text-white' : 'bg-secondary text-white',
+                        sections: [
+                            {
+                                title: 'Return Identifiers & Scope',
+                                fields: [
+                                    ['Return ID', item.return_id],
+                                    ['Filing Date', item.filing_date || '-'],
+                                    ['Tax Period', period],
+                                    ['Related Module', item.related_module || '-'],
+                                    ['Related Record', item.related_label || item.related_record || '-'],
+                                    ['Audit Document', item.audit_filename || 'Not Attached']
+                                ]
+                            },
+                            {
+                                title: 'Tax Computations (BHD)',
+                                fields: [
+                                    ['Output VAT (Sales)', `BHD ${parseFloat(item.output_vat || 0).toFixed(3)}`],
+                                    ['Input VAT (Purchases)', `BHD ${parseFloat(item.input_vat || 0).toFixed(3)}`],
+                                    ['Net VAT Payable', `BHD ${parseFloat(item.net_vat || 0).toFixed(3)}`],
+                                    ['Filing Status', (item.status || 'Draft').toUpperCase()],
+                                    ['Submission Timestamp', item.created_at ? new Date(item.created_at).toLocaleString('en-GB') : '-']
+                                ]
+                            }
+                        ]
+                    });
+                } else {
+                    const details = [
+                        `Return ID: ${item.return_id}`,
+                        `Filing Date: ${item.filing_date || '-'}`,
+                        `Period: ${period}`,
+                        `Output VAT: BHD ${parseFloat(item.output_vat || 0).toFixed(3)}`,
+                        `Input VAT: BHD ${parseFloat(item.input_vat || 0).toFixed(3)}`,
+                        `Net VAT: BHD ${parseFloat(item.net_vat || 0).toFixed(3)}`,
+                        `Status: ${(item.status || 'Draft').toUpperCase()}`
+                    ].join('\n');
+                    alert(details);
+                }
+            };
+
+            window.deleteVatReturn = function (returnId) {
+                const list = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+                const index = list.findIndex((r) => r.return_id === returnId);
+                if (index === -1) {
+                    return notyf.error('VAT return not found.');
+                }
+                if (!confirm(`Delete VAT return ${returnId}?`)) {
+                    return;
+                }
+                list.splice(index, 1);
+                localStorage.setItem('vat_return_data', JSON.stringify(list));
+                notyf.success('VAT return deleted.');
+                refreshReminders();
+                refreshKPIs();
+                loadVatReturns();
+            };
+
+            window.changeVatReturnPage = function (page) {
+                vatReturnPage = page;
+                loadVatReturns();
+            };
+
+            document.getElementById('vatReturnId').value = nextId('VAT', 'vat_return_data', 'return_id');
+            vatForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const entry = Object.fromEntries(formData.entries());
+                if (!(entry.filing_date || '').trim() || !(entry.period_from || '').trim() || !(entry.period_to || '').trim()) {
+                    notyf.error('Please fill Filing Date and VAT Period dates.');
+                    return;
+                }
+                if (entry.period_to < entry.period_from) {
+                    notyf.error('Period To date cannot be earlier than Period From date.');
+                    return;
+                }
+                if ((parseFloat(entry.output_vat) || 0) < 0 || (parseFloat(entry.input_vat) || 0) < 0) {
+                    notyf.error('Output VAT and Input VAT cannot be negative.');
+                    return;
+                }
+                const relatedModuleSelect = document.getElementById('vatReturnRelatedModule');
+                const relatedRecordSelect = document.getElementById('vatReturnRelatedRecord');
+                entry.related_module = relatedModuleSelect?.value || '';
+                entry.related_record = relatedRecordSelect?.value || '';
+                entry.related_label = relatedRecordSelect?.selectedOptions[0]?.text || '';
+                const auditFile = (this.querySelector('input[name="audit_file"]')?.files || [])[0] || null;
+                const uploadedAudit = (auditFile && window.SaharaAPI?.uploadFile)
+                    ? await window.SaharaAPI.uploadFile(auditFile, 'accounting/vat-audits').catch(() => null) : null;
+                entry.audit_filename = auditFile ? auditFile.name : '';
+                entry.audit_file_url = uploadedAudit ? uploadedAudit.url : null;
+                entry.audit_file_data = null;
+                entry.created_at = new Date().toISOString();
+                let list = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+                list.push(entry);
+                localStorage.setItem('vat_return_data', JSON.stringify(list));
+                SaharaERP.upsertAutoNotifications();
+                notyf.success('VAT return saved.');
+                this.reset();
+                document.getElementById('vatReturnId').value = nextId('VAT', 'vat_return_data', 'return_id');
+                populateRelatedRecords(vatReturnRelatedModule, vatReturnRelatedRecord);
+                refreshReminders();
+                refreshKPIs();
+                loadVatReturns();
+            });
+
+            const vatReturnSearch = document.getElementById('vatReturnSearch');
+            const vatReturnPageSizeSelect = document.getElementById('vatReturnPageSize');
+            if (vatReturnSearch) {
+                vatReturnSearch.addEventListener('input', function () {
+                    vatReturnSearchQuery = this.value.trim();
+                    vatReturnPage = 1;
+                    loadVatReturns();
+                });
+            }
+            if (vatReturnPageSizeSelect) {
+                vatReturnPageSizeSelect.addEventListener('change', function () {
+                    vatReturnPageSize = parseInt(this.value, 10) || 5;
+                    vatReturnPage = 1;
+                    loadVatReturns();
+                });
+            }
+
+            refreshKPIs();
+            refreshReminders();
+            loadVatReturns();
+        });
+    </script>
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script><!-- Vendor JS -->
+    <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script><!-- Slider -->
+    <script src="vendor/nouislider/dist/nouislider.min.js"></script><!-- Smooth scroll -->
+    <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script><!-- Charts -->
+    <script src="vendor/chartist/dist/chartist.min.js"></script>
+    <script src="vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script><!-- Datepicker -->
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script><!-- Sweet Alerts 2 -->
+    <script src="vendor/sweetalert2/dist/sweetalert2.all.min.js"></script><!-- Moment JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.27.0/moment.min.js"></script>
+    <!-- Vanilla JS Datepicker -->
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script><!-- Notyf -->
+    <script src="vendor/notyf/notyf.min.js"></script><!-- Simplebar -->
+    <script src="vendor/simplebar/dist/simplebar.min.js"></script><!-- Github buttons -->
+    <script async defer="defer" src="https://buttons.github.io/buttons.js"></script><!-- Volt JS -->
+    <script src="assets/js/volt.js"></script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+
+</html>

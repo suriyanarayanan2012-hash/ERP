@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara Motors ERP - User Profile & Activity Details</title>
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css?v=20261125_4">
+    <style>
+        #sidebarMenu, #sidebarMenu .sidebar-inner, #sidebarMenu .simplebar-content, #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+        body { background-color: #f1f6fd !important; }
+        main.content, .content {
+            background-color: #f1f6fd !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 0 !important;
+        }
+        #erp-navbar-container { position: sticky !important; top: 0 !important; z-index: 1020 !important; }
+
+        .stat-card-modern {
+            height: 94px !important;
+            min-height: 94px !important;
+            max-height: 94px !important;
+            padding: 13px 18px !important;
+        }
+        .stat-info-group {
+            line-height: 1.25 !important;
+            overflow: hidden;
+        }
+
+        .user-hero-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px 26px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .user-avatar-circle {
+            width: 62px;
+            height: 62px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+            flex-shrink: 0;
+        }
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        .nav-tabs-modern {
+            border-bottom: 2px solid #e2e8f0;
+            gap: 8px;
+        }
+        .nav-tabs-modern .nav-link {
+            border: none !important;
+            border-bottom: 3px solid transparent !important;
+            border-radius: 0 !important;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 12px 20px;
+            background: transparent !important;
+            transition: all 0.2s ease;
+        }
+        .nav-tabs-modern .nav-link:hover {
+            color: #0066ff;
+        }
+        .nav-tabs-modern .nav-link.active {
+            color: #0066ff !important;
+            border-bottom: 3px solid #0066ff !important;
+            font-weight: 700;
+        }
+        .card-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+        .card-panel-header {
+            padding: 16px 22px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .field-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .field-value {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .menu-access-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .menu-access-card.permitted {
+            border-color: #93c5fd;
+            background: #f8fafc;
+        }
+        .badge-pulse {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            margin-right: 6px;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261125"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-5 px-0" style="width: 100%;">
+
+            <!-- Top Header & Back Link -->
+            <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0" style="font-size: 13px;">
+                        <li class="breadcrumb-item"><a href="admin-users.html" class="text-primary text-decoration-none"><i class="fas fa-users-cog me-1"></i>User Access Control</a></li>
+                        <li class="breadcrumb-item active" aria-current="page" id="breadcrumbUserName">User Profile &amp; Activity</li>
+                    </ol>
+                </nav>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="admin-users.html" class="btn btn-sm btn-outline-secondary fw-semibold d-inline-flex align-items-center gap-1 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-arrow-left me-1"></i> Back to User Directory
+                    </a>
+                </div>
+            </div>
+
+            <!-- User Hero Card -->
+            <div class="user-hero-card mb-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="user-avatar-circle" id="userAvatarBox">
+                            <span id="userAvatarText">U</span>
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <h3 class="mb-0 fw-bold text-dark" id="heroFullName" style="font-size: 24px; letter-spacing: -0.3px;">Loading...</h3>
+                                <span class="badge" id="heroRoleBadge" style="font-size: 12.5px; padding: 5px 12px;">Role</span>
+                                <span class="badge" id="heroStatusBadge" style="font-size: 12.5px; padding: 5px 12px;">Status</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 mt-1.5 flex-wrap" style="font-size: 13.5px; color: #64748b;">
+                                <span><i class="fas fa-at text-primary me-1"></i><span id="heroUsername" class="font-monospace fw-semibold text-dark">-</span></span>
+                                <span>&bull;</span>
+                                <span><i class="fas fa-envelope text-secondary me-1"></i><span id="heroEmail">-</span></span>
+                                <span>&bull;</span>
+                                <span><i class="fas fa-id-badge text-secondary me-1"></i>ID: <span id="heroUserId" class="font-monospace fw-semibold text-dark">-</span></span>
+                                <span id="heroStaffBadgeContainer" style="display:none;" class="align-items-center gap-1.5">
+                                    <span>&bull;</span>
+                                    <span class="badge bg-light text-primary border" style="font-size:12px; padding: 4px 8px;"><i class="fas fa-user-tie me-1"></i>Staff: <span id="heroStaffId" class="font-monospace fw-semibold">-</span></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Management Actions -->
+                    <div class="d-flex align-items-center gap-2 flex-wrap" id="heroActionButtons">
+                        <button type="button" class="btn btn-sm btn-outline-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" id="btnEditUser" onclick="goToEditUser()" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                            <i class="fas fa-user-edit"></i> Edit User &amp; Rights
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-dark fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" onclick="openChangePasswordModal()" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                            <i class="fas fa-key text-warning"></i> Change Password
+                        </button>
+                        <button type="button" class="btn btn-sm fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" id="btnToggleStatus" onclick="toggleUserStatusAction()" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                            <i class="fas fa-pause"></i> Suspend Account
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" id="btnDeleteUser" onclick="deleteUserAction()" style="border-radius: 8px; font-size: 13px; padding: 7px 14px;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Modern Stat Cards with Wave SVG -->
+            <div class="row g-3 mb-4 align-items-stretch">
+                <!-- Card 1: Total Login Sessions -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #edf5ff 0%, #dbeafe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #cce3fe; color: #0066ff;">
+                            <i class="fas fa-sign-in-alt fs-5" style="color: #0066ff;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Total Login Sessions</div>
+                            <div class="fw-bold text-dark font-monospace" id="kpiLoginCount" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted text-nowrap" id="kpiLastLoginTime" style="font-size: 11.5px;">Last: Never</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Account Health & Session State -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" id="cardSessionStateBg" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" id="cardSessionStateIcon" style="background-color: #a7f3d0; color: #10b981;">
+                            <i class="fas fa-user-check fs-5"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Account State</div>
+                            <div class="fw-bold font-monospace" id="kpiSessionState" style="font-size: 18px; line-height: 1; color: #059669;">Active</div>
+                            <small class="text-muted text-nowrap" id="kpiLastLogoutTime" style="font-size: 11.5px;">Logout: -</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Permitted Menus & Maker-Checker -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(221, 214, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #ddd6fe; color: #7c3aed;">
+                            <i class="fas fa-shield-alt fs-5" style="color: #7c3aed;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Authorized Menus</div>
+                            <div class="fw-bold font-monospace text-primary" id="kpiMenuCount" style="font-size: 20px; line-height: 1; color: #6d28d9 !important;">0 / 9</div>
+                            <small class="text-muted text-nowrap" id="kpiGatedCount" style="font-size: 11.5px;">0 actions gated</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Assigned Role & Access Level -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(254, 215, 170, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #fed7aa; color: #ea580c;">
+                            <i class="fas fa-user-tag fs-5" style="color: #ea580c;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Assigned Role</div>
+                            <div class="fw-bold text-dark font-monospace" id="kpiRoleLabel" style="font-size: 16px; line-height: 1.2;">-</div>
+                            <small class="text-muted text-nowrap" id="kpiCreatedDate" style="font-size: 11.5px;">Created: -</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabbed Navigation -->
+            <ul class="nav nav-tabs nav-tabs-modern mb-4" id="userTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab-overview-btn" data-bs-toggle="tab" data-bs-target="#tab-overview" type="button" role="tab">
+                        <i class="fas fa-id-card me-2"></i>Profile &amp; Permissions
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-login-btn" data-bs-toggle="tab" data-bs-target="#tab-login" type="button" role="tab">
+                        <i class="fas fa-clock-rotate-left me-2"></i>Login &amp; Logout History <span class="badge bg-primary ms-1" id="loginTabBadge">0</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-activity-btn" data-bs-toggle="tab" data-bs-target="#tab-activity" type="button" role="tab">
+                        <i class="fas fa-list-check me-2"></i>Activity &amp; Audit Trail <span class="badge bg-secondary ms-1" id="activityTabBadge">0</span>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="userTabsContent">
+
+                <!-- ==================== TAB 1: PROFILE & PERMISSIONS ==================== -->
+                <div class="tab-pane fade show active" id="tab-overview" role="tabpanel">
+                    <!-- Section 1: Account Information -->
+                    <div class="card-panel mb-4">
+                        <div class="card-panel-header">
+                            <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                                <i class="fas fa-user-circle text-primary"></i> Account Specifications
+                            </div>
+                            <span class="badge bg-light text-secondary font-monospace" id="ovUserRef">-</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="row g-4">
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Full Name</div>
+                                    <div class="field-value" id="ovFullName">-</div>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Username</div>
+                                    <div class="field-value font-monospace" id="ovUsername">-</div>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Email Address</div>
+                                    <div class="field-value" id="ovEmail">-</div>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Role Template</div>
+                                    <div class="field-value" id="ovRole">-</div>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Account Status</div>
+                                    <div class="field-value" id="ovStatus">-</div>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Account Created</div>
+                                    <div class="field-value small" id="ovCreatedAt">-</div>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Created By</div>
+                                    <div class="field-value" id="ovCreatedBy">-</div>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Password Status</div>
+                                    <div class="field-value text-success" id="ovPasswordStatus"><i class="fas fa-shield-check me-1"></i>Encrypted (SHA-256)</div>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <div class="field-label">Linked Employee</div>
+                                    <div class="field-value" id="ovStaffLink"><span class="text-muted">Direct / System User</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Menu-First Permissions & CRUD Breakdown -->
+                    <div class="card-panel mb-4">
+                        <div class="card-panel-header">
+                            <div>
+                                <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                                    <i class="fas fa-list-check text-primary"></i> Authorized Sidebar Menu
+                                </div>
+                                <div class="small text-muted mt-0.5">Summary of menus accessible in the sidebar, with fine-grained Create, Edit, Delete rights and Maker-Checker gating.</div>
+                            </div>
+                            <a href="#" onclick="goToEditUser(); return false;" class="btn btn-sm btn-outline-primary fw-semibold" style="border-radius: 8px;">
+                                <i class="fas fa-sliders-h me-1"></i> Modify Access
+                            </a>
+                        </div>
+                        <div class="p-4">
+                            <div class="row g-3" id="permissionsGridContainer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 2: LOGIN & LOGOUT HISTORY ==================== -->
+                <div class="tab-pane fade" id="tab-login" role="tabpanel">
+                    <div class="card-panel mb-4">
+                        <div class="card-panel-header">
+                            <div>
+                                <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                                    <i class="fas fa-clock-rotate-left text-primary"></i> Complete Login &amp; Logout History
+                                </div>
+                                <div class="small text-muted mt-0.5">Full audit of all sign-ins, sign-outs, session durations, client IP addresses, and device fingerprints.</div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" onclick="renderLoginHistoryTab()" style="border-radius: 8px;">
+                                <i class="fas fa-sync-alt me-1"></i> Refresh
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table sahara-records-table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4" style="width: 150px;">SESSION ID</th>
+                                        <th style="width: 160px;">LOGIN TIME</th>
+                                        <th style="width: 160px;">LOGOUT TIME</th>
+                                        <th style="width: 130px;">DURATION</th>
+                                        <th style="width: 130px;">IP ADDRESS</th>
+                                        <th style="min-width: 180px;">DEVICE / BROWSER</th>
+                                        <th class="text-end pe-4" style="width: 160px;">SESSION STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="loginHistoryTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 3: USER ACTIVITY & AUDIT TRAIL ==================== -->
+                <div class="tab-pane fade" id="tab-activity" role="tabpanel">
+                    <div class="sales-unified-toolbar mb-3">
+                        <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                            <div class="sales-search-box">
+                                <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                                <input type="text" id="activitySearchInput" placeholder="Filter by action, record ID, or keywords...">
+                            </div>
+                            <div class="sales-toolbar-divider d-none d-md-block"></div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-grid text-primary me-1"></i> Module:</span>
+                                <select id="activityModuleFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 150px;">
+                                    <option value="all">All Modules</option>
+                                    <option value="admin">Admin &amp; Security</option>
+                                    <option value="vehicles">Vehicle Management</option>
+                                    <option value="customers">Customers &amp; Leads</option>
+                                    <option value="sales">Sales &amp; Delivery</option>
+                                    <option value="accounts">Accounts &amp; Treasury</option>
+                                    <option value="insurance">Insurance</option>
+                                    <option value="staff">Staff &amp; Payroll</option>
+                                    <option value="ads">Ads Management</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-panel mb-4">
+                        <div class="card-panel-header">
+                            <div>
+                                <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                                    <i class="fas fa-list-check text-primary"></i> <span id="activityPanelTitle">Action Logs Performed by this User</span>
+                                </div>
+                                <div class="small text-muted mt-0.5">Immutable record of operations executed specifically by this user account.</div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table sahara-records-table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4" style="width: 145px; min-width: 135px;">EVENT ID</th>
+                                        <th style="width: 165px; min-width: 150px;">TIMESTAMP</th>
+                                        <th style="width: 100px; min-width: 90px;">MODULE</th>
+                                        <th style="width: 175px; min-width: 160px;">ACTION TYPE</th>
+                                        <th style="width: 130px; min-width: 110px;">TARGET RECORD</th>
+                                        <th style="min-width: 320px;">ACTION SUMMARY &amp; DETAILS</th>
+                                        <th class="text-end pe-4" style="width: 175px; min-width: 165px;">STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activityTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                            <div id="activityPaginationInfo" class="fw-medium text-secondary">Showing 0 of 0 events</div>
+                            <nav aria-label="Activity page navigation">
+                                <ul class="pagination pagination-sm mb-0 align-items-center gap-1" id="activityPaginationList"></ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header bg-dark text-white py-3 px-4" style="border-top-left-radius: 16px; border-top-right-radius: 16px;">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="sales-header-icon-box" style="width: 32px; height: 32px; min-width: 32px; border-radius: 8px; box-shadow: none;">
+                            <i class="fas fa-key fs-6 text-warning"></i>
+                        </div>
+                        <h5 class="modal-title fw-bold mb-0" style="font-size: 16px;">Change User Password</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="changePasswordForm" onsubmit="submitChangePassword(event)">
+                    <div class="modal-body p-4">
+                        <div class="p-3 rounded mb-3 bg-light border">
+                            <div class="small text-muted">User Account:</div>
+                            <div class="fw-bold text-dark font-monospace" id="cpTargetUserDisplay">@username</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-dark">New Password <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" id="cpNewPassword" class="form-control" placeholder="Enter new password (min 6 chars)" required minlength="6" style="border-radius: 8px 0 0 8px;">
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('cpNewPassword', this)" style="border-radius: 0 8px 8px 0;">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-text small text-muted">Must be at least 6 characters long.</div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold text-dark">Confirm New Password <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" id="cpConfirmPassword" class="form-control" placeholder="Re-enter new password" required minlength="6" style="border-radius: 8px 0 0 8px;">
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('cpConfirmPassword', this)" style="border-radius: 0 8px 8px 0;">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light py-2 px-4 d-flex justify-content-between">
+                        <button type="button" class="btn btn-sm btn-cancel-red fw-semibold" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-sm btn-primary fw-bold px-4" style="border-radius: 8px;">
+                            <i class="fas fa-save me-1"></i> Update Password
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-auth.js?v=20261125"></script>
+    <script>
+        const CATALOG = window.ErpAuth.MODULE_CATALOG;
+        const params = new URLSearchParams(window.location.search);
+        const targetUserId = params.get('id');
+        let currentUserData = null;
+        let changePasswordModalInstance = null;
+
+        // Activity tab state
+        let activityPage = 1;
+        const activityPageSize = 15;
+        let filteredActivities = [];
+
+        function initPage() {
+            if (!window.ErpAuth.isSuperAdmin()) {
+                Swal.fire({ icon: 'error', title: 'Super Admin Only', text: 'You do not have access to this page.' })
+                    .then(() => window.location.href = 'index.html');
+                return;
+            }
+
+            if (!targetUserId) {
+                Swal.fire({ icon: 'error', title: 'User Not Specified', text: 'Please select a user from the directory.' })
+                    .then(() => window.location.href = 'admin-users.html');
+                return;
+            }
+
+            const users = window.ErpAuth.getUsers(false);
+            const user = users.find(u => u.user_id === targetUserId || String(u.id) === targetUserId || u.username.toLowerCase() === targetUserId.toLowerCase());
+
+            if (!user) {
+                Swal.fire({ icon: 'error', title: 'User Not Found', text: `No user matches reference "${targetUserId}".` })
+                    .then(() => window.location.href = 'admin-users.html');
+                return;
+            }
+
+            currentUserData = user;
+            renderHeroAndKpis();
+            renderProfileOverview();
+            renderLoginHistoryTab();
+            renderActivityTab();
+
+            // Resilient Tab Switcher Fallback
+            document.querySelectorAll('#userTabs button').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const targetSelector = this.getAttribute('data-bs-target');
+                    if (targetSelector) {
+                        document.querySelectorAll('#userTabs .nav-link').forEach(b => {
+                            b.classList.remove('active');
+                            b.setAttribute('aria-selected', 'false');
+                        });
+                        document.querySelectorAll('#userTabsContent .tab-pane').forEach(p => {
+                            p.classList.remove('show', 'active');
+                        });
+                        this.classList.add('active');
+                        this.setAttribute('aria-selected', 'true');
+                        const pane = document.querySelector(targetSelector);
+                        if (pane) pane.classList.add('show', 'active');
+                    }
+                });
+            });
+        }
+
+        function isLogByUser(l, u) {
+            if (!l || !u) return false;
+            const actorId = String(l.actor_id || '').trim().toLowerCase();
+            const actorName = String(l.actor_name || '').trim().toLowerCase();
+            const userId = String(u.user_id || '').trim().toLowerCase();
+            const username = String(u.username || '').trim().toLowerCase();
+            const fullName = String(u.full_name || '').trim().toLowerCase();
+
+            // 1. Direct actor match (user performed this action)
+            if (actorId && actorId === userId) return true;
+            if (actorName && (actorName === username || actorName === fullName)) return true;
+
+            // 2. Personal sign-in / sign-out logs for this specific user
+            if (l.action_type === 'LOGIN' || l.action_type === 'LOGOUT') {
+                const targetId = String(l.target_id || '').trim().toLowerCase();
+                const summary = String(l.summary || '').trim().toLowerCase();
+                if (targetId === userId || summary.startsWith(username + ' ') || summary.startsWith(fullName + ' ')) {
+                    return true;
+                }
+            }
+
+            // 3. Maker-Checker approval requests & actions initiated by this user
+            const summary = String(l.summary || '').trim().toLowerCase();
+            if (summary.includes('@' + username) || summary.startsWith(username + ' ') || summary.startsWith(fullName + ' ')) {
+                if (l.action_type !== 'USER_CREATED' && l.action_type !== 'USER_DELETED' && l.action_type !== 'USER_STATUS' && l.action_type !== 'PASSWORD_CHANGED') {
+                    return true;
+                }
+            }
+
+            // Administrative actions by others (e.g. USER_CREATED, USER_UPDATED) belong to the creator, not this user
+            return false;
+        }
+
+        function renderHeroAndKpis() {
+            const u = currentUserData;
+            const isSuper = u.user_id === 'USR-SUPER' || u.role === 'super_admin';
+            const isSuspended = u.status === 'Suspended';
+            const preset = window.ErpAuth.ROLE_PRESETS[u.role] || { label: u.role, badge: 'bg-secondary' };
+
+            // Hero
+            document.getElementById('breadcrumbUserName').textContent = u.full_name;
+            document.getElementById('heroFullName').textContent = u.full_name;
+            document.getElementById('heroUsername').textContent = u.username;
+            document.getElementById('heroEmail').textContent = u.email || 'No email registered';
+            document.getElementById('heroUserId').textContent = u.user_id;
+
+            const panelTitle = document.getElementById('activityPanelTitle');
+            if (panelTitle) panelTitle.textContent = `Action Logs Performed by ${u.full_name}`;
+
+            const initials = u.full_name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase() || 'U';
+            document.getElementById('userAvatarText').textContent = initials;
+
+            const rBadge = document.getElementById('heroRoleBadge');
+            rBadge.className = `badge ${preset.badge} fw-semibold`;
+            rBadge.textContent = preset.label;
+
+            const sBadge = document.getElementById('heroStatusBadge');
+            if (isSuspended) {
+                sBadge.className = 'badge bg-danger text-white fw-semibold';
+                sBadge.innerHTML = '<i class="fas fa-lock me-1"></i>Suspended';
+            } else {
+                sBadge.className = 'badge bg-success text-white fw-semibold';
+                sBadge.innerHTML = '<span class="badge-pulse"></span>Active';
+            }
+
+            // Linked staff badge in hero
+            const staffBadgeContainer = document.getElementById('heroStaffBadgeContainer');
+            if (staffBadgeContainer) {
+                if (u.staff_id) {
+                    staffBadgeContainer.style.display = 'inline-flex';
+                    document.getElementById('heroStaffId').textContent = u.staff_id;
+                } else {
+                    staffBadgeContainer.style.display = 'none';
+                }
+            }
+
+            // Suspend/Activate button
+            const btnToggle = document.getElementById('btnToggleStatus');
+            if (isSuper) {
+                btnToggle.style.display = 'none';
+            } else {
+                btnToggle.style.display = 'inline-flex';
+                if (isSuspended) {
+                    btnToggle.className = 'btn btn-sm btn-success fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm';
+                    btnToggle.innerHTML = '<i class="fas fa-play"></i> Activate Account';
+                } else {
+                    btnToggle.className = 'btn btn-sm btn-warning text-dark fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm';
+                    btnToggle.innerHTML = '<i class="fas fa-pause"></i> Suspend Account';
+                }
+            }
+
+            // Delete button (hide for super admin)
+            const btnDel = document.getElementById('btnDeleteUser');
+            if (isSuper) {
+                btnDel.style.display = 'none';
+            } else {
+                btnDel.style.display = 'inline-flex';
+            }
+
+            // KPIs
+            const logins = window.ErpAuth.getLoginHistory(u.user_id);
+            document.getElementById('kpiLoginCount').textContent = logins.length;
+            document.getElementById('loginTabBadge').textContent = logins.length;
+
+            if (logins.length > 0) {
+                const latest = logins[0];
+                document.getElementById('kpiLastLoginTime').textContent = `Last: ${new Date(latest.login_at).toLocaleDateString('en-GB')}`;
+                if (latest.logout_at) {
+                    document.getElementById('kpiLastLogoutTime').textContent = `Logout: ${new Date(latest.logout_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+                } else {
+                    document.getElementById('kpiLastLogoutTime').textContent = 'Currently Active';
+                }
+            } else {
+                document.getElementById('kpiLastLoginTime').textContent = 'Last: Never';
+                document.getElementById('kpiLastLogoutTime').textContent = 'Logout: -';
+            }
+
+            const stateEl = document.getElementById('kpiSessionState');
+            const stateBg = document.getElementById('cardSessionStateBg');
+            const stateIcon = document.getElementById('cardSessionStateIcon');
+            if (isSuspended) {
+                stateEl.textContent = 'Suspended';
+                stateEl.style.color = '#dc2626';
+                stateBg.style.background = 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)';
+                stateIcon.style.backgroundColor = '#fecaca';
+                stateIcon.style.color = '#dc2626';
+                stateIcon.innerHTML = '<i class="fas fa-user-slash fs-5"></i>';
+            } else {
+                stateEl.textContent = 'Active';
+                stateEl.style.color = '#059669';
+                stateBg.style.background = 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)';
+                stateIcon.style.backgroundColor = '#a7f3d0';
+                stateIcon.style.color = '#10b981';
+                stateIcon.innerHTML = '<i class="fas fa-user-check fs-5"></i>';
+            }
+
+            // Menu counts
+            const permKeys = u.role === 'super_admin'
+                ? CATALOG.map(m => m.key)
+                : Object.keys(u.permissions || {}).filter(k => u.permissions[k]?.enabled);
+            const gatedCount = u.role === 'super_admin' ? 0 : Object.values(u.permissions || {}).reduce((acc, p) => acc + (p?.gated?.length || 0), 0);
+
+            document.getElementById('kpiMenuCount').textContent = `${permKeys.length} / 9`;
+            document.getElementById('kpiGatedCount').textContent = gatedCount > 0 ? `${gatedCount} actions gated` : 'Direct execute';
+
+            // Card 4: Role & Creation Info
+            const roleEl = document.getElementById('kpiRoleLabel');
+            if (roleEl) roleEl.textContent = preset.label;
+            const createdEl = document.getElementById('kpiCreatedDate');
+            if (createdEl) {
+                createdEl.textContent = u.created_at ? 'Joined ' + new Date(u.created_at).toLocaleDateString('en-GB') : 'System Account';
+            }
+
+            // Activity count
+            const allLogs = window.ErpAuth.getLogs(false);
+            const userLogs = allLogs.filter(l => isLogByUser(l, u));
+            const actBadge = document.getElementById('activityTabBadge');
+            if (actBadge) actBadge.textContent = userLogs.length;
+        }
+
+        function renderProfileOverview() {
+            const u = currentUserData;
+            document.getElementById('ovUserRef').textContent = u.user_id;
+            document.getElementById('ovFullName').textContent = u.full_name;
+            document.getElementById('ovUsername').textContent = '@' + u.username;
+            document.getElementById('ovEmail').textContent = u.email || 'None';
+            document.getElementById('ovRole').textContent = (window.ErpAuth.ROLE_PRESETS[u.role] || {}).label || u.role;
+            document.getElementById('ovStatus').innerHTML = u.status === 'Suspended' ? '<span class="text-danger fw-bold">Suspended</span>' : '<span class="text-success fw-bold">Active</span>';
+            document.getElementById('ovCreatedAt').textContent = u.created_at ? new Date(u.created_at).toLocaleString('en-GB') : 'System Initialized';
+            document.getElementById('ovCreatedBy').textContent = u.created_by || 'Super Admin';
+
+            // Linked staff member in Account Specifications
+            const staffLinkEl = document.getElementById('ovStaffLink');
+            if (staffLinkEl) {
+                if (u.staff_id) {
+                    let staffLabel = u.staff_id;
+                    try {
+                        const rawStaff = localStorage.getItem('staff_data');
+                        if (rawStaff) {
+                            const sList = JSON.parse(rawStaff);
+                            const match = sList.find(s => (s.staff_id || s.id) === u.staff_id);
+                            if (match) staffLabel = `${match.name} (${u.staff_id}) &bull; ${match.role || 'Staff'}`;
+                        }
+                    } catch (e) {}
+                    staffLinkEl.innerHTML = `<a href="tables/staff-details.html?id=${encodeURIComponent(u.staff_id)}" class="text-primary text-decoration-none fw-semibold"><i class="fas fa-user-tie me-1"></i>${staffLabel}</a>`;
+                } else {
+                    staffLinkEl.innerHTML = '<span class="text-muted">Direct Account (Non-Staff)</span>';
+                }
+            }
+
+            // Render Permissions Grid
+            const container = document.getElementById('permissionsGridContainer');
+            container.innerHTML = CATALOG.map(m => {
+                const p = (u.role === 'super_admin')
+                    ? { enabled: true, c: true, r: true, u: true, d: true, x: true, approve: true, reject: true, gated: [] }
+                    : (u.permissions && u.permissions[m.key]) || { enabled: false, c: false, r: false, u: false, d: false, x: false, approve: false, reject: false, gated: [] };
+                const isEnabled = Boolean(p.enabled);
+                const gated = Array.isArray(p.gated) ? p.gated : [];
+
+                if (m.key === 'approvals') {
+                    const canApp = u.role === 'super_admin' ? true : (p.approve !== false && p.approve !== undefined ? p.approve : Boolean(p.u));
+                    const canRej = u.role === 'super_admin' ? true : (p.reject !== false && p.reject !== undefined ? p.reject : Boolean(p.d));
+                    const rights = [];
+                    if (p.r !== false) rights.push('<span class="badge bg-light text-dark border">View Queue</span>');
+                    if (canApp) rights.push('<span class="badge bg-light text-success border border-success fw-bold"><i class="fas fa-check me-1"></i>Approve Requests</span>');
+                    if (canRej) rights.push('<span class="badge bg-light text-danger border border-danger fw-bold"><i class="fas fa-times me-1"></i>Reject Requests</span>');
+
+                    return `
+                    <div class="col-md-6 col-xl-4">
+                        <div class="menu-access-card ${isEnabled ? 'permitted' : 'opacity-75'} h-100" style="${isEnabled ? 'border-left: 4px solid #10b981;' : ''}">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                                    <i class="fas fa-check-double text-success"></i>
+                                    <span>Approval Queue</span>
+                                </div>
+                                <span class="badge ${isEnabled ? 'bg-success' : 'bg-light text-muted'} fw-normal" style="font-size: 11px;">
+                                    ${isEnabled ? 'Checker Active' : 'Hidden'}
+                                </span>
+                            </div>
+                            ${isEnabled ? `
+                            <div class="d-flex align-items-center flex-wrap gap-1 mb-2">
+                                ${rights.join('')}
+                            </div>
+                            <div class="small text-success fw-semibold mt-1">
+                                <i class="fas fa-user-shield me-1"></i>Delegated Checker Authority
+                            </div>
+                            ` : `<div class="small text-muted fst-italic">Menu item is hidden from staff sidebar.</div>`}
+                        </div>
+                    </div>`;
+                }
+
+                const rights = [];
+                if (p.r) rights.push('<span class="badge bg-light text-dark border">Read</span>');
+                if (p.c) rights.push('<span class="badge bg-light text-success border border-success">Create</span>');
+                if (p.u) rights.push('<span class="badge bg-light text-primary border border-primary">Edit</span>');
+                if (p.d) rights.push('<span class="badge bg-light text-danger border border-danger">Delete</span>');
+                if (p.x) rights.push('<span class="badge bg-light text-secondary border">Export</span>');
+
+                return `
+                <div class="col-md-6 col-xl-4">
+                    <div class="menu-access-card ${isEnabled ? 'permitted' : 'opacity-75'} h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                                <i class="${m.icon} ${isEnabled ? 'text-primary' : 'text-secondary'}"></i>
+                                <span>${m.label}</span>
+                            </div>
+                            <span class="badge ${isEnabled ? 'bg-success' : 'bg-light text-muted'} fw-normal" style="font-size: 11px;">
+                                ${isEnabled ? 'Permitted' : 'Hidden'}
+                            </span>
+                        </div>
+                        ${isEnabled ? `
+                        <div class="d-flex align-items-center flex-wrap gap-1 mb-2">
+                            ${rights.join('')}
+                        </div>
+                        ${gated.length > 0 ? `
+                        <div class="small text-warning fw-semibold mt-1">
+                            <i class="fas fa-lock me-1"></i>Approval Required: ${gated.map(g => g.toUpperCase()).join(', ')}
+                        </div>` : `
+                        <div class="small text-muted mt-1"><i class="fas fa-check-circle text-success me-1"></i>Direct Execute</div>`}
+                        ` : `<div class="small text-muted fst-italic">Menu item is hidden from staff sidebar.</div>`}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderLoginHistoryTab() {
+            const u = currentUserData;
+            const history = window.ErpAuth.getLoginHistory(u.user_id);
+            const tbody = document.getElementById('loginHistoryTableBody');
+
+            if (history.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted"><i class="fas fa-clock fs-4 d-block mb-2 text-secondary"></i>No login sessions recorded yet for this user.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = history.map(s => {
+                const loginStr = s.login_at ? new Date(s.login_at).toLocaleString('en-GB') : '-';
+                const logoutStr = s.logout_at ? new Date(s.logout_at).toLocaleString('en-GB') : (s.status === 'Active' ? '<span class="text-success fw-bold"><span class="badge-pulse"></span>Active Now</span>' : '-');
+
+                let durationStr = '-';
+                if (s.duration_sec) {
+                    const mins = Math.floor(s.duration_sec / 60);
+                    const hrs = Math.floor(mins / 60);
+                    if (hrs > 0) durationStr = `${hrs} hr ${mins % 60} min`;
+                    else durationStr = `${mins} min`;
+                } else if (s.status === 'Active') {
+                    durationStr = '<span class="badge bg-light text-success fw-semibold">In Progress</span>';
+                }
+
+                let statusBadge = '<span class="badge bg-light text-secondary">Logged Out</span>';
+                if (s.status === 'Active') statusBadge = '<span class="badge bg-success text-white"><span class="badge-pulse"></span>Active Session</span>';
+                else if (s.status === 'Blocked') statusBadge = '<span class="badge bg-danger text-white">Blocked Attempt</span>';
+
+                return `
+                <tr>
+                    <td class="ps-4 font-monospace text-primary fw-semibold">${s.session_id}</td>
+                    <td class="small fw-semibold text-dark">${loginStr}</td>
+                    <td class="small text-muted">${logoutStr}</td>
+                    <td class="small text-dark fw-semibold">${durationStr}</td>
+                    <td class="font-monospace small text-secondary">${s.ip_address || '127.0.0.1'}</td>
+                    <td class="small text-dark"><i class="fas fa-desktop text-muted me-1.5"></i>${s.device_info || 'Chrome on Windows'}</td>
+                    <td class="text-end pe-4">${statusBadge}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function formatActivitySummary(l, match, effectiveStatus, reviewNote) {
+            let raw = String(l.summary || '').trim();
+            if (!raw) return '<span class="text-muted fst-italic">No details provided</span>';
+
+            // Escape HTML entities first to prevent XSS
+            let s = escapeHtml(raw);
+
+            // 1. Extract all quoted strings FIRST before any HTML tags with attributes are added
+            const quotedTokens = [];
+            s = s.replace(/"([^"]+)"/g, (m, p1) => {
+                const idx = quotedTokens.length;
+                quotedTokens.push(`<strong class="text-dark fw-bold">"${p1}"</strong>`);
+                return `⟦TOKEN_QUOTE_${idx}⟧`;
+            });
+
+            // 2. Highlight record codes like (STF-1003) or (VEH-1234)
+            s = s.replace(/\(([A-Z]{2,5}-[0-9A-Za-z]+)\)/g, '<span class="badge bg-light text-secondary border font-monospace ms-1 px-1.5 py-0.5">$1</span>');
+
+            // 3. Highlight submission phrasing (supports both Super Admin and Checker phrasing)
+            s = s.replace(/submitted for (?:Super Admin )?approval:/gi, '<span class="badge bg-warning-subtle text-dark border border-warning-subtle px-1.5 py-0.5 fw-semibold"><i class="fas fa-shield-alt text-warning me-1"></i>Approval Requested:</span>');
+            s = s.replace(/requested to\s+/gi, '<span class="text-muted fw-semibold">requested to </span>');
+
+            // 4. Highlight action verbs
+            s = s.replace(/\bDelete\b/gi, '<span class="badge bg-danger text-white fw-bold px-1.5 py-0.5">DELETE</span>');
+            s = s.replace(/\b(Update|Edit)\b/gi, '<span class="badge bg-primary text-white fw-bold px-1.5 py-0.5">EDIT</span>');
+            s = s.replace(/\b(Create|Add)\b/gi, '<span class="badge bg-success text-white fw-bold px-1.5 py-0.5">CREATE</span>');
+
+            // 5. Highlight username tag: @username or username before action phrases
+            s = s.replace(/(?:^|\s)(@?[a-zA-Z0-9_.@-]+)(?=\s+(?:submitted|requested|attempted|changed|reset))/g, (m, p1) => {
+                const cleanTag = p1.startsWith('@') ? p1 : (p1.includes('@') ? p1 : '@' + p1);
+                return ` <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace px-1.5 py-0.5 fw-bold">${cleanTag}</span>`;
+            });
+
+            // 6. Restore quoted tokens safely without corrupting HTML class quotes
+            quotedTokens.forEach((tok, idx) => {
+                s = s.replace(`⟦TOKEN_QUOTE_${idx}⟧`, tok);
+            });
+
+            let html = `<div>${s}</div>`;
+
+            // 6. Word-by-word / Field-by-field diff for edits/updates if before & after data exist
+            const beforeObj = l.before_data || (match && match.before_data);
+            const afterObj = l.after_data || (match && (match.payload?.patch || match.payload?.staff || match.payload));
+
+            if (beforeObj && afterObj && typeof beforeObj === 'object' && typeof afterObj === 'object') {
+                const changes = [];
+                const ignoreKeys = ['updated_at', 'created_at', 'password_hash', 'id', 'user_id', 'staff_id', 'vehicle_id', 'customer_id', 'storageKey', 'recordId', 'idField'];
+                const allKeys = Array.from(new Set([...Object.keys(beforeObj), ...Object.keys(afterObj)]));
+
+                allKeys.forEach(k => {
+                    if (ignoreKeys.includes(k)) return;
+                    const bVal = beforeObj[k];
+                    const aVal = afterObj[k];
+                    if (bVal !== undefined && aVal !== undefined && String(bVal) !== String(aVal)) {
+                        changes.push({
+                            field: k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+                            oldVal: String(bVal),
+                            newVal: String(aVal)
+                        });
+                    }
+                });
+
+                if (changes.length > 0) {
+                    html += `
+                    <div class="mt-2 p-2 rounded bg-light border border-dashed" style="font-size: 11.5px;">
+                        <div class="fw-bold text-secondary mb-1 d-flex align-items-center gap-1">
+                            <i class="fas fa-exchange-alt text-primary"></i> <span>Changed Values (Diff):</span>
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            ${changes.map(c => `
+                                <div class="d-flex align-items-center flex-wrap gap-1">
+                                    <span class="badge bg-secondary-subtle text-dark border px-1.5 py-0.5">${c.field}:</span>
+                                    <span class="badge bg-danger-subtle text-danger text-decoration-line-through border border-danger-subtle px-1.5 py-0.5">${c.oldVal}</span>
+                                    <i class="fas fa-arrow-right text-muted mx-0.5" style="font-size: 10px;"></i>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold px-1.5 py-0.5">${c.newVal}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>`;
+                }
+            }
+
+            // 7. Prominent, distinct callout box for Rejection Reason / Approval Note
+            if (effectiveStatus.toLowerCase().includes('reject') && reviewNote) {
+                html += `
+                <div class="mt-2 p-2 rounded-2 border border-danger-subtle d-flex align-items-center gap-2" style="background-color: #fef2f2 !important; border-color: #fecaca !important;">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 22px; height: 22px; background: #fee2e2; color: #dc2626;">
+                        <i class="fas fa-ban" style="font-size: 11px;"></i>
+                    </div>
+                    <div style="font-size: 12px; line-height: 1.35;">
+                        <span class="text-danger fw-bold me-1">Rejection Reason:</span>
+                        <span class="text-dark fw-semibold bg-white px-2 py-0.5 rounded border border-danger-subtle shadow-xs">"${reviewNote}"</span>
+                    </div>
+                </div>`;
+            } else if (effectiveStatus.toLowerCase() === 'approved' && reviewNote) {
+                html += `
+                <div class="mt-2 p-2 rounded-2 border border-success-subtle d-flex align-items-center gap-2" style="background-color: #f0fdf4 !important; border-color: #bbf7d0 !important;">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 22px; height: 22px; background: #dcfce7; color: #16a34a;">
+                        <i class="fas fa-check-circle" style="font-size: 11px;"></i>
+                    </div>
+                    <div style="font-size: 12px; line-height: 1.35;">
+                        <span class="text-success fw-bold me-1">Approval Note:</span>
+                        <span class="text-dark fw-semibold bg-white px-2 py-0.5 rounded border border-success-subtle shadow-xs">"${reviewNote}"</span>
+                    </div>
+                </div>`;
+            }
+
+            return html;
+        }
+
+        function renderActivityTab() {
+            const u = currentUserData;
+            const allLogs = window.ErpAuth.getLogs(false);
+            const allApprovals = (window.ErpAuth.getApprovals ? window.ErpAuth.getApprovals(false) : []) || [];
+            const q = (document.getElementById('activitySearchInput')?.value || '').trim().toLowerCase();
+            const modFilter = document.getElementById('activityModuleFilter')?.value || 'all';
+
+            const userLogs = allLogs.filter(l => isLogByUser(l, u));
+
+            filteredActivities = userLogs.filter(l => {
+                if (modFilter !== 'all' && l.module !== modFilter) return false;
+                if (q) {
+                    const hay = `${l.log_id} ${l.module} ${l.action_type} ${l.target_id} ${l.summary}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const total = filteredActivities.length;
+            const totalPages = Math.ceil(total / activityPageSize) || 1;
+            if (activityPage > totalPages) activityPage = totalPages;
+
+            const start = (activityPage - 1) * activityPageSize;
+            const end = Math.min(start + activityPageSize, total);
+            const slice = filteredActivities.slice(start, end);
+
+            const tbody = document.getElementById('activityTableBody');
+            if (!tbody) return;
+
+            if (total === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted"><i class="fas fa-history fs-4 d-block mb-2 text-secondary"></i>No activities recorded for this user matching filters.</td></tr>`;
+            } else {
+                tbody.innerHTML = slice.map(l => {
+                let actBadge = 'bg-info-subtle text-info border border-info-subtle fw-semibold';
+                const actUpper = String(l.action_type || '').toUpperCase();
+                if (actUpper.includes('DELETE')) actBadge = 'bg-danger-subtle text-danger border border-danger-subtle fw-bold';
+                else if (actUpper.includes('CREATE') || actUpper.includes('ADD')) actBadge = 'bg-success-subtle text-success border border-success-subtle fw-bold';
+                else if (actUpper.includes('LOGIN')) actBadge = 'bg-primary-subtle text-primary border border-primary-subtle fw-semibold';
+                else if (actUpper.includes('EDIT') || actUpper.includes('UPDATE')) actBadge = 'bg-primary-subtle text-primary border border-primary-subtle fw-bold';
+                else if (actUpper.includes('PASSWORD')) actBadge = 'bg-warning-subtle text-warning border border-warning-subtle fw-bold';
+
+                // Resolve live status from Maker-Checker approvals queue if request was gated
+                let effectiveStatus = String(l.status || 'Success').trim();
+                let reviewNote = l.review_note || '';
+                let matchingApproval = null;
+
+                if (effectiveStatus.toLowerCase().includes('pending') || actUpper.includes('REQUESTED')) {
+                    matchingApproval = allApprovals.find(a => 
+                        (l.req_id && a.req_id === l.req_id) || 
+                        (a.target_id && l.target_id && a.target_id !== '-' && a.target_id === l.target_id) ||
+                        (a.summary && l.summary && (l.summary.includes(a.summary) || a.summary.includes(l.target_id)))
+                    );
+                    if (matchingApproval) {
+                        if (matchingApproval.status === 'Approved') effectiveStatus = 'Approved';
+                        else if (matchingApproval.status === 'Rejected') effectiveStatus = 'Rejected';
+                        else effectiveStatus = 'Pending Approval';
+                        if (matchingApproval.review_note) reviewNote = matchingApproval.review_note;
+                    }
+                }
+
+                let statusBadge = '<span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 fw-semibold"><i class="fas fa-check-circle me-1"></i>Success</span>';
+                if (effectiveStatus.toLowerCase().includes('pending')) {
+                    statusBadge = '<span class="badge bg-warning text-dark border border-warning px-2.5 py-1.5 fw-bold" style="background-color: #fef3c7 !important; color: #b45309 !important; border-color: #fde68a !important;"><i class="fas fa-clock me-1"></i>Pending Approval</span>';
+                } else if (effectiveStatus.toLowerCase().includes('reject')) {
+                    statusBadge = `<span class="badge bg-danger text-white border border-danger px-2.5 py-1.5 fw-bold shadow-sm" style="background-color: #dc2626 !important;" title="${reviewNote ? 'Reason: ' + reviewNote : 'Rejected by Super Admin'}"><i class="fas fa-times-circle me-1"></i>Rejected</span>`;
+                } else if (effectiveStatus.toLowerCase().includes('denied')) {
+                    statusBadge = '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2.5 py-1.5 fw-semibold"><i class="fas fa-ban me-1"></i>Denied</span>';
+                } else if (effectiveStatus.toLowerCase() === 'approved') {
+                    statusBadge = '<span class="badge bg-success text-white border border-success px-2.5 py-1.5 fw-bold shadow-sm" style="background-color: #16a34a !important;"><i class="fas fa-check-circle me-1"></i>Approved</span>';
+                }
+
+                const summaryHtml = formatActivitySummary(l, matchingApproval, effectiveStatus, reviewNote);
+
+                return `
+                <tr>
+                    <td class="ps-4 font-monospace text-primary small text-nowrap">${l.log_id}</td>
+                    <td class="small text-muted text-nowrap">${new Date(l.timestamp).toLocaleString('en-GB')}</td>
+                    <td><span class="badge bg-light text-dark fw-semibold text-uppercase border">${l.module}</span></td>
+                    <td><span class="badge ${actBadge}">${l.action_type}</span></td>
+                    <td class="font-monospace small text-dark text-nowrap">${l.target_id || '-'}</td>
+                    <td class="small text-dark text-break" style="white-space: normal !important; min-width: 320px; max-width: 480px; line-height: 1.5;">
+                        ${summaryHtml}
+                    </td>
+                    <td class="text-end pe-4 text-nowrap" style="width: 175px; min-width: 165px;">${statusBadge}</td>
+                </tr>`;
+            }).join('');
+            }
+
+            const infoEl = document.getElementById('activityPaginationInfo');
+            if (infoEl) infoEl.textContent = `Showing ${total === 0 ? 0 : start + 1} to ${end} of ${total} events`;
+            renderActivityPagination(totalPages);
+        }
+
+        function renderActivityPagination(totalPages) {
+            const ul = document.getElementById('activityPaginationList');
+            if (!ul) return;
+            let html = `<li class="page-item ${activityPage <= 1 ? 'disabled' : ''}"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changeActivityPage(${activityPage - 1}); return false;">&lt; Previous</a></li>`;
+            for (let p = Math.max(1, activityPage - 2); p <= Math.min(totalPages, activityPage + 2); p++) {
+                html += `<li class="page-item ${p === activityPage ? 'active' : ''}"><a class="page-link ${p === activityPage ? 'text-white fw-bold' : 'text-dark'}" style="${p === activityPage ? 'background-color: #0066ff; border-radius: 8px;' : ''}" href="#" onclick="changeActivityPage(${p}); return false;">${p}</a></li>`;
+            }
+            html += `<li class="page-item ${activityPage >= totalPages ? 'disabled' : ''}"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changeActivityPage(${activityPage + 1}); return false;">Next &gt;</a></li>`;
+            ul.innerHTML = html;
+        }
+
+        function changeActivityPage(p) {
+            activityPage = p;
+            renderActivityTab();
+        }
+
+        function goToEditUser() {
+            if (currentUserData) {
+                window.location.href = `admin-user-form.html?edit=${encodeURIComponent(currentUserData.user_id)}`;
+            }
+        }
+
+        function toggleUserStatusAction() {
+            if (!currentUserData) return;
+            const u = currentUserData;
+            const isSuspended = u.status === 'Suspended';
+            const actionText = isSuspended ? 'Activate' : 'Suspend';
+
+            Swal.fire({
+                title: `${actionText} User Account?`,
+                text: isSuspended ? `Allow @${u.username} to log in and use Sahara Motors ERP again.` : `Block @${u.username} from logging into the ERP.`,
+                icon: isSuspended ? 'question' : 'warning',
+                showCancelButton: true,
+                confirmButtonText: `Yes, ${actionText}`,
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: isSuspended ? '#10b981' : '#f59e0b',
+                customClass: { cancelButton: 'btn-cancel-red' }
+            }).then(r => {
+                if (r.isConfirmed) {
+                    try {
+                        window.ErpAuth.toggleUserStatus(u.user_id);
+                        currentUserData = window.ErpAuth.getUsers(false).find(x => x.user_id === u.user_id) || currentUserData;
+                        renderHeroAndKpis();
+                        renderProfileOverview();
+                        renderActivityTab();
+                        Swal.fire({ icon: 'success', title: `Account ${actionText}d`, timer: 1400, showConfirmButton: false });
+                    } catch (err) {
+                        Swal.fire({ icon: 'error', title: 'Action Denied', text: err.message });
+                    }
+                }
+            });
+        }
+
+        function deleteUserAction() {
+            if (!currentUserData) return;
+            const u = currentUserData;
+
+            Swal.fire({
+                title: 'Delete User Account Permanently?',
+                text: `Are you sure you want to delete @${u.username} (${u.full_name})? This cannot be undone.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, Delete Permanently',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#dc2626',
+                customClass: { cancelButton: 'btn-cancel-red' }
+            }).then(r => {
+                if (r.isConfirmed) {
+                    try {
+                        window.ErpAuth.deleteUser(u.user_id);
+                        Swal.fire({ icon: 'success', title: 'User Deleted', text: 'Account has been removed from the system.', timer: 1400, showConfirmButton: false })
+                            .then(() => window.location.href = 'admin-users.html');
+                    } catch (err) {
+                        Swal.fire({ icon: 'error', title: 'Delete Failed', text: err.message });
+                    }
+                }
+            });
+        }
+
+        // Change Password Modal
+        function openChangePasswordModal() {
+            if (!currentUserData) return;
+            document.getElementById('changePasswordForm').reset();
+            document.getElementById('cpTargetUserDisplay').textContent = `${currentUserData.full_name} (@${currentUserData.username})`;
+            const el = document.getElementById('changePasswordModal');
+            changePasswordModalInstance = bootstrap.Modal.getInstance(el) || new bootstrap.Modal(el);
+            changePasswordModalInstance.show();
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                input.type = 'password';
+                btn.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+
+        async function submitChangePassword(e) {
+            e.preventDefault();
+            const p1 = document.getElementById('cpNewPassword').value;
+            const p2 = document.getElementById('cpConfirmPassword').value;
+
+            if (p1 !== p2) {
+                Swal.fire({ icon: 'error', title: 'Passwords Do Not Match', text: 'Please ensure both password fields match.' });
+                return;
+            }
+
+            try {
+                await window.ErpAuth.changeUserPassword(currentUserData.user_id, p1);
+                if (changePasswordModalInstance) changePasswordModalInstance.hide();
+                renderActivityTab();
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Password Updated!',
+                    text: `Password for @${currentUserData.username} has been changed and encrypted.`,
+                    timer: 1600,
+                    showConfirmButton: false
+                });
+            } catch (err) {
+                Swal.fire({ icon: 'error', title: 'Update Failed', text: err.message });
+            }
+        }
+
+        document.getElementById('activitySearchInput')?.addEventListener('input', () => { activityPage = 1; renderActivityTab(); });
+        document.getElementById('activityModuleFilter')?.addEventListener('change', () => { activityPage = 1; renderActivityTab(); });
+
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+</html>

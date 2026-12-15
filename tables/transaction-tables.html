@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - Transaction Ledger &amp; VAT Control</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP - Transaction Ledger & VAT Control">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+
+    <!-- Sweet Alert & Notyf -->
+    <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
+
+    <!-- Volt & Custom CSS -->
+    <link type="text/css" href="../css/volt.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+
+    <!-- FontAwesome & Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Standardized Table & Header Modern Styling -->
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        .clickable-txn-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .clickable-txn-row:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- 1. Page Header (Sahara Standard) -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+                            <line x1="8" y1="8" x2="16" y2="8"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                            <line x1="8" y1="16" x2="12" y2="16"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Transaction Ledger &amp; VAT Control</h4>
+                            <span class="badge rounded-pill fw-bold" id="txnBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">Active Ledger</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">General ledger audit trail, multi-installment credit/debit records, and VAT returns filing register.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button id="toggleVatRegisterBtn" type="button" class="btn btn-sm btn-outline-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-file-invoice-dollar me-1"></i> Show VAT Return Register
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Unified Search & Filter Bar (Matching Vehicles Directory) -->
+            <div class="sales-unified-toolbar">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="tableSearch" placeholder="Search transaction ID, method, module, ref...">
+                    </div>
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-calendar3 text-primary me-1"></i> Date:</span>
+                        <input type="date" id="tableDateFrom" class="form-control form-control-sm" style="border-radius: 8px; border-color: #e2e8f0; width: auto;" placeholder="From" title="From Date">
+                        <span class="text-muted small">to</span>
+                        <input type="date" id="tableDateTo" class="form-control form-control-sm" style="border-radius: 8px; border-color: #e2e8f0; width: auto;" placeholder="To" title="To Date">
+                        <button type="button" id="tableDateReset" class="btn btn-sm btn-outline-secondary" title="Reset date filter" style="border-radius: 6px; padding: 4px 8px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn-export-excel-modern" onclick="exportTable('excel', 'mainErpTable')">
+                        <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Transaction Records Master Table (Matching Vehicles Directory) -->
+            <div class="sahara-main-card mb-4">
+                <div class="table-responsive">
+                    <table id="mainErpTable" class="table sahara-records-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">TRANSACTION ID</th>
+                                <th>DATE</th>
+                                <th>TYPE</th>
+                                <th>METHOD</th>
+                                <th>RELATED MODULE</th>
+                                <th>RELATED RECORD</th>
+                                <th class="text-end pe-3">VAT (BHD)</th>
+                                <th class="text-end pe-3">AMOUNT (BHD)</th>
+                                <th>REF ID</th>
+                                <th>PROOF DOC</th>
+                                <th class="text-end pe-4" style="min-width: 140px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="txnTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. VAT Return Register Section (Collapsible) -->
+            <div id="vatRegisterSection" class="sahara-main-card mb-4" style="display: none;">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3" style="width: 38px; height: 38px; background-color: #eff6ff; color: #0066ff;">
+                            <i class="fas fa-file-invoice-dollar fs-5"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold text-dark" style="font-size: 16px;">VAT Return Filing Register</h6>
+                            <p class="text-muted mb-0" style="font-size: 12.5px;">National Bureau for Revenue (NBR) quarterly filing history &amp; input/output tax summary.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button id="hideVatRegisterBtn" type="button" class="btn btn-sm btn-outline-secondary" style="border-radius: 6px;">
+                            <i class="fas fa-times me-1"></i> Hide Register
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-light border-bottom">
+                    <div class="row align-items-center g-2">
+                        <div class="col-12 col-md-4">
+                            <div class="sales-search-box">
+                                <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                                <input id="vatReturnSearch" type="search" placeholder="Search return ID, status, period...">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-5">
+                            <div class="d-flex align-items-center gap-1">
+                                <span class="text-muted small text-nowrap"><i class="fas fa-calendar-alt text-primary me-1"></i>Date:</span>
+                                <input type="date" id="vatReturnDateFrom" class="form-control form-control-sm" style="border-radius: 6px; width: auto;" placeholder="From" title="From Date">
+                                <span class="text-muted small">to</span>
+                                <input type="date" id="vatReturnDateTo" class="form-control form-control-sm" style="border-radius: 6px; width: auto;" placeholder="To" title="To Date">
+                                <button type="button" id="vatReturnDateReset" class="btn btn-sm btn-outline-secondary" title="Reset date filter" style="border-radius: 6px; padding: 4px 8px;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3 d-flex justify-content-md-end align-items-center gap-2">
+                            <button type="button" class="btn-export-excel-modern" onclick="exportTable('excel', 'vatReturnTable')">
+                                <i class="bi bi-file-earmark-excel-fill text-success me-1"></i> Export Excel
+                            </button>
+                            <select id="vatReturnPageSize" class="form-select form-select-sm d-inline-block w-auto" style="border-radius: 6px;" title="Page size">
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="vatReturnTable" class="table sahara-records-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">RETURN ID</th>
+                                <th>FILING DATE</th>
+                                <th>PERIOD</th>
+                                <th>RELATED MODULE</th>
+                                <th>RELATED RECORD</th>
+                                <th class="text-end pe-3">OUTPUT VAT</th>
+                                <th class="text-end pe-3">INPUT VAT</th>
+                                <th class="text-end pe-3">NET VAT</th>
+                                <th class="text-center">STATUS</th>
+                                <th>AUDIT FILE</th>
+                                <th class="text-end pe-4" style="min-width: 140px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vatReturnTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="vatReturnPagination" class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        let vatReturnPage = 1;
+        let vatReturnPageSize = 5;
+        let vatReturnSearchQuery = '';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadDefaultData();
+            loadTransactions();
+            loadVatReturns();
+
+            const toggleBtn = document.getElementById('toggleVatRegisterBtn');
+            const hideBtn = document.getElementById('hideVatRegisterBtn');
+            const vatSection = document.getElementById('vatRegisterSection');
+
+            const vatReturnSearch = document.getElementById('vatReturnSearch');
+            const vatReturnPageSizeSelect = document.getElementById('vatReturnPageSize');
+
+            if (vatReturnSearch) {
+                vatReturnSearch.addEventListener('input', function () {
+                    vatReturnSearchQuery = this.value.trim();
+                    vatReturnPage = 1;
+                    loadVatReturns();
+                });
+            }
+
+            const vrDateFrom = document.getElementById('vatReturnDateFrom');
+            const vrDateTo = document.getElementById('vatReturnDateTo');
+            const vrDateReset = document.getElementById('vatReturnDateReset');
+            if (vrDateFrom) {
+                vrDateFrom.addEventListener('change', function () {
+                    vatReturnPage = 1;
+                    loadVatReturns();
+                });
+            }
+            if (vrDateTo) {
+                vrDateTo.addEventListener('change', function () {
+                    vatReturnPage = 1;
+                    loadVatReturns();
+                });
+            }
+            if (vrDateReset) {
+                vrDateReset.addEventListener('click', function () {
+                    if (vrDateFrom) vrDateFrom.value = '';
+                    if (vrDateTo) vrDateTo.value = '';
+                    vatReturnPage = 1;
+                    loadVatReturns();
+                });
+            }
+
+            if (vatReturnPageSizeSelect) {
+                vatReturnPageSizeSelect.addEventListener('change', function () {
+                    vatReturnPageSize = parseInt(this.value, 10) || 5;
+                    vatReturnPage = 1;
+                    loadVatReturns();
+                });
+            }
+
+            if (toggleBtn && hideBtn && vatSection) {
+                toggleBtn.addEventListener('click', function () {
+                    vatSection.style.display = 'block';
+                    this.style.display = 'none';
+                });
+                hideBtn.addEventListener('click', function () {
+                    vatSection.style.display = 'none';
+                    toggleBtn.style.display = 'inline-flex';
+                });
+            }
+        });
+
+        function loadDefaultData() {
+            if (window.ErpApi && typeof window.ErpApi.syncCurrentPage === 'function') {
+                window.ErpApi.syncCurrentPage();
+            }
+        }
+
+        function loadTransactions() {
+            var txnList = JSON.parse(localStorage.getItem('transaction_data')) || [];
+            var tableBody = document.getElementById('txnTableBody');
+            tableBody.innerHTML = '';
+
+            var badge = document.getElementById('txnBadge');
+            if (badge) {
+                badge.textContent = txnList.length + ' Transactions';
+            }
+
+            if (txnList.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="11" class="text-center py-5 text-muted"><i class="fas fa-receipt fs-3 d-block mb-2 text-secondary"></i>No transactions recorded yet.</td></tr>';
+                return;
+            }
+
+            for (var i = 0; i < txnList.length; i++) {
+                var t = txnList[i];
+
+                var typeClass = t.transaction_type === 'Credit' ? 'bg-success' : 'bg-danger';
+                var amountColor = t.transaction_type === 'Credit' ? 'text-success' : 'text-danger';
+                var symbol = t.transaction_type === 'Credit' ? '+' : '-';
+                var amount = parseFloat(t.amount) || 0;
+
+                var rowHtml = '<tr class="clickable-txn-row" onclick="viewTxn(' + i + ')">';
+                rowHtml += '<td class="ps-4 fw-bold text-primary"><span class="badge bg-light text-primary border font-monospace px-2 py-1">' + (t.transaction_id || 'N/A') + '</span></td>';
+                rowHtml += '<td style="font-weight: 500;"><i class="far fa-calendar-alt text-muted me-1"></i>' + (t.transaction_date || 'N/A') + '</td>';
+                rowHtml += '<td><span class="badge ' + typeClass + ' px-2.5 py-1.5">' + (t.transaction_type || 'N/A') + '</span></td>';
+                rowHtml += '<td><span class="badge bg-light text-dark border px-2 py-1">' + (t.method || '-') + '</span></td>';
+                rowHtml += '<td><span class="fw-semibold text-dark">' + (t.related_module || '-') + '</span></td>';
+                rowHtml += '<td><span class="text-secondary">' + (t.related_record ? t.related_label || t.related_record : '-') + '</span></td>';
+                rowHtml += '<td class="text-end pe-3 font-monospace fw-semibold text-secondary">BHD ' + ((parseFloat(t.vat) || 0).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })) + '</td>';
+                rowHtml += '<td class="text-end pe-3 font-monospace fw-bold ' + amountColor + '">' + symbol + ' BHD ' + amount.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + '</td>';
+                rowHtml += '<td><span class="font-monospace small text-muted">' + (t.reference_id || '-') + '</span></td>';
+                rowHtml += '<td><span class="small text-muted">' + (t.proof_filename || '-') + '</span></td>';
+                rowHtml += '<td class="text-end pe-4 text-nowrap" onclick="event.stopPropagation();">';
+                rowHtml += '<button type="button" class="btn btn-sm btn-outline-primary shadow-sm" onclick="viewTxn(' + i + ')" style="padding: 4px 10px; font-size: 12.5px; border-radius: 6px;"><i class="bi bi-eye me-1"></i> View</button>';
+                rowHtml += '</td>';
+                rowHtml += '</tr>';
+
+                tableBody.innerHTML += rowHtml;
+            }
+        }
+
+        // View function in Landscape Mode with Print
+        window.viewTxn = function (index) {
+            var txnList = JSON.parse(localStorage.getItem('transaction_data')) || [];
+            var transaction = txnList[index] || {};
+            var amount = parseFloat(transaction.amount) || 0;
+            var symbol = transaction.transaction_type === 'Credit' ? '+' : '-';
+            var amountText = symbol + ' BHD ' + amount.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+            if (window.SaharaERP && window.SaharaERP.showLandscapeModal) {
+                SaharaERP.showLandscapeModal({
+                    title: `Transaction Voucher: ${transaction.transaction_id || 'N/A'}`,
+                    subtitle: `Posting Date: ${transaction.transaction_date || 'N/A'} &bull; Sahara Motors ERP`,
+                    badge: (transaction.transaction_type || 'TXN').toUpperCase(),
+                    badgeClass: transaction.transaction_type === 'Credit' ? 'bg-success text-white' : 'bg-danger text-white',
+                    sections: [
+                        {
+                            title: 'Transaction Details',
+                            fields: [
+                                ['Transaction ID', transaction.transaction_id || 'N/A'],
+                                ['Posting Date', transaction.transaction_date || 'N/A'],
+                                ['Transaction Type', transaction.transaction_type || 'N/A'],
+                                ['Payment Method', transaction.method || 'N/A']
+                            ]
+                        },
+                        {
+                            title: 'Accounting & References',
+                            fields: [
+                                ['Net Amount', amountText],
+                                ['VAT (BHD)', `BHD ${(parseFloat(transaction.vat) || 0).toFixed(3)}`],
+                                ['Reference ID', transaction.reference_id || 'N/A'],
+                                ['Document Proof', transaction.proof_filename ? `<button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="SaharaERP.viewStoredDocument('${String(transaction.proof_filename).replace(/'/g, "\\'")}', '${String(transaction.proof_file_data || '').replace(/'/g, "\\'")}', 'Transaction Proof')"><i class="fas fa-eye me-1"></i>View / Download</button>` : 'No file attached']
+                            ]
+                        }
+                    ],
+                    extraHtml: `
+                        <div class="d-flex justify-content-end gap-2 mt-3 pt-3 border-top">
+                            <button type="button" class="btn btn-sm btn-danger fw-bold px-3" onclick="const m = document.querySelector('.modal.show'); if(m && bootstrap.Modal.getInstance(m)) bootstrap.Modal.getInstance(m).hide(); deleteTxn(${index});">
+                                <i class="bi bi-trash me-1"></i> Delete Transaction
+                            </button>
+                        </div>
+                    `
+                });
+            } else {
+                Swal.fire({
+                    title: 'Transaction Details',
+                    icon: transaction.transaction_type === 'Credit' ? 'success' : 'info',
+                    html: '<div class="text-start">'
+                        + '<p><strong>ID:</strong> ' + (transaction.transaction_id || 'N/A') + '</p>'
+                        + '<p><strong>Date:</strong> ' + (transaction.transaction_date || 'N/A') + '</p>'
+                        + '<p><strong>Type:</strong> ' + (transaction.transaction_type || 'N/A') + '</p>'
+                        + '<p><strong>Method:</strong> ' + (transaction.method || 'N/A') + '</p>'
+                        + '<p><strong>VAT:</strong> BHD ' + ((parseFloat(transaction.vat) || 0).toFixed(3)) + '</p>'
+                        + '<p><strong>Reference:</strong> ' + (transaction.reference_id || 'N/A') + '</p>'
+                        + '<p><strong>Proof:</strong> ' + (transaction.proof_filename || 'No file attached') + '</p>'
+                        + '<p><strong>Amount:</strong> ' + amountText + '</p>'
+                        + '</div>',
+                    confirmButtonText: 'Close',
+                    confirmButtonColor: '#dc2626'
+                });
+            }
+        };
+
+        // Delete function with Maker-Checker Super Admin Approval
+        window.deleteTxn = function (index) {
+            var txnList = JSON.parse(localStorage.getItem('transaction_data')) || [];
+            var target = txnList[index];
+            if (!target) return;
+
+            Swal.fire({
+                title: 'Delete Transaction?',
+                text: 'Are you sure you want to delete transaction "' + (target.transaction_id || target.id) + '"?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#0f172a',
+                cancelButtonColor: '#dc2626',
+                confirmButtonText: 'Yes, Delete',
+                cancelButtonText: 'Cancel',
+                customClass: {
+                    cancelButton: 'btn-cancel-red'
+                }
+            }).then(function(result) {
+                if (result.isConfirmed) {
+                    if (window.ErpAuth && typeof window.ErpAuth.guardAction === 'function') {
+                        window.ErpAuth.guardAction({
+                            module: 'accounts',
+                            action: 'd',
+                            target_id: target.transaction_id || ('TXN-' + index),
+                            target_name: `Transaction ${target.transaction_id || index}`,
+                            summary: `Delete Transaction ${target.transaction_id || index} (BHD ${target.amount || 0})`,
+                            before_data: target,
+                            payload: { storageKey: 'transaction_data', idField: 'transaction_id', recordId: target.transaction_id },
+                            executor_key: 'delete_from_storage',
+                            executeDirectFn: function () {
+                                var list = JSON.parse(localStorage.getItem('transaction_data')) || [];
+                                list.splice(index, 1);
+                                localStorage.setItem('transaction_data', JSON.stringify(list));
+                            },
+                            onFinished: function () {
+                                loadTransactions();
+                            }
+                        });
+                    } else {
+                        txnList.splice(index, 1);
+                        localStorage.setItem('transaction_data', JSON.stringify(txnList));
+                        loadTransactions();
+                    }
+                }
+            });
+        };
+
+        function loadVatReturns() {
+            const tableBody = document.getElementById('vatReturnTableBody');
+            const paginationContainer = document.getElementById('vatReturnPagination');
+            const returns = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+            if (!tableBody) return;
+
+            const query = (vatReturnSearchQuery || '').toLowerCase();
+            const dateFrom = document.getElementById('vatReturnDateFrom')?.value || '';
+            const dateTo = document.getElementById('vatReturnDateTo')?.value || '';
+            const dateChecker = window.rowMatchesDate || (window.SaharaERP && window.SaharaERP.rowMatchesDate);
+
+            const filtered = returns.filter((r) => {
+                const period = `${r.period_from || ''} ${r.period_to || ''}`.toLowerCase();
+                const textMatch = query === '' ||
+                    (r.return_id || '').toLowerCase().includes(query) ||
+                    (r.filing_date || '').toLowerCase().includes(query) ||
+                    period.includes(query) ||
+                    (r.status || '').toLowerCase().includes(query) ||
+                    (r.audit_filename || '').toLowerCase().includes(query);
+
+                let dateMatch = true;
+                if (dateChecker && (dateFrom || dateTo)) {
+                    const combinedDateText = `${r.filing_date || ''} ${r.period_from || ''} ${r.period_to || ''}`;
+                    dateMatch = dateChecker(combinedDateText, dateFrom, dateTo);
+                }
+                return textMatch && dateMatch;
+            });
+
+            const total = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(total / vatReturnPageSize));
+            vatReturnPage = Math.min(Math.max(1, vatReturnPage), totalPages);
+
+            if (!total) {
+                tableBody.innerHTML = '<tr><td colspan="11" class="text-center py-4 text-muted">No VAT return records available.</td></tr>';
+                if (paginationContainer) {
+                    paginationContainer.innerHTML = '';
+                }
+                return;
+            }
+
+            const start = (vatReturnPage - 1) * vatReturnPageSize;
+            const filteredWithIndex = filtered.map((r) => ({ item: r, originalIndex: returns.indexOf(r) }));
+            const pageItems = filteredWithIndex.slice(start, start + vatReturnPageSize);
+
+            tableBody.innerHTML = pageItems.map(({ item: r, originalIndex }) => {
+                const period = `${r.period_from || '-'} to ${r.period_to || '-'}`;
+                const statusBadge = (r.status || 'Draft').toLowerCase() === 'submitted'
+                    ? '<span class="badge bg-success">SUBMITTED</span>'
+                    : '<span class="badge bg-warning text-dark">DRAFT</span>';
+
+                return `
+                    <tr class="clickable-txn-row" onclick="viewVatReturn(${originalIndex})">
+                        <td class="ps-4 fw-bold text-primary"><span class="badge bg-light text-primary border font-monospace px-2 py-1">${r.return_id || 'N/A'}</span></td>
+                        <td><i class="far fa-calendar-alt text-muted me-1"></i>${r.filing_date || 'N/A'}</td>
+                        <td><span class="text-secondary">${period}</span></td>
+                        <td><span class="fw-semibold text-dark">${r.related_module || '-'}</span></td>
+                        <td><span class="text-secondary">${r.related_record ? r.related_label || r.related_record : '-'}</span></td>
+                        <td class="text-end pe-3 font-monospace fw-semibold text-secondary">BHD ${(parseFloat(r.output_vat) || 0).toFixed(3)}</td>
+                        <td class="text-end pe-3 font-monospace fw-semibold text-secondary">BHD ${(parseFloat(r.input_vat) || 0).toFixed(3)}</td>
+                        <td class="text-end pe-3 font-monospace fw-bold text-dark">BHD ${(parseFloat(r.net_vat) || 0).toFixed(3)}</td>
+                        <td class="text-center">${statusBadge}</td>
+                        <td><span class="small text-muted">${r.audit_filename || '-'}</span></td>
+                        <td class="text-end pe-4 text-nowrap" onclick="event.stopPropagation();">
+                            <button class="btn btn-sm btn-outline-primary shadow-sm" onclick="viewVatReturn(${originalIndex})" style="padding: 4px 10px; font-size: 12.5px; border-radius: 6px;"><i class="bi bi-eye me-1"></i> View</button>
+                        </td>
+                    </tr>`;
+            }).join('');
+
+            if (paginationContainer) {
+                const startLabel = start + 1;
+                const endLabel = Math.min(total, start + vatReturnPageSize);
+                const prevDisabled = vatReturnPage === 1 ? 'disabled' : '';
+                const nextDisabled = vatReturnPage === totalPages ? 'disabled' : '';
+                paginationContainer.innerHTML = `
+                    <div class="fw-medium text-secondary">Showing ${startLabel} to ${endLabel} of ${total} entries</div>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="VAT return pagination">
+                        <button type="button" class="btn btn-outline-primary ${prevDisabled}" onclick="setVatReturnPage(${vatReturnPage - 1})">Prev</button>
+                        <button type="button" class="btn btn-outline-primary ${nextDisabled}" onclick="setVatReturnPage(${vatReturnPage + 1})">Next</button>
+                    </div>
+                `;
+            }
+        }
+
+        window.setVatReturnPage = function (page) {
+            vatReturnPage = parseInt(page, 10) || 1;
+            if (vatReturnPage < 1) vatReturnPage = 1;
+            loadVatReturns();
+        };
+
+        window.viewVatReturn = function (index) {
+            const returns = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+            const item = returns[index] || {};
+            const period = `${item.period_from || 'N/A'} to ${item.period_to || 'N/A'}`;
+
+            if (window.SaharaERP && window.SaharaERP.showLandscapeModal) {
+                SaharaERP.showLandscapeModal({
+                    title: `VAT Filing Return: ${item.return_id || 'N/A'}`,
+                    subtitle: `Filing Date: ${item.filing_date || 'N/A'} &bull; Period: ${period} &bull; Sahara Motors ERP`,
+                    badge: (item.status || 'Draft').toUpperCase(),
+                    badgeClass: item.status === 'Submitted' ? 'bg-success text-white' : 'bg-secondary text-white',
+                    sections: [
+                        {
+                            title: 'Return Identifiers & Period',
+                            fields: [
+                                ['Return ID', item.return_id || 'N/A'],
+                                ['Filing Date', item.filing_date || 'N/A'],
+                                ['Tax Period', period],
+                                ['Audit Document', item.audit_filename || 'No file attached']
+                            ]
+                        },
+                        {
+                            title: 'VAT Computations (BHD)',
+                            fields: [
+                                ['Output VAT (Sales)', `BHD ${((parseFloat(item.output_vat) || 0).toFixed(3))}`],
+                                ['Input VAT (Purchases)', `BHD ${((parseFloat(item.input_vat) || 0).toFixed(3))}`],
+                                ['Net VAT Payable', `BHD ${((parseFloat(item.net_vat) || 0).toFixed(3))}`],
+                                ['Filing Status', (item.status || 'Draft').toUpperCase()]
+                            ]
+                        }
+                    ],
+                    extraHtml: `
+                        <div class="d-flex justify-content-end gap-2 mt-3 pt-3 border-top">
+                            <button type="button" class="btn btn-sm btn-danger fw-bold px-3" onclick="const m = document.querySelector('.modal.show'); if(m && bootstrap.Modal.getInstance(m)) bootstrap.Modal.getInstance(m).hide(); deleteVatReturn(${index});">
+                                <i class="bi bi-trash me-1"></i> Delete VAT Return
+                            </button>
+                        </div>
+                    `
+                });
+            } else {
+                let details = '<div class="text-start">';
+                details += '<p><strong>ID:</strong> ' + (item.return_id || 'N/A') + '</p>';
+                details += '<p><strong>Filing Date:</strong> ' + (item.filing_date || 'N/A') + '</p>';
+                details += '<p><strong>Period:</strong> ' + (item.period_from || 'N/A') + ' to ' + (item.period_to || 'N/A') + '</p>';
+                details += '<p><strong>Output VAT:</strong> BHD ' + ((parseFloat(item.output_vat) || 0).toFixed(3)) + '</p>';
+                details += '<p><strong>Input VAT:</strong> BHD ' + ((parseFloat(item.input_vat) || 0).toFixed(3)) + '</p>';
+                details += '<p><strong>Net VAT:</strong> BHD ' + ((parseFloat(item.net_vat) || 0).toFixed(3)) + '</p>';
+                details += '<p><strong>Status:</strong> ' + (item.status || 'Draft') + '</p>';
+                details += '<p><strong>Audit File:</strong> ' + (item.audit_filename || 'No file attached') + '</p>';
+                details += '</div>';
+
+                Swal.fire({
+                    title: 'VAT Return Details',
+                    icon: 'info',
+                    html: details,
+                    confirmButtonText: 'Close',
+                    confirmButtonColor: '#dc2626'
+                });
+            }
+        };
+
+        window.deleteVatReturn = function (index) {
+            const returns = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+            const target = returns[index];
+            if (!target) return;
+
+            Swal.fire({
+                title: 'Delete VAT return?',
+                text: 'Are you sure you want to delete VAT return entry ' + (target.return_id || index) + '?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#0f172a',
+                cancelButtonColor: '#dc2626',
+                confirmButtonText: 'Yes, delete',
+                cancelButtonText: 'Cancel',
+                customClass: {
+                    cancelButton: 'btn-cancel-red'
+                }
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    if (window.ErpAuth && typeof window.ErpAuth.guardAction === 'function') {
+                        window.ErpAuth.guardAction({
+                            module: 'reports',
+                            action: 'd',
+                            target_id: target.return_id || ('VAT-' + index),
+                            target_name: `VAT Return ${target.return_id || index}`,
+                            summary: `Delete VAT Return ${target.return_id || index}`,
+                            before_data: target,
+                            payload: { storageKey: 'vat_return_data', idField: 'return_id', recordId: target.return_id },
+                            executor_key: 'delete_from_storage',
+                            executeDirectFn: function () {
+                                const list = JSON.parse(localStorage.getItem('vat_return_data')) || [];
+                                list.splice(index, 1);
+                                localStorage.setItem('vat_return_data', JSON.stringify(list));
+                                if (window.SaharaERP && typeof window.SaharaERP.upsertAutoNotifications === 'function') {
+                                    window.SaharaERP.upsertAutoNotifications();
+                                }
+                            },
+                            onFinished: function () {
+                                loadVatReturns();
+                            }
+                        });
+                    } else {
+                        returns.splice(index, 1);
+                        localStorage.setItem('vat_return_data', JSON.stringify(returns));
+                        loadVatReturns();
+                    }
+                }
+            });
+        };
+    </script>
+
+    <!-- Core Scripts -->
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="../vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="../vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="../vendor/notyf/notyf.min.js"></script>
+    <script src="../vendor/simplebar/dist/simplebar.min.js"></script>
+    <script src="../assets/js/volt.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+    <script src="../assets/js/erp-table-features.js"></script>
+</body>
+
+</html>

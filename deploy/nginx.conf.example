@@ -1,0 +1,63 @@
+# Sahara Motors ERP - Nginx Production Virtual Host Example
+# Copy to /etc/nginx/sites-available/sahara-erp and symlink to sites-enabled
+
+server {
+    listen 80;
+    server_name erp.yourdomain.com;
+
+    # Root points to the main ERP frontend directory
+    root /var/www/sahara-erp;
+    index login.html index.html;
+
+    charset utf-8;
+    autoindex off;
+
+    # Block search engine indexing (Private Internal ERP Tool)
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    # Security: block access to backend internals, tools, and dotfiles
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+    location ~* ^/(backend/(app|bootstrap|config|database|resources|routes|storage|tests|vendor|\.env)|tools|docs|archive) {
+        deny all;
+        return 403;
+    }
+    location ~* (composer\.json|composer\.lock|package\.json|package-lock\.json|gulpfile\.js|\.bat|\.md)$ {
+        deny all;
+        return 403;
+    }
+
+    # Frontend static routes
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Alias nouislider legacy path
+    location /vendor/nouislider/distribute/ {
+        alias /var/www/sahara-erp/vendor/nouislider/dist/;
+    }
+
+    # Route /api/* and /sanctum/* to Laravel Backend
+    location ~ ^/(api|sanctum) {
+        alias /var/www/sahara-erp/backend/public;
+        try_files $uri $uri/ @laravel;
+    }
+
+    location @laravel {
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/sahara-erp/backend/public/index.php;
+        fastcgi_param REQUEST_URI $request_uri;
+    }
+
+    # Cache static media (re-declare X-Robots-Tag because Nginx location add_header overrides server block)
+    location ~* \.(png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf)$ {
+        expires 30d;
+        add_header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex" always;
+        add_header Cache-Control "private, no-transform";
+    }
+}

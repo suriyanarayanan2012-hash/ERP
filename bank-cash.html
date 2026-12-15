@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - Bank &amp; Cash Treasury</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP - Live Bank Accounts, BenefitPay, and Showroom Petty Cash Treasury">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Sweet Alert & Notyf -->
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+
+    <!-- Volt & Custom CSS -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+
+    <!-- FontAwesome & Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Standardized Table & Header Modern Styling -->
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        .treasury-account-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            height: 100%;
+        }
+
+        .treasury-account-card:hover {
+            transform: translateY(-2px);
+            border-color: #93c5fd;
+            box-shadow: 0 6px 14px rgba(0, 102, 255, 0.08);
+        }
+
+        .treasury-account-card.selected {
+            border: 2px solid #0066ff !important;
+            background-color: #f8fbff !important;
+            box-shadow: 0 6px 16px rgba(0, 102, 255, 0.14);
+        }
+
+        .clickable-treasury-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .clickable-treasury-row:hover {
+            background-color: #f8fafc !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- 1. Page Header (Sahara Vehicles Directory Standard) -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="22" x2="21" y2="22"/>
+                            <line x1="6" y1="18" x2="6" y2="11"/>
+                            <line x1="10" y1="18" x2="10" y2="11"/>
+                            <line x1="14" y1="18" x2="14" y2="11"/>
+                            <line x1="18" y1="18" x2="18" y2="11"/>
+                            <polygon points="12 2 20 7 4 7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Bank &amp; Cash Treasury</h4>
+                            <span class="badge rounded-pill fw-bold" id="treasuryCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">0 Entries</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Live balances across Bahrain banks, BenefitPay, and Showroom Petty Cash Till synced with Sales, Expenses, Settlements &amp; Payroll.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button type="button" class="btn btn-sm btn-white border fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" onclick="openOpeningBalancesModal()" style="border-radius: 8px; font-size: 13px; padding: 7px 14px; background: #ffffff; color: #1e293b;">
+                        <i class="fas fa-sliders-h text-secondary"></i> Opening Balances
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm bg-white" onclick="openTreasuryTransferModal('deposit_to_bank')" style="border-radius: 8px; font-size: 13px; padding: 7px 14px;">
+                        <i class="fas fa-exchange-alt"></i> Deposit / Transfer
+                    </button>
+                    <button type="button" class="btn btn-sm btn-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" onclick="openTreasuryEntryModal()" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-plus"></i> Record Entry
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Four Modern Pastel Stat Cards Row -->
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #edf5ff 0%, #dbeafe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #cce3fe; color: #0066ff;">
+                            <i class="fas fa-vault fs-5" style="color: #0066ff;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Total Liquid Treasury</div>
+                            <div class="fw-bold text-dark font-monospace" id="kpiTotalTreasury" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #a7f3d0; color: #059669;">
+                            <i class="fas fa-cash-register fs-5" style="color: #059669;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Showroom Cash &amp; Petty Till</div>
+                            <div class="fw-bold text-success font-monospace" id="kpiCashTill" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(221, 214, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #ddd6fe; color: #7c3aed;">
+                            <i class="fas fa-university fs-5" style="color: #7c3aed;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Bank &amp; BenefitPay Accounts</div>
+                            <div class="fw-bold text-dark font-monospace" id="kpiTotalBanks" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(253, 230, 138, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #fde68a; color: #d97706;">
+                            <i class="fas fa-chart-line fs-5" style="color: #d97706;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Today's Net Cashflow</div>
+                            <div class="fw-bold font-monospace" id="kpiTodayNet" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Interactive Bank & Cash Account Cards (Click to filter ledger) -->
+            <div class="row g-2 mb-4" id="treasuryAccountsRow">
+                <!-- Populated dynamically by bank-cash.js -->
+            </div>
+
+            <!-- 4. Quick Action Bar + Unified Search & Filter Toolbar (Vehicles Directory Standard) -->
+            <div class="sales-unified-toolbar">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="treasurySearchInput" placeholder="Search ref, party, bank, particulars...">
+                    </div>
+
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+
+                    <select id="treasuryAccountFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 155px;" title="Filter by Bank or Cash Account">
+                        <option value="all">All Accounts</option>
+                        <option value="SHOWROOM_TILL">Showroom Cash Till</option>
+                        <option value="AUB_MAIN">Ahli United Bank (AUB)</option>
+                        <option value="NBB_MAIN">National Bank of Bahrain (NBB)</option>
+                        <option value="BBK_MAIN">Bank of Bahrain &amp; Kuwait (BBK)</option>
+                        <option value="BENEFIT_CORP">BenefitPay Corporate</option>
+                    </select>
+
+                    <select id="treasurySourceFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 150px;" title="Filter by ERP Source Module">
+                        <option value="all">All ERP Modules</option>
+                        <option value="Vehicle Sales">Vehicle Sales</option>
+                        <option value="Expenses">Expenses</option>
+                        <option value="Petty Cash Till">Petty Cash Till</option>
+                        <option value="Consignor Settlements">Consignor Settlements</option>
+                        <option value="Staff Payroll">Staff Payroll</option>
+                        <option value="Treasury Transfer">Treasury Transfers</option>
+                        <option value="Treasury Adjustment">Direct Adjustments</option>
+                    </select>
+
+                    <select id="treasuryFlowFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 120px;" title="Filter Inflow or Outflow">
+                        <option value="all">All Flows</option>
+                        <option value="in">Inflow (+)</option>
+                        <option value="out">Outflow (-)</option>
+                        <option value="transfer">Transfers</option>
+                    </select>
+
+                    <div class="d-flex align-items-center gap-1 flex-wrap">
+                        <input type="date" id="treasuryDateFrom" class="form-control form-control-sm" style="border-radius: 8px; border-color: #e2e8f0; width: 132px; font-size: 12.5px;" title="From Date">
+                        <span class="text-muted small">to</span>
+                        <input type="date" id="treasuryDateTo" class="form-control form-control-sm" style="border-radius: 8px; border-color: #e2e8f0; width: 132px; font-size: 12.5px;" title="To Date">
+                        <button type="button" id="treasuryDateReset" class="btn btn-sm btn-outline-secondary" title="Clear Dates" style="border-radius: 6px; padding: 4px 8px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn-export-excel-modern" onclick="exportTreasuryToExcel()">
+                        <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                    </button>
+                    <select id="treasuryPageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 5. Master Bank & Cash Cashflow Table (Sahara Records Table Standard) -->
+            <div class="sahara-main-card mb-4">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 15px;"><i class="fas fa-stream text-primary me-1.5"></i> Unified Treasury Cashflow Ledger</span>
+                        <span class="text-muted small d-none d-md-inline">&bull; Auto-synced across Sales, Expenses, Settlements, Payroll &amp; Petty Cash</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-xs btn-outline-success fw-semibold" onclick="openTreasuryTransferModal('replenish_till')" style="border-radius: 6px; padding: 4px 10px; font-size: 12px;">
+                            <i class="fas fa-arrow-down me-1"></i> Replenish Petty Cash
+                        </button>
+                        <a href="accounting-dashboard.html#tab-petty-overheads" class="btn btn-xs btn-outline-secondary fw-semibold" style="border-radius: 6px; padding: 4px 10px; font-size: 12px;">
+                            <i class="bi bi-wallet2 me-1"></i> Petty Cash Tab
+                        </a>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table sahara-records-table align-middle mb-0" id="treasuryTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">REF / ID</th>
+                                <th>DATE</th>
+                                <th>ACCOUNT</th>
+                                <th>SOURCE MODULE</th>
+                                <th>PARTY / PARTICULARS</th>
+                                <th>MODE &amp; REF</th>
+                                <th class="text-end">INFLOW (+ BHD)</th>
+                                <th class="text-end">OUTFLOW (- BHD)</th>
+                                <th class="text-end pe-4" style="min-width: 140px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="treasuryTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer: Pagination & Counts -->
+                <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                    <div id="treasuryPaginationInfo" class="fw-medium text-secondary">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <nav aria-label="Treasury page navigation">
+                        <ul class="pagination pagination-sm mb-0" id="treasuryPaginationList">
+                            <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item disabled"><a class="page-link" href="#">›</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 1: Deposit Cash to Bank / Inter-Account Transfer -->
+        <div class="modal fade" id="treasuryTransferModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+                    <div class="modal-header bg-light text-dark py-3 px-4">
+                        <h5 class="modal-title mb-0 fw-bold"><i class="fas fa-exchange-alt text-primary me-2"></i>Deposit / Transfer Funds</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="treasuryTransferForm">
+                        <div class="modal-body p-4">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small">FROM ACCOUNT (SOURCE) <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="transferFromAccount" required>
+                                        <option value="SHOWROOM_TILL">Showroom Cash &amp; Petty Till</option>
+                                        <option value="BENEFIT_CORP">BenefitPay Corporate - 39112233</option>
+                                        <option value="AUB_MAIN">Ahli United Bank (AUB) - A/C 441029</option>
+                                        <option value="NBB_MAIN">National Bank of Bahrain (NBB) - A/C 1002345</option>
+                                        <option value="BBK_MAIN">Bank of Bahrain &amp; Kuwait (BBK) - A/C 991204</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small">TO ACCOUNT (DESTINATION) <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="transferToAccount" required>
+                                        <option value="AUB_MAIN">Ahli United Bank (AUB) - A/C 441029</option>
+                                        <option value="NBB_MAIN">National Bank of Bahrain (NBB) - A/C 1002345</option>
+                                        <option value="BBK_MAIN">Bank of Bahrain &amp; Kuwait (BBK) - A/C 991204</option>
+                                        <option value="BENEFIT_CORP">BenefitPay Corporate - 39112233</option>
+                                        <option value="SHOWROOM_TILL">Showroom Cash &amp; Petty Till</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">AMOUNT (BHD) <span class="text-danger">*</span></label>
+                                    <input type="number" step="0.001" min="0.001" class="form-control font-monospace fw-bold" id="transferAmount" placeholder="0.000" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">TRANSFER DATE <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="transferDate" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small">BANK DEPOSIT SLIP / REFERENCE</label>
+                                    <input type="text" class="form-control" id="transferRef" placeholder="e.g. DEP-SLIP-88412">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small">REMARKS / NARRATION</label>
+                                    <input type="text" class="form-control" id="transferNotes" placeholder="e.g. Daily cash sales deposit to AUB">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-light py-2.5 px-4 d-flex justify-content-between">
+                            <button type="button" class="btn btn-cancel-red btn-sm px-3" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i> Cancel</button>
+                            <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold"><i class="fas fa-check-circle me-1"></i> Confirm Transfer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 2: Record Direct Bank / Cash Entry -->
+        <div class="modal fade" id="treasuryEntryModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+                    <div class="modal-header bg-light text-dark py-3 px-4">
+                        <h5 class="modal-title mb-0 fw-bold"><i class="fas fa-plus-circle text-success me-2"></i>Record Direct Bank / Cash Entry</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="treasuryEntryForm">
+                        <div class="modal-body p-4">
+                            <div class="row g-3">
+                                <div class="col-md-7">
+                                    <label class="form-label fw-bold small">ACCOUNT / VAULT <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="entryAccount" required>
+                                        <option value="AUB_MAIN">Ahli United Bank (AUB) - A/C 441029</option>
+                                        <option value="NBB_MAIN">National Bank of Bahrain (NBB) - A/C 1002345</option>
+                                        <option value="BBK_MAIN">Bank of Bahrain &amp; Kuwait (BBK) - A/C 991204</option>
+                                        <option value="BENEFIT_CORP">BenefitPay Corporate - 39112233</option>
+                                        <option value="SHOWROOM_TILL">Showroom Cash &amp; Petty Till</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label fw-bold small">FLOW DIRECTION <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="entryFlow" required>
+                                        <option value="in">Deposit / Inflow (+)</option>
+                                        <option value="out">Withdrawal / Charge (-)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">AMOUNT (BHD) <span class="text-danger">*</span></label>
+                                    <input type="number" step="0.001" min="0.001" class="form-control font-monospace fw-bold" id="entryAmount" placeholder="0.000" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">ENTRY DATE <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="entryDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">COUNTERPARTY / BANK <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="entryParty" placeholder="e.g. Owner Capital / AUB" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">REFERENCE NO.</label>
+                                    <input type="text" class="form-control" id="entryRef" placeholder="e.g. TRX-22190">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small">PARTICULARS / DESCRIPTION <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="entryNotes" placeholder="e.g. Monthly bank service charge or capital injection" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-light py-2.5 px-4 d-flex justify-content-between">
+                            <button type="button" class="btn btn-cancel-red btn-sm px-3" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i> Cancel</button>
+                            <button type="submit" class="btn btn-success btn-sm px-4 fw-bold"><i class="fas fa-save me-1"></i> Save Entry</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 3: Configure Opening Balances -->
+        <div class="modal fade" id="openingBalancesModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+                    <div class="modal-header bg-light text-dark py-3 px-4">
+                        <h5 class="modal-title mb-0 fw-bold"><i class="fas fa-sliders-h text-primary me-2"></i>Configure Opening Balances</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="openingBalancesForm">
+                        <div class="modal-body p-4">
+                            <p class="small text-muted mb-3">Set starting bank statement and cash drawer opening balances before live transactions:</p>
+                            <div id="openingBalancesFields"></div>
+                        </div>
+                        <div class="modal-footer bg-light py-2.5 px-4 d-flex justify-content-between">
+                            <button type="button" class="btn btn-cancel-red btn-sm px-3" data-bs-dismiss="modal"><i class="fas fa-times me-1"></i> Cancel</button>
+                            <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold"><i class="fas fa-check me-1"></i> Update Balances</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Core Scripts -->
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="vendor/notyf/notyf.min.js"></script>
+    <script src="vendor/simplebar/dist/simplebar.min.js"></script>
+    <script src="vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="assets/js/volt.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+    <script src="assets/js/accounting/bank-cash.js"></script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+
+</html>

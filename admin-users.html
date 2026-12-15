@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara Motors ERP - User &amp; Role Access</title>
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+
+    <!-- Sweet Alert & Notyf -->
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+
+    <!-- Volt & Custom CSS -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+
+    <!-- FontAwesome & Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Standardized Table & Header Modern Styling -->
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css?v=20261125_3">
+
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        .stat-card-modern {
+            height: 94px !important;
+            min-height: 94px !important;
+            max-height: 94px !important;
+            padding: 13px 18px !important;
+        }
+        .stat-info-group {
+            line-height: 1.25 !important;
+            overflow: hidden;
+        }
+
+        .menu-perm-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .menu-perm-card.enabled {
+            border-color: #93c5fd;
+            background: #f8fafc;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+        }
+        .menu-perm-card .form-check-input:checked {
+            background-color: #0066ff;
+            border-color: #0066ff;
+        }
+        .crud-box {
+            display: none;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .menu-perm-card.enabled .crud-box {
+            display: flex;
+        }
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Common Shell Component -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261125"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- 1. Header (Sahara Standard) -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">User &amp; Role Access Control</h4>
+                            <span class="badge rounded-pill fw-bold" id="userCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">1 User</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Create staff logins, select authorized menus first, assign CRUD permissions, and configure Maker-Checker approval rules.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="admin-user-form.html" class="btn btn-sm btn-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-user-plus me-1"></i> Create User Login
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Four Modern Pastel Stat Cards with Wave SVG -->
+            <div class="row g-3 mb-4 align-items-stretch">
+                <!-- Card 1: Total Users -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #edf5ff 0%, #dbeafe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #cce3fe; color: #0066ff;">
+                            <i class="fas fa-users-cog fs-5" style="color: #0066ff;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Total User Logins</div>
+                            <div class="fw-bold text-dark font-monospace" id="kpiTotalUsers" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted text-nowrap" style="font-size: 11.5px;">Registered staff accounts</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Active Accounts -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #a7f3d0; color: #10b981;">
+                            <i class="fas fa-user-check fs-5" style="color: #10b981;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Active Accounts</div>
+                            <div class="fw-bold text-success font-monospace" id="kpiActiveUsers" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted text-nowrap" style="font-size: 11.5px;">Full dashboard access</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Suspended Accounts -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(254, 202, 202, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #fecaca; color: #dc2626;">
+                            <i class="fas fa-user-lock fs-5" style="color: #dc2626;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Suspended Accounts</div>
+                            <div class="fw-bold text-danger font-monospace" id="kpiSuspendedUsers" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted text-nowrap" style="font-size: 11.5px;">Login access blocked</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Super Admins -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(221, 214, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #ddd6fe; color: #7c3aed;">
+                            <i class="fas fa-shield-alt fs-5" style="color: #7c3aed;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Super Admins</div>
+                            <div class="fw-bold text-primary font-monospace" id="kpiSuperAdmins" style="font-size: 20px; line-height: 1; color: #6d28d9 !important;">0</div>
+                            <small class="text-muted text-nowrap" style="font-size: 11.5px;">Master controllers</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Unified Search & Filter Bar (Matching Vehicles Directory) -->
+            <div class="sales-unified-toolbar">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="userSearchInput" placeholder="Search by name, username, email, role...">
+                    </div>
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-shield-lock text-primary me-1"></i> Role:</span>
+                        <select id="userRoleFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 140px;">
+                            <option value="all">All Roles</option>
+                            <option value="super_admin">Super Admin</option>
+                            <option value="accountant">Accountant</option>
+                            <option value="sales_manager">Sales Manager</option>
+                            <option value="sales_exec">Sales Executive</option>
+                            <option value="clerk">Showroom Clerk</option>
+                            <option value="auditor">External Auditor</option>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-check-circle text-success me-1"></i> Status:</span>
+                        <select id="userStatusFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 130px;">
+                            <option value="all">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Suspended">Suspended</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <select id="userPageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 4. Main Records Table Card -->
+            <div class="sahara-main-card mb-4">
+                <div class="table-responsive">
+                    <table class="table sahara-records-table align-middle mb-0" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">USER ID</th>
+                                <th>FULL NAME</th>
+                                <th>USERNAME</th>
+                                <th>ROLE PRESET</th>
+                                <th>PERMITTED MENUS</th>
+                                <th>MAKER-CHECKER GATED</th>
+                                <th>STATUS</th>
+                                <th>LAST LOGIN</th>
+                                <th class="text-end pe-4" style="min-width: 140px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer: Pagination & Counts -->
+                <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                    <div id="userTablePaginationInfo" class="fw-medium text-secondary">
+                        Showing 0 of 0 entries
+                    </div>
+                    <nav aria-label="User page navigation">
+                        <ul class="pagination pagination-sm mb-0 align-items-center gap-1" id="userPaginationList">
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 Bundle, SweetAlert2 & Scripts -->
+    <script src="vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-auth.js?v=20261125"></script>
+    <script>
+        const CATALOG = window.ErpAuth.MODULE_CATALOG;
+        let currentPage = 1;
+        let pageSize = 25;
+        let filteredUsers = [];
+
+        function renderUsersTable() {
+            const users = window.ErpAuth.getUsers(true);
+            const q = (document.getElementById('userSearchInput')?.value || '').trim().toLowerCase();
+            const rFilter = document.getElementById('userRoleFilter')?.value || 'all';
+            const sFilter = document.getElementById('userStatusFilter')?.value || 'all';
+            pageSize = parseInt(document.getElementById('userPageSize')?.value || '25', 10);
+
+            filteredUsers = users.filter(u => {
+                if (rFilter !== 'all' && u.role !== rFilter) return false;
+                if (sFilter !== 'all' && u.status !== sFilter) return false;
+                if (q) {
+                    const hay = `${u.user_id} ${u.full_name} ${u.username} ${u.email} ${u.role}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            // Update KPIs
+            document.getElementById('kpiTotalUsers').textContent = users.length;
+            document.getElementById('kpiActiveUsers').textContent = users.filter(u => u.status === 'Active').length;
+            document.getElementById('kpiSuspendedUsers').textContent = users.filter(u => u.status === 'Suspended').length;
+            document.getElementById('kpiSuperAdmins').textContent = users.filter(u => u.role === 'super_admin').length;
+            document.getElementById('userCountBadge').textContent = `${users.length} User${users.length === 1 ? '' : 's'}`;
+
+            const total = filteredUsers.length;
+            const effSize = Math.max(1, pageSize);
+            const totalPages = Math.ceil(total / effSize) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const start = (currentPage - 1) * effSize;
+            const end = Math.min(start + effSize, total);
+            const slice = filteredUsers.slice(start, end);
+
+            const tbody = document.getElementById('usersTableBody');
+            if (total === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="text-center py-5 text-muted"><i class="fas fa-users-slash fs-3 d-block mb-2 text-secondary"></i>No users found matching your filters.</td></tr>`;
+            } else {
+                tbody.innerHTML = slice.map(u => {
+                    const preset = window.ErpAuth.ROLE_PRESETS[u.role] || { label: u.role, badge: 'bg-secondary' };
+                    const permKeys = u.role === 'super_admin'
+                        ? CATALOG.map(m => m.label)
+                        : Object.keys(u.permissions || {}).filter(k => u.permissions[k]?.enabled).map(k => CATALOG.find(m => m.key === k)?.label || k);
+                    
+                    const gatedCount = u.role === 'super_admin' ? 0 : Object.values(u.permissions || {}).reduce((acc, p) => acc + (p?.gated?.length || 0), 0);
+                    const isSuper = u.user_id === 'USR-SUPER';
+                    const isSuspended = u.status === 'Suspended';
+
+                    return `
+                    <tr>
+                        <td class="ps-4 fw-bold text-dark font-monospace">${u.user_id}</td>
+                        <td>
+                            <div class="fw-bold text-dark d-flex align-items-center gap-1.5">
+                                ${u.full_name}
+                                ${u.staff_id ? `<span class="badge bg-light text-primary border" style="font-size:10.5px; padding: 2px 7px;" title="Linked Staff Member"><i class="fas fa-user-tie me-1"></i>${u.staff_id}</span>` : ''}
+                            </div>
+                            <div class="small text-muted">${u.email || 'No email set'}</div>
+                        </td>
+                        <td><span class="badge bg-light text-dark font-monospace">@${u.username}</span></td>
+                        <td><span class="badge ${preset.badge} fw-semibold">${preset.label}</span></td>
+                        <td style="max-width: 240px;">
+                            <span class="small fw-semibold text-primary">${permKeys.length} Menus:</span>
+                            <div class="small text-muted text-truncate" title="${permKeys.join(', ')}">${permKeys.slice(0, 3).join(', ')}${permKeys.length > 3 ? ` +${permKeys.length - 3} more` : ''}</div>
+                        </td>
+                        <td>
+                            ${gatedCount > 0 ? `<span class="badge bg-warning text-dark"><i class="fas fa-lock me-1"></i>${gatedCount} Actions Gated</span>` : `<span class="badge bg-light text-muted">Direct Execute</span>`}
+                        </td>
+                        <td>
+                            <span class="badge ${isSuspended ? 'bg-danger' : 'bg-success'}">${u.status}</span>
+                        </td>
+                        <td class="small text-muted">${u.last_login_at ? new Date(u.last_login_at).toLocaleDateString('en-GB') : 'Never'}</td>
+                        <td class="text-end pe-4">
+                            <a href="admin-user-detail.html?id=${encodeURIComponent(u.user_id)}" class="btn btn-sm btn-primary fw-semibold px-3 d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 12.5px; padding: 6px 14px;">
+                                <i class="fas fa-eye"></i> View Profile
+                            </a>
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+
+            document.getElementById('userTablePaginationInfo').textContent = `Showing ${total === 0 ? 0 : start + 1} to ${end} of ${total} entries (Total: ${total})`;
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const ul = document.getElementById('userPaginationList');
+            if (!ul) return;
+            let html = `<li class="page-item ${currentPage <= 1 ? 'disabled' : ''}"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changePage(${currentPage - 1}); return false;">&lt; Previous</a></li>`;
+            for (let p = Math.max(1, currentPage - 2); p <= Math.min(totalPages, currentPage + 2); p++) {
+                html += `<li class="page-item ${p === currentPage ? 'active' : ''}"><a class="page-link ${p === currentPage ? 'text-white fw-bold' : 'text-dark'}" style="${p === currentPage ? 'background-color: #0066ff; border-radius: 8px;' : ''}" href="#" onclick="changePage(${p}); return false;">${p}</a></li>`;
+            }
+            html += `<li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changePage(${currentPage + 1}); return false;">Next &gt;</a></li>`;
+            ul.innerHTML = html;
+        }
+
+        function changePage(p) {
+            currentPage = p;
+            renderUsersTable();
+        }
+
+        document.getElementById('userSearchInput')?.addEventListener('input', () => { currentPage = 1; renderUsersTable(); });
+        document.getElementById('userRoleFilter')?.addEventListener('change', () => { currentPage = 1; renderUsersTable(); });
+        document.getElementById('userStatusFilter')?.addEventListener('change', () => { currentPage = 1; renderUsersTable(); });
+        document.getElementById('userPageSize')?.addEventListener('change', () => { currentPage = 1; renderUsersTable(); });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!window.ErpAuth.isSuperAdmin()) {
+                Swal.fire({ icon: 'error', title: 'Super Admin Only', text: 'You do not have access to User & Role Access.' }).then(() => {
+                    window.location.href = 'index.html';
+                });
+                return;
+            }
+            renderUsersTable();
+        });
+    </script>
+</body>
+</html>

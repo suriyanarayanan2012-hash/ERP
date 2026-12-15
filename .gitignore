@@ -1,0 +1,17 @@
+node_modules/
+.temp/
+html&css/
+*.zip
+docs/
+.DS_Store
+.vscode/
+backend/.env
+backend/.env.*
+!backend/.env.example
+!backend/.env.production.example
+backend/vendor/
+backend/storage/app/public/uploads/
+backend/storage/framework/cache/data/
+backend/storage/framework/sessions/
+backend/storage/framework/views/
+backend/storage/logs/*.log

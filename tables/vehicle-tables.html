@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sahara Motors - Vehicles Directory</title>
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+    <!-- Vendor & Custom CSS -->
+    <link rel="stylesheet" href="../vendor/sweetalert2/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="../vendor/notyf/notyf.min.css">
+    <link rel="stylesheet" href="../css/volt.css">
+    <link rel="stylesheet" href="../css/erp-custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        .clickable-vehicle-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .clickable-vehicle-row:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .vehicle-id-badge {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            background-color: #eff6ff;
+            color: #0066ff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <!-- Page Header -->
+        <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <div class="sales-header-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.2 1 12 1 13v3c0 .6.4 1 1 1h2"/>
+                        <circle cx="7" cy="17" r="2"/>
+                        <path d="M9 17h6"/>
+                        <circle cx="17" cy="17" r="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center gap-2">
+                        <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Vehicles Directory</h4>
+                        <span class="badge rounded-pill fw-bold" id="vehicleCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">10 Vehicles</span>
+                    </div>
+                    <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Manage and track your vehicle inventory, status and sales.</p>
+                </div>
+            </div>
+            <div>
+                <button type="button" class="btn btn-sm btn-white border fw-semibold d-inline-flex align-items-center shadow-sm" id="resetFiltersBtn" style="border-radius: 8px; font-size: 13px; padding: 7px 16px; background: #ffffff; color: #1e293b; border-color: #d1d5db;">
+                    <i class="bi bi-arrow-repeat me-1.5" style="font-size: 14px;"></i> Reset Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Toolbar Card (Row 1: Status & Source | Row 2: Priority) -->
+        <div class="filter-toolbar-card">
+            <!-- Row 1: STATUS & SOURCE -->
+            <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+                <!-- Status Filter Group -->
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="scenario-label d-inline-flex align-items-center">
+                        <i class="bi bi-stack text-primary me-1.5" style="font-size: 14px;"></i> STATUS:
+                    </span>
+                    <div class="d-flex align-items-center gap-2 flex-wrap" role="group" id="statusFilterGroup">
+                        <button type="button" class="filter-pill-btn active" data-status="">All</button>
+                        <button type="button" class="filter-pill-btn" data-status="available">
+                            <span class="filter-dot" style="background-color: #10b981;"></span> Available
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-status="sold">
+                            <span class="filter-dot" style="background-color: #ef4444;"></span> Sold
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-status="returned">
+                            <span class="filter-dot" style="background-color: #f59e0b;"></span> Returned
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-status="park_and_sell">
+                            <span class="filter-dot" style="background-color: #8b5cf6;"></span> Park &amp; Sale
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subtle Vertical Divider -->
+                <div class="vr d-none d-lg-block mx-1" style="height: 24px; color: #cbd5e1; opacity: 1;"></div>
+
+                <!-- Source Filter Group -->
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="scenario-label d-inline-flex align-items-center">
+                        <i class="bi bi-tag-fill text-primary me-1.5" style="font-size: 13px; transform: rotate(90deg);"></i> SOURCE:
+                    </span>
+                    <div class="d-flex align-items-center gap-2 flex-wrap" role="group" id="sourceFilterGroup">
+                        <button type="button" class="filter-pill-btn active" data-source="">All</button>
+                        <button type="button" class="filter-pill-btn" data-source="own">
+                            <i class="fas fa-car text-primary me-1.5"></i> Own Stock
+                        </button>
+                        <button type="button" class="filter-pill-btn" data-source="park">
+                            <i class="fas fa-handshake text-warning me-1.5"></i> Park &amp; Sale
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: PRIORITY -->
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="scenario-label d-inline-flex align-items-center">
+                    <i class="bi bi-flag-fill text-danger me-1.5" style="font-size: 13px;"></i> PRIORITY:
+                </span>
+                <div class="d-flex align-items-center gap-2 flex-wrap" role="group" id="priorityFilterGroup">
+                    <button type="button" class="filter-pill-btn active" data-priority="">All</button>
+                    <button type="button" class="filter-pill-btn" data-priority="high">
+                        <i class="bi bi-chevron-double-up text-danger me-1" style="font-size: 12px; font-weight: 800;"></i> High
+                    </button>
+                    <button type="button" class="filter-pill-btn" data-priority="medium">
+                        <span style="color: #f59e0b; font-size: 14px; font-weight: 800; line-height: 1;" class="me-1">&#x3D;</span> Medium
+                    </button>
+                    <button type="button" class="filter-pill-btn" data-priority="low">
+                        <i class="bi bi-chevron-double-down text-success me-1" style="font-size: 12px; font-weight: 800;"></i> Low
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Date Filter Bar (Single Unified Card) -->
+        <div class="sales-unified-toolbar">
+            <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                <div class="sales-search-box">
+                    <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                    <input type="text" id="vehicleSearchInput" placeholder="Search records across all fields...">
+                </div>
+                <div class="sales-toolbar-divider d-none d-md-block"></div>
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-calendar3 text-muted" style="font-size: 14px;"></i>
+                    <span class="fw-bold text-dark" style="font-size: 13px;">Date:</span>
+                    <input type="date" id="vehicleFilterStartDate" class="date-filter-box" placeholder="dd-mm-yyyy">
+                    <span class="text-muted" style="font-size: 13px;">to</span>
+                    <input type="date" id="vehicleFilterEndDate" class="date-filter-box" placeholder="dd-mm-yyyy">
+                    <button type="button" class="btn-clear-date-filter" id="btnClearDateFilter" title="Clear dates">✕</button>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn-export-excel-modern" onclick="exportVehiclesToExcel()">
+                    <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                </button>
+                <select id="vehiclePageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Vehicle Records Master Table -->
+        <div class="sahara-main-card mb-4">
+            <div class="table-responsive">
+                <table class="table sahara-records-table align-middle mb-0" id="vehicleMasterTable">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">VEHICLE ID</th>
+                            <th>STOCK / REG</th>
+                            <th>VEHICLE</th>
+                            <th class="text-center">STATUS</th>
+                            <th>PRICES (BHD)</th>
+                            <th class="text-center" style="min-width: 195px;">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehicleTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer: Pagination & Counts -->
+            <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                <div id="vehicleTablePaginationInfo" class="fw-medium text-secondary">
+                    Showing 1 to 10 of 10 entries (Total: 10)
+                </div>
+                <nav aria-label="Page navigation">
+                    <ul class="pagination pagination-sm mb-0 align-items-center gap-1">
+                        <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">&lt; Previous</a></li>
+                        <li class="page-item active"><a class="page-link text-white fw-bold d-flex align-items-center justify-content-center" style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;" href="#">1</a></li>
+                        <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">Next &gt;</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="../vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+
+    <script>
+        (function () {
+            let combinedData = [];
+            const notyf = new Notyf({ duration: 2500, position: { x: 'right', y: 'top' } });
+
+            let currentStatusFilter = '';
+            let currentPriorityFilter = '';
+            let currentSourceFilter = '';
+
+            document.addEventListener('DOMContentLoaded', function () {
+                initDefaultVehicles();
+                initFilterEvents();
+                render();
+            });
+
+            // Seed default 10 vehicles matching the mockup design
+            function initDefaultVehicles() {
+                if (window.ErpApi && typeof window.ErpApi.syncCurrentPage === 'function') {
+                    window.ErpApi.syncCurrentPage();
+                }
+
+                let vehicles = SaharaERP.read('vehicle_data') || [];
+                // Disabled: Zero-data clean state
+                combinedData = vehicles;
+            }
+
+            function initFilterEvents() {
+                // Status buttons
+                document.querySelectorAll('#statusFilterGroup .filter-pill-btn').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        currentStatusFilter = this.getAttribute('data-status');
+                        document.querySelectorAll('#statusFilterGroup .filter-pill-btn').forEach(b => {
+                            b.classList.toggle('active', b.getAttribute('data-status') === currentStatusFilter);
+                        });
+                        render();
+                    });
+                });
+
+                // Source buttons
+                document.querySelectorAll('#sourceFilterGroup .filter-pill-btn').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        currentSourceFilter = this.getAttribute('data-source');
+                        document.querySelectorAll('#sourceFilterGroup .filter-pill-btn').forEach(b => {
+                            b.classList.toggle('active', b.getAttribute('data-source') === currentSourceFilter);
+                        });
+                        render();
+                    });
+                });
+
+                // Priority buttons
+                document.querySelectorAll('#priorityFilterGroup .filter-pill-btn').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        currentPriorityFilter = this.getAttribute('data-priority');
+                        document.querySelectorAll('#priorityFilterGroup .filter-pill-btn').forEach(b => {
+                            b.classList.toggle('active', b.getAttribute('data-priority') === currentPriorityFilter);
+                        });
+                        render();
+                    });
+                });
+
+                // Reset Filters
+                document.getElementById('resetFiltersBtn')?.addEventListener('click', function () {
+                    currentStatusFilter = '';
+                    currentSourceFilter = '';
+                    currentPriorityFilter = '';
+
+                    document.querySelectorAll('#statusFilterGroup .filter-pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-status') === ''));
+                    document.querySelectorAll('#sourceFilterGroup .filter-pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-source') === ''));
+                    document.querySelectorAll('#priorityFilterGroup .filter-pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-priority') === ''));
+
+                    const sInput = document.getElementById('vehicleSearchInput');
+                    const dStart = document.getElementById('vehicleFilterStartDate');
+                    const dEnd = document.getElementById('vehicleFilterEndDate');
+                    if (sInput) sInput.value = '';
+                    if (dStart) dStart.value = '';
+                    if (dEnd) dEnd.value = '';
+
+                    render();
+                    notyf.success('Filters reset to default');
+                });
+
+                // Search Input
+                document.getElementById('vehicleSearchInput')?.addEventListener('input', render);
+
+                // Date Filters
+                document.getElementById('vehicleFilterStartDate')?.addEventListener('change', render);
+                document.getElementById('vehicleFilterEndDate')?.addEventListener('change', render);
+                document.getElementById('btnClearDateFilter')?.addEventListener('click', function () {
+                    const dStart = document.getElementById('vehicleFilterStartDate');
+                    const dEnd = document.getElementById('vehicleFilterEndDate');
+                    if (dStart) dStart.value = '';
+                    if (dEnd) dEnd.value = '';
+                    render();
+                });
+            }
+
+            function getFiltered() {
+                const s = currentStatusFilter;
+                const p = currentPriorityFilter;
+                const src = currentSourceFilter;
+                const q = (document.getElementById('vehicleSearchInput')?.value || '').toLowerCase().trim();
+                const startDate = document.getElementById('vehicleFilterStartDate')?.value || '';
+                const endDate = document.getElementById('vehicleFilterEndDate')?.value || '';
+
+                return combinedData.filter(v => {
+                    const isPark = (
+                        (v.ownership_type && v.ownership_type.toLowerCase() === 'park_and_sale') ||
+                        (v.purchase_source && v.purchase_source.toLowerCase() === 'park_and_sale') ||
+                        (v.status && v.status.toLowerCase() === 'park_and_sell') ||
+                        Boolean(v.consignor_name)
+                    );
+                    const isOwn = !isPark;
+
+                    if (src === 'own' && !isOwn) return false;
+                    if (src === 'park' && !isPark) return false;
+
+                    const matchStatus = !s || v.status === s;
+                    const vPrio = (v.priority || (v.status === 'sold' ? 'low' : (v.status === 'park_and_sell' ? 'high' : 'medium'))).toLowerCase();
+                    const matchPriority = !p || vPrio === p;
+
+                    if (!matchStatus || !matchPriority) return false;
+
+                    // Real-time keyword search
+                    if (q) {
+                        const haystack = [
+                            v.vehicle_id,
+                            v.stock_no,
+                            v.registration_no,
+                            v.plate_no,
+                            v.make,
+                            v.model,
+                            v.color,
+                            v.status,
+                            v.sold_details?.invoice_number,
+                            v.consignor_name
+                        ].filter(Boolean).join(' ').toLowerCase();
+
+                        if (!haystack.includes(q)) return false;
+                    }
+
+                    // Date range filter
+                    if (startDate && v.purchase_date && v.purchase_date < startDate) return false;
+                    if (endDate && v.purchase_date && v.purchase_date > endDate) return false;
+
+                    return true;
+                });
+            }
+
+            function render() {
+                const rows = getFiltered();
+                const body = document.getElementById('vehicleTableBody');
+                const countBadge = document.getElementById('vehicleCountBadge');
+                const paginationInfo = document.getElementById('vehicleTablePaginationInfo');
+
+                if (countBadge) {
+                    countBadge.textContent = `${combinedData.length} Vehicles`;
+                }
+
+                if (paginationInfo) {
+                    paginationInfo.textContent = `Showing 1 to ${rows.length} of ${rows.length} entries (Total: ${combinedData.length})`;
+                }
+
+                if (!rows.length) {
+                    body.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-5">No vehicles found matching the selected filter criteria.</td></tr>';
+                    return;
+                }
+
+                body.innerHTML = rows.map((v) => {
+                    const isPark = (
+                        (v.ownership_type && v.ownership_type.toLowerCase() === 'park_and_sale') ||
+                        (v.purchase_source && v.purchase_source.toLowerCase() === 'park_and_sale') ||
+                        (v.status && v.status.toLowerCase() === 'park_and_sell') ||
+                        Boolean(v.consignor_name)
+                    );
+
+                    // Scenario badge
+                    const scenarioBadge = isPark
+                        ? `<span class="badge rounded-pill px-2.5 py-1 fw-bold d-inline-flex align-items-center mt-1" style="background-color: #fef3c7; color: #b45309; font-size: 11px;"><i class="fas fa-handshake me-1" style="color: #f59e0b;"></i> Park &amp; Sale</span>`
+                        : `<span class="badge rounded-pill px-2.5 py-1 fw-bold d-inline-flex align-items-center mt-1" style="background-color: #dbeafe; color: #1e40af; font-size: 11px;"><i class="fas fa-car me-1" style="color: #2563eb;"></i> Own Stock</span>`;
+
+                    // Status Badge matching the exact mockup
+                    let statusHtml = '';
+                    if (v.status === 'sold') {
+                        statusHtml = `<span class="badge rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" style="background-color: #fee2e2; color: #dc2626; font-size: 12px;"><i class="bi bi-check-circle-fill"></i> Sold</span>`;
+                    } else if (v.status === 'returned') {
+                        statusHtml = `<span class="badge rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" style="background-color: #fef3c7; color: #b45309; font-size: 12px;"><i class="bi bi-arrow-return-left"></i> Returned</span>`;
+                    } else if (v.status === 'park_and_sell') {
+                        statusHtml = `<span class="badge rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" style="background-color: #f3e8ff; color: #7e22ce; font-size: 12px;"><i class="bi bi-tag-fill"></i> Park &amp; Sale</span>`;
+                    } else {
+                        statusHtml = `<span class="badge rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" style="background-color: #dcfce7; color: #15803d; font-size: 12px;"><i class="bi bi-check-circle-fill"></i> Available</span>`;
+                    }
+
+                    // Formatted Prices
+                    const sellPriceFormatted = Number(v.selling_price || v.target_selling_price || 0).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+                    const landedPriceFormatted = Number(v.total_landed_cost || v.purchase_price || 0).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+                    // Sale Info Column
+                    const invoiceNo = v.sold_details?.invoice_number ? v.sold_details.invoice_number : '-';
+                    const profitStr = v.sold_details?.profit != null ? `BHD ${Number(v.sold_details.profit).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}` : '-';
+                    const paymentStr = v.sold_details?.payment_status ? v.sold_details.payment_status : '-';
+
+                    return `
+                        <tr class="clickable-vehicle-row" onclick="viewVehicle('${v.vehicle_id}')" title="Click to view complete vehicle master">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="vehicle-id-badge">
+                                        <i class="bi bi-car-front" style="font-size: 14px;"></i>
+                                    </div>
+                                    <span class="fw-bold font-monospace text-dark" style="font-size: 13.5px;">${v.vehicle_id || '-'}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <div class="fw-bold text-dark" style="font-size: 13.5px;">${v.stock_no || '-'}</div>
+                                    <div class="text-secondary" style="font-size: 12px;">${v.registration_no || v.plate_no || '-'}</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <div class="fw-bold text-dark" style="font-size: 13.5px;">${v.make || '-'} ${v.model || ''}</div>
+                                    <div class="text-secondary" style="font-size: 12px;">${v.year || '-'} | ${v.color || '-'}</div>
+                                    <div>${scenarioBadge}</div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                ${statusHtml}
+                            </td>
+                            <td>
+                                <div>
+                                    <div class="fw-bold text-dark" style="font-size: 13px;">Sell: BHD ${sellPriceFormatted}</div>
+                                    <div class="text-secondary" style="font-size: 12px;">Landed: BHD ${landedPriceFormatted}</div>
+                                </div>
+                            </td>
+                            <td class="text-center" onclick="event.stopPropagation()">
+                                <div class="d-flex align-items-center justify-content-center gap-1.5 flex-nowrap">
+                                    ${v.status !== 'sold' ? `
+                                    <a href="../sale.html?vehicle_id=${encodeURIComponent(v.vehicle_id || v.stock_no || '')}" class="btn btn-xs btn-success text-white fw-bold d-inline-flex align-items-center" style="background-color: #10b981; border-color: #10b981; border-radius: 7px; padding: 5px 10px; font-size: 12px; height: 32px;" title="Sell This Vehicle">
+                                        <i class="fas fa-shopping-cart me-1" style="font-size: 11px;"></i> Sell
+                                    </a>` : `
+                                    <span class="badge bg-light text-muted border d-inline-flex align-items-center" style="height: 32px; padding: 0 9px; font-size: 11px; border-radius: 7px;"><i class="fas fa-check text-success me-1"></i>Sold</span>
+                                    `}
+                                    <button type="button" class="btn-action-square btn-action-view" onclick="viewVehicle('${v.vehicle_id}')" title="View Vehicle Details" style="width: 32px; height: 32px;">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <a href="../insurance.html?vehicle_id=${encodeURIComponent(v.vehicle_id || v.stock_no || '')}" class="btn-action-square btn-action-insurance text-decoration-none" title="Insurance Policy" style="width: 32px; height: 32px;">
+                                        <i class="bi bi-shield-check"></i>
+                                    </a>
+                                    <a href="../advertisement.html?stock_no=${encodeURIComponent(v.stock_no || v.vehicle_id || '')}" class="btn-action-square text-decoration-none" title="Launch Ad Campaign" style="width: 32px; height: 32px; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;">
+                                        <i class="bi bi-megaphone"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // View Vehicle Details Modal with Actions (Sell, Edit, Insurance, Delete)
+            window.viewVehicle = function (vehicleId) {
+                const item = combinedData.find(v => v.vehicle_id === vehicleId);
+                if (!item) return;
+
+                const isPark = (
+                    (item.ownership_type && item.ownership_type.toLowerCase() === 'park_and_sale') ||
+                    (item.purchase_source && item.purchase_source.toLowerCase() === 'park_and_sale') ||
+                    (item.status && item.status.toLowerCase() === 'park_and_sell') ||
+                    Boolean(item.consignor_name)
+                );
+
+                const sellFormatted = Number(item.selling_price || item.target_selling_price || 0).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+                const landedFormatted = Number(item.total_landed_cost || item.purchase_price || 0).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+                if (window.SaharaERP && window.SaharaERP.showLandscapeModal) {
+                    const docs = item.documents || {};
+                    const allDocEntries = []
+                        .concat((docs.rc_files || []).map(f => ({ cat: 'Vehicle RC', ...f })))
+                        .concat((docs.insurance_files || []).map(f => ({ cat: 'Insurance', ...f })))
+                        .concat((docs.invoice_files || []).map(f => ({ cat: 'Invoice / Deed', ...f })))
+                        .concat((docs.media_files || []).map(f => ({ cat: 'Photo', ...f })));
+                    if (allDocEntries.length === 0) {
+                        if (docs.vehicle_rc_filename) allDocEntries.push({ cat: 'Vehicle RC', name: docs.vehicle_rc_filename, data: null });
+                        if (docs.insurance_docs_filename) allDocEntries.push({ cat: 'Insurance', name: docs.insurance_docs_filename, data: null });
+                        if (docs.invoice_docs_filename) allDocEntries.push({ cat: 'Invoice / Deed', name: docs.invoice_docs_filename, data: null });
+                    }
+                    window._currentVehicleDocs = allDocEntries;
+                    const docsHtml = allDocEntries.length > 0
+                        ? `<div class="p-3 rounded bg-white border mt-3">
+                                <h6 class="fw-bold text-dark mb-2" style="font-size:13px;"><i class="fas fa-folder-open text-primary me-1.5"></i>Uploaded Documents &amp; Media</h6>
+                                <div class="d-flex flex-wrap gap-2">
+                                    ${allDocEntries.map((d, idx) => `
+                                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="const doc = (window._currentVehicleDocs || [])[${idx}]; if (doc && window.SaharaERP?.viewStoredDocument) SaharaERP.viewStoredDocument(doc.name, doc.url || doc.data, doc.cat + ' Document');">
+                                            <i class="fas fa-eye me-1"></i> ${d.cat}: ${d.name}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                           </div>`
+                        : '';
+
+                    const sellNum = Number(item.selling_price || item.target_selling_price || 0);
+                    const costNum = Number(item.total_landed_cost || item.agreed_owner_reserve || item.purchase_price || 0);
+                    const estMarginFormatted = (sellNum - costNum).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+                    const insInfo = item.insurance || {};
+                    const insProvider = insInfo.provider || item.insurance_provider || '-';
+                    const insExpiry = insInfo.expiry_date || item.insurance_expiry_date || '-';
+                    const insLegal = insInfo.legal_status || item.legal_status || '-';
+
+                    SaharaERP.showLandscapeModal({
+                        title: `Vehicle Master: ${item.make || ''} ${item.model || ''} (${item.year || '-'})`,
+                        subtitle: `Plate / REG: ${item.registration_no || item.plate_no || '-'} &bull; Stock: ${item.stock_no || '-'} &bull; ${isPark ? 'Park & Sale' : 'Own Stock'}`,
+                        badge: (item.status || 'AVAILABLE').toUpperCase(),
+                        badgeClass: item.status === 'sold' ? 'bg-danger text-white' : (item.status === 'available' ? 'bg-success text-white' : 'bg-primary text-white'),
+                        backUrl: 'tables/vehicle-tables.html',
+                        editUrl: `vehicle.html?edit_id=${encodeURIComponent(item.vehicle_id || item.stock_no || '')}`,
+                        deleteType: 'vehicle',
+                        deleteId: item.vehicle_id || item.stock_no || '',
+                        attachments: allDocEntries,
+                        kpis: [
+                            { label: 'Target Selling Price', value: `BHD ${sellFormatted}`, sub: 'Showroom asking price' },
+                            { label: isPark ? 'Owner Reserve / Cost' : 'Total Landed Cost', value: `BHD ${landedFormatted}`, sub: isPark ? 'Agreed consignor payout' : 'Purchase + expenses' },
+                            { label: 'Estimated Margin', value: `BHD ${estMarginFormatted}`, sub: 'Projected gross spread' },
+                            { label: 'Ownership Source', value: isPark ? 'Park & Sale' : 'Own Stock', sub: item.location || 'Main Showroom' }
+                        ],
+                        sections: [
+                            {
+                                title: 'Vehicle Identity & Technical Specs',
+                                icon: 'fas fa-car',
+                                fields: [
+                                    ['Vehicle ID', item.vehicle_id || '-'],
+                                    ['Stock Number', item.stock_no || '-'],
+                                    ['Plate / Registration', item.registration_no || item.plate_no || '-'],
+                                    ['Chassis / VIN', item.chassis_no || item.vin || '-'],
+                                    ['Make & Model', `${item.make || '-'} ${item.model || ''}`.trim()],
+                                    ['Variant / Trim', item.variant || '-'],
+                                    ['Manufacturing Year', item.year || '-'],
+                                    ['Exterior Color', item.color || '-'],
+                                    ['Mileage', item.mileage ? `${Number(item.mileage).toLocaleString()} km` : '-'],
+                                    ['Fuel & Transmission', `${item.fuel_type || '-'} / ${item.transmission || '-'}`],
+                                    ['Engine No / Size', `${item.engine_no || '-'} (${item.engine_size || '-'})`],
+                                    ['Classification', (item.classification || 'used').toUpperCase()]
+                                ]
+                            },
+                            {
+                                title: 'Commercial Valuation & Source Terms',
+                                icon: 'fas fa-coins',
+                                fields: [
+                                    ['Ownership Source', isPark ? 'Park & Sale (Consignment)' : 'Own Showroom Stock'],
+                                    ['Target Selling Price', `BHD ${sellFormatted}`],
+                                    ['Total Landed Cost', `BHD ${landedFormatted}`],
+                                    ['Purchase / Entry Date', (item.purchase_date || item.entry_date) ? String(item.purchase_date || item.entry_date).slice(0, 10) : '-'],
+                                    ['Consignor / Owner', item.consignor_name || item.seller_name || (isPark ? '-' : 'Sahara Motors Own Stock')],
+                                    ['Consignor Phone / CPR', `${item.consignor_phone || '-'} / ${item.consignor_cpr || '-'}`],
+                                    ['Linked Customer ID', item.linked_customer_id || item.documents?.linked_customer_id || '-'],
+                                    ['Agreed Owner Reserve', item.agreed_owner_reserve ? `BHD ${Number(item.agreed_owner_reserve).toFixed(3)}` : '-'],
+                                    ['Commission Agreement', isPark ? `${item.commission_agreement || '-'} (${item.commission_type || '-'} ${item.commission_value ?? ''})`.trim() : '-'],
+                                    ['Assigned Staff', item.assigned_staff || '-'],
+                                    ['Showroom Location', item.location || '-'],
+                                    ['Current Status', (item.status || '-').toUpperCase()],
+                                    ['Invoice Number', item.sold_details?.invoice_number || '-'],
+                                    ['Realized Profit', item.sold_details?.profit != null ? `BHD ${Number(item.sold_details.profit).toFixed(3)}` : '-']
+                                ]
+                            },
+                            {
+                                title: 'Insurance & Documentation',
+                                icon: 'fas fa-folder-open',
+                                fields: [
+                                    ['Insurance Provider', insProvider],
+                                    ['Insurance Expiry Date', insExpiry ? String(insExpiry).slice(0, 10) : '-'],
+                                    ['Legal / Passing Status', insLegal],
+                                    ['Vehicle RC Document', docs.vehicle_rc_filename || 'Not Uploaded'],
+                                    ['Insurance Document', docs.insurance_docs_filename || 'Not Uploaded'],
+                                    ['Invoice / Deed Document', docs.invoice_docs_filename || 'Not Uploaded'],
+                                    ['Vehicle Photos', `${docs.vehicle_images_count || (docs.media_files || []).length || 0} file(s)`]
+                                ]
+                            }
+                        ],
+                        extraHtml: `
+                            ${docsHtml}
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 rounded bg-light border mt-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    ${item.status !== 'sold' ? `
+                                    <a href="../sale.html?vehicle_id=${encodeURIComponent(item.vehicle_id || item.stock_no || '')}" class="btn btn-sm btn-success text-white fw-bold shadow-sm">
+                                        <i class="fas fa-shopping-cart me-1"></i> Sell This Vehicle
+                                    </a>` : `
+                                    <span class="badge bg-secondary px-3 py-2 fw-bold"><i class="fas fa-check-circle me-1"></i>Vehicle Sold</span>
+                                    `}
+                                    <a href="../vehicle.html?edit_id=${encodeURIComponent(item.vehicle_id || item.stock_no || '')}" class="btn btn-sm btn-outline-primary fw-semibold">
+                                        <i class="fas fa-edit me-1"></i> Edit Details
+                                    </a>
+                                    <a href="../insurance.html?vehicle_id=${encodeURIComponent(item.vehicle_id || item.stock_no || '')}" class="btn btn-sm btn-outline-info fw-semibold">
+                                        <i class="fas fa-shield-alt me-1"></i> Insurance Policy
+                                    </a>
+                                </div>
+                                <div>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fw-semibold" onclick="deleteVehicle('${item.vehicle_id}')">
+                                        <i class="fas fa-trash me-1"></i> Delete Vehicle
+                                    </button>
+                                </div>
+                            </div>
+                        `
+                    });
+                } else {
+                    Swal.fire({
+                        title: `${item.make || ''} ${item.model || ''}`,
+                        html: `
+                            <div class="text-start p-2">
+                                <p><strong>Vehicle ID:</strong> ${item.vehicle_id}</p>
+                                <p><strong>Stock / Plate:</strong> ${item.stock_no} / ${item.registration_no || '-'}</p>
+                                <p><strong>Selling Price:</strong> BHD ${sellFormatted}</p>
+                                <p><strong>Landed Cost:</strong> BHD ${landedFormatted}</p>
+                                <p><strong>Status:</strong> ${item.status}</p>
+                            </div>
+                        `,
+                        confirmButtonText: 'Close'
+                    });
+                }
+            };
+
+            window.deleteVehicle = function (vehicleId) {
+                const target = combinedData.find(v => v.vehicle_id === vehicleId);
+                const vehicleLabel = target ? `${target.year || ''} ${target.make || ''} ${target.model || ''} (${vehicleId})`.trim() : vehicleId;
+                const keys = new Set([vehicleId, target?.stock_no, target?.chassis_no, target?.plate_number].map(x => String(x || '').trim().toLowerCase()).filter(Boolean));
+                const matchRec = (val) => { const k = String(val || '').trim().toLowerCase(); return k && keys.has(k); };
+
+                const expenses = JSON.parse(localStorage.getItem('expense_data') || '[]');
+                const txns = JSON.parse(localStorage.getItem('transaction_data') || '[]');
+                const ads = JSON.parse(localStorage.getItem('advertisement_data') || '[]');
+                const ins = JSON.parse(localStorage.getItem('insurance_data') || '[]');
+                const sales = JSON.parse(localStorage.getItem('sale_data') || '[]');
+
+                const relExp = expenses.filter(e => matchRec(e.vehicle_stock_no) || e.expense_id === 'EXP-VEH-' + (target?.stock_no || vehicleId));
+                const relTxn = txns.filter(t => matchRec(t.related_record) || t.transaction_id === 'TXN-VEH-' + (target?.stock_no || vehicleId));
+                const relAds = ads.filter(a => matchRec(a.vehicle_stock_no));
+                const relIns = ins.filter(i => matchRec(i.chassis_number) || matchRec(i.reg_number) || matchRec(i.vehicle_stock_no));
+                const relSales = sales.filter(s => matchRec(s.vehicle_stock_no) || matchRec(s.vehicle_id) || matchRec(s.chassis_no));
+
+                const relParts = [];
+                if (relExp.length) relParts.push(`${relExp.length} Expense(s)`);
+                if (relTxn.length) relParts.push(`${relTxn.length} Ledger Transaction(s)`);
+                if (relAds.length) relParts.push(`${relAds.length} Ad Campaign(s)`);
+                if (relIns.length) relParts.push(`${relIns.length} Insurance Policy(ies)`);
+                if (relSales.length) relParts.push(`${relSales.length} Sale Record(s)`);
+
+                const cascadeHtml = relParts.length
+                    ? `<p class="mb-2">Are you sure you want to delete <strong>${vehicleLabel}</strong>?</p>
+                       <div class="alert alert-warning text-start small mb-0">
+                           <i class="fas fa-exclamation-triangle me-1"></i> <strong>Related records that will also be deleted:</strong><br>
+                           ${relParts.join(' &bull; ')}
+                       </div>`
+                    : `Are you sure you want to delete <strong>${vehicleLabel}</strong>?`;
+
+                function cascadeDeleteRelated() {
+                    localStorage.setItem('expense_data', JSON.stringify(expenses.filter(e => !relExp.includes(e))));
+                    localStorage.setItem('transaction_data', JSON.stringify(txns.filter(t => !relTxn.includes(t))));
+                    localStorage.setItem('advertisement_data', JSON.stringify(ads.filter(a => !relAds.includes(a))));
+                    localStorage.setItem('insurance_data', JSON.stringify(ins.filter(i => !relIns.includes(i))));
+                    localStorage.setItem('sale_data', JSON.stringify(sales.filter(s => !relSales.includes(s))));
+                }
+
+                Swal.fire({
+                    title: 'Delete Vehicle & Related Records?',
+                    html: cascadeHtml,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc2626',
+                    cancelButtonColor: '#64748b',
+                    confirmButtonText: 'Yes, delete all',
+                    customClass: { cancelButton: 'btn-cancel-red' }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        if (window.ErpAuth && typeof window.ErpAuth.guardAction === 'function') {
+                            window.ErpAuth.guardAction({
+                                module: 'vehicles',
+                                action: 'd',
+                                target_id: vehicleId,
+                                target_name: vehicleLabel,
+                                summary: `Delete Vehicle ${vehicleLabel}`,
+                                before_data: target,
+                                payload: { vehicle_id: vehicleId, recordId: vehicleId, db_id: target ? target.id : null },
+                                executor_key: 'delete_vehicle',
+                                executeDirectFn: function () {
+                                    combinedData = combinedData.filter(v => v.vehicle_id !== vehicleId);
+                                    SaharaERP.write('vehicle_data', combinedData);
+                                    cascadeDeleteRelated();
+                                    if (target && target.id && window.ErpApi && typeof window.ErpApi.vehicles?.delete === 'function') {
+                                        window.ErpApi.vehicles.delete(target.id).catch(e => console.warn(e.message));
+                                    }
+                                },
+                                onFinished: function () {
+                                    render();
+                                }
+                            });
+                        } else {
+                            combinedData = combinedData.filter(v => v.vehicle_id !== vehicleId);
+                            SaharaERP.write('vehicle_data', combinedData);
+                            cascadeDeleteRelated();
+                            render();
+                        }
+                    }
+                });
+            };
+
+            // Export to Excel / CSV
+            window.exportVehiclesToExcel = function () {
+                const rows = getFiltered();
+                if (!rows.length) {
+                    notyf.error('No vehicle records to export');
+                    return;
+                }
+                let csv = 'Vehicle ID,Stock No,Plate No,Make,Model,Year,Color,Source,Status,Selling Price (BHD),Landed Cost (BHD),Invoice No,Profit (BHD)\n';
+                rows.forEach(v => {
+                    const isPark = (v.ownership_type === 'park_and_sale' || v.purchase_source === 'park_and_sale' || Boolean(v.consignor_name));
+                    csv += `"${v.vehicle_id || ''}","${v.stock_no || ''}","${v.registration_no || v.plate_no || ''}","${v.make || ''}","${v.model || ''}","${v.year || ''}","${v.color || ''}","${isPark ? 'Park & Sale' : 'Own Stock'}","${v.status || ''}","${v.selling_price || 0}","${v.total_landed_cost || 0}","${v.sold_details?.invoice_number || ''}","${v.sold_details?.profit || 0}"\n`;
+                });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `Sahara_Motors_Vehicles_Export_${new Date().toISOString().split('T')[0]}.csv`;
+                link.click();
+            };
+        })();
+    </script>
+
+    <!-- Vendor Scripts -->
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="../vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="../vendor/simplebar/dist/simplebar.min.js"></script>
+    <script src="../assets/js/volt.js"></script>
+</body>
+
+</html>

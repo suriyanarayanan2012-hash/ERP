@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sahara Motors - Leads Directory</title>
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+    <!-- Vendor & Custom CSS -->
+    <link rel="stylesheet" href="../vendor/sweetalert2/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="../vendor/notyf/notyf.min.css">
+    <link rel="stylesheet" href="../css/volt.css">
+    <link rel="stylesheet" href="../css/erp-custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        body {
+            background-color: #f1f6fd !important;
+        }
+
+        main.content,
+        .content {
+            background-color: #f1f6fd !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 0 !important;
+        }
+
+        #erp-navbar-container {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1020 !important;
+        }
+
+        .lead-id-badge {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            background-color: #eff6ff;
+            color: #0066ff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .clickable-lead-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .clickable-lead-row:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- Page Header -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Leads Directory</h4>
+                            <span class="badge rounded-pill fw-bold" id="leadCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">0 Leads</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Track showroom inquiries, buyer budgets, trade-in consignments, and sales pipeline conversion.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="../customer.html" class="btn btn-sm btn-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-user-plus me-1"></i> Register Customer &amp; Lead
+                    </a>
+                </div>
+            </div>
+
+            <!-- Unified Search & Filter Bar (Matching Vehicles Directory) -->
+            <div class="sales-unified-toolbar">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="leadSearchInput" placeholder="Search lead ID, customer, phone, vehicle, staff...">
+                    </div>
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-funnel-fill text-primary me-1"></i> Status:</span>
+                        <select id="leadStatusFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 140px;">
+                            <option value="all">All Statuses</option>
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="follow_up">Follow Up</option>
+                            <option value="test_drive">Test Drive / Inspection</option>
+                            <option value="negotiation">Negotiation</option>
+                            <option value="converted">Converted</option>
+                            <option value="lost">Lost</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn-export-excel-modern" onclick="exportLeadsToExcel()">
+                        <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                    </button>
+                    <select id="leadPageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Leads Master Table (Matching Vehicles Directory) -->
+            <div class="sahara-main-card mb-4">
+                <div class="table-responsive">
+                    <table class="table sahara-records-table align-middle mb-0" id="leadMasterTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">LEAD ID</th>
+                                <th>CUSTOMER &amp; CONTACT</th>
+                                <th>LEAD TYPE</th>
+                                <th>INQUIRY / OFFERED VEHICLE</th>
+                                <th>BUDGET / EXPECTED (BHD)</th>
+                                <th>SOURCE</th>
+                                <th>FOLLOW-UP DATE</th>
+                                <th>ASSIGNED STAFF</th>
+                                <th class="text-center">STATUS</th>
+                                <th class="text-end pe-4" style="min-width: 180px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leadTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer: Pagination & Counts -->
+                <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                    <div id="leadTablePaginationInfo" class="fw-medium text-secondary">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <nav aria-label="Lead page navigation">
+                        <ul class="pagination pagination-sm mb-0 align-items-center gap-1" id="leadPaginationControls">
+                            <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">&lt; Previous</a></li>
+                            <li class="page-item active"><a class="page-link text-white fw-bold d-flex align-items-center justify-content-center" style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;" href="#">1</a></li>
+                            <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">Next &gt;</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Lead Status & Remarks Modal -->
+    <div class="modal fade" id="editLeadModal" tabindex="-1" aria-labelledby="editLeadModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg border-0" style="border-radius: 16px; overflow: hidden;">
+                <div class="modal-header bg-primary text-white p-3">
+                    <h5 class="modal-title fw-bold text-white mb-0" id="editLeadModalLabel">
+                        <i class="fas fa-edit me-2 text-warning"></i> Update Lead Pipeline Status &amp; Remarks
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <!-- Lead Profile Summary Pill -->
+                    <div class="card border-0 shadow-sm p-3 mb-3 bg-white" style="border-radius: 12px; border: 1.5px solid #dbeafe !important;">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <div>
+                                <span class="badge bg-primary fs-6 me-2" id="editModalLeadId">LD-00000</span>
+                                <span class="fw-bold text-dark fs-6" id="editModalCustomerName">Customer Name</span>
+                                <small class="text-muted ms-2" id="editModalCustomerId">(CUST-0000)</small>
+                            </div>
+                            <div id="editModalTypeBadge">
+                                <span class="badge bg-info">BUYER</span>
+                            </div>
+                        </div>
+                        <div class="mt-2 text-secondary small" id="editModalCarInfo">
+                            <i class="fas fa-car me-1 text-primary"></i> Interested: Toyota Land Cruiser
+                        </div>
+                    </div>
+
+                    <form id="editLeadForm" onsubmit="event.preventDefault(); saveLeadStatusAndNotes();">
+                        <input type="hidden" id="editModalLeadIndex" value="">
+                        
+                        <div class="row g-3">
+                            <!-- Lead Pipeline Status -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark" style="font-size: 13px;">
+                                    <i class="fas fa-tasks text-primary me-1"></i> Lead Pipeline Status <span class="text-danger">*</span>
+                                </label>
+                                <select id="editModalLeadStatus" class="form-select form-select-sm" style="border: 1.5px solid #cbd5e1; font-weight: 600; border-radius: 8px; height: 42px;" required>
+                                    <option value="new">New Inquiry</option>
+                                    <option value="contacted">Contacted / Details Sent</option>
+                                    <option value="follow_up">Follow Up Needed</option>
+                                    <option value="test_drive">Test Drive / Inspection Scheduled</option>
+                                    <option value="negotiation">Under Price Negotiation</option>
+                                    <option value="converted">Converted / Won Deal</option>
+                                    <option value="lost">Lost / Inactive</option>
+                                    <option value="closed">Closed</option>
+                                </select>
+                            </div>
+
+                            <!-- Assigned Salesperson / Executive -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark" style="font-size: 13px;">
+                                    <i class="fas fa-user-tie text-primary me-1"></i> Assigned Sales Executive
+                                </label>
+                                <select id="editModalAssignedStaff" class="form-select form-select-sm" style="border: 1.5px solid #cbd5e1; font-weight: 600; border-radius: 8px; height: 42px;">
+                                    <option value="">Select Salesperson</option>
+                                </select>
+                            </div>
+
+                            <!-- Next Follow-up Date -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark" style="font-size: 13px;">
+                                    <i class="fas fa-calendar-alt text-primary me-1"></i> Next Follow-up Date
+                                </label>
+                                <input type="date" id="editModalFollowupDate" class="form-control" style="border: 1.5px solid #cbd5e1; border-radius: 8px; height: 42px;">
+                            </div>
+
+                            <!-- Lead Notes & Customer Remarks -->
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-dark" style="font-size: 13px;">
+                                    <i class="fas fa-comment-dots text-primary me-1"></i> Lead Notes &amp; Customer Remarks
+                                </label>
+                                <textarea id="editModalLeadNotes" class="form-control" rows="4" style="border: 1.5px solid #cbd5e1; font-size: 13.5px; border-radius: 8px;" placeholder="Record conversation highlights, customer preferences, price negotiation feedback, next follow-up action items..."></textarea>
+                                <small class="text-muted" style="font-size: 12px;">Document all client touchpoints, test drive feedback, or reasons for status change.</small>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center" style="gap: 14px;">
+                            <button type="button" class="btn btn-cancel-red px-4 py-2 fw-semibold" data-bs-dismiss="modal" style="border-radius: 8px;">Cancel</button>
+                            <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-1.5" style="border-radius: 8px;">
+                                <i class="fas fa-save me-1"></i> Update Status &amp; Remarks
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+
+    <script>
+        let _leadRenderTimeout = null;
+        let currentLeadPage = 1;
+
+        function scheduleLoadLeads() {
+            clearTimeout(_leadRenderTimeout);
+            _leadRenderTimeout = setTimeout(() => loadLeads(), 40);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const cached = localStorage.getItem('lead_data');
+            if (!cached || JSON.parse(cached || '[]').length === 0) {
+                if (window.ErpApi && typeof window.ErpApi.showTableLoader === 'function') {
+                    window.ErpApi.showTableLoader('leadTableBody', 10, 'Loading Live CRM Leads...');
+                }
+            } else {
+                loadLeads();
+            }
+
+            const filterEl = document.getElementById('leadStatusFilter');
+            const searchEl = document.getElementById('leadSearchInput');
+            const pageSizeEl = document.getElementById('leadPageSize');
+
+            function applyFilters() {
+                currentLeadPage = 1;
+                loadLeads();
+            }
+
+            if (filterEl) filterEl.addEventListener('change', applyFilters);
+            if (searchEl) searchEl.addEventListener('input', applyFilters);
+            if (pageSizeEl) pageSizeEl.addEventListener('change', applyFilters);
+        });
+
+        window.addEventListener('sahara:data-synced', (e) => {
+            const detail = e.detail || {};
+            const target = detail.url || detail.page || '';
+            if (!target || target.includes('lead') || detail.source === 'laravel-backend-full') {
+                scheduleLoadLeads();
+            }
+        });
+
+        function loadLeads() {
+            const statusFilter = (document.getElementById('leadStatusFilter')?.value || 'all').toLowerCase();
+            const searchTerm = (document.getElementById('leadSearchInput')?.value || '').trim().toLowerCase();
+            const pageSize = parseInt(document.getElementById('leadPageSize')?.value || '10', 10);
+
+            let allLeads = JSON.parse(localStorage.getItem('lead_data')) || [];
+
+            // Update badge
+            const badgeEl = document.getElementById('leadCountBadge');
+            if (badgeEl) {
+                badgeEl.textContent = `${allLeads.length} Leads`;
+            }
+
+            // Filtering
+            let filtered = allLeads.filter(l => {
+                if (statusFilter !== 'all' && (l.status || '').toLowerCase() !== statusFilter) {
+                    return false;
+                }
+                if (searchTerm) {
+                    const idStr = (l.lead_id || '').toLowerCase();
+                    const custName = (l.customer_name || '').toLowerCase();
+                    const phone = (l.customer_phone || l.phone || '').toLowerCase();
+                    const veh = (l.interested_vehicle || l.vehicle_to_sell || '').toLowerCase();
+                    const staff = (l.assigned_to || '').toLowerCase();
+                    const src = (l.source || '').toLowerCase();
+                    return idStr.includes(searchTerm) || custName.includes(searchTerm) || phone.includes(searchTerm) || veh.includes(searchTerm) || staff.includes(searchTerm) || src.includes(searchTerm);
+                }
+                return true;
+            });
+
+            const tableBody = document.getElementById('leadTableBody');
+            if (!tableBody) return;
+
+            if (filtered.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="10" class="text-center py-5 text-muted fw-semibold">No leads found matching the selected status or search filter.</td></tr>';
+                updateLeadPagination(0, 0, 0);
+                return;
+            }
+
+            const total = filtered.length;
+            const totalPages = Math.ceil(total / pageSize) || 1;
+            if (currentLeadPage > totalPages) currentLeadPage = totalPages;
+            if (currentLeadPage < 1) currentLeadPage = 1;
+
+            const startIndex = (currentLeadPage - 1) * pageSize;
+            const endIndex = Math.min(startIndex + pageSize, total);
+            const pageData = filtered.slice(startIndex, endIndex);
+
+            const rowsHtml = pageData.map((lead, pIndex) => {
+                const origIndex = allLeads.indexOf(lead);
+                // Get status badge color
+                let statusBadgeClass = 'bg-secondary text-white';
+                if (lead.status === 'new') statusBadgeClass = 'bg-primary text-white';
+                else if (lead.status === 'contacted') statusBadgeClass = 'bg-info text-white';
+                else if (lead.status === 'follow_up') statusBadgeClass = 'bg-warning text-dark';
+                else if (lead.status === 'negotiation') statusBadgeClass = 'bg-warning text-dark';
+                else if (lead.status === 'converted') statusBadgeClass = 'bg-success text-white';
+                else if (lead.status === 'lost') statusBadgeClass = 'bg-danger text-white';
+                else if (lead.status === 'closed') statusBadgeClass = 'bg-secondary text-white';
+
+                // Format status display
+                let statusDisplay = lead.status ? lead.status.replace('_', ' ').toUpperCase() : 'NEW';
+                
+                // Format source display
+                let sourceDisplay = lead.source ? lead.source.replace('_', ' ').toUpperCase() : '-';
+                
+                // Source badge color
+                let sourceBadgeClass = 'bg-light text-dark border';
+                if (lead.source === 'walk_in' || lead.source === 'Walk-in') sourceBadgeClass = 'bg-success text-white';
+                else if (lead.source === 'whatsapp' || lead.source === 'WhatsApp') sourceBadgeClass = 'bg-info text-white';
+                else if (lead.source === 'website' || lead.source === 'Website') sourceBadgeClass = 'bg-primary text-white';
+                else if (lead.source === 'social_media' || lead.source === 'Instagram') sourceBadgeClass = 'bg-danger text-white';
+                else if (lead.source === 'Dubizzle') sourceBadgeClass = 'bg-warning text-dark';
+
+                // Check if follow-up date is overdue
+                const today = new Date().toISOString().split('T')[0];
+                const nextFollowup = lead.next_followup_date || lead.followup_date || '-';
+                const isOverdue = nextFollowup !== '-' && nextFollowup < today && lead.status !== 'converted' && lead.status !== 'lost' && lead.status !== 'closed';
+                const followupStyle = isOverdue ? 'style="color: #dc2626; font-weight: 700;"' : '';
+
+                const isSeller = (lead.lead_type || '').toLowerCase() === 'seller';
+                const typeBadge = isSeller
+                    ? '<span class="badge bg-warning text-dark border border-warning" style="font-weight: 700; font-size: 11.5px; border-radius: 6px;"><i class="fas fa-car me-1"></i>SELLER</span>'
+                    : '<span class="badge bg-primary text-white border border-primary" style="font-weight: 700; font-size: 11.5px; border-radius: 6px;"><i class="fas fa-shopping-cart me-1"></i>BUYER</span>';
+
+                const carDisplay = isSeller
+                    ? `<div><strong class="text-dark">${lead.vehicle_to_sell || '-'}</strong></div><small class="text-muted">Plate: ${lead.vehicle_plate_no || '-'} ${lead.vehicle_year ? '| Year: ' + lead.vehicle_year : ''}</small>`
+                    : `<div><strong class="text-dark">${lead.interested_vehicle || '-'}</strong></div>`;
+
+                const budgetNum = isSeller ? (lead.expected_price || 0) : (lead.budget_limit || 0);
+                const budgetDisplay = budgetNum > 0 ? `BHD ${Number(budgetNum).toLocaleString('en-US', {minimumFractionDigits: 3, maximumFractionDigits: 3})}` : '-';
+
+                let assignedDisplay = '<span class="badge bg-light text-muted border" style="font-size: 11px;">Unassigned</span>';
+                if (lead.assigned_to && lead.assigned_to !== '-' && lead.assigned_to.trim() !== '') {
+                    assignedDisplay = `<span class="badge bg-light text-dark border border-secondary" style="font-size: 11.5px; font-weight: 600;"><i class="fas fa-user-tie text-primary me-1"></i>${lead.assigned_to}</span>`;
+                }
+
+                return `
+                    <tr class="clickable-lead-row">
+                        <td class="ps-4">
+                            <span class="lead-id-badge">${lead.lead_id ? lead.lead_id.slice(-2) : 'LD'}</span>
+                            <span class="fw-bold text-primary">${lead.lead_id || '-'}</span>
+                        </td>
+                        <td>
+                            <div class="fw-bold text-dark">${lead.customer_name || '-'}</div>
+                            <small class="badge bg-light text-dark border">${lead.customer_id || '-'}</small>
+                            <small class="text-muted ms-1">${lead.customer_phone || lead.phone || ''}</small>
+                        </td>
+                        <td>${typeBadge}</td>
+                        <td>${carDisplay}</td>
+                        <td class="fw-bold text-dark">${budgetDisplay}</td>
+                        <td><span class="badge ${sourceBadgeClass}" style="border-radius: 6px; font-size: 11px; padding: 4px 8px;">${sourceDisplay}</span></td>
+                        <td ${followupStyle}>${nextFollowup}</td>
+                        <td>${assignedDisplay}</td>
+                        <td class="text-center"><span class="badge ${statusBadgeClass}" style="border-radius: 20px; font-size: 11.5px; padding: 4px 10px; font-weight: 700;">${statusDisplay}</span></td>
+                        <td class="text-end pe-4">
+                            <div class="d-flex align-items-center justify-content-end gap-1">
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewLead(${origIndex})" style="padding: 5px 10px; font-size: 12.5px; border-radius: 6px; font-weight: 600;" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableBody.innerHTML = rowsHtml.join('');
+            updateLeadPagination(startIndex + 1, endIndex, total);
+        }
+
+        function updateLeadPagination(start, end, total) {
+            const infoEl = document.getElementById('leadTablePaginationInfo');
+            if (infoEl) {
+                infoEl.textContent = `Showing ${start} to ${end} of ${total} entries (Total: ${total})`;
+            }
+
+            const controlsEl = document.getElementById('leadPaginationControls');
+            if (!controlsEl) return;
+
+            const pageSize = parseInt(document.getElementById('leadPageSize')?.value || '10', 10);
+            const totalPages = Math.ceil(total / pageSize) || 1;
+
+            let html = `
+                <li class="page-item ${currentLeadPage <= 1 ? 'disabled' : ''}">
+                    <a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changeLeadPage(${currentLeadPage - 1}); return false;" style="font-size: 13px;">&lt; Previous</a>
+                </li>
+            `;
+
+            for (let p = 1; p <= totalPages; p++) {
+                if (p === currentLeadPage) {
+                    html += `<li class="page-item active"><a class="page-link text-white fw-bold d-flex align-items-center justify-content-center" style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;" href="#">${p}</a></li>`;
+                } else if (p === 1 || p === totalPages || (p >= currentLeadPage - 1 && p <= currentLeadPage + 1)) {
+                    html += `<li class="page-item"><a class="page-link text-dark fw-semibold d-flex align-items-center justify-content-center border-0 bg-transparent" onclick="changeLeadPage(${p}); return false;" style="border-radius: 8px; width: 32px; height: 32px; font-size: 13px;" href="#">${p}</a></li>`;
+                }
+            }
+
+            html += `
+                <li class="page-item ${currentLeadPage >= totalPages ? 'disabled' : ''}">
+                    <a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changeLeadPage(${currentLeadPage + 1}); return false;" style="font-size: 13px;">Next &gt;</a>
+                </li>
+            `;
+
+            controlsEl.innerHTML = html;
+        }
+
+        window.changeLeadPage = function(p) {
+            currentLeadPage = p;
+            loadLeads();
+        };
+
+        // Export Leads to Excel / CSV
+        window.exportLeadsToExcel = function() {
+            let leadList = JSON.parse(localStorage.getItem('lead_data')) || [];
+            if (!leadList.length) {
+                alert('No lead records to export.');
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Lead ID,Customer Name,Customer ID,Phone,Lead Type,Vehicle Interest,Budget/Expected,Source,Followup Date,Assigned Staff,Status\n";
+
+            leadList.forEach(l => {
+                const veh = (l.interested_vehicle || l.vehicle_to_sell || '').replace(/"/g, '""');
+                const row = [
+                    `"${l.lead_id || ''}"`,
+                    `"${(l.customer_name || '').replace(/"/g, '""')}"`,
+                    `"${l.customer_id || ''}"`,
+                    `"${l.customer_phone || l.phone || ''}"`,
+                    `"${l.lead_type || ''}"`,
+                    `"${veh}"`,
+                    `"${l.expected_price || l.budget_limit || 0}"`,
+                    `"${l.source || ''}"`,
+                    `"${l.next_followup_date || l.followup_date || ''}"`,
+                    `"${l.assigned_to || ''}"`,
+                    `"${l.status || ''}"`
+                ];
+                csvContent += row.join(",") + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Sahara_Leads_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        // View Lead Details in Landscape Mode with Print Engine
+        window.viewLead = function (index) {
+            let leadList = JSON.parse(localStorage.getItem('lead_data')) || [];
+            const l = leadList[index];
+            if (!l) return;
+
+            const isSeller = (l.lead_type || '').toLowerCase() === 'seller';
+            const leftFields = [
+                ['Lead ID', l.lead_id || '-'],
+                ['Lead Type', isSeller ? 'SELLER (Vehicle Offer / Consignment)' : 'BUYER (Vehicle Inquiry)'],
+                ['Linked Customer ID', l.customer_id || '-'],
+                ['Customer Name', l.customer_name || '-'],
+                ['Contact Number', l.customer_phone || l.phone || '-'],
+                ['Lead Status', (l.status || 'new').toUpperCase()]
+            ];
+
+            const rightFields = isSeller ? [
+                ['Car to Sell', l.vehicle_to_sell || '-'],
+                ['Plate Number', l.vehicle_plate_no || '-'],
+                ['Model Year', l.vehicle_year || '-'],
+                ['Mileage', l.vehicle_mileage ? l.vehicle_mileage + ' km' : '-'],
+                ['Expected Reserve Price', l.expected_price ? `BHD ${Number(l.expected_price).toLocaleString('en-US', {minimumFractionDigits: 3})}` : '-'],
+                ['Lead Source', l.source || '-'],
+                ['Next Follow-up', l.next_followup_date || l.followup_date || '-'],
+                ['Assigned Salesperson', l.assigned_to || '-']
+            ] : [
+                ['Interested Vehicle', l.interested_vehicle || '-'],
+                ['Budget Limit', l.budget_limit ? `BHD ${Number(l.budget_limit).toLocaleString('en-US', {minimumFractionDigits: 3})}` : '-'],
+                ['Payment Preference', l.payment_preference || 'Cash'],
+                ['Lead Source', l.source || '-'],
+                ['Next Follow-up', l.next_followup_date || l.followup_date || '-'],
+                ['Assigned Salesperson', l.assigned_to || '-']
+            ];
+
+            const leadActionsHtml = `
+                <div class="d-flex justify-content-end align-items-center gap-2 mt-3 pt-3 border-top">
+                    <button type="button" class="btn btn-sm btn-warning text-dark fw-bold px-3" onclick="const m = document.querySelector('.modal.show'); if(m && bootstrap.Modal.getInstance(m)) bootstrap.Modal.getInstance(m).hide(); openEditLeadModal(${index});">
+                        <i class="fas fa-edit me-1"></i> Edit Lead
+                    </button>
+                    <button type="button" class="btn btn-sm btn-danger fw-bold px-3" onclick="const m = document.querySelector('.modal.show'); if(m && bootstrap.Modal.getInstance(m)) bootstrap.Modal.getInstance(m).hide(); deleteLead(${index});">
+                        <i class="fas fa-trash me-1"></i> Delete Lead
+                    </button>
+                </div>
+            `;
+
+            if (window.SaharaERP && window.SaharaERP.showLandscapeModal) {
+                SaharaERP.showLandscapeModal({
+                    title: `Lead Dossier: ${l.customer_name || l.lead_id}`,
+                    subtitle: 'Prospective Client & Vehicle Inquiry Specification • Sahara Motors ERP',
+                    badge: (l.status || 'NEW').toUpperCase(),
+                    badgeClass: l.status === 'won' ? 'bg-success text-white' : (l.status === 'lost' ? 'bg-danger text-white' : 'bg-primary text-white'),
+                    sections: [
+                        {
+                            title: 'Client Contact & Identity',
+                            fields: leftFields
+                        },
+                        {
+                            title: 'Inquiry Specifications & Routing',
+                            fields: rightFields
+                        }
+                    ],
+                    notes: l.notes || 'No specific follow-up notes recorded.',
+                    extraHtml: leadActionsHtml
+                });
+            } else {
+                Swal.fire({
+                    title: 'Lead Details',
+                    width: 980,
+                    html: `<div class="row text-start"><div class="col-md-6"><table class="table table-sm table-bordered">${leftFields.map(([k, v]) => `<tr><th class="bg-light">${k}</th><td>${v}</td></tr>`).join('')}</table></div><div class="col-md-6"><table class="table table-sm table-bordered">${rightFields.map(([k, v]) => `<tr><th class="bg-light">${k}</th><td>${v}</td></tr>`).join('')}</table></div></div>`,
+                    confirmButtonText: 'Close',
+                    confirmButtonColor: '#2563eb'
+                });
+            }
+        };
+
+        window.deleteLead = function (index) {
+            let leadList = JSON.parse(localStorage.getItem('lead_data')) || [];
+            const l = leadList[index];
+            if (!l) return;
+
+            Swal.fire({
+                title: 'Delete Lead?',
+                text: 'Are you sure you want to delete lead "' + (l.name || l.lead_name || l.lead_id) + '"?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, Delete',
+                cancelButtonText: 'Cancel',
+                customClass: {
+                    cancelButton: 'btn btn-cancel-red px-4 py-2'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (window.ErpAuth && typeof window.ErpAuth.guardAction === 'function') {
+                        window.ErpAuth.guardAction({
+                            module: 'customers',
+                            action: 'd',
+                            target_id: l.lead_id || ('LEAD-' + index),
+                            target_name: l.name || l.lead_name || l.lead_id,
+                            summary: 'Delete Lead "' + (l.name || l.lead_name) + '" (' + (l.lead_id || index) + ')',
+                            before_data: l,
+                            payload: { storageKey: 'lead_data', idField: 'lead_id', recordId: l.lead_id },
+                            executor_key: 'delete_from_storage',
+                            executeDirectFn: function () {
+                                let list = JSON.parse(localStorage.getItem('lead_data')) || [];
+                                list.splice(index, 1);
+                                localStorage.setItem('lead_data', JSON.stringify(list));
+                                if (l && l.id) {
+                                    fetch('/api/crm/leads/' + l.id, { method: 'DELETE' }).catch(() => {});
+                                }
+                            },
+                            onFinished: function () {
+                                loadLeads();
+                            }
+                        });
+                    } else {
+                        leadList.splice(index, 1);
+                        localStorage.setItem('lead_data', JSON.stringify(leadList));
+                        loadLeads();
+                    }
+                }
+            });
+        };
+
+        function isSalesStaffRole(s) {
+            if (!s || s.is_active === false) return false;
+            const role = (s.role || '').toLowerCase();
+            if (role.includes('account') || 
+                role.includes('finance') || 
+                role.includes('mechanic') || 
+                role.includes('driver') || 
+                role.includes('workshop') || 
+                role.includes('logistics') ||
+                role.includes('cleaner') ||
+                role.includes('security') ||
+                role === 'admin' ||
+                role === 'super_admin') {
+                return false;
+            }
+            return role.includes('sale') || 
+                   role.includes('showroom') || 
+                   role.includes('crm') || 
+                   role.includes('consultant') || 
+                   role.includes('executive') || 
+                   role.includes('manager') || 
+                   role === 'sales';
+        }
+
+        function populateEditModalStaffSelect(currentVal) {
+            const selectEl = document.getElementById('editModalAssignedStaff');
+            if (!selectEl) return;
+
+            let staffList = JSON.parse(localStorage.getItem('staff_data')) || [];
+            selectEl.innerHTML = '<option value="">Unassigned (Select Salesperson)</option>';
+
+            const salesStaff = staffList.filter(isSalesStaffRole);
+            salesStaff.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id || s.staff_id || '';
+                opt.dataset.staffId = s.id || '';
+                opt.dataset.name = s.name || s.full_name || '';
+                opt.textContent = `${s.name || s.full_name || 'Staff'} (${s.role || 'Sales'})`;
+
+                if (currentVal && (
+                    String(s.id) === String(currentVal) ||
+                    String(s.staff_id).toLowerCase() === String(currentVal).toLowerCase() ||
+                    String(s.name || s.full_name).toLowerCase() === String(currentVal).toLowerCase()
+                )) {
+                    opt.selected = true;
+                }
+                selectEl.appendChild(opt);
+            });
+        }
+
+        let currentEditLeadIndex = null;
+        let editLeadModalInstance = null;
+
+        window.openEditLeadModal = function (index) {
+            let leadList = JSON.parse(localStorage.getItem('lead_data')) || [];
+            const l = leadList[index];
+            if (!l) return;
+
+            currentEditLeadIndex = index;
+            document.getElementById('editModalLeadIndex').value = index;
+            document.getElementById('editModalLeadId').textContent = l.lead_id || ('LD-' + (index + 1));
+            document.getElementById('editModalCustomerName').textContent = l.customer_name || 'Customer';
+            document.getElementById('editModalCustomerId').textContent = l.customer_id ? `(${l.customer_id})` : '';
+
+            const isSeller = (l.lead_type || '').toLowerCase() === 'seller';
+            const typeBadgeEl = document.getElementById('editModalTypeBadge');
+            if (typeBadgeEl) {
+                typeBadgeEl.innerHTML = isSeller 
+                    ? '<span class="badge bg-warning text-dark"><i class="fas fa-car me-1"></i>SELLER</span>' 
+                    : '<span class="badge bg-primary text-white"><i class="fas fa-shopping-cart me-1"></i>BUYER</span>';
+            }
+
+            const carInfoEl = document.getElementById('editModalCarInfo');
+            if (carInfoEl) {
+                carInfoEl.innerHTML = isSeller
+                    ? `<i class="fas fa-car me-1 text-warning"></i> <strong>Car to Sell:</strong> ${l.vehicle_to_sell || '-'} ${l.vehicle_plate_no ? '(Plate: ' + l.vehicle_plate_no + ')' : ''} ${l.expected_price ? '• Expected: BHD ' + Number(l.expected_price).toFixed(3) : ''}`
+                    : `<i class="fas fa-search me-1 text-primary"></i> <strong>Interested Vehicle:</strong> ${l.interested_vehicle || '-'} ${l.budget_limit ? '• Budget: BHD ' + Number(l.budget_limit).toFixed(3) : ''}`;
+            }
+
+            document.getElementById('editModalLeadStatus').value = (l.status || 'new').toLowerCase();
+            populateEditModalStaffSelect(l.assigned_staff_id || l.assigned_to);
+            document.getElementById('editModalFollowupDate').value = l.next_followup_date || l.followup_date || '';
+            document.getElementById('editModalLeadNotes').value = l.notes || '';
+
+            const modalEl = document.getElementById('editLeadModal');
+            if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                editLeadModalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                editLeadModalInstance.show();
+            } else {
+                modalEl.classList.add('show');
+                modalEl.style.display = 'block';
+            }
+        };
+
+        window.saveLeadStatusAndNotes = function () {
+            const index = currentEditLeadIndex;
+            if (index === null) return;
+
+            let leadList = JSON.parse(localStorage.getItem('lead_data')) || [];
+            const l = leadList[index];
+            if (!l) return;
+
+            const newStatus = document.getElementById('editModalLeadStatus').value;
+            const newFollowup = document.getElementById('editModalFollowupDate').value;
+            const newNotes = document.getElementById('editModalLeadNotes').value;
+
+            const staffSelect = document.getElementById('editModalAssignedStaff');
+            const selectedOption = staffSelect && staffSelect.selectedIndex >= 0 ? staffSelect.options[staffSelect.selectedIndex] : null;
+            const newStaffVal = staffSelect ? staffSelect.value : '';
+            const newStaffName = (selectedOption && newStaffVal) ? (selectedOption.dataset.name || selectedOption.text.split(' (')[0]) : '';
+            const newStaffId = (selectedOption && selectedOption.dataset.staffId) ? parseInt(selectedOption.dataset.staffId) : (parseInt(newStaffVal) || null);
+
+            // Update local lead record
+            l.status = newStatus;
+            l.assigned_to = newStaffName;
+            l.assigned_staff_id = newStaffId;
+            l.followup_date = newFollowup;
+            l.next_followup_date = newFollowup;
+            l.notes = newNotes;
+            l.updated_at = new Date().toISOString();
+
+            leadList[index] = l;
+            localStorage.setItem('lead_data', JSON.stringify(leadList));
+
+            // Sync update with Laravel backend API
+            if (l.id) {
+                fetch(`/api/crm/leads/${l.id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        status: newStatus,
+                        assigned_staff_id: newStaffId || null,
+                        followup_date: newFollowup || null,
+                        notes: newNotes || null
+                    })
+                }).catch(e => console.warn('[LeadTable] Backend lead update sync warning:', e.message));
+            }
+
+            if (window.ErpApi && typeof window.ErpApi.invalidateCache === 'function') {
+                window.ErpApi.invalidateCache('leads');
+            }
+
+            // Hide modal
+            const modalEl = document.getElementById('editLeadModal');
+            if (editLeadModalInstance) {
+                editLeadModalInstance.hide();
+            } else if (modalEl) {
+                modalEl.classList.remove('show');
+                modalEl.style.display = 'none';
+            }
+
+            // Refresh table display
+            loadLeads();
+
+            // Feedback toast
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Lead Updated!',
+                    text: `Lead ${l.lead_id || ''} status set to "${newStatus.replace('_', ' ').toUpperCase()}" ${newStaffName ? 'and assigned to ' + newStaffName : ''}.`,
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false,
+                    toast: true,
+                    position: 'top-end'
+                });
+            }
+        };
+    </script>
+</body>
+
+</html>

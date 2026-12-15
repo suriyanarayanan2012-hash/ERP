@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - ERP Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP Dashboard">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- FontAwesome, Bootstrap Icons, SweetAlert, Notyf -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS, Custom ERP, and Sahara Split View Design System -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+</head>
+<style>
+    #sidebarMenu,
+    #sidebarMenu .sidebar-inner,
+    #sidebarMenu .simplebar-content,
+    #sidebarMenu .simplebar-content-wrapper {
+        overflow-x: hidden !important;
+    }
+
+    body {
+        background-color: #f1f6fd !important;
+    }
+    main.content,
+    .content {
+        background-color: #f1f6fd !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        padding-top: 0 !important;
+    }
+    .sale-header-banner {
+        background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
+        border: 1.5px solid #dbeafe;
+        border-radius: 18px;
+        padding: 22px 28px !important;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
+    }
+    #erp-navbar-container {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1020 !important;
+    }
+    .sale-form-outer-card {
+        background: #ffffff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 32px 34px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+        margin-bottom: 40px;
+    }
+    .sale-form-card {
+        background: #ffffff;
+        border: 1.5px solid #dbeafe;
+        border-radius: 16px;
+        padding: 26px 28px;
+        box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
+        margin-bottom: 24px;
+        transition: all 0.2s ease;
+    }
+    .sale-form-card:hover {
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
+    }
+    .modern-input-group {
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #cbd5e1;
+        transition: all 0.2s ease;
+        background: #ffffff;
+        height: 42px;
+        display: flex;
+        align-items: stretch;
+    }
+    .modern-input-group .input-group-text {
+        background-color: #ffffff !important;
+        border: none;
+        color: #2563eb;
+        padding: 0 12px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .modern-input-group .form-control,
+    .modern-input-group .form-select {
+        border: none;
+        font-size: 13.5px;
+        height: 100%;
+        color: #1e293b;
+        padding-left: 4px;
+        padding-right: 12px;
+        box-shadow: none !important;
+    }
+    .modern-input-group .form-control::placeholder,
+    .form-control::placeholder,
+    input::placeholder,
+    textarea::placeholder {
+        font-size: 12.5px !important;
+        color: #94a3b8 !important;
+        font-weight: 400 !important;
+        opacity: 0.9 !important;
+    }
+    .modern-input-group:focus-within {
+        border-color: #2563eb !important;
+    }
+    .sale-type-card {
+        cursor: pointer;
+        border: 1.5px solid #cbd5e1 !important;
+        background-color: #ffffff !important;
+        transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sale-type-card:hover {
+        border-color: #93c5fd !important;
+    }
+    .sale-type-card.is-selected,
+    .sale-type-card:has(input[type="radio"]:checked) {
+        border-color: #2563eb !important;
+        background-color: #eff6ff !important;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    }
+    .vehicle-id-field {
+        background-color: #e8f1fd !important;
+        border: 1px solid #cfe0fc !important;
+        color: #0f172a !important;
+        font-weight: 700;
+        font-size: 14px;
+        height: 42px;
+        border-radius: 8px !important;
+        padding: 0 14px;
+    }
+    .btn-cancel-red {
+        background-color: #dc2626 !important;
+        border-color: #dc2626 !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        padding: 9px 22px !important;
+        border-radius: 8px !important;
+        font-size: 14px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        text-decoration: none !important;
+        transition: all 0.2s ease !important;
+    }
+    .btn-cancel-red:hover {
+        background-color: #b91c1c !important;
+        border-color: #b91c1c !important;
+        color: #ffffff !important;
+    }
+
+    /* Searchable Select Premium Styles */
+    .searchable-dropdown {
+        position: relative;
+    }
+    .searchable-dropdown .dropdown-menu {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        margin-top: 5px;
+        z-index: 1000;
+    }
+    .searchable-dropdown .dropdown-item {
+        padding: 10px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .searchable-dropdown .dropdown-item:hover {
+        background-color: #f3f4f6;
+        padding-left: 18px;
+    }
+    .searchable-dropdown .dropdown-item .stock-id {
+        font-weight: 600;
+        color: #111827;
+        font-size: 0.9rem;
+    }
+    .searchable-dropdown .dropdown-item .details {
+        font-size: 0.95rem;
+        color: #6b7280;
+    }
+</style>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- Header Card Banner matching Vehicle Stock Registration -->
+            <div class="sale-header-banner d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3.5 z-1">
+                    <div class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm" style="width: 48px; height: 48px; background: #2563eb; flex-shrink: 0; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);">
+                        <i class="fas fa-file-invoice-dollar fs-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1 fw-bold" style="color: #0f172a; font-size: 21px; letter-spacing: -0.3px;">Vehicle Sale Agreement &amp; Invoice Entry</h4>
+                        <p class="mb-0 text-muted" style="font-size: 13.5px; font-weight: 500;">Register vehicle sales transactions, calculate VAT and profit margins, and generate sales documentation.</p>
+                    </div>
+                </div>
+                <div class="z-1">
+                    <a href="tables/sale-tables.html" class="btn btn-white bg-white border fw-bold d-inline-flex align-items-center gap-2 rounded-3 shadow-xs" style="border-color: #bfdbfe !important; font-size: 13.5px; padding: 9px 20px; color: #1e40af;">
+                        <i class="fas fa-list-ul"></i> View Sales Records
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Sale Form in Beautiful White Background Box -->
+            <div class="sale-form-outer-card card border-0 shadow-sm mb-5">
+                <form id="saleForm">
+                    <!-- ============================================ -->
+                    <!-- 1. TRANSACTION IDENTITY & SALE SCENARIO -->
+                    <!-- ============================================ -->
+                    <div class="sale-form-card mb-4">
+                        <div class="d-flex align-items-center gap-2.5 mb-4">
+                            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 17.5px;">1. Transaction Identity &amp; Sale Scenario</h5>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Sale ID</label>
+                                <input type="text" name="sale_id" id="saleId" class="form-control vehicle-id-field" readonly placeholder="Auto-generated Sale ID" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Invoice Number</label>
+                                <input type="text" name="invoice_number" id="invoiceNumber" class="form-control vehicle-id-field" readonly placeholder="Auto-generated Invoice Number" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Sale Date <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="far fa-calendar-alt text-primary"></i></span>
+                                    <input type="date" name="sale_date" id="saleDate" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Assigned Sales Executive <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user-tie text-primary"></i></span>
+                                    <select name="salesperson_id" id="salespersonSelect" class="form-select" required>
+                                        <option value="">-- Select Salesperson --</option>
+                                    </select>
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Auto-credits tiered car sale commission</small>
+                            </div>
+
+                            <!-- SALE SCENARIO SWITCHER -->
+                            <div class="col-12 mt-2">
+                                <label class="form-label fw-bold text-dark mb-2" style="font-size: 13px;">Select Vehicle Sale Scenario <span class="text-danger">*</span></label>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="p-3 border rounded-3 sale-type-card is-selected cursor-pointer" id="cardParkAndSale">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="sale_type" id="typeParkAndSale" value="park_and_sale" checked>
+                                                <label class="form-check-label fw-bold text-dark cursor-pointer" for="typeParkAndSale">
+                                                    <i class="fas fa-handshake text-primary me-1.5"></i> Park and Sale (Customer Consignment Car)
+                                                </label>
+                                            </div>
+                                            <p class="small text-muted mb-0 mt-1 ps-4">Selling on behalf of vehicle owner. System tracks agreed owner payout and generates owner settlement.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="p-3 border rounded-3 sale-type-card cursor-pointer" id="cardOwnSale">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="sale_type" id="typeOwnSale" value="own_vehicle_sale">
+                                                <label class="form-check-label fw-bold text-dark cursor-pointer" for="typeOwnSale">
+                                                    <i class="fas fa-warehouse text-info me-1.5"></i> Own Vehicle Sale (Sahara Motors Inventory)
+                                                </label>
+                                            </div>
+                                            <p class="small text-muted mb-0 mt-1 ps-4">Selling showroom-owned vehicle stock. Tracks purchase cost, inventory capital, and gross commercial margin.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!-- 2. SELECTION LOOKUPS & VEHICLE SOURCING -->
+                    <!-- ============================================ -->
+                    <div class="sale-form-card mb-4" id="sourcingSectionHeader">
+                        <div class="d-flex align-items-center gap-2.5 mb-4">
+                            <h5 class="fw-bold mb-0" id="sourcingTitle" style="color: #0f172a; font-size: 17.5px;">2. Selection Lookups &amp; Vehicle Sourcing</h5>
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Quick Lookup: Existing Vehicle Record -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;" id="vehicleLookupLabel">Quick Lookup: Existing Vehicle Record</label>
+                                <div class="dropdown searchable-dropdown" id="vehicleDropdown">
+                                    <button class="btn btn-white border w-100 text-start d-flex justify-content-between align-items-center" 
+                                            type="button" id="vehicleSelectBtn" data-bs-toggle="dropdown" aria-expanded="false" style="border-radius: 8px; height: 44px; border-color: #cbd5e1; justify-content: space-between !important;">
+                                        <span id="selectedVehicleLabel" class="text-muted">Choose consignment vehicle...</span>
+                                        <i class="fas fa-chevron-down text-muted" style="font-size: 12px;"></i>
+                                    </button>
+                                    <div class="dropdown-menu w-100 p-2 shadow-lg border-0" style="min-width: 380px;">
+                                        <div class="px-2 py-1 border-bottom mb-2">
+                                            <input type="text" id="vehicleSearchInput" class="form-control form-control-sm border-0 bg-light" 
+                                                   placeholder="🔍 Search make, model, stock, or plate..." autocomplete="off">
+                                        </div>
+                                        <ul id="vehicleRecordList" class="list-unstyled mb-0" style="max-height: 280px; overflow-y: auto;">
+                                            <!-- Vehicles filtered strictly by Step 1 scenario -->
+                                        </ul>
+                                        <div class="pt-2 border-top mt-2 px-2">
+                                            <button type="button" class="btn btn-outline-dark btn-sm w-100" id="manualEntryTrigger">
+                                                + Manual Entry
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Lookup: Existing Customer / Buyer -->
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-between align-items-center mb-1.5">
+                                    <label class="form-label fw-bold text-dark mb-0" style="font-size: 13px;">Quick Lookup: Existing Customer / Buyer</label>
+                                    <a href="customer.html" target="_blank" class="text-primary small text-decoration-none fw-semibold">
+                                        <i class="fas fa-user-plus me-1"></i>+ New Customer
+                                    </a>
+                                </div>
+                                <select id="customerRecordSelect" name="customer_record" class="form-select" style="height: 42px; font-size: 13.5px; border-radius: 8px; border-color: #cbd5e1;">
+                                    <option value="">Choose existing customer...</option>
+                                </select>
+                                <input type="hidden" name="customer_id" id="customerId">
+                            </div>
+
+                            <!-- DYNAMIC SOURCING ROW -->
+                            <!-- Park and Sale Fields -->
+                            <div class="col-md-3 park-and-sale-fields">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Owner / Consignor Name <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user text-primary"></i></span>
+                                    <input type="text" name="owner_name" id="ownerName" class="form-control" placeholder="e.g. Yousif Al-Mannai">
+                                </div>
+                            </div>
+                            <div class="col-md-3 park-and-sale-fields">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Owner CPR / CR Number</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-id-card text-primary"></i></span>
+                                    <input type="text" name="owner_cpr" id="ownerCpr" class="form-control" placeholder="e.g. 840199887">
+                                </div>
+                            </div>
+                            <div class="col-md-3 park-and-sale-fields">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Owner Contact Phone</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone text-primary"></i></span>
+                                    <input type="text" name="owner_phone" id="ownerPhone" class="form-control" placeholder="e.g. +973 3944 5566">
+                                </div>
+                            </div>
+                            <div class="col-md-3 park-and-sale-fields">
+                                <label class="form-label fw-bold text-primary mb-1.5" style="font-size: 13px;">Agreed Owner Amount (BHD) <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-money-bill-wave text-primary"></i></span>
+                                    <input type="number" step="0.001" name="agreed_owner_amount" id="agreedOwnerAmount" class="form-control fw-bold text-primary" placeholder="0.000" value="0">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Net reserve payout payable to consignor.</small>
+                            </div>
+
+                            <!-- Own Vehicle Sale Fields -->
+                            <div class="col-md-6 own-vehicle-fields d-none">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Supplier / Purchased From <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-building text-primary"></i></span>
+                                    <input type="text" name="supplier_name" id="supplierName" class="form-control" placeholder="e.g. Ebrahim K. Kanoo / Official Dealer / Fleet Auction">
+                                </div>
+                            </div>
+                            <div class="col-md-6 own-vehicle-fields d-none">
+                                <label class="form-label fw-bold text-info mb-1.5" style="font-size: 13px;">Company Purchase Cost (BHD) <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-coins text-info"></i></span>
+                                    <input type="number" step="0.001" name="purchase_price" id="purchasePrice" class="form-control fw-bold text-info" placeholder="0.000" value="0">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Inventory asset cost recorded in company purchase register.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!-- 3. VEHICLE & BUYER SPECIFICATIONS -->
+                    <!-- ============================================ -->
+                    <div class="sale-form-card mb-4">
+                        <div class="d-flex align-items-center gap-2.5 mb-4">
+                            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 17.5px;">3. Vehicle &amp; Buyer Specifications</h5>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle Stock No <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-hashtag text-primary"></i></span>
+                                    <input type="text" name="vehicle_stock_no" id="vehicleStockNo" class="form-control fw-semibold" placeholder="e.g. STK-1001" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle Make &amp; Model <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-car text-primary"></i></span>
+                                    <input type="text" name="vehicle_details" id="vehicleDetails" class="form-control fw-semibold" placeholder="e.g. Toyota Land Cruiser 300 VXR 2024" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Plate / Registration No <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-id-badge text-primary"></i></span>
+                                    <input type="text" name="vehicle_reg_no" id="vehicleRegNo" class="form-control" placeholder="e.g. 654321" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Chassis / VIN <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-barcode text-primary"></i></span>
+                                    <input type="text" name="chassis_no" id="chassisNo" class="form-control" placeholder="e.g. JTJ11000000001001" required>
+                                </div>
+                            </div>
+
+                            <!-- Buyer Specifications -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Buyer Full Name <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user text-primary"></i></span>
+                                    <input type="text" name="customer_name" id="customerName" class="form-control fw-semibold" placeholder="e.g. Ahmed Ali Al-Khalifa" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Buyer CPR / CR Number <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-id-card text-primary"></i></span>
+                                    <input type="text" name="customer_cpr" id="customerCpr" class="form-control" placeholder="e.g. 850123456 / CR-889900" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Buyer Phone Number <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone text-primary"></i></span>
+                                    <input type="tel" name="customer_phone" id="customerPhone" class="form-control" placeholder="e.g. +973 3900 0000" required>
+                                </div>
+                                <input type="hidden" name="customer_nationality" id="customerNationality" value="Bahraini">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!-- 4. PRICING, BAHRAIN VAT & TOTALS -->
+                    <!-- ============================================ -->
+                    <div class="sale-form-card mb-4">
+                        <div class="d-flex align-items-center gap-2.5 mb-4">
+                            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 17.5px;">4. Pricing, Bahrain VAT &amp; Commercial Breakdown</h5>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle Sold Price (BHD) <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-tag text-primary"></i></span>
+                                    <input type="number" step="0.001" name="sale_price" id="salePrice" class="form-control fw-bold text-dark" placeholder="0.000" required>
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Negotiated base vehicle sale amount.</small>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Taxable Margin (BHD) <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-percentage text-primary"></i></span>
+                                    <input type="number" step="0.001" name="taxable_amount" id="taxableAmount" class="form-control fw-bold" placeholder="150.000" value="150.000">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Profit margin subject to Bahrain VAT.</small>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Output VAT (10%) (BHD)</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-calculator text-primary"></i></span>
+                                    <input type="number" step="0.001" name="vat_amount" id="vatAmount" class="form-control fw-bold text-primary" placeholder="0.000" readonly style="background: #f8fafc;">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">10% on Taxable Margin Amount.</small>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Transfer Fee (BHD)</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-exchange-alt text-primary"></i></span>
+                                    <input type="number" step="0.001" name="ownership_transfer_fee" id="ownershipTransferFee" class="form-control" placeholder="35.000" value="35.000">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Traffic Directorate deed fee.</small>
+                            </div>
+
+                            <div class="col-md-3" id="sec4ForOwnerCol">
+                                <label class="form-label fw-bold text-primary mb-1.5" id="sec4ForOwnerLabel" style="font-size: 13px;">
+                                    For Owner (Reserve) (BHD) <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-hand-holding-usd text-primary"></i></span>
+                                    <input type="number" step="0.001" id="agreedOwnerSec4" class="form-control fw-bold text-dark" placeholder="e.g. 6500.000" value="0.000">
+                                </div>
+                                <small class="text-muted" id="sec4ForOwnerHint" style="font-size: 11.5px;">Net reserve payout owed to vehicle owner.</small>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle Prep Expenses (BHD)</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-wrench text-primary"></i></span>
+                                    <input type="number" step="0.001" name="vehicle_expenses" id="vehicleExpenses" class="form-control" placeholder="0.000" value="0.000">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Detailing, repairs, mechanical.</small>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Total Contract Value (BHD)</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-file-invoice-dollar text-primary"></i></span>
+                                    <input type="number" step="0.001" name="total_amount" id="totalAmount" class="form-control fw-bold" readonly style="background-color: #f0f7ff; color: #1d4ed8; font-size: 1.05rem;" placeholder="Auto-calculated">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Sold Price + VAT + Transfer Fee.</small>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1.5">
+                                    <label class="form-label fw-bold text-success mb-0" style="font-size: 13px;">Advance Paid (BHD) <span class="text-danger">*</span></label>
+                                    <button type="button" id="btnPayFull" class="btn btn-xs btn-outline-success py-0 px-1.5" style="font-size: 10.5px; border-radius: 4px;" title="Set payment to 100% full settlement">
+                                        <i class="fas fa-check-double me-1"></i>Pay Full
+                                    </button>
+                                </div>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-money-check text-success"></i></span>
+                                    <input type="number" step="0.001" name="advance_received" id="advanceReceived" class="form-control fw-bold text-success" placeholder="Enter advance or click Pay Full" required>
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Initial booking deposit paid or full payment.</small>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-danger mb-1.5" style="font-size: 13px;">Balance Due (BHD)</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-clock text-danger"></i></span>
+                                    <input type="number" step="0.001" name="balance_due" id="balanceDue" class="form-control fw-bold text-danger" placeholder="0.000" readonly style="background: #fff1f2;">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Total Value minus Advance.</small>
+                            </div>
+
+                            <div class="col-md-3" id="collectBalanceWrapper" style="display: none;">
+                                <div class="d-flex justify-content-between align-items-center mb-1.5">
+                                    <label class="form-label fw-bold text-primary mb-0" style="font-size: 13px;">Collect Balance (BHD)</label>
+                                    <button type="button" id="btnSettleRemainingBalance" class="btn btn-xs btn-outline-primary py-0 px-1.5" style="font-size: 10.5px; border-radius: 4px;" title="Pay full remaining balance">
+                                        <i class="fas fa-check me-1"></i>Settle Full
+                                    </button>
+                                </div>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-hand-holding-usd text-primary"></i></span>
+                                    <input type="number" step="0.001" min="0" id="collectBalanceAmount" class="form-control fw-bold text-primary" placeholder="0.000">
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Record new payment toward remaining balance.</small>
+                            </div>
+
+                            <!-- LIVE STATUTORY / DUAL ACCOUNTING PREVIEW (Stealth Vault Protected) -->
+                            <div class="col-12 mt-2">
+                                <div class="card border shadow-xs" style="border-radius: 12px; background: #fafafa; border-color: #cbd5e1 !important;">
+                                    <div class="card-header py-2.5 px-3 bg-white border-bottom d-flex align-items-center justify-content-between" style="border-color: #e2e8f0 !important;">
+                                        <span class="fw-bold small text-uppercase text-dark" id="salePreviewCardTitle"><i class="fas fa-landmark text-primary me-1.5"></i> Live VAT &amp; Statutory Margin Preview</span>
+                                        <span class="badge bg-light text-secondary border small" id="salePreviewCardBadge">Bahrain NBR Compliant</span>
+                                    </div>
+                                    <div class="card-body p-3">
+                                        <div class="row g-3">
+                                            <!-- Our Account Preview (Hidden by default; revealed only when Stealth Vault is unlocked) -->
+                                            <div class="col-md-6 border-end" id="salePreviewOurAccountCol" style="display: none !important;">
+                                                <div class="p-2.5 rounded" style="background: #f8fafc;">
+                                                    <h6 class="fw-bold text-dark small text-uppercase mb-2"><i class="fas fa-chart-line text-success me-1"></i> 1. Our Account (Internal P&amp;L)</h6>
+                                                    <div class="d-flex justify-content-between small text-muted mb-1" id="previewGovAdditionExRow">
+                                                        <span>Gross Sold Price:</span>
+                                                        <span class="fw-semibold text-dark font-monospace" id="previewOurSold">0.000 BHD</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between small text-muted mb-1" id="previewGovAdditionExRow">
+                                                        <span id="previewOurCostLabel">Less Agreed for Owner:</span>
+                                                        <span class="fw-semibold text-danger font-monospace" id="previewOurCost">-0.000 BHD</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between small text-muted mb-1" id="previewGovAdditionExRow">
+                                                        <span>Transfer Margin (Fee - Exp):</span>
+                                                        <span class="fw-semibold text-dark font-monospace" id="previewOurTransferDiff">+0.000 BHD</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between small text-muted mb-1" id="previewGovAdditionExRow">
+                                                        <span>Vehicle Prep Expenses:</span>
+                                                        <span class="fw-semibold text-danger font-monospace" id="previewOurExpenses">-0.000 BHD</span>
+                                                    </div>
+                                                    <hr class="my-1.5">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span class="fw-bold text-dark">Internal Net Profit:</span>
+                                                        <span class="fw-bold text-success fs-6 font-monospace" id="previewOurProfit">0.000 BHD</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between small mt-1">
+                                                        <span class="text-muted">Net Profit Incl. VAT (10%):</span>
+                                                        <span class="fw-bold text-success font-monospace" id="previewOurProfitInclVat">0.000 BHD</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Government VAT Preview -->
+                                            <div class="col-12" id="salePreviewGovVatCol">
+                                                <div class="p-2.5 rounded" style="background: #f8fafc;">
+                                                    <h6 class="fw-bold text-dark small text-uppercase mb-2" id="salePreviewGovVatTitle"><i class="fas fa-landmark text-primary me-1"></i> Government VAT (NBR Return)</h6>
+                                                    <div class="d-flex justify-content-between small text-muted mb-1" id="previewGovAdditionExRow">
+                                                        <span>Declared Taxable Margin:</span>
+                                                        <span class="fw-semibold text-dark font-monospace" id="previewGovTaxable">0.000 BHD</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between small text-muted mb-1" id="previewGovAdditionExRow">
+                                                        <span>10% Output VAT Payable:</span>
+                                                        <span class="fw-semibold text-primary font-monospace" id="previewGovVat">0.000 BHD</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between small text-muted mb-1" id="previewGovAdditionExRow">
+                                                        <span>Addition EX (For Owner):</span>
+                                                        <span class="fw-semibold text-muted font-monospace" id="previewGovAdditionEx">0.000 BHD</span>
+                                                    </div>
+                                                    <hr class="my-1.5">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span class="fw-bold text-dark">Statutory Margin:</span>
+                                                        <span class="fw-bold text-primary fs-6 font-monospace" id="previewGovMargin">0.000 BHD</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================ -->
+                    <!-- 5. PAYMENT & DELIVERY LOGISTICS -->
+                    <!-- ============================================ -->
+                    <div class="sale-form-card mb-4">
+                        <div class="d-flex align-items-center gap-2.5 mb-4">
+                            <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 17.5px;"><i class="fas fa-truck text-primary me-2"></i>5. Payment Mode &amp; Delivery Logistics</h5>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Payment Mode <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-credit-card text-primary"></i></span>
+                                    <select name="payment_mode" id="paymentMode" class="form-select" required>
+                                        <option value="Benefit" selected>Benefit Pay (Electronic Transfer)</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Bank Transfer">Bank Transfer (Wire)</option>
+                                        <option value="Cheque">Bank Cheque</option>
+                                        <option value="Loan">Auto Financing / Loan</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Receipt Type <i class="fas fa-lock text-muted ms-1" style="font-size: 11px;" title="Auto-locked: Determined by payment amount"></i></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-receipt text-primary"></i></span>
+                                    <select id="receiptType" class="form-select fw-semibold" disabled tabindex="-1" style="background-color: #f8fafc; color: #1e293b; cursor: not-allowed; pointer-events: none; opacity: 1;">
+                                        <option value="Advance" selected>Advance (Deposit)</option>
+                                        <option value="Full Payment">Full Payment (Settled)</option>
+                                    </select>
+                                </div>
+                                <input type="hidden" name="receipt_type" id="receiptTypeHidden" value="Advance">
+                                <div class="mt-1">
+                                    <span id="receiptTypeBadge" class="badge bg-light text-muted border small"><i class="fas fa-lock me-1 text-primary"></i>Auto-locked default</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Sale Status <span class="text-danger">*</span> <i class="fas fa-lock text-muted ms-1" style="font-size: 11px;" title="Auto-locked: Determined by balance clearance"></i></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-info-circle text-primary"></i></span>
+                                    <select id="status" class="form-select fw-semibold" disabled tabindex="-1" style="background-color: #f8fafc; color: #1e293b; cursor: not-allowed; pointer-events: none; opacity: 1;">
+                                        <option value="pending" selected>Pending</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                                <input type="hidden" name="status" id="statusHidden" value="pending">
+                                <div class="mt-1">
+                                    <span id="saleStatusBadge" class="badge bg-warning-subtle text-warning-emphasis border border-warning small"><i class="fas fa-clock me-1"></i>Pending Balance</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Delivery Status</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-tasks text-primary"></i></span>
+                                    <select name="delivery_status" id="deliveryStatus" class="form-select">
+                                        <option value="pending">Pending</option>
+                                        <option value="scheduled">Scheduled</option>
+                                        <option value="delivered">Delivered</option>
+                                        <option value="hold">On Hold</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Delivery Date <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="far fa-calendar-alt text-primary"></i></span>
+                                    <input type="date" name="delivery_date" id="deliveryDate" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Delivery Incharge Staff <span class="text-danger">*</span></label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-user-check text-primary"></i></span>
+                                    <select name="delivery_incharge" id="deliveryIncharge" class="form-select" required>
+                                        <option value="">-- Select Delivery Incharge --</option>
+                                    </select>
+                                </div>
+                                <small class="text-muted" style="font-size: 11.5px;">Staff assigned for vehicle inspection &amp; delivery handover.</small>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Remarks</label>
+                                <textarea name="remarks" id="remarks" class="form-control" rows="2" placeholder="Additional remarks about the sale" style="border-radius: 8px; border-color: #cbd5e1;"></textarea>
+                            </div>
+
+                            <div class="col-md-12">
+                                <hr class="my-2">
+                                <h6 class="fw-bold mb-2"><i class="fas fa-shield-alt text-info me-1.5"></i> Insurance Policy Details</h6>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Insurance Company</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-shield-alt text-primary"></i></span>
+                                    <select name="insurance_company" id="insuranceCompanySelect" class="form-select">
+                                        <option value="" selected disabled>Select Company</option>
+                                        <option value="GIG Bahrain">GIG Bahrain (Gulf Insurance Group)</option>
+                                        <option value="bni">bni (Bahrain National Insurance)</option>
+                                        <option value="Solidarity">Solidarity Bahrain</option>
+                                        <option value="BKIC">BKIC (Bahrain Kuwait Insurance)</option>
+                                        <option value="SNIC">SNIC Insurance</option>
+                                        <option value="Takaful International">Takaful International</option>
+                                        <option value="AXA Gulf">AXA Gulf / GIG</option>
+                                        <option value="Medgulf">Medgulf Bahrain</option>
+                                        <option value="Al Hilal Life">Al Hilal Life / Takaful</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Policy Number</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-file-contract text-primary"></i></span>
+                                    <input type="text" name="policy_number" id="policyNumberInput" class="form-control" placeholder="Policy Number">
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Policy Expiry Date</label>
+                                <div class="input-group modern-input-group">
+                                    <span class="input-group-text"><i class="far fa-calendar-alt text-primary"></i></span>
+                                    <input type="date" name="policy_expiry_date" id="policyExpiryDateInput" class="form-control">
+                                </div>
+                            </div>
+
+                            <!-- DELIVERY CHECKLIST -->
+                            <div class="col-md-12 mt-2">
+                                <hr class="my-2">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="fw-bold mb-0 text-dark" style="font-size: 14.5px;"><i class="fas fa-tasks text-primary me-1.5"></i> Delivery Checklist</h6>
+                                    <span class="small text-muted">Verify issued documents and handover requirements</span>
+                                </div>
+                                <div class="p-3 bg-light rounded-3 border" style="background-color: #f8fafc !important; border-color: #e2e8f0 !important;">
+                                    <div class="row g-3">
+                                        <div class="col-12 col-sm-6 col-md-4 col-lg-auto">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chk_invoice_signed" name="chk_invoice_signed">
+                                                <label class="form-check-label fw-semibold" for="chk_invoice_signed" style="cursor: pointer;">Invoice Signed</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 col-md-4 col-lg-auto">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chk_payment_cleared" name="chk_payment_cleared">
+                                                <label class="form-check-label fw-semibold" for="chk_payment_cleared" style="cursor: pointer;">Payment Cleared</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 col-md-4 col-lg-auto">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chk_insurance_issued" name="chk_insurance_issued">
+                                                <label class="form-check-label fw-semibold" for="chk_insurance_issued" style="cursor: pointer;">Insurance Issued</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 col-md-4 col-lg-auto">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chk_rc_transfer" name="chk_rc_transfer">
+                                                <label class="form-check-label fw-semibold" for="chk_rc_transfer" style="cursor: pointer;">RC Transfer Initiated</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 col-md-4 col-lg-auto">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chk_agreement" name="chk_agreement">
+                                                <label class="form-check-label fw-semibold" for="chk_agreement" style="cursor: pointer;">Agreement</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 col-md-4 col-lg-auto">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chk_delivery_note" name="chk_delivery_note">
+                                                <label class="form-check-label fw-semibold" for="chk_delivery_note" style="cursor: pointer;">Delivery Note</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 col-md-6 col-lg-auto">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chk_condition_cert" name="chk_condition_cert">
+                                                <label class="form-check-label fw-semibold" for="chk_condition_cert" style="cursor: pointer;">Vehicle Condition Certificate</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM ACTION TOOLBAR matching vehicle.html -->
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mt-4 pt-1 mb-2">
+                        <div class="d-flex align-items-center gap-3" style="gap: 14px;">
+                            <button type="button" id="btnNextPreview" class="btn btn-primary px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2 rounded-3 shadow-sm" style="background: #1d4ed8; border: none; font-size: 14.5px;">
+                                <i class="fas fa-arrow-right"></i> Next: Review &amp; Confirm
+                            </button>
+                            <button type="reset" class="btn btn-white bg-white border px-4 py-2.5 fw-semibold d-inline-flex align-items-center gap-2 rounded-3 text-dark shadow-xs" style="border-color: #cbd5e1 !important; font-size: 14.5px;">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                        <div>
+                            <a href="tables/sale-tables.html" class="btn btn-cancel-red">
+                                <i class="fas fa-times-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- ═══════════════════════════════════════════════════════════
+                     STEP 2: SALE PREVIEW & CONFIRMATION (hidden by default)
+                ════════════════════════════════════════════════════════════════ -->
+                <div id="salePreviewPanel" style="display:none;" class="p-4">
+
+                    <!-- Step indicator -->
+                    <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+                        <div>
+                            <span class="badge bg-secondary me-2 px-3 py-2">Step 1</span>
+                            <i class="fas fa-chevron-right text-muted me-2"></i>
+                            <span class="badge px-3 py-2" style="background:#1d4ed8;">Step 2 — Review &amp; Confirm</span>
+                        </div>
+                        <span class="text-muted small"><i class="fas fa-eye me-1"></i>Read-only preview — no changes after this point</span>
+                    </div>
+
+                    <!-- Row 1: Transaction Identity -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3">
+                            <div class="card border-0 bg-light h-100 p-3">
+                                <div class="text-muted small mb-1"><i class="fas fa-hashtag me-1"></i>Sale ID</div>
+                                <div class="fw-bold fs-6" id="pvSaleId">—</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-0 bg-light h-100 p-3">
+                                <div class="text-muted small mb-1"><i class="fas fa-file-invoice me-1"></i>Invoice Number</div>
+                                <div class="fw-bold fs-6" id="pvInvoiceNumber">—</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-0 bg-light h-100 p-3">
+                                <div class="text-muted small mb-1"><i class="fas fa-calendar me-1"></i>Sale Date</div>
+                                <div class="fw-bold fs-6" id="pvSaleDate">—</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-0 bg-light h-100 p-3">
+                                <div class="text-muted small mb-1"><i class="fas fa-tag me-1"></i>Sale Scenario</div>
+                                <div id="pvSaleScenarioBadge">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Vehicle + Buyer -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="card border h-100 p-3">
+                                <div class="fw-semibold mb-2 text-primary"><i class="fas fa-car me-1"></i>Vehicle Details</div>
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr><td class="text-muted" style="width:40%">Stock No</td><td class="fw-semibold" id="pvStockNo">—</td></tr>
+                                        <tr><td class="text-muted">Make / Model</td><td class="fw-semibold" id="pvMakeModel">—</td></tr>
+                                        <tr><td class="text-muted">Year</td><td id="pvYear">—</td></tr>
+                                        <tr><td class="text-muted">Plate No</td><td id="pvPlate">—</td></tr>
+                                        <tr><td class="text-muted">VIN / Chassis</td><td id="pvVin">—</td></tr>
+                                        <tr id="pvAcqRow"><td class="text-muted" id="pvAcqLabel">Acquisition Cost</td><td class="fw-semibold text-danger" id="pvAcqCost">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100 p-3">
+                                <div class="fw-semibold mb-2 text-success"><i class="fas fa-user me-1"></i>Buyer / Customer</div>
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr><td class="text-muted" style="width:40%">Name</td><td class="fw-semibold" id="pvBuyerName">—</td></tr>
+                                        <tr><td class="text-muted">CPR / ID</td><td id="pvBuyerCpr">—</td></tr>
+                                        <tr><td class="text-muted">Phone</td><td id="pvBuyerPhone">—</td></tr>
+                                        <tr><td class="text-muted">Nationality</td><td id="pvBuyerNat">—</td></tr>
+                                    </tbody>
+                                </table>
+                                <div class="fw-semibold mt-3 mb-2 text-info" id="pvOwnerSection">
+                                    <i class="fas fa-handshake me-1"></i><span id="pvOwnerSectionLabel">Consignor / Owner</span>
+                                </div>
+                                <table class="table table-sm table-borderless mb-0" id="pvOwnerTable">
+                                    <tbody>
+                                        <tr><td class="text-muted" style="width:40%">Name</td><td class="fw-semibold" id="pvOwnerName">—</td></tr>
+                                        <tr><td class="text-muted" id="pvOwnerAmtLabel">Agreed Payout</td><td class="fw-semibold text-warning" id="pvOwnerAmt">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Pricing + Payment -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="card border h-100 p-3">
+                                <div class="fw-semibold mb-2 text-dark"><i class="fas fa-coins me-1"></i>Pricing Summary (BHD)</div>
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr><td class="text-muted" style="width:55%">Sold Price</td><td class="fw-semibold" id="pvSalePrice">—</td></tr>
+                                        <tr><td class="text-muted">Taxable Margin</td><td id="pvTaxable">—</td></tr>
+                                        <tr><td class="text-muted">VAT (10%)</td><td id="pvVat">—</td></tr>
+                                        <tr><td class="text-muted">Transfer Fee</td><td id="pvTransfer">—</td></tr>
+                                        <tr class="border-top"><td class="fw-bold">Total Contract Value</td><td class="fw-bold text-primary fs-6" id="pvTotal">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100 p-3">
+                                <div class="fw-semibold mb-2 text-dark"><i class="fas fa-money-bill-wave me-1"></i>Payment Status</div>
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr><td class="text-muted" style="width:55%">Advance Paid</td><td class="fw-semibold text-success" id="pvAdvance">—</td></tr>
+                                        <tr><td class="text-muted">Balance Due</td><td class="fw-semibold text-danger" id="pvBalance">—</td></tr>
+                                        <tr><td class="text-muted">Receipt Type</td><td id="pvReceiptBadge">—</td></tr>
+                                        <tr><td class="text-muted">Sale Status</td><td id="pvStatusBadge">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Delivery + Remarks -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="card border h-100 p-3">
+                                <div class="fw-semibold mb-2 text-dark"><i class="fas fa-truck me-1"></i>Delivery &amp; Assignment</div>
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr><td class="text-muted" style="width:50%">Delivery Date</td><td id="pvDeliveryDate">—</td></tr>
+                                        <tr><td class="text-muted">Delivery Incharge</td><td class="fw-semibold" id="pvDeliveryIncharge">—</td></tr>
+                                        <tr><td class="text-muted">Assigned Salesperson</td><td id="pvSalesperson">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100 p-3">
+                                <div class="fw-semibold mb-2 text-dark"><i class="fas fa-sticky-note me-1"></i>Remarks</div>
+                                <div id="pvRemarks" class="text-muted fst-italic small" style="min-height:60px;">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex align-items-center justify-content-between border-top pt-4">
+                        <button type="button" id="btnBackToEdit" class="btn btn-outline-secondary px-4 py-2 fw-semibold">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Edit
+                        </button>
+                        <button type="button" id="btnCreateSale" class="btn btn-success px-5 py-2 fw-bold fs-6">
+                            <i class="fas fa-check-circle me-1"></i> Create Sale Record
+                        </button>
+                    </div>
+
+                </div><!-- /#salePreviewPanel -->
+
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+    <!-- Modular Sales Architecture (Phase 3 Decoupling) -->
+    <script src="assets/js/sales/sale-calculator.js?v=20261204_7"></script>
+    <script src="assets/js/sales/sale-lookup-engine.js?v=20261205_1"></script>
+    <script src="assets/js/sales/sale-delivery-checklist.js?v=20261204_7"></script>
+    <script src="assets/js/sales/sale-form-wizard.js?v=20261205_2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set today's date as default
+            const saleDateEl = document.getElementById('saleDate');
+            if (saleDateEl && !saleDateEl.value) {
+                saleDateEl.valueAsDate = new Date();
+            }
+
+            // Populate Staff & Dropdowns
+            if (typeof populateSalespersonOptions === 'function') populateSalespersonOptions();
+            if (typeof populateDeliveryInchargeOptions === 'function') populateDeliveryInchargeOptions();
+            if (typeof loadVehicleRecordOptions === 'function') loadVehicleRecordOptions();
+            if (typeof loadCustomerRecordOptions === 'function') loadCustomerRecordOptions();
+
+            // Scenario Card Listeners
+            const cardPark = document.getElementById('cardParkAndSale');
+            const cardOwn = document.getElementById('cardOwnSale');
+            const radioPark = document.getElementById('typeParkAndSale');
+            const radioOwn = document.getElementById('typeOwnSale');
+
+            if (cardPark && radioPark) {
+                cardPark.addEventListener('click', function () {
+                    radioPark.checked = true;
+                    updateScenarioUI();
+                    updateVehicleDropdownPlaceholder();
+                    applyVehicleFilter();
+                    calculateTotals();
+                });
+            }
+            if (cardOwn && radioOwn) {
+                cardOwn.addEventListener('click', function () {
+                    radioOwn.checked = true;
+                    updateScenarioUI();
+                    updateVehicleDropdownPlaceholder();
+                    applyVehicleFilter();
+                    calculateTotals();
+                });
+            }
+
+            // Calculation Trigger Listeners
+            ['salePrice', 'agreedOwnerAmount', 'purchasePrice', 'taxableAmount', 'ownershipTransferFee', 'advanceReceived'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', calculateTotals);
+                    el.addEventListener('change', calculateTotals);
+                }
+            });
+
+            // Initialize Form Listeners & Validation
+            if (typeof initSaleFormListeners === 'function') {
+                initSaleFormListeners();
+            }
+
+            // Edit Mode or New Mode Check
+            const urlParams = new URLSearchParams(window.location.search);
+            const editSaleId = urlParams.get('edit_id') || urlParams.get('id');
+            if (editSaleId) {
+                initEditSaleMode(editSaleId);
+            } else {
+                const saleIdEl = document.getElementById('saleId');
+                const invNoEl = document.getElementById('invoiceNumber');
+                if (saleIdEl && !saleIdEl.value) saleIdEl.value = generateSaleId();
+                if (invNoEl && !invNoEl.value) invNoEl.value = generateInvoiceNumber();
+                updateScenarioUI();
+                calculateTotals();
+            }
+
+            // Auto-check on initial load if vehicle or customer already populated
+            setTimeout(() => {
+                if (typeof autoLinkInsuranceToSale === 'function') {
+                    autoLinkInsuranceToSale(window._selectedVehicle, window._selectedCustomer);
+                }
+            }, 350);
+        });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script><!-- Vendor JS -->
+    <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script><!-- Slider -->
+    <script src="vendor/nouislider/dist/nouislider.min.js"></script><!-- Smooth scroll -->
+    <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script><!-- Charts -->
+    <script src="vendor/chartist/dist/chartist.min.js"></script>
+    <script src="vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script><!-- Datepicker -->
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script><!-- Sweet Alerts 2 -->
+    <script src="vendor/sweetalert2/dist/sweetalert2.all.min.js"></script><!-- Moment JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.27.0/moment.min.js"></script>
+    <!-- Vanilla JS Datepicker -->
+    <script src="vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script><!-- Notyf -->
+    <script src="vendor/notyf/notyf.min.js"></script><!-- Simplebar -->
+    <script src="vendor/simplebar/dist/simplebar.min.js"></script><!-- Github buttons -->
+    <script async defer="defer" src="https://buttons.github.io/buttons.js"></script><!-- Volt JS -->
+    <script src="assets/js/volt.js"></script>
+    <script src="assets/js/erp-vault.js?v=20261203"></script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+
+</html>

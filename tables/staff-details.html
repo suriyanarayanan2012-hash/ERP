@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - Employee Details &amp; HR Dossier</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP - Full Employee Profile, Compensation, Residency & Sales Dossier">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+
+    <!-- Sweet Alert & Notyf -->
+    <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
+
+    <!-- Volt & Custom CSS -->
+    <link type="text/css" href="../css/volt.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+
+    <!-- FontAwesome & Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Standardized Table & Header Modern Styling -->
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        .dossier-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .dossier-card-header {
+            padding: 14px 20px;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .dossier-field-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 11px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            gap: 16px;
+        }
+
+        .dossier-field-row:last-child {
+            border-bottom: none;
+        }
+
+        .dossier-field-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #64748b;
+            flex-shrink: 0;
+            min-width: 150px;
+        }
+
+        .dossier-field-value {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #0f172a;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        @media print {
+            #sidebarMenu,
+            #erp-navbar-container,
+            .no-print {
+                display: none !important;
+            }
+            main.content {
+                margin-left: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+            .dossier-card {
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- 1. Page Header (Sahara Standard) -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="7" r="4"/>
+                            <path d="M5.5 21a8.38 8.38 0 0 1 13 0"/>
+                            <polygon points="12 11 13.5 15 12 18 10.5 15 12 11" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" id="staffDetailName" style="font-size: 22px; letter-spacing: -0.3px;">Employee Dossier</h4>
+                            <span class="badge bg-light text-primary border font-monospace fw-bold" id="staffDetailIdBadge" style="font-size: 12px; padding: 4px 10px;">-</span>
+                            <span class="badge rounded-pill fw-bold" id="staffDetailStatusBadge" style="font-size: 11.5px; padding: 4px 12px;">-</span>
+                        </div>
+                        <p class="text-muted mb-0" id="staffDetailSubtitle" style="font-size: 13.5px; margin-top: 2px;">Loading employee profile, compensation structure, residency &amp; payroll history...</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center flex-wrap gap-2 no-print">
+                    <select id="staffSwitcherSelect" class="form-select form-select-sm" style="border-radius: 8px; border-color: #cbd5e1; font-size: 13px; font-weight: 600; width: auto; min-width: 190px; height: 34px;" title="Switch Employee">
+                        <option value="">Switch Employee...</option>
+                    </select>
+                    <a id="btnEditStaff" href="../salesperson.html" class="btn btn-sm btn-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 14px;">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </a>
+                    <button type="button" id="btnDeleteStaff" onclick="deleteCurrentStaff()" class="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1.5 bg-white shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 14px;">
+                        <i class="fas fa-trash-alt"></i> Delete
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-semibold d-inline-flex align-items-center gap-1.5 bg-white shadow-sm" onclick="window.print()" style="border-radius: 8px; font-size: 13px; padding: 7px 14px;">
+                        <i class="fas fa-print"></i> Print Dossier
+                    </button>
+                    <a href="salesperson-tables.html" class="btn btn-sm btn-cancel-red fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 14px;">
+                        <i class="fas fa-arrow-left"></i> Back to Directory
+                    </a>
+                </div>
+            </div>
+
+            <!-- Empty / Not Found Fallback -->
+            <div id="staffNotFoundCard" class="sahara-main-card p-5 text-center mb-4 d-none">
+                <i class="fas fa-user-slash fs-1 text-secondary mb-3 d-block"></i>
+                <h5 class="fw-bold text-dark">Employee Record Not Found</h5>
+                <p class="text-muted mb-3">The requested employee profile could not be found in the directory.</p>
+                <a href="salesperson-tables.html" class="btn btn-primary btn-sm px-4" style="border-radius: 8px;">Return to Staff Directory</a>
+            </div>
+
+            <div id="staffDossierContent">
+                <!-- 2. Four Pastel KPI Cards Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #edf5ff 0%, #dbeafe 100%);">
+                            <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                                <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                            </svg>
+                            <div class="stat-icon-badge" style="background-color: #cce3fe; color: #0066ff;">
+                                <i class="fas fa-wallet fs-5" style="color: #0066ff;"></i>
+                            </div>
+                            <div class="stat-info-group">
+                                <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Net Fixed Salary</div>
+                                <div class="fw-bold text-dark font-monospace" id="kpiStaffNetSalary" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                            <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                                <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                            </svg>
+                            <div class="stat-icon-badge" style="background-color: #a7f3d0; color: #059669;">
+                                <i class="fas fa-car fs-5" style="color: #059669;"></i>
+                            </div>
+                            <div class="stat-info-group">
+                                <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Cars Sold (This Month)</div>
+                                <div class="fw-bold text-success font-monospace" id="kpiStaffCarsSold" style="font-size: 20px; line-height: 1;">0 Units</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);">
+                            <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                                <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(221, 214, 254, 0.45)"/>
+                            </svg>
+                            <div class="stat-icon-badge" style="background-color: #ddd6fe; color: #7c3aed;">
+                                <i class="fas fa-coins fs-5" style="color: #7c3aed;"></i>
+                            </div>
+                            <div class="stat-info-group">
+                                <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Month Commission Earned</div>
+                                <div class="fw-bold text-dark font-monospace" id="kpiStaffCommission" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                            <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                                <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(253, 230, 138, 0.45)"/>
+                            </svg>
+                            <div class="stat-icon-badge" style="background-color: #fde68a; color: #d97706;">
+                                <i class="fas fa-passport fs-5" style="color: #d97706;"></i>
+                            </div>
+                            <div class="stat-info-group">
+                                <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">RP / Visa Expiry</div>
+                                <div class="fw-bold text-dark font-monospace" id="kpiStaffRpExpiry" style="font-size: 17px; line-height: 1.1;">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Organized Tab Navigation for Staff Dossier -->
+                <div class="bg-white border rounded-3 p-2 mb-4 shadow-xs no-print" style="border-color: #e2e8f0 !important;">
+                    <ul class="nav nav-pills gap-2 flex-wrap" id="staffDossierTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold px-3 py-2 d-inline-flex align-items-center gap-2" id="tab-btn-profile" data-bs-toggle="pill" data-bs-target="#tab-pane-profile" type="button" role="tab" style="border-radius: 8px; font-size: 13.5px;">
+                                <i class="fas fa-id-card"></i> Profile &amp; Identity
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold px-3 py-2 d-inline-flex align-items-center gap-2" id="tab-btn-comp" data-bs-toggle="pill" data-bs-target="#tab-pane-comp" type="button" role="tab" style="border-radius: 8px; font-size: 13.5px;">
+                                <i class="fas fa-university"></i> Salary, Bank &amp; Residency
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold px-3 py-2 d-inline-flex align-items-center gap-2" id="tab-btn-payroll" data-bs-toggle="pill" data-bs-target="#tab-pane-payroll" type="button" role="tab" style="border-radius: 8px; font-size: 13.5px;">
+                                <i class="fas fa-file-invoice-dollar"></i> Payroll History
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold px-3 py-2 d-inline-flex align-items-center gap-2" id="tab-btn-sales" data-bs-toggle="pill" data-bs-target="#tab-pane-sales" type="button" role="tab" style="border-radius: 8px; font-size: 13.5px;">
+                                <i class="fas fa-car"></i> Vehicle Sales
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-content" id="staffDossierTabContent">
+                    <!-- TAB 1: Profile & Identity -->
+                    <div class="tab-pane fade show active" id="tab-pane-profile" role="tabpanel">
+                        <div class="row g-4 mb-4">
+                            <div class="col-12">
+                                <div class="dossier-card">
+                                    <div class="dossier-card-header">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-id-card text-primary"></i>
+                                            <h6 class="mb-0 fw-bold text-dark">1. Personnel, Identity &amp; Contact Information</h6>
+                                        </div>
+                                        <span class="badge bg-light text-secondary border">10 Fields</span>
+                                    </div>
+                                    <div id="personnelFieldsContainer"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: Compensation, Banking & Residency -->
+                    <div class="tab-pane fade" id="tab-pane-comp" role="tabpanel">
+                        <div class="row g-4 mb-4">
+                            <div class="col-12">
+                                <div class="dossier-card">
+                                    <div class="dossier-card-header">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-money-check-alt text-success"></i>
+                                            <h6 class="mb-0 fw-bold text-dark">2. Compensation, Commission &amp; Targets</h6>
+                                        </div>
+                                        <span class="badge bg-light text-secondary border">8 Fields</span>
+                                    </div>
+                                    <div id="compensationFieldsContainer"></div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="dossier-card">
+                                    <div class="dossier-card-header">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-university text-info"></i>
+                                            <h6 class="mb-0 fw-bold text-dark">3. Banking, IBAN &amp; Bahrain Residency Compliance</h6>
+                                        </div>
+                                        <span class="badge bg-light text-secondary border" id="rpComplianceBadge">Residency Status</span>
+                                    </div>
+                                    <div class="row g-0">
+                                        <div class="col-12 col-md-6 border-end" id="bankingFieldsContainer"></div>
+                                        <div class="col-12 col-md-6" id="residencyFieldsContainer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: Monthly Payroll & Disbursal History -->
+                    <div class="tab-pane fade" id="tab-pane-payroll" role="tabpanel">
+                        <div class="sahara-main-card mb-4">
+                            <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-file-invoice-dollar text-primary"></i>
+                                    <h6 class="mb-0 fw-bold text-dark" style="font-size: 15.5px;">4. Monthly Payroll &amp; Salary Disbursal History</h6>
+                                </div>
+                                <a href="../payroll.html" class="btn btn-xs btn-outline-primary fw-semibold no-print" style="border-radius: 6px; padding: 4px 10px; font-size: 12px;">
+                                    <i class="fas fa-external-link-alt me-1"></i> Open Payroll Module
+                                </a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table sahara-records-table align-middle mb-0" id="staffPayrollHistoryTable">
+                                    <thead>
+                                        <tr>
+                                            <th class="ps-4">PERIOD</th>
+                                            <th class="text-center">CARS SOLD</th>
+                                            <th class="text-end">BASIC SALARY</th>
+                                            <th class="text-end">COMMISSION</th>
+                                            <th class="text-end">ALLOWANCES</th>
+                                            <th class="text-end">SIO (CO. PAID)</th>
+                                            <th class="text-end">NET SALARY</th>
+                                            <th class="text-center">STATUS</th>
+                                            <th class="pe-4">PAYMENT DETAILS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="staffPayrollHistoryBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: Vehicle Sales Closed by Employee -->
+                    <div class="tab-pane fade" id="tab-pane-sales" role="tabpanel">
+                        <div class="sahara-main-card mb-4">
+                            <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-car text-success"></i>
+                                    <h6 class="mb-0 fw-bold text-dark" style="font-size: 15.5px;">5. Vehicle Sales Handled by Employee</h6>
+                                </div>
+                                <span class="badge rounded-pill fw-bold" id="staffSalesTotalBadge" style="background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 12px; padding: 4px 12px;">0 Sales</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table sahara-records-table align-middle mb-0" id="staffSalesHistoryTable">
+                                    <thead>
+                                        <tr>
+                                            <th class="ps-4">INVOICE / SALE ID</th>
+                                            <th>SALE DATE</th>
+                                            <th>VEHICLE</th>
+                                            <th>CUSTOMER</th>
+                                            <th class="text-end">SALE PRICE (BHD)</th>
+                                            <th class="text-center pe-4">PAYMENT STATUS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="staffSalesHistoryBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function esc(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function fmtBhd(val) {
+            var n = parseFloat(val) || 0;
+            return n.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+        }
+
+        function renderFieldRows(containerId, fields) {
+            var el = document.getElementById(containerId);
+            if (!el) return;
+            el.innerHTML = fields.map(function (f) {
+                return '<div class="dossier-field-row">' +
+                    '<div class="dossier-field-label">' + esc(f[0]) + '</div>' +
+                    '<div class="dossier-field-value">' + f[1] + '</div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        function readStaffList() {
+            try {
+                var raw = localStorage.getItem('staff_data');
+                var parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function loadStaffDossier() {
+            var params = new URLSearchParams(window.location.search);
+            var staffIdParam = params.get('staff_id') || params.get('id') || '';
+            var staffList = readStaffList();
+
+            // Populate switcher dropdown
+            var switcher = document.getElementById('staffSwitcherSelect');
+            if (switcher) {
+                switcher.innerHTML = '<option value="">Switch Employee...</option>' +
+                    staffList.map(function (s) {
+                        var selected = (s.staff_id === staffIdParam) ? ' selected' : '';
+                        return '<option value="' + esc(s.staff_id) + '"' + selected + '>' + esc(s.name) + ' (' + esc(s.staff_id) + ')</option>';
+                    }).join('');
+                switcher.onchange = function () {
+                    if (this.value) {
+                        window.location.href = 'staff-details.html?staff_id=' + encodeURIComponent(this.value);
+                    }
+                };
+            }
+
+            var staff = staffList.find(function (s) { return s.staff_id === staffIdParam; });
+            if (!staff && !staffIdParam && staffList.length > 0) {
+                staff = staffList[0];
+            }
+
+            var notFoundEl = document.getElementById('staffNotFoundCard');
+            var contentEl = document.getElementById('staffDossierContent');
+            if (!staff) {
+                if (notFoundEl) notFoundEl.classList.remove('d-none');
+                if (contentEl) contentEl.classList.add('d-none');
+                return;
+            }
+            if (notFoundEl) notFoundEl.classList.add('d-none');
+            if (contentEl) contentEl.classList.remove('d-none');
+
+            var currentStatus = staff.status || (staff.is_active ? 'Active' : 'Inactive');
+            var statusClass = 'bg-success text-white';
+            if (currentStatus === 'Inactive') statusClass = 'bg-secondary text-white';
+            else if (currentStatus === 'Terminated') statusClass = 'bg-danger text-white';
+            else if (currentStatus === 'Medical') statusClass = 'bg-warning text-dark';
+            else if (currentStatus === 'Runaway') statusClass = 'bg-dark text-white';
+
+            // Header updates
+            document.getElementById('staffDetailName').textContent = staff.name || 'Employee Profile';
+            document.getElementById('staffDetailIdBadge').textContent = staff.staff_id || '-';
+            var statusBadgeEl = document.getElementById('staffDetailStatusBadge');
+            statusBadgeEl.className = 'badge rounded-pill fw-bold ' + statusClass;
+            statusBadgeEl.textContent = currentStatus.toUpperCase();
+            document.getElementById('staffDetailSubtitle').innerHTML =
+                'Designation: <strong>' + esc(staff.role || 'Staff') + '</strong> &bull; CPR: <strong>' + esc(staff.cpr || '-') + '</strong> &bull; Joined: <strong>' + esc(staff.join_date || staff.joining_date || 'N/A') + '</strong>';
+            document.getElementById('btnEditStaff').href = '../salesperson.html?edit_id=' + encodeURIComponent(staff.staff_id);
+
+            // Live month payroll calculation
+            var now = new Date();
+            var monthStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+            var calcSalary = (window.SaharaERP && typeof window.SaharaERP.recalculateStaffMonthlySalary === 'function')
+                ? window.SaharaERP.recalculateStaffMonthlySalary(staff.staff_id, monthStr)
+                : null;
+
+            var basicSalary = parseFloat(staff.basic_salary) || 0;
+            var allowances = parseFloat(staff.allowances) || 0;
+            var sioDeduction = parseFloat(staff.sio_deduction) || 0;
+            var netFixed = basicSalary + allowances;
+            var carsSoldMonth = calcSalary ? (calcSalary.cars_sold_count || 0) : (staff.cars_sold_count || 0);
+            var commMonth = calcSalary ? (calcSalary.sales_commission || 0) : (staff.total_commission || 0);
+
+            document.getElementById('kpiStaffNetSalary').textContent = 'BHD ' + fmtBhd(netFixed);
+            document.getElementById('kpiStaffCarsSold').textContent = carsSoldMonth + ' Units';
+            document.getElementById('kpiStaffCommission').textContent = 'BHD ' + fmtBhd(commMonth);
+            document.getElementById('kpiStaffRpExpiry').textContent = staff.rp_expiry_date || 'Not Recorded';
+
+            // RP Expiry compliance check
+            var rpBadge = document.getElementById('rpComplianceBadge');
+            if (staff.rp_expiry_date) {
+                var diffDays = Math.ceil((new Date(staff.rp_expiry_date) - new Date()) / (1000 * 60 * 60 * 24));
+                if (diffDays < 0) {
+                    rpBadge.className = 'badge bg-danger text-white';
+                    rpBadge.textContent = 'RP Expired (' + Math.abs(diffDays) + 'd ago)';
+                } else if (diffDays <= 30) {
+                    rpBadge.className = 'badge bg-warning text-dark';
+                    rpBadge.textContent = 'Expiring in ' + diffDays + ' days';
+                } else {
+                    rpBadge.className = 'badge bg-success text-white';
+                    rpBadge.textContent = 'Valid (' + diffDays + 'd left)';
+                }
+            } else {
+                rpBadge.className = 'badge bg-light text-secondary border';
+                rpBadge.textContent = 'Not Set';
+            }
+
+            // Section 1: Personnel, Identity & Contact
+            renderFieldRows('personnelFieldsContainer', [
+                ['Staff ID', '<span class="badge bg-light text-primary border font-monospace px-2 py-1">' + esc(staff.staff_id || '-') + '</span>'],
+                ['Full Name', '<span class="fw-bold text-dark">' + esc(staff.name || '-') + '</span>'],
+                ['CPR / National ID', '<span class="font-monospace">' + esc(staff.cpr || '-') + '</span>'],
+                ['Designation / Role', '<span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-2 py-1">' + esc(staff.role || '-') + '</span>'],
+                ['Primary Phone', '<span class="font-monospace">' + esc(staff.phone || '-') + '</span>'],
+                ['Alternate / Emergency', '<span class="font-monospace">' + esc(staff.alternate_contact || '-') + '</span>'],
+                ['Email Address', esc(staff.email || '-')],
+                ['Residential Address', esc(staff.address || [staff.address_type, staff.building_number ? 'Bldg ' + staff.building_number : '', staff.road_number ? 'Rd ' + staff.road_number : '', staff.block_number ? 'Blk ' + staff.block_number : '', staff.area].filter(Boolean).join(', ') || '-')],
+                ['Joining Date', '<span class="font-monospace">' + esc(staff.join_date || staff.joining_date || '-') + '</span>'],
+                ['Employment Status', '<span class="badge ' + statusClass + ' px-2 py-1">' + esc(currentStatus.toUpperCase()) + '</span>']
+            ]);
+
+            // Commission Display
+            var commDetail = '<span class="text-muted fst-italic">Not Set</span>';
+            if (staff.commission_type === 'tiered' || (!staff.commission_type && (staff.tier1_rate || staff.tier2_rate || staff.tier3_rate))) {
+                var t1 = staff.tier1_rate !== undefined ? staff.tier1_rate : 20;
+                var t2 = staff.tier2_rate !== undefined ? staff.tier2_rate : 25;
+                var t3 = staff.tier3_rate !== undefined ? staff.tier3_rate : 30;
+                commDetail = '<div class="d-flex flex-wrap justify-content-end gap-1">' +
+                    '<span class="badge bg-light text-dark border px-2 py-1">1-5 cars: ' + fmtBhd(t1) + ' BD</span>' +
+                    '<span class="badge bg-light text-dark border px-2 py-1">6-10 cars: ' + fmtBhd(t2) + ' BD</span>' +
+                    '<span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-2 py-1 fw-bold">11+ cars: ' + fmtBhd(t3) + ' BD</span>' +
+                    '</div>';
+            } else if (staff.commission_type === 'fixed') {
+                commDetail = '<span class="badge bg-light text-dark border px-2 py-1">BHD ' + fmtBhd(staff.commission_value || 0) + ' / car</span>';
+            } else if (staff.commission_type === 'profit_share' || staff.commission_type === 'profit_based') {
+                commDetail = '<span class="badge bg-info bg-opacity-10 text-info border border-info px-2 py-1 fw-bold">' + esc(staff.commission_value || 0) + '% of Profit</span>';
+            } else if (staff.commission_value) {
+                commDetail = '<span class="badge bg-light text-dark border px-2 py-1">' + esc(staff.commission_value) + '%</span>';
+            }
+
+            // Section 2: Compensation & Targets
+            renderFieldRows('compensationFieldsContainer', [
+                ['Basic Salary', '<span class="font-monospace">BHD ' + fmtBhd(basicSalary) + '</span>'],
+                ['Monthly Allowances', '<span class="font-monospace text-success">+ BHD ' + fmtBhd(allowances) + '</span>'],
+                ['SIO (Company Paid)', '<span class="badge bg-info bg-opacity-10 text-primary border border-info font-monospace px-2 py-1">BHD ' + fmtBhd(sioDeduction) + ' (Paid by Company)</span>'],
+                ['Net Fixed Pay', '<span class="font-monospace fw-bold text-primary">BHD ' + fmtBhd(netFixed) + '</span>'],
+                ['Commission Model', esc((staff.commission_type || 'tiered').toUpperCase())],
+                ['Commission Slabs', commDetail],
+                ['Monthly Sales Target', '<span class="font-monospace">BHD ' + fmtBhd(staff.target_sales || 0) + '</span>'],
+                ['Salary Due Date', '<span class="font-monospace">' + esc(staff.salary_due_date || (calcSalary && calcSalary.salary_due_date) || '28th of Month') + '</span>']
+            ]);
+
+            // Section 3: Banking & Residency
+            renderFieldRows('bankingFieldsContainer', [
+                ['Bank Name', esc(staff.bank_name || 'National Bank of Bahrain')],
+                ['IBAN Number', '<span class="font-monospace text-primary">' + esc(staff.iban_number || 'Not Provided') + '</span>'],
+                ['WPS / Payroll Mode', 'Bank Transfer (IBAN / WPS)']
+            ]);
+
+            renderFieldRows('residencyFieldsContainer', [
+                ['Visa Number', '<span class="font-monospace">' + esc(staff.visa_number || 'Not Provided') + '</span>'],
+                ['RP Expiry Date', '<span class="font-monospace">' + esc(staff.rp_expiry_date || 'Not Provided') + '</span>'],
+                ['Payroll Month Ref', '<span class="font-monospace">' + esc(staff.payroll_month || monthStr) + '</span>']
+            ]);
+
+            // Section 4: Payroll Disbursal History
+            var salaries = [];
+            try { salaries = JSON.parse(localStorage.getItem('salary_data')) || []; } catch (e) { salaries = []; }
+            var staffSalaries = salaries.filter(function (s) { return s.staff_id === staff.staff_id; })
+                .sort(function (a, b) { return ((b.year * 100 + b.month) - (a.year * 100 + a.month)); });
+
+            var payBody = document.getElementById('staffPayrollHistoryBody');
+            if (staffSalaries.length === 0) {
+                payBody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">No monthly payroll records generated for this employee yet.</td></tr>';
+            } else {
+                payBody.innerHTML = staffSalaries.map(function (sal) {
+                    var period = sal.year + '-' + String(sal.month).padStart(2, '0');
+                    var stBadge = sal.is_paid
+                        ? '<span class="badge bg-success">Paid</span>'
+                        : '<span class="badge bg-warning text-dark">Pending</span>';
+                    var payDetails = sal.is_paid
+                        ? '<div class="small fw-semibold text-dark">' + esc(sal.payment_method || 'Bank Transfer') + '</div><div class="small text-muted font-monospace">' + esc(sal.payment_date || '-') + ' &bull; ' + esc(sal.reference_no || '-') + '</div>'
+                        : '<span class="small text-muted">Due: ' + esc(sal.salary_due_date || '-') + '</span>';
+
+                    return '<tr>' +
+                        '<td class="ps-4 fw-bold font-monospace">' + esc(period) + '</td>' +
+                        '<td class="text-center"><span class="badge bg-light text-dark border">' + (sal.cars_sold_count || 0) + ' Cars</span></td>' +
+                        '<td class="text-end font-monospace">BHD ' + fmtBhd(sal.basic_salary) + '</td>' +
+                        '<td class="text-end font-monospace text-success">+BHD ' + fmtBhd(sal.sales_commission) + '</td>' +
+                        '<td class="text-end font-monospace">BHD ' + fmtBhd(sal.allowances) + '</td>' +
+                        '<td class="text-end font-monospace text-primary">BHD ' + fmtBhd(sal.sio_deduction) + '</td>' +
+                        '<td class="text-end font-monospace fw-bold text-primary">BHD ' + fmtBhd(sal.net_salary) + '</td>' +
+                        '<td class="text-center">' + stBadge + '</td>' +
+                        '<td class="pe-4">' + payDetails + '</td>' +
+                        '</tr>';
+                }).join('');
+            }
+
+            // Section 5: Vehicle Sales Closed by Employee
+            var sales = [];
+            try { sales = JSON.parse(localStorage.getItem('sale_data')) || []; } catch (e) { sales = []; }
+            var staffSales = sales.filter(function (sl) {
+                var spId = (sl.salesperson_id || '').toLowerCase();
+                var spName = (sl.salesperson_name || '').toLowerCase();
+                return (spId && spId === (staff.staff_id || '').toLowerCase()) ||
+                       (spName && spName === (staff.name || '').toLowerCase());
+            });
+
+            document.getElementById('staffSalesTotalBadge').textContent = staffSales.length + ' Sales';
+            var salesBody = document.getElementById('staffSalesHistoryBody');
+            if (staffSales.length === 0) {
+                salesBody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No vehicle sales attributed to this employee yet.</td></tr>';
+            } else {
+                salesBody.innerHTML = staffSales.map(function (sl) {
+                    var inv = sl.invoice_number || sl.sale_id || '-';
+                    var st = (sl.payment_status || sl.status || 'completed').toLowerCase();
+                    var pBadge = st.includes('full') || st === 'completed'
+                        ? '<span class="badge bg-success">Settled</span>'
+                        : '<span class="badge bg-warning text-dark">' + esc(sl.payment_status || sl.status || 'Pending') + '</span>';
+
+                    return '<tr>' +
+                        '<td class="ps-4 fw-bold font-monospace text-primary">' + esc(inv) + '</td>' +
+                        '<td class="font-monospace">' + esc(sl.sale_date || sl.date || '-') + '</td>' +
+                        '<td class="fw-semibold text-dark">' + esc(sl.vehicle_details || sl.vehicle_stock_no || '-') + '</td>' +
+                        '<td>' + esc(sl.customer_name || '-') + '</td>' +
+                        '<td class="text-end font-monospace fw-bold">BHD ' + fmtBhd(sl.total_amount || sl.sold_price || sl.sale_price) + '</td>' +
+                        '<td class="text-center pe-4">' + pBadge + '</td>' +
+                        '</tr>';
+                }).join('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.ErpApi && typeof window.ErpApi.syncCurrentPage === 'function') {
+                window.ErpApi.syncCurrentPage();
+            }
+            loadStaffDossier();
+        });
+
+        window.addEventListener('sahara:data-synced', loadStaffDossier);
+        window.renderStaffDetailsPage = loadStaffDossier;
+        window.loadStaffDossier = loadStaffDossier;
+
+        window.deleteCurrentStaff = function () {
+            var params = new URLSearchParams(window.location.search);
+            var staffId = params.get('staff_id');
+            if (!staffId) return;
+            var staffList = [];
+            try { staffList = JSON.parse(localStorage.getItem('staff_data')) || []; } catch (e) { staffList = []; }
+            var target = staffList.find(function (s) { return s.staff_id === staffId; });
+            if (!target) return;
+
+            var executeDelete = function () {
+                var list = [];
+                try { list = JSON.parse(localStorage.getItem('staff_data')) || []; } catch (e) { list = []; }
+                var nextList = list.filter(function (s) { return s.staff_id !== target.staff_id; });
+                localStorage.setItem('staff_data', JSON.stringify(nextList));
+
+                var salaries = [];
+                try { salaries = JSON.parse(localStorage.getItem('salary_data')) || []; } catch (e) { salaries = []; }
+                localStorage.setItem('salary_data', JSON.stringify(salaries.filter(function (s) { return s.staff_id !== target.staff_id; })));
+
+                if (target.id && window.ErpApi && window.ErpApi.staff && typeof window.ErpApi.staff.delete === 'function') {
+                    window.ErpApi.staff.delete(target.id).catch(function (e) { console.warn(e.message); });
+                }
+                window.location.href = 'salesperson-tables.html';
+            };
+
+            var runPrompt = function () {
+                if (window.ErpAuth && typeof window.ErpAuth.guardAction === 'function') {
+                    window.ErpAuth.guardAction({
+                        module: 'staff',
+                        action: 'd',
+                        target_id: target.staff_id,
+                        target_name: target.name || target.staff_id,
+                        summary: 'Delete Staff record "' + (target.name || target.staff_id) + '" (' + target.staff_id + ')',
+                        before_data: target,
+                        payload: { staff_id: target.staff_id, recordId: target.staff_id, name: target.name || target.staff_id },
+                        executor_key: 'delete_staff',
+                        executeDirectFn: executeDelete
+                    });
+                } else {
+                    executeDelete();
+                }
+            };
+
+            if (window.Swal) {
+                Swal.fire({
+                    title: 'Delete Staff Member?',
+                    text: 'Are you sure you want to delete "' + (target.name || target.staff_id) + '"?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#0f172a',
+                    cancelButtonColor: '#dc2626',
+                    confirmButtonText: 'Yes, Delete',
+                    cancelButtonText: 'Cancel'
+                }).then(function (res) {
+                    if (res.isConfirmed) runPrompt();
+                });
+            } else if (confirm('Delete "' + (target.name || target.staff_id) + '"?')) {
+                runPrompt();
+            }
+        };
+    </script>
+
+    <!-- Core Scripts -->
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="../vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="../vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="../vendor/notyf/notyf.min.js"></script>
+    <script src="../vendor/simplebar/dist/simplebar.min.js"></script>
+    <script src="../assets/js/volt.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+</body>
+
+</html>

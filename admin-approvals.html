@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara Motors ERP - Approval Queue</title>
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+
+    <!-- Sweet Alert & Notyf -->
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+
+    <!-- Volt & Custom CSS -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+
+    <!-- FontAwesome & Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Standardized Table & Header Modern Styling -->
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css?v=20261125_3">
+
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        .stat-card-modern {
+            height: 94px !important;
+            min-height: 94px !important;
+            max-height: 94px !important;
+            padding: 13px 18px !important;
+        }
+        .stat-info-group {
+            line-height: 1.25 !important;
+            overflow: hidden;
+        }
+
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+        .diff-json-box {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Common Shell Component -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261125"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- 1. Page Header (Sahara Standard) -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Maker-Checker Approval Queue</h4>
+                            <span class="badge rounded-pill fw-bold" id="pendingCountBadge" style="background-color: #fee2e2; color: #dc2626; font-size: 12px; padding: 4px 12px;">0 Pending</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Review sensitive requests submitted by dealership staff. Actions only take effect once approved by Super Admin.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" onclick="renderApprovalsTable()" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-sync-alt me-1"></i> Refresh Queue
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Four Modern Pastel Stat Cards with Wave SVG -->
+            <div class="row g-3 mb-4 align-items-stretch">
+                <!-- Card 1: Pending Approvals -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(254, 202, 202, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #fecaca; color: #dc2626;">
+                            <i class="fas fa-clock fs-5" style="color: #dc2626;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Pending Approvals</div>
+                            <div class="fw-bold text-danger font-monospace" id="kpiPending" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted text-nowrap" style="font-size: 11.5px;">Awaiting Super Admin</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Approved Actions -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #a7f3d0; color: #10b981;">
+                            <i class="fas fa-check-circle fs-5" style="color: #10b981;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Approved Actions</div>
+                            <div class="fw-bold text-success font-monospace" id="kpiApproved" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted text-nowrap" style="font-size: 11.5px;">Executed &amp; applied</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Rejected Requests -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(226, 232, 240, 0.5)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #e2e8f0; color: #64748b;">
+                            <i class="fas fa-times-circle fs-5" style="color: #64748b;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Rejected Requests</div>
+                            <div class="fw-bold text-secondary font-monospace" id="kpiRejected" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted text-nowrap" style="font-size: 11.5px;">Declined with feedback</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Total Submissions -->
+                <div class="col-12 col-sm-6 col-xl-3 d-flex">
+                    <div class="stat-card-modern w-100 gap-3" style="background: linear-gradient(135deg, #edf5ff 0%, #dbeafe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #cce3fe; color: #0066ff;">
+                            <i class="fas fa-layer-group fs-5" style="color: #0066ff;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold text-truncate" style="font-size: 12px; margin-bottom: 2px;">Total Submissions</div>
+                            <div class="fw-bold text-primary font-monospace" id="kpiTotal" style="font-size: 20px; line-height: 1;">0</div>
+                            <small class="text-muted text-nowrap" style="font-size: 11.5px;">All maker submissions</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Unified Search & Filter Bar (Matching Vehicles Directory) -->
+            <div class="sales-unified-toolbar">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="approvalSearchInput" placeholder="Search by requester, action, record ID, details...">
+                    </div>
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-filter-circle text-primary me-1"></i> Status:</span>
+                        <select id="approvalStatusFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 140px;">
+                            <option value="all">All Statuses</option>
+                            <option value="Pending" selected>Pending Only</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-grid text-info me-1"></i> Module:</span>
+                        <select id="approvalModuleFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 150px;">
+                            <option value="all">All Modules</option>
+                            <option value="vehicles">Vehicle Management</option>
+                            <option value="customers">Customer &amp; Leads</option>
+                            <option value="sales">Sales &amp; Delivery</option>
+                            <option value="accounts">Accounts &amp; Treasury</option>
+                            <option value="staff">Staff &amp; Payroll</option>
+                            <option value="reports">Gov. Reports</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <select id="approvalPageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 4. Main Records Table Card -->
+            <div class="sahara-main-card mb-4">
+                <div class="table-responsive">
+                    <table class="table sahara-records-table align-middle mb-0" id="approvalsTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">REQ ID</th>
+                                <th>DATE &amp; TIME</th>
+                                <th>REQUESTED BY</th>
+                                <th>MODULE</th>
+                                <th>ACTION</th>
+                                <th>TARGET RECORD</th>
+                                <th>SUMMARY &amp; DETAILS</th>
+                                <th>STATUS</th>
+                                <th class="text-end pe-4" style="min-width: 130px;">DECISION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="approvalsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer: Pagination & Counts -->
+                <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                    <div id="approvalTablePaginationInfo" class="fw-medium text-secondary">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <nav aria-label="Approval page navigation">
+                        <ul class="pagination pagination-sm mb-0 align-items-center gap-1" id="approvalPaginationList">
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Inspection & Decision Modal -->
+    <div class="modal fade" id="decisionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 18px;">
+                <div class="modal-header bg-dark text-white py-3 px-4" style="border-top-left-radius: 18px; border-top-right-radius: 18px;">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="sales-header-icon-box" style="width: 34px; height: 34px; min-width: 34px; border-radius: 9px; box-shadow: none;">
+                            <i class="fas fa-search-plus fs-6 text-white"></i>
+                        </div>
+                        <h5 class="modal-title fw-bold mb-0" id="decisionModalTitle" style="font-size: 17px;">Review Pending Action</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <div class="small text-muted">Request Reference</div>
+                            <div class="fw-bold font-monospace text-primary" id="modalReqId">-</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="small text-muted">Submission Timestamp</div>
+                            <div class="fw-bold text-dark" id="modalTimestamp">-</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="small text-muted">Submitted By</div>
+                            <div class="fw-bold text-dark" id="modalRequester">-</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="small text-muted">Module &amp; Action</div>
+                            <div class="fw-bold text-dark" id="modalModuleAction">-</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="small text-muted">Action Summary</div>
+                            <div class="p-2 bg-light rounded text-dark fw-semibold" id="modalSummary">-</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-dark mb-1">Proposed Change Payload (JSON):</label>
+                        <pre class="diff-json-box mb-0" id="modalPayloadBox"></pre>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold text-dark mb-1">Super Admin Note (Optional for approval, required for rejection):</label>
+                        <input type="text" id="adminDecisionNote" class="form-control" placeholder="e.g. Approved per phone confirmation / Missing invoice copy" style="border-radius: 8px;">
+                    </div>
+                </div>
+                <div class="modal-footer bg-light py-2 px-4 d-flex justify-content-between">
+                    <button type="button" class="btn btn-sm btn-cancel-red fw-semibold" data-bs-dismiss="modal">Close</button>
+                    <div class="d-flex gap-2" id="modalActionButtons">
+                        <button type="button" class="btn btn-sm btn-danger fw-semibold px-3" id="modalRejectBtn" onclick="executeDecision('reject')" style="border-radius: 8px;">
+                            <i class="fas fa-times me-1"></i> Reject Request
+                        </button>
+                        <button type="button" class="btn btn-sm btn-success fw-semibold px-4 text-white" id="modalApproveBtn" onclick="executeDecision('approve')" style="border-radius: 8px;">
+                            <i class="fas fa-check me-1"></i> Approve &amp; Apply
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle, SweetAlert2 & Scripts -->
+    <script src="vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-auth.js?v=20261125"></script>
+    <script>
+        let decisionModalInstance = null;
+        let activeReviewReqId = null;
+        let currentPage = 1;
+        let pageSize = 25;
+        let filteredApprovals = [];
+
+        function getModal(id) {
+            const el = typeof id === 'string' ? document.getElementById(id) : id;
+            if (!el) return { show: function(){}, hide: function(){} };
+            if (window.bootstrap && bootstrap.Modal) {
+                return bootstrap.Modal.getInstance(el) || new bootstrap.Modal(el);
+            }
+            return {
+                show: function () {
+                    el.classList.add('show');
+                    el.style.display = 'block';
+                    el.removeAttribute('aria-hidden');
+                    el.setAttribute('aria-modal', 'true');
+                    if (document.body) document.body.classList.add('modal-open');
+                    let backdrop = document.querySelector('.modal-backdrop');
+                    if (!backdrop) {
+                        backdrop = document.createElement('div');
+                        backdrop.className = 'modal-backdrop fade show';
+                        if (document.body) document.body.appendChild(backdrop);
+                    }
+                },
+                hide: function () {
+                    el.classList.remove('show');
+                    el.style.display = 'none';
+                    el.setAttribute('aria-hidden', 'true');
+                    el.removeAttribute('aria-modal');
+                    if (document.body) document.body.classList.remove('modal-open');
+                    const backdrop = document.querySelector('.modal-backdrop');
+                    if (backdrop) backdrop.remove();
+                }
+            };
+        }
+
+        document.addEventListener('click', function(e) {
+            const dismiss = e.target.closest('[data-bs-dismiss="modal"]');
+            if (dismiss) {
+                const m = dismiss.closest('.modal');
+                if (m) getModal(m).hide();
+            }
+        });
+
+        function renderApprovalsTable() {
+            const reqs = window.ErpAuth.getApprovals(true);
+            const q = (document.getElementById('approvalSearchInput')?.value || '').trim().toLowerCase();
+            const sFilter = document.getElementById('approvalStatusFilter')?.value || 'all';
+            const mFilter = document.getElementById('approvalModuleFilter')?.value || 'all';
+            pageSize = parseInt(document.getElementById('approvalPageSize')?.value || '25', 10);
+
+            filteredApprovals = reqs.filter(r => {
+                if (sFilter !== 'all' && r.status !== sFilter) return false;
+                if (mFilter !== 'all' && r.module !== mFilter) return false;
+                if (q) {
+                    const hay = `${r.req_id} ${r.requested_by_name} ${r.module} ${r.action_label} ${r.target_id} ${r.summary}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            // Update KPIs
+            const pendingCount = reqs.filter(r => r.status === 'Pending').length;
+            document.getElementById('kpiPending').textContent = pendingCount;
+            document.getElementById('kpiApproved').textContent = reqs.filter(r => r.status === 'Approved').length;
+            document.getElementById('kpiRejected').textContent = reqs.filter(r => r.status === 'Rejected').length;
+            document.getElementById('kpiTotal').textContent = reqs.length;
+            document.getElementById('pendingCountBadge').textContent = `${pendingCount} Pending`;
+
+            const total = filteredApprovals.length;
+            const effSize = Math.max(1, pageSize);
+            const totalPages = Math.ceil(total / effSize) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const start = (currentPage - 1) * effSize;
+            const end = Math.min(start + effSize, total);
+            const slice = filteredApprovals.slice(start, end);
+
+            const tbody = document.getElementById('approvalsTableBody');
+            if (total === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="text-center py-5 text-muted"><i class="fas fa-check-circle fs-3 d-block mb-2 text-success"></i>No approval requests match the selected filters.</td></tr>`;
+            } else {
+                tbody.innerHTML = slice.map(r => {
+                    let badgeCls = 'bg-warning text-dark';
+                    if (r.status === 'Approved') badgeCls = 'bg-success text-white';
+                    if (r.status === 'Rejected') badgeCls = 'bg-danger text-white';
+
+                    const isPending = r.status === 'Pending';
+                    const dateStr = new Date(r.created_at).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
+
+                    return `
+                    <tr>
+                        <td class="ps-4 fw-bold font-monospace text-primary">${r.req_id}</td>
+                        <td class="small text-muted">${dateStr}</td>
+                        <td>
+                            <div class="fw-bold text-dark">${r.requested_by_name}</div>
+                            <span class="badge bg-light text-secondary small">${r.requested_by_role}</span>
+                        </td>
+                        <td><span class="badge bg-light text-dark fw-semibold text-uppercase">${r.module}</span></td>
+                        <td><span class="badge ${r.action === 'd' ? 'bg-danger text-white' : 'bg-info text-dark'}">${r.action_label}</span></td>
+                        <td class="font-monospace text-dark small">${r.target_id || '-'}</td>
+                        <td style="max-width: 280px;" class="small text-truncate" title="${r.summary}">${r.summary}</td>
+                        <td><span class="badge ${badgeCls}">${r.status}</span></td>
+                        <td class="text-end pe-4">
+                            ${isPending ? `
+                            <button type="button" class="btn btn-sm btn-primary fw-semibold px-2.5" onclick="window.location.href='admin-review.html?req=${r.req_id}'" style="border-radius: 6px;">
+                                <i class="fas fa-search me-1"></i> Review
+                            </button>` : `
+                            <button type="button" class="btn btn-sm btn-outline-secondary px-2" onclick="window.location.href='admin-review.html?req=${r.req_id}'" style="border-radius: 6px;">
+                                <i class="fas fa-eye me-1"></i> View
+                            </button>`}
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+
+            document.getElementById('approvalTablePaginationInfo').textContent = `Showing ${total === 0 ? 0 : start + 1} to ${end} of ${total} entries (Total: ${total})`;
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const ul = document.getElementById('approvalPaginationList');
+            if (!ul) return;
+            let html = `<li class="page-item ${currentPage <= 1 ? 'disabled' : ''}"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changePage(${currentPage - 1}); return false;">&lt; Previous</a></li>`;
+            for (let p = Math.max(1, currentPage - 2); p <= Math.min(totalPages, currentPage + 2); p++) {
+                html += `<li class="page-item ${p === currentPage ? 'active' : ''}"><a class="page-link ${p === currentPage ? 'text-white fw-bold' : 'text-dark'}" style="${p === currentPage ? 'background-color: #0066ff; border-radius: 8px;' : ''}" href="#" onclick="changePage(${p}); return false;">${p}</a></li>`;
+            }
+            html += `<li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" onclick="changePage(${currentPage + 1}); return false;">Next &gt;</a></li>`;
+            ul.innerHTML = html;
+        }
+
+        function changePage(p) {
+            currentPage = p;
+            renderApprovalsTable();
+        }
+
+        function openReviewModal(reqId) {
+            const reqs = window.ErpAuth.getApprovals(false);
+            const r = reqs.find(x => x.req_id === reqId);
+            if (!r) return;
+            activeReviewReqId = r.req_id;
+
+            document.getElementById('modalReqId').textContent = r.req_id;
+            document.getElementById('modalTimestamp').textContent = new Date(r.created_at).toLocaleString('en-GB');
+            document.getElementById('modalRequester').textContent = `${r.requested_by_name} (${r.requested_by_role})`;
+            document.getElementById('modalModuleAction').textContent = `${r.module.toUpperCase()} &bull; ${r.action_label}`;
+            document.getElementById('modalSummary').textContent = r.summary;
+            document.getElementById('modalPayloadBox').textContent = JSON.stringify(r.payload || r.before_data || {}, null, 2);
+            document.getElementById('adminDecisionNote').value = r.review_note || '';
+
+            const isPending = r.status === 'Pending';
+            const btnBox = document.getElementById('modalActionButtons');
+            const canApprove = window.ErpAuth.isSuperAdmin() || window.ErpAuth.canApproveRequests();
+            const canReject = window.ErpAuth.isSuperAdmin() || window.ErpAuth.canRejectRequests();
+
+            if (isPending) {
+                btnBox.style.display = 'flex';
+                document.getElementById('adminDecisionNote').readOnly = false;
+                const btnApp = document.getElementById('modalApproveBtn');
+                const btnRej = document.getElementById('modalRejectBtn');
+                if (btnApp) btnApp.style.display = canApprove ? 'inline-flex' : 'none';
+                if (btnRej) btnRej.style.display = canReject ? 'inline-flex' : 'none';
+            } else {
+                btnBox.style.display = 'none';
+                document.getElementById('adminDecisionNote').readOnly = true;
+            }
+
+            decisionModalInstance = getModal('decisionModal');
+            decisionModalInstance.show();
+        }
+
+        function executeDecision(type) {
+            if (!activeReviewReqId) return;
+            const note = document.getElementById('adminDecisionNote').value.trim();
+
+            if (type === 'reject' && !note) {
+                Swal.fire({ icon: 'warning', title: 'Rejection Reason Required', text: 'Please enter a brief note explaining why this request was rejected.' });
+                return;
+            }
+
+            try {
+                if (type === 'approve') {
+                    window.ErpAuth.approveRequest(activeReviewReqId, note);
+                    Swal.fire({ icon: 'success', title: 'Request Approved & Applied', timer: 1500, showConfirmButton: false });
+                } else {
+                    window.ErpAuth.rejectRequest(activeReviewReqId, note);
+                    Swal.fire({ icon: 'info', title: 'Request Rejected', timer: 1500, showConfirmButton: false });
+                }
+                if (decisionModalInstance) {
+                    decisionModalInstance.hide();
+                } else {
+                    getModal('decisionModal').hide();
+                }
+                renderApprovalsTable();
+                if (window.ErpShell?.refreshApprovalBadge) window.ErpShell.refreshApprovalBadge();
+            } catch (err) {
+                Swal.fire({ icon: 'error', title: 'Action Failed', text: err.message });
+            }
+        }
+
+        document.getElementById('approvalSearchInput')?.addEventListener('input', () => { currentPage = 1; renderApprovalsTable(); });
+        document.getElementById('approvalStatusFilter')?.addEventListener('change', () => { currentPage = 1; renderApprovalsTable(); });
+        document.getElementById('approvalModuleFilter')?.addEventListener('change', () => { currentPage = 1; renderApprovalsTable(); });
+        document.getElementById('approvalPageSize')?.addEventListener('change', () => { currentPage = 1; renderApprovalsTable(); });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const canAccess = window.ErpAuth.isSuperAdmin() || 
+                              window.ErpAuth.hasMenuAccess('approvals') || 
+                              (typeof window.ErpAuth.canApproveRequests === 'function' && window.ErpAuth.canApproveRequests()) ||
+                              (typeof window.ErpAuth.canRejectRequests === 'function' && window.ErpAuth.canRejectRequests());
+            if (!canAccess) {
+                Swal.fire({ icon: 'error', title: 'Access Restricted', text: 'You do not have permission to access the Maker-Checker Approval Queue.' }).then(() => {
+                    window.location.href = 'index.html';
+                });
+                return;
+            }
+            renderApprovalsTable();
+        });
+    </script>
+</body>
+</html>

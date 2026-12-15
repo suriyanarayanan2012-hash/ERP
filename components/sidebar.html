@@ -1,0 +1,215 @@
+<nav class="navbar navbar-dark navbar-theme-primary px-4 col-12 d-lg-none" style="background-color: #03102d !important;">
+    <a class="navbar-brand me-lg-5 text-white fw-bold d-flex align-items-center gap-2" data-page="index.html" href="{{ROOT}}index.html">
+        <svg width="42" height="18" viewBox="0 0 140 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 6 35 C 22 35, 34 10, 72 10 C 102 10, 118 25, 134 35" stroke="#f5a623" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M 28 27 C 46 15, 66 13, 92 13 C 106 13, 116 21, 122 27" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span style="font-style: italic; font-weight: 800; font-size: 16px;">Sahara Motors</span>
+    </a>
+    <div class="d-flex align-items-center">
+        <button class="navbar-toggler d-lg-none collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+
+<nav id="sidebarMenu" class="sidebar d-lg-block text-white collapse" data-simplebar>
+    <div class="sidebar-inner px-3 pt-3">
+        <!-- Brand Header with Golden Sports Car Swoop SVG and Italicized White Sahara Motors -->
+        <div class="text-center py-3 mb-3 border-bottom border-secondary border-opacity-10">
+            <a data-page="index.html" href="{{ROOT}}index.html" class="text-decoration-none d-flex flex-column align-items-center justify-content-center">
+                <svg width="120" height="34" viewBox="0 0 140 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; margin: 0 auto;">
+                    <path d="M 6 35 C 22 35, 34 10, 72 10 C 102 10, 118 25, 134 35" stroke="#f5a623" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                    <path d="M 28 27 C 46 15, 66 13, 92 13 C 106 13, 116 21, 122 27" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </svg>
+                <div class="brand-text-sahara mt-1">Sahara Motors</div>
+            </a>
+        </div>
+
+        <ul class="nav flex-column pt-1" id="sidebarNavAccordion">
+            <!-- 1. Dashboard -->
+            <li class="nav-item" data-module="dashboard">
+                <a data-page="index.html" href="{{ROOT}}index.html" class="nav-link d-flex align-items-center">
+                    <span class="sidebar-icon"><i class="fas fa-home"></i></span>
+                    <span class="sidebar-text">Dashboard</span>
+                </a>
+            </li>
+
+            <!-- 2. Vehicle Management -->
+            <li class="nav-item" data-module="vehicles">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-vehicle" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-car"></i></span>
+                        <span class="sidebar-text">Vehicle Management</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-vehicle" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="vehicle.html" href="{{ROOT}}vehicle.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Create New</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/vehicle-tables.html" href="{{TABLES}}vehicle-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Vehicle List</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 3. Customer & Leads -->
+            <li class="nav-item" data-module="customers">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-customer" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-user-friends"></i></span>
+                        <span class="sidebar-text">Customer &amp; Leads</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-customer" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="customer.html" href="{{ROOT}}customer.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Customer Registration</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/customer-tables.html" href="{{TABLES}}customer-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Customer List</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/lead-tables.html" href="{{TABLES}}lead-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Lead List</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 4. Sales & Delivery -->
+            <li class="nav-item" data-module="sales">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-sale" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-file-invoice"></i></span>
+                        <span class="sidebar-text">Sales &amp; Delivery</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-sale" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="sale.html" href="{{ROOT}}sale.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Create New</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/sale-tables.html" href="{{TABLES}}sale-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Sale List</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 5. Ads Management -->
+            <li class="nav-item" data-module="ads">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-advertisement" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-bullhorn"></i></span>
+                        <span class="sidebar-text">Ads Management</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-advertisement" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="advertisement.html" href="{{ROOT}}advertisement.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Create New</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/advertisement-tables.html" href="{{TABLES}}advertisement-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Advertisement List</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 6. Accounts -->
+            <li class="nav-item" data-module="accounts">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-transaction" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-coins"></i></span>
+                        <span class="sidebar-text">Accounts</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-transaction" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="accounting-dashboard.html" href="{{ROOT}}accounting-dashboard.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Dashboard</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="expenses.html" href="{{ROOT}}expenses.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Expenses</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/expense-tables.html" href="{{TABLES}}expense-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Expense List</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="bank-cash.html" href="{{ROOT}}bank-cash.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Bank &amp; Cash</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="payroll.html" href="{{ROOT}}payroll.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Payroll &amp; Comm.</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 7. Insurance -->
+            <li class="nav-item" data-module="insurance">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-insurance" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-shield-alt"></i></span>
+                        <span class="sidebar-text">Insurance</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-insurance" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="insurance.html" href="{{ROOT}}insurance.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Add Insurance Detail</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/insurance-tables.html" href="{{TABLES}}insurance-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">View Insurance</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 8. Staff & Payroll -->
+            <li class="nav-item" data-module="staff">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-salesperson" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-user"></i></span>
+                        <span class="sidebar-text">Staff &amp; Payroll</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-salesperson" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="salesperson.html" href="{{ROOT}}salesperson.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Create New</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/salesperson-tables.html" href="{{TABLES}}salesperson-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Salesperson List</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 9. Gov. & Audit Reports -->
+            <li class="nav-item" data-module="reports">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-reports" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-file-contract"></i></span>
+                        <span class="sidebar-text">Gov. Reports</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-reports" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="reports-hub.html" href="{{ROOT}}reports-hub.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Statutory Reports (20)</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="tables/report-tables.html" href="{{TABLES}}report-tables.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Saved Archive</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 10. Admin (Super Admin Only) -->
+            <li class="nav-item" data-module="admin">
+                <span class="nav-link collapsed d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse" data-bs-target="#submenu-admin" aria-expanded="false">
+                    <span class="d-flex align-items-center">
+                        <span class="sidebar-icon"><i class="fas fa-user-shield"></i></span>
+                        <span class="sidebar-text">Admin</span>
+                    </span>
+                    <i class="fas fa-chevron-right link-arrow"></i>
+                </span>
+                <div class="multi-level collapse" role="list" id="submenu-admin" aria-expanded="false">
+                    <ul class="flex-column nav">
+                        <li class="nav-item"><a class="nav-link" data-page="admin-users.html" href="{{ROOT}}admin-users.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">User &amp; Role Access</span></a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="admin-approvals.html" href="{{ROOT}}admin-approvals.html"><i class="fas fa-circle me-2 bullet-dot"></i><span class="sidebar-text">Approval Queue</span></a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- 11. Log Out -->
+            <li class="nav-item mt-2 pt-2 border-top border-secondary border-opacity-25" data-module="logout">
+                <a class="nav-link d-flex align-items-center text-danger-hover" data-page="login.html" href="{{ROOT}}login.html" id="sidebarLogoutBtn" onclick="if(window.ErpAuth){ErpAuth.logout();} window.location.href='{{ROOT}}login.html'; return false;" title="Log Out">
+                    <span class="sidebar-icon"><i class="fas fa-sign-out-alt" style="color: #ef4444;"></i></span>
+                    <span class="sidebar-text" style="color: #fca5a5; font-weight: 600;">Log Out</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>

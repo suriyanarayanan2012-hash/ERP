@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara Motors ERP - Review Approval Request</title>
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/modules/sale-split-view.css?v=20261125_3">
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+        body { background-color: #f1f6fd !important; }
+        main.content, .content {
+            background-color: #f1f6fd !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            padding-top: 0 !important;
+        }
+        #erp-navbar-container { position: sticky !important; top: 0 !important; z-index: 1020 !important; }
+        .detail-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .card-header-custom {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 20px 28px;
+            color: #fff;
+        }
+        .meta-label { font-size: 11.5px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+        .meta-value { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+        .diff-json-box {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            padding: 18px;
+            border-radius: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-cancel-red:hover { background-color: #b91c1c !important; }
+        .status-banner {
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 14.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status-banner.pending  { background: #fff7ed; border: 1.5px solid #fed7aa; color: #c2410c; }
+        .status-banner.approved { background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #15803d; }
+        .status-banner.rejected { background: #fef2f2; border: 1.5px solid #fecaca; color: #b91c1c; }
+        .action-footer {
+            background: #fff;
+            border-top: 1px solid #e2e8f0;
+            padding: 18px 28px;
+            border-radius: 0 0 16px 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261125"></script>
+
+    <main class="content" style="background-color:#f1f6fd;min-height:100vh;padding-left:14px!important;padding-right:14px!important;padding-top:0!important;">
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-5 px-0" style="width:100%;">
+
+            <!-- Page Header -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <i class="fas fa-search-plus fs-5" style="color:#fff;"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-0 fw-bold text-dark" id="pageTitle" style="font-size:22px;letter-spacing:-0.3px;">Review Approval Request</h4>
+                        <p class="text-muted mb-0" id="pageSubtitle" style="font-size:13.5px;margin-top:2px;">Inspect the submitted action details and approve or reject.</p>
+                    </div>
+                </div>
+                <a href="admin-approvals.html" class="btn btn-sm btn-outline-secondary fw-semibold d-inline-flex align-items-center gap-1" style="border-radius:8px;font-size:13px;padding:7px 16px;">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Queue
+                </a>
+            </div>
+
+            <!-- Status Banner -->
+            <div id="statusBanner" class="mb-4"></div>
+
+            <!-- Request Metadata Card -->
+            <div class="detail-card mb-4">
+                <div class="card-header-custom d-flex align-items-center gap-3">
+                    <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
+                        <i class="fas fa-info-circle text-white fs-6"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold mb-0" style="font-size:16px;">Request Information</div>
+                        <div style="font-size:12.5px;color:#94a3b8;">Submitted action details and context</div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="row g-4">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="meta-label">Request Reference</div>
+                            <div class="meta-value font-monospace text-primary" id="reqId">-</div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="meta-label">Submission Timestamp</div>
+                            <div class="meta-value" id="reqTimestamp">-</div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="meta-label">Submitted By</div>
+                            <div class="meta-value" id="reqRequester">-</div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="meta-label">Module</div>
+                            <div class="meta-value" id="reqModule">-</div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="meta-label">Action Type</div>
+                            <div class="meta-value" id="reqAction">-</div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="meta-label">Target Record</div>
+                            <div class="meta-value font-monospace" id="reqTargetId">-</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="meta-label">Action Summary</div>
+                            <div class="p-3 rounded" style="background:#f8fafc;border:1px solid #e2e8f0;font-size:14.5px;font-weight:600;color:#1e293b;" id="reqSummary">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payload JSON Card -->
+            <div class="detail-card mb-4">
+                <div class="card-header-custom d-flex align-items-center gap-3">
+                    <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
+                        <i class="fas fa-code text-white fs-6"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold mb-0" style="font-size:16px;">Proposed Change Payload</div>
+                        <div style="font-size:12.5px;color:#94a3b8;">JSON data of the requested change — review carefully before deciding</div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <pre class="diff-json-box mb-0" id="reqPayload">Loading...</pre>
+                </div>
+            </div>
+
+            <!-- Decision Card (only for Pending) -->
+            <div class="detail-card" id="decisionCard">
+                <div class="card-header-custom d-flex align-items-center gap-3">
+                    <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
+                        <i class="fas fa-gavel text-white fs-6"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold mb-0" style="font-size:16px;" id="decisionCardTitle">Super Admin Decision</div>
+                        <div style="font-size:12.5px;color:#94a3b8;" id="decisionCardSubtitle">Approve or reject this request. Approval immediately applies the action.</div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <label class="form-label small fw-semibold text-dark mb-1">
+                        <i class="fas fa-comment-dots text-primary me-1"></i>
+                        Super Admin Note <span id="noteHint" class="text-muted fw-normal">(Optional for approval, required for rejection)</span>
+                    </label>
+                    <textarea id="adminDecisionNote" class="form-control" rows="3"
+                        placeholder="e.g. Approved per phone confirmation / Missing invoice — requires document upload first"
+                        style="border-radius:10px;font-size:13.5px;"></textarea>
+                </div>
+                <div class="action-footer d-flex align-items-center justify-content-between">
+                    <a href="admin-approvals.html" class="btn btn-sm btn-cancel-red fw-semibold px-4" style="border-radius:8px;">
+                        <i class="fas fa-times me-1"></i> Cancel
+                    </a>
+                    <div class="d-flex gap-3" id="decisionButtons">
+                        <button type="button" class="btn btn-danger fw-bold px-4" onclick="executeDecision('reject')" style="border-radius:9px;font-size:14px;padding-top:9px;padding-bottom:9px;">
+                            <i class="fas fa-times-circle me-2"></i>Reject Request
+                        </button>
+                        <button type="button" class="btn btn-success fw-bold px-5 text-white" onclick="executeDecision('approve')" style="border-radius:9px;font-size:14px;padding-top:9px;padding-bottom:9px;">
+                            <i class="fas fa-check-circle me-2"></i>Approve &amp; Apply
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-auth.js?v=20261125"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const reqId = params.get('req');
+        let activeReq = null;
+
+        function renderPage() {
+            if (!reqId) {
+                Swal.fire({ icon: 'error', title: 'Missing Request ID' })
+                    .then(() => window.location.href = 'admin-approvals.html');
+                return;
+            }
+
+            const reqs = window.ErpAuth.getApprovals(false);
+            const r = reqs.find(x => x.req_id === reqId);
+
+            if (!r) {
+                Swal.fire({ icon: 'error', title: 'Request Not Found', text: 'This approval request no longer exists.' })
+                    .then(() => window.location.href = 'admin-approvals.html');
+                return;
+            }
+
+            activeReq = r;
+
+            // Update header
+            document.getElementById('pageTitle').textContent = `Review: ${r.req_id}`;
+            document.getElementById('pageSubtitle').textContent = `${r.module.toUpperCase()} · ${r.action_label} · Submitted by ${r.requested_by_name}`;
+
+            // Status banner
+            const bannerEl = document.getElementById('statusBanner');
+            const cls = r.status === 'Approved' ? 'approved' : r.status === 'Rejected' ? 'rejected' : 'pending';
+            const icon = r.status === 'Approved' ? 'fa-check-circle' : r.status === 'Rejected' ? 'fa-times-circle' : 'fa-clock';
+            const msg = r.status === 'Pending'
+                ? 'This request is awaiting Super Admin review.'
+                : r.status === 'Approved'
+                ? `Approved by ${r.reviewed_by || 'Super Admin'} on ${new Date(r.reviewed_at).toLocaleString('en-GB')}${r.review_note ? ' — ' + r.review_note : ''}`
+                : `Rejected by ${r.reviewed_by || 'Super Admin'} on ${new Date(r.reviewed_at).toLocaleString('en-GB')}. Reason: ${r.review_note || 'No reason provided'}`;
+            bannerEl.innerHTML = `<div class="status-banner ${cls}"><i class="fas ${icon} fs-5"></i>${msg}</div>`;
+
+            // Fill metadata
+            document.getElementById('reqId').textContent = r.req_id;
+            document.getElementById('reqTimestamp').textContent = new Date(r.created_at).toLocaleString('en-GB');
+            document.getElementById('reqRequester').textContent = `${r.requested_by_name} (${r.requested_by_role})`;
+            document.getElementById('reqModule').innerHTML = `<span class="badge bg-light text-dark" style="font-size:13px;">${r.module.toUpperCase()}</span>`;
+            document.getElementById('reqAction').innerHTML = `<span class="badge ${r.action === 'd' ? 'bg-danger text-white' : 'bg-info text-dark'}" style="font-size:13px;">${r.action_label}</span>`;
+            document.getElementById('reqTargetId').textContent = r.target_id || '-';
+            document.getElementById('reqSummary').textContent = r.summary;
+            document.getElementById('reqPayload').textContent = JSON.stringify(r.payload || r.before_data || {}, null, 2);
+
+            // Decision section
+            const decCard = document.getElementById('decisionCard');
+            const noteArea = document.getElementById('adminDecisionNote');
+            if (r.status !== 'Pending') {
+                // Show read-only review note
+                document.getElementById('decisionCardTitle').textContent = 'Review Note';
+                document.getElementById('decisionCardSubtitle').textContent = 'The decision has already been made for this request.';
+                noteArea.value = r.review_note || 'No note provided.';
+                noteArea.readOnly = true;
+                noteArea.style.background = '#f8fafc';
+                document.getElementById('decisionButtons').style.display = 'none';
+                document.getElementById('noteHint').textContent = '';
+                // Change footer button to just Back
+                document.querySelector('.action-footer').innerHTML = `
+                    <a href="admin-approvals.html" class="btn btn-sm btn-outline-secondary fw-semibold px-4" style="border-radius:8px;">
+                        <i class="fas fa-arrow-left me-1"></i> Back to Queue
+                    </a>
+                    <span></span>`;
+            }
+        }
+
+        function executeDecision(type) {
+            if (!activeReq) return;
+            const note = document.getElementById('adminDecisionNote').value.trim();
+
+            if (type === 'reject' && !note) {
+                Swal.fire({ icon: 'warning', title: 'Rejection Reason Required', text: 'Please enter a note explaining why this request was rejected.' });
+                return;
+            }
+
+            // Disable buttons
+            document.querySelectorAll('#decisionButtons button').forEach(b => b.disabled = true);
+
+            try {
+                if (type === 'approve') {
+                    window.ErpAuth.approveRequest(activeReq.req_id, note);
+                } else {
+                    window.ErpAuth.rejectRequest(activeReq.req_id, note);
+                }
+
+                Swal.fire({
+                    icon: type === 'approve' ? 'success' : 'info',
+                    title: type === 'approve' ? 'Request Approved & Applied!' : 'Request Rejected',
+                    text: type === 'approve'
+                        ? 'The action has been executed and ledgers updated.'
+                        : 'The requester will be notified of the rejection.',
+                    timer: 1800,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.location.href = 'admin-approvals.html';
+                });
+
+            } catch (err) {
+                document.querySelectorAll('#decisionButtons button').forEach(b => b.disabled = false);
+                Swal.fire({ icon: 'error', title: 'Action Failed', text: err.message });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!window.ErpAuth.isSuperAdmin()) {
+                Swal.fire({ icon: 'error', title: 'Super Admin Only', text: 'You do not have access to this page.' })
+                    .then(() => window.location.href = 'index.html');
+                return;
+            }
+            renderPage();
+        });
+    </script>
+</body>
+</html>

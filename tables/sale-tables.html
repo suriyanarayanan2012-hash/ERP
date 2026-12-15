@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - Sales Records</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+    <!-- Volt & Vendor CSS -->
+    <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
+    <link type="text/css" href="../css/volt.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Sahara ERP Modern Split-View & Invoice CSS Module -->
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <!-- Page Header -->
+        <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <div class="sales-header-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center gap-2">
+                        <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Sales Records</h4>
+                        <span class="badge rounded-pill fw-bold" id="salesCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">2 Sales</span>
+                    </div>
+                    <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Manage and track all vehicle sales and deliveries.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 Pastel Stat Cards Row -->
+        <div class="row g-3 mb-4" id="salesStatCardsRow">
+            <!-- Total Sales -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #edf5ff 0%, #dbeafe 100%);">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                    </svg>
+                    <div class="stat-icon-badge" style="background-color: #cce3fe; color: #0066ff;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#0066ff" style="transform: rotate(90deg);">
+                            <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l9.5 9.5a2 2 0 0 0 2.828 0l7.172-7.172a2 2 0 0 0 0-2.828l-9.5-9.5zM7 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info-group">
+                        <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Total Sales</div>
+                        <div class="fw-bold text-dark" id="statTotalSales" style="font-size: 26px; line-height: 1;">2</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Own Stock -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                    </svg>
+                    <div class="stat-icon-badge" style="background-color: #a7f3d0; color: #10b981;">
+                        <i class="fas fa-car" style="font-size: 19px; color: #10b981;"></i>
+                    </div>
+                    <div class="stat-info-group">
+                        <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Own Stock</div>
+                        <div class="fw-bold text-dark" id="statOwnStock" style="font-size: 26px; line-height: 1;">1</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Park & Sale -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(253, 230, 138, 0.45)"/>
+                    </svg>
+                    <div class="stat-icon-badge" style="background-color: #fde68a; color: #f59e0b;">
+                        <i class="fas fa-handshake" style="font-size: 19px; color: #f59e0b;"></i>
+                    </div>
+                    <div class="stat-info-group">
+                        <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Park &amp; Sale</div>
+                        <div class="fw-bold text-dark" id="statParkSale" style="font-size: 26px; line-height: 1;">1</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Total Value -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);">
+                    <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                        <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(221, 214, 254, 0.45)"/>
+                    </svg>
+                    <div class="stat-icon-badge" style="background-color: #ddd6fe; color: #8b5cf6;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info-group">
+                        <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Total Value</div>
+                        <div class="fw-bold text-dark" id="statTotalValue" style="font-size: 20px; line-height: 1;">BHD 61,100</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenario Filters & Action Toolbar Row -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <span class="scenario-label">SCENARIO:</span>
+                <div class="d-flex align-items-center gap-2" role="group" id="salesScenarioFilterGroup">
+                    <button type="button" class="scenario-btn active" data-sale-type="">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="me-1.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        All
+                    </button>
+                    <button type="button" class="scenario-btn" data-sale-type="own">
+                        <i class="fas fa-car me-1.5" style="color: #0066ff;"></i> Own Stock
+                    </button>
+                    <button type="button" class="scenario-btn" data-sale-type="park">
+                        <i class="fas fa-handshake me-1.5" style="color: #f59e0b;"></i> Park &amp; Sale
+                    </button>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <button type="button" class="btn-export-excel-modern" onclick="exportSalesToExcel()">
+                    <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                </button>
+                <button type="button" class="btn btn-sm btn-white border fw-semibold d-inline-flex align-items-center gap-1.5 shadow-xs" id="btnToggleFullTable" onclick="if(window.toggleFullTable){toggleFullTable();}else{document.querySelector('.sales-split-wrapper')?.classList.toggle('full-table');}" style="border-radius: 20px; font-size: 13px; padding: 6px 14px; background: #ffffff; color: #1e293b; border-color: #e2e8f0;">
+                    <i class="bi bi-grid-3x3-gap"></i> Full Table
+                </button>
+                <button type="button" class="btn btn-sm btn-white border fw-semibold d-inline-flex align-items-center gap-1.5 shadow-xs" id="btnToggleSidebar" onclick="if(window.toggleSplitSidebar){toggleSplitSidebar();}else{document.body.classList.toggle('split-sidebar-collapsed');}" style="border-radius: 20px; font-size: 13px; padding: 6px 14px; background: #ffffff; color: #1e293b; border-color: #e2e8f0;">
+                    <i class="bi bi-layout-sidebar"></i> Sidebar
+                </button>
+                <a href="../sale.html" class="btn-scenario-new-sale">
+                    <i class="fas fa-plus me-1.5"></i> +New Sale
+                </a>
+            </div>
+        </div>
+
+        <!-- Search & Date Filter Bar (Single Unified Card) -->
+        <div class="sales-unified-toolbar">
+            <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                <!-- Search Box -->
+                <div class="sales-search-box">
+                    <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                    <input type="text" id="salesSearchInput" placeholder="Search records across all fields...">
+                </div>
+                <div class="sales-toolbar-divider d-none d-md-block"></div>
+                <!-- Payment Status Select Filter (After Search) -->
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-credit-card-2-front text-primary" style="font-size: 14px;"></i>
+                    <span class="fw-bold text-dark" style="font-size: 13px;">Status:</span>
+                    <select id="salesPaymentStatusSelect" class="form-select form-select-sm" style="border-radius: 8px; width: 130px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; height: 35px; color: #1e293b; background-color: #ffffff; cursor: pointer;">
+                        <option value="" selected>All Status</option>
+                        <option value="paid">Paid</option>
+                        <option value="partial">Partial</option>
+                        <option value="due">Due</option>
+                    </select>
+                </div>
+                <div class="sales-toolbar-divider d-none d-md-block"></div>
+                <!-- Date Range Filter -->
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-calendar3 text-muted" style="font-size: 14px;"></i>
+                    <span class="fw-bold text-dark" style="font-size: 13px;">Date:</span>
+                    <input type="date" id="saleFilterStartDate" class="date-filter-box" placeholder="dd-mm-yyyy">
+                    <span class="text-muted" style="font-size: 13px;">to</span>
+                    <input type="date" id="saleFilterEndDate" class="date-filter-box" placeholder="dd-mm-yyyy">
+                    <button type="button" class="btn-clear-date-filter" id="btnClearDateFilter" title="Clear dates">✕</button>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <select id="salesPageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Main Content & Split Screen Area -->
+        <div class="row g-3" id="splitScreenContainer">
+            <!-- LEFT COLUMN: Sales Records Table -->
+            <div class="col-12" id="salesTableCol" style="transition: all 0.3s ease;">
+                <div class="sahara-main-card mb-4">
+                    <!-- Records Table (Strict Rule: NO car thumbnail images) -->
+                    <div class="table-responsive" id="salesTableScrollContainer">
+                        <table class="table sahara-records-table align-middle mb-0" id="salesMainTable">
+                            <thead id="saleTableHead">
+                                <tr style="background-color: #eef2fa;">
+                                    <th class="ps-4">SALE ID</th>
+                                    <th>SCENARIO</th>
+                                    <th>INVOICE NO</th>
+                                    <th>SALE DATE</th>
+                                    <th>VEHICLE</th>
+                                    <th class="text-center">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="saleTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Table Footer: Pagination & Counts -->
+                    <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                        <div id="salesTablePaginationInfo" class="fw-medium text-secondary">
+                            Showing 1 to 10 of 10 entries
+                        </div>
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination pagination-sm mb-0 align-items-center gap-1" id="salesPaginationList">
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Live Sale Invoice & Payment History Panel -->
+            <div class="col-lg-8 col-xl-8 d-none" id="salesDetailCol" style="transition: all 0.3s ease;">
+                <div class="card border border-1 shadow-sm mb-4 sticky-detail-panel" style="border-radius: 14px; background: #ffffff; border-color: #e2e8f0 !important;">
+                    <div class="card-body p-4" id="salesDetailContent">
+                        <div class="text-center py-5 text-muted">
+                            <i class="fas fa-hand-pointer fs-1 mb-3 text-secondary"></i>
+                            <h5>Click any sale in the table to view its Invoice &amp; Payment History</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SweetAlert2 Vendor Script -->
+    <script src="../vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+
+    <!-- Modular Sales Components -->
+    <script src="../assets/js/sales/sahara-invoice-engine.js"></script>
+    <script src="../assets/js/sales/sale-delivery-checklist.js"></script>
+    <script src="../assets/js/sales/sale-split-view.js"></script>
+
+    <script>
+        window.currentSelectedSaleId = null;
+        window.isSplitModeActive = false;
+        let currentSaleTypeFilter = '';
+        let currentPaymentStatusFilter = '';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadDefaultData();
+            loadSales();
+            initToolbarEvents();
+
+            // Check if redirected with new or specific sale_id or invoice_no
+            const urlSaleId = getQueryParam('id') || getQueryParam('sale_id') || getQueryParam('new');
+            const urlInvoice = getQueryParam('invoice');
+            if (urlSaleId || urlInvoice) {
+                setTimeout(() => {
+                    const saleList = JSON.parse(localStorage.getItem('sale_data')) || [];
+                    const target = saleList.find(s => 
+                        (urlSaleId && (s.sale_id === urlSaleId || s.sale_id === decodeURIComponent(urlSaleId))) ||
+                        (urlInvoice && s.invoice_number === urlInvoice)
+                    );
+                    if (target) {
+                        selectSaleForSplit(target.sale_id);
+                    } else if (saleList.length > 0) {
+                        selectSaleForSplit(saleList[0].sale_id);
+                    }
+                }, 150);
+            }
+        });
+
+        function getQueryParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name) || '';
+        }
+
+        function getSaleFilter() {
+            const stockNo = getQueryParam('stock_no').trim();
+            return stockNo ? stockNo.toLowerCase() : '';
+        }
+
+        // Seed default records exactly matching the mockup design
+        function loadDefaultData() {
+            if (window.ErpApi && typeof window.ErpApi.syncCurrentPage === 'function') {
+                window.ErpApi.syncCurrentPage();
+            }
+            let saleList = JSON.parse(localStorage.getItem('sale_data')) || [];
+            // Disabled: Zero-data clean state
+        }
+
+        function initToolbarEvents() {
+            // Scenario filter buttons
+            document.querySelectorAll('#salesScenarioFilterGroup .scenario-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    currentSalesPage = 1;
+                    currentSaleTypeFilter = this.getAttribute('data-sale-type');
+                    document.querySelectorAll('#salesScenarioFilterGroup .scenario-btn').forEach(b => {
+                        b.classList.toggle('active', b.getAttribute('data-sale-type') === currentSaleTypeFilter);
+                    });
+                    loadSales();
+                });
+            });
+
+            // Payment Status select filter (After Search Input)
+            const paymentStatusSelect = document.getElementById('salesPaymentStatusSelect');
+            if (paymentStatusSelect) {
+                paymentStatusSelect.addEventListener('change', function () {
+                    currentSalesPage = 1;
+                    currentPaymentStatusFilter = this.value || '';
+                    loadSales();
+                });
+            }
+
+            // Page Size Selector
+            const pageSizeSelect = document.getElementById('salesPageSize');
+            if (pageSizeSelect) {
+                pageSizeSelect.addEventListener('change', function () {
+                    currentSalesPage = 1;
+                    loadSales();
+                });
+            }
+
+            // Live Search
+            const searchInput = document.getElementById('salesSearchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    currentSalesPage = 1;
+                    loadSales();
+                });
+            }
+
+            // Date Range
+            const startDate = document.getElementById('saleFilterStartDate');
+            const endDate = document.getElementById('saleFilterEndDate');
+            const clearDateBtn = document.getElementById('btnClearDateFilter');
+
+            if (startDate) startDate.addEventListener('change', function () { currentSalesPage = 1; loadSales(); });
+            if (endDate) endDate.addEventListener('change', function () { currentSalesPage = 1; loadSales(); });
+            if (clearDateBtn) {
+                clearDateBtn.addEventListener('click', function () {
+                    if (startDate) startDate.value = '';
+                    if (endDate) endDate.value = '';
+                    currentSalesPage = 1;
+                    loadSales();
+                });
+            }
+        }
+
+        // Helper: Normalize payment history array for a sale
+        function getNormalizedPaymentHistory(sale) {
+            if (Array.isArray(sale.payment_history) && sale.payment_history.length > 0) {
+                return sale.payment_history;
+            }
+            const salePrice = parseFloat(sale.sale_price || sale.sold_price || 0);
+            const vatAmount = parseFloat(sale.vat_amount || 0);
+            const transferFee = parseFloat(sale.ownership_transfer_fee || sale.transfer_fee || 0);
+            const total = parseFloat(sale.total_amount) || (salePrice + vatAmount + transferFee);
+            const advance = parseFloat(sale.advance_received || sale.advance_paid || sale.paid_amount || 0);
+
+            if (advance > 0) {
+                const cleanInv = (sale.invoice_number || '000001').replace(/[^0-9]/g, '').padStart(6, '0');
+                const synth = [{
+                    receipt_no: `REC-${cleanInv}-01`,
+                    date: sale.sale_date || new Date().toISOString().split('T')[0],
+                    time: '10:00 AM',
+                    type: advance >= (total - 0.001) ? 'Full Settlement' : 'Initial Advance Deposit',
+                    amount: advance,
+                    payment_mode: sale.payment_type || sale.payment_mode || 'BenefitPay',
+                    reference: sale.payment_reference || `INIT-${sale.sale_id || '01'}`,
+                    recorded_by: sale.delivery_incharge || sale.salesperson_id || 'Sales Staff',
+                    balance_after: Math.max(0, total - advance),
+                    notes: 'Initial deposit recorded on vehicle sale creation'
+                }];
+                sale.payment_history = synth;
+                return synth;
+            }
+            return [];
+        }
+
+        let currentSalesPage = 1;
+
+        function loadSales() {
+            let allSales = JSON.parse(localStorage.getItem('sale_data')) || [];
+            let saleList = [...allSales];
+
+            // 1. Calculate dynamic global stats across all records
+            const totalSalesCount = allSales.length;
+            const ownStockCount = allSales.filter(s => (s.sale_type === 'own_vehicle_sale') || (!s.sale_type && parseFloat(s.purchase_price) > 0)).length;
+            const parkSaleCount = allSales.filter(s => (s.sale_type === 'park_and_sale') || (!s.sale_type && !parseFloat(s.purchase_price))).length;
+            const totalValueSum = allSales.reduce((acc, s) => {
+                const p = parseFloat(s.total_amount) || (parseFloat(s.sale_price || s.sold_price || 0) + parseFloat(s.vat_amount || 0) + parseFloat(s.ownership_transfer_fee || s.transfer_fee || 0));
+                return acc + p;
+            }, 0);
+
+            // Update 4 Pastel Stat Cards
+            const statTotalEl = document.getElementById('statTotalSales');
+            const statOwnEl = document.getElementById('statOwnStock');
+            const statParkEl = document.getElementById('statParkSale');
+            const statValEl = document.getElementById('statTotalValue');
+
+            if (statTotalEl) statTotalEl.textContent = totalSalesCount;
+            if (statOwnEl) statOwnEl.textContent = ownStockCount;
+            if (statParkEl) statParkEl.textContent = parkSaleCount;
+            if (statValEl) statValEl.textContent = 'BHD ' + Math.round(totalValueSum).toLocaleString('en-US');
+
+            // 2. Filters
+            const filterStockNo = getSaleFilter();
+            if (filterStockNo) {
+                saleList = saleList.filter(sale => (sale.vehicle_stock_no || '').toLowerCase() === filterStockNo);
+            }
+
+            if (currentSaleTypeFilter === 'own') {
+                saleList = saleList.filter(sale => (sale.sale_type === 'own_vehicle_sale') || (!sale.sale_type && parseFloat(sale.purchase_price) > 0));
+            } else if (currentSaleTypeFilter === 'park') {
+                saleList = saleList.filter(sale => (sale.sale_type === 'park_and_sale') || (!sale.sale_type && !parseFloat(sale.purchase_price)));
+            }
+
+            // Payment Status filter (All / Paid / Partial / Due)
+            if (currentPaymentStatusFilter) {
+                saleList = saleList.filter(sale => {
+                    const sp = parseFloat(sale.sale_price || sale.sold_price || 0);
+                    const vat = parseFloat(sale.vat_amount || 0);
+                    const tf = parseFloat(sale.ownership_transfer_fee || sale.transfer_fee || 0);
+                    const tot = parseFloat(sale.total_amount) || (sp + vat + tf);
+                    const ph = getNormalizedPaymentHistory(sale);
+                    const paid = ph.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
+                    const bal = Math.max(0, tot - paid);
+
+                    if (currentPaymentStatusFilter === 'paid') return bal <= 0.001;
+                    if (currentPaymentStatusFilter === 'partial') return paid > 0.001 && bal > 0.001;
+                    if (currentPaymentStatusFilter === 'due') return paid <= 0.001;
+                    return true;
+                });
+            }
+
+            // Search query filter
+            const searchInput = document.getElementById('salesSearchInput');
+            if (searchInput && searchInput.value.trim()) {
+                const q = searchInput.value.trim().toLowerCase();
+                saleList = saleList.filter(s =>
+                    (s.sale_id || '').toLowerCase().includes(q) ||
+                    (s.invoice_number || '').toLowerCase().includes(q) ||
+                    (s.vehicle_details || '').toLowerCase().includes(q) ||
+                    (s.vehicle_reg_no || '').toLowerCase().includes(q) ||
+                    (s.customer_name || '').toLowerCase().includes(q) ||
+                    (s.customer_phone || '').toLowerCase().includes(q)
+                );
+            }
+
+            // Date Range filter
+            const startDateInput = document.getElementById('saleFilterStartDate');
+            const endDateInput = document.getElementById('saleFilterEndDate');
+            if (startDateInput && startDateInput.value) {
+                saleList = saleList.filter(s => s.sale_date >= startDateInput.value);
+            }
+            if (endDateInput && endDateInput.value) {
+                saleList = saleList.filter(s => s.sale_date <= endDateInput.value);
+            }
+
+            const countBadge = document.getElementById('salesCountBadge');
+            if (countBadge) {
+                countBadge.textContent = `${saleList.length} Sale${saleList.length === 1 ? '' : 's'}`;
+            }
+
+            // 3. Pagination & Scroll Setup: Show 10 records by default, more than 10 scroll
+            const pageSizeSelect = document.getElementById('salesPageSize');
+            const pageSize = pageSizeSelect ? (parseInt(pageSizeSelect.value) || 10) : 10;
+            const totalRecords = saleList.length;
+            const totalPages = Math.max(1, Math.ceil(totalRecords / pageSize));
+            if (currentSalesPage > totalPages) currentSalesPage = totalPages;
+            if (currentSalesPage < 1) currentSalesPage = 1;
+
+            const startIndex = (currentSalesPage - 1) * pageSize;
+            const endIndex = Math.min(startIndex + pageSize, totalRecords);
+            const pagedSales = saleList.slice(startIndex, endIndex);
+
+            const paginationInfo = document.getElementById('salesTablePaginationInfo');
+            if (paginationInfo) {
+                if (totalRecords === 0) {
+                    paginationInfo.textContent = `Showing 0 to 0 of 0 entries (Total: ${allSales.length})`;
+                } else {
+                    paginationInfo.textContent = `Showing ${startIndex + 1} to ${endIndex} of ${totalRecords} entries (Total: ${allSales.length})`;
+                }
+            }
+            renderSalesPagination(totalPages, currentSalesPage);
+
+            const tableHead = document.getElementById('saleTableHead');
+            const tableBody = document.getElementById('saleTableBody');
+            tableBody.innerHTML = '';
+
+            // ========================================================
+            // 1. SPLIT MODE TABLE (When split screen is ACTIVE):
+            //    User Requirement: "this three enough (PERSON NAME MOBILE NUMBER INVOICE ID)"
+            //    - 3 Columns ONLY: PERSON NAME, MOBILE NUMBER, INVOICE ID
+            //    - Compact row spacing
+            //    - Shows 10 records, more than 10 scroll
+            // ========================================================
+            if (window.isSplitModeActive) {
+                if (tableHead) {
+                    tableHead.innerHTML = `
+                        <tr style="background-color: #f8fafc; font-size: 12.5px; color: #1e293b; letter-spacing: 0.5px; border-bottom: 2px solid #e2e8f0;">
+                            <th class="border-0 ps-3 py-2.5 text-uppercase fw-bold" style="width: 42%;">PERSON NAME</th>
+                            <th class="border-0 py-2.5 text-uppercase fw-bold" style="width: 33%;">MOBILE NUMBER</th>
+                            <th class="border-0 py-2.5 text-uppercase fw-bold" style="width: 25%;">INVOICE ID</th>
+                        </tr>
+                    `;
+                }
+
+                if (pagedSales.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-muted">No sales records found.</td></tr>';
+                    return;
+                }
+
+                pagedSales.forEach((sale) => {
+                    const currentId = window.currentSelectedSaleId;
+                    const isSelected = currentId && (currentId === sale.sale_id || currentId === sale.invoice_number);
+
+                    tableBody.innerHTML += `
+                        <tr class="sale-row-clickable ${isSelected ? 'sale-row-active' : ''}" data-sale-id="${sale.sale_id || sale.invoice_number || ''}" onclick="selectSaleForSplit('${sale.sale_id || sale.invoice_number || ''}', event)" title="Click to view Invoice & Payment History">
+                            <td class="ps-3 py-2.5">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-primary" style="width: 28px; height: 28px; background: #eff6ff; font-size: 13px; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.06);">
+                                        <i class="bi bi-person-fill"></i>
+                                    </span>
+                                    <span class="fw-semibold text-dark" style="font-size: 14px; letter-spacing: 0.1px;">${sale.customer_name || 'N/A'}</span>
+                                </div>
+                            </td>
+                            <td class="py-2.5">
+                                <span class="fw-semibold font-monospace" style="font-size: 13.5px; color: #334155; letter-spacing: 0.2px;">${sale.customer_phone || sale.customer_cpr || '-'}</span>
+                            </td>
+                            <td class="py-2.5 pe-2">
+                                <span class="fw-bold font-monospace text-primary" style="font-size: 13.5px; letter-spacing: 0.3px;">${sale.invoice_number || sale.sale_id || 'N/A'}</span>
+                            </td>
+                        </tr>
+                    `;
+                });
+                return;
+            }
+
+            // ========================================================
+            // 2. ACTUAL TABLE MODE (When split is NOT active):
+            //    6-Column Layout: SALE ID, SCENARIO, INVOICE NO, SALE DATE, VEHICLE, ACTIONS
+            //    STRICT CONSTRAINT: ONLY REMOVE THE CAR IMAGE IN THE TABLE
+            // ========================================================
+            if (tableHead) {
+                tableHead.innerHTML = `
+                    <tr style="background-color: #eef2fa;">
+                        <th class="ps-4">SALE ID</th>
+                        <th>SCENARIO</th>
+                        <th>INVOICE NO</th>
+                        <th>SALE DATE</th>
+                        <th>VEHICLE</th>
+                        <th class="text-center">ACTIONS</th>
+                    </tr>
+                `;
+            }
+
+            if (pagedSales.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center py-5 text-muted">No sales records found matching the selected filter.</td></tr>';
+                return;
+            }
+
+            pagedSales.forEach((sale) => {
+                const isParkAndSale = (sale.sale_type === 'park_and_sale') || (!sale.sale_type && !sale.purchase_price);
+                const currentId = window.currentSelectedSaleId;
+                const isSelected = currentId && (currentId === sale.sale_id || currentId === sale.invoice_number);
+
+                const scenarioBadge = isParkAndSale
+                    ? '<span class="badge rounded-pill px-3 py-1.5 fw-bold text-white d-inline-flex align-items-center gap-1.5" style="background-color: #06b6d4; font-size: 12px;"><i class="fas fa-handshake" style="font-size: 11px;"></i> Park &amp; Sale</span>'
+                    : '<span class="badge rounded-pill px-3 py-1.5 fw-bold text-white d-inline-flex align-items-center gap-1.5" style="background-color: #4f46e5; font-size: 12px;"><i class="fas fa-car" style="font-size: 11px;"></i> Own Vehicle</span>';
+
+                const plateNo = sale.vehicle_reg_no || (sale.vehicle_stock_no ? sale.vehicle_stock_no : 'N/A');
+                const vehicleDesc = sale.vehicle_details || 'Vehicle Details';
+
+                tableBody.innerHTML += `
+                    <tr class="sale-row-clickable ${isSelected ? 'sale-row-active' : ''}" data-sale-id="${sale.sale_id || sale.invoice_number || ''}" onclick="selectSaleForSplit('${sale.sale_id || sale.invoice_number || ''}', event)" title="Click to view Bahrain Tax Invoice">
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-file-earmark-text text-muted me-2" style="font-size: 15px;"></i>
+                                <span class="fw-bold font-monospace text-dark" style="font-size: 13.5px;">${sale.sale_id || 'N/A'}</span>
+                            </div>
+                        </td>
+                        <td>${scenarioBadge}</td>
+                        <td>
+                            <span class="fw-bold text-dark font-monospace" style="font-size: 13.5px;">${sale.invoice_number || 'N/A'}</span>
+                        </td>
+                        <td>
+                            <span class="text-secondary d-inline-flex align-items-center gap-1.5" style="font-size: 13px;"><i class="bi bi-calendar3 text-muted"></i> ${sale.sale_date || 'N/A'}</span>
+                        </td>
+                        <td>
+                            <!-- Strictly text typography with plate and model - NO car image thumbnail -->
+                            <div>
+                                <div class="fw-bold text-dark" style="font-size: 13.5px;">Plate: ${plateNo}</div>
+                                <div class="text-muted" style="font-size: 12px;">${vehicleDesc}</div>
+                            </div>
+                        </td>
+                        <td class="text-center" onclick="event.stopPropagation()">
+                            <div class="d-flex align-items-center justify-content-center gap-2">
+                                <a href="../record-detail.html?type=sale&id=${encodeURIComponent(sale.sale_id || '')}" class="btn-action-square btn-action-view text-decoration-none" title="View Full Record Page">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Render Pagination Controls
+        function renderSalesPagination(totalPages, activePage) {
+            const list = document.getElementById('salesPaginationList');
+            if (!list) return;
+
+            let html = '';
+            // Previous
+            html += `<li class="page-item ${activePage <= 1 ? 'disabled' : ''}">
+                <a class="page-link border-0 ${activePage <= 1 ? 'text-muted' : 'text-primary'} bg-transparent px-2" href="javascript:void(0)" onclick="goToSalesPage(${activePage - 1})" style="font-size: 13px;">&lt; Previous</a>
+            </li>`;
+
+            for (let p = 1; p <= totalPages; p++) {
+                if (p === activePage) {
+                    html += `<li class="page-item active">
+                        <a class="page-link text-white fw-bold d-flex align-items-center justify-content-center" style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;" href="javascript:void(0)">${p}</a>
+                    </li>`;
+                } else {
+                    html += `<li class="page-item">
+                        <a class="page-link text-secondary fw-semibold d-flex align-items-center justify-content-center" style="border-radius: 8px; width: 32px; height: 32px; border: 1px solid #e2e8f0; font-size: 13px; margin: 0 2px;" href="javascript:void(0)" onclick="goToSalesPage(${p})">${p}</a>
+                    </li>`;
+                }
+            }
+
+            // Next
+            html += `<li class="page-item ${activePage >= totalPages ? 'disabled' : ''}">
+                <a class="page-link border-0 ${activePage >= totalPages ? 'text-muted' : 'text-primary'} bg-transparent px-2" href="javascript:void(0)" onclick="goToSalesPage(${activePage + 1})" style="font-size: 13px;">Next &gt;</a>
+            </li>`;
+
+            list.innerHTML = html;
+        }
+
+        window.goToSalesPage = function (page) {
+            currentSalesPage = page;
+            loadSales();
+        };
+
+        // Delete Sale with Maker-Checker Super Admin Approval
+        window.deleteSaleById = function (saleId, event) {
+            if (event) event.stopPropagation();
+            let saleList = JSON.parse(localStorage.getItem('sale_data')) || [];
+            let target = saleList.find(s => s.sale_id === saleId);
+
+            Swal.fire({
+                title: 'Delete Sale Record?',
+                text: `Are you sure you want to delete ${saleId}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, delete',
+                customClass: { cancelButton: 'btn-cancel-red' }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (window.ErpAuth && typeof window.ErpAuth.guardAction === 'function') {
+                        window.ErpAuth.guardAction({
+                            module: 'sales',
+                            action: 'd',
+                            target_id: saleId,
+                            target_name: `Sale Record ${saleId}`,
+                            summary: `Delete Sale Record ${saleId}`,
+                            before_data: target,
+                            payload: { sale_id: saleId, recordId: saleId },
+                            executor_key: 'delete_sale',
+                            executeDirectFn: function () {
+                                let list = JSON.parse(localStorage.getItem('sale_data')) || [];
+                                list = list.filter(s => s.sale_id !== saleId);
+                                localStorage.setItem('sale_data', JSON.stringify(list));
+                                if (window.currentSelectedSaleId === saleId) {
+                                    closeSplitScreen();
+                                }
+                            },
+                            onFinished: function () {
+                                loadSales();
+                            }
+                        });
+                    } else {
+                        let list = saleList.filter(s => s.sale_id !== saleId);
+                        localStorage.setItem('sale_data', JSON.stringify(list));
+                        if (window.currentSelectedSaleId === saleId) closeSplitScreen();
+                        loadSales();
+                    }
+                }
+            });
+        };
+
+        // Export Excel (CSV)
+        window.exportSalesToExcel = function () {
+            const saleList = JSON.parse(localStorage.getItem('sale_data')) || [];
+            if (saleList.length === 0) {
+                Swal.fire('No Data', 'No sales records available to export.', 'info');
+                return;
+            }
+            let csv = 'Person Name,Mobile Number,Invoice ID,Payment Status,Total Amount (BHD),Sale Date\n';
+            saleList.forEach(s => {
+                const total = parseFloat(s.total_amount || s.sale_price || 0).toFixed(3);
+                const paymentHistory = getNormalizedPaymentHistory(s);
+                const totalPaid = paymentHistory.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
+                const balanceDue = Math.max(0, total - totalPaid);
+                const status = balanceDue <= 0.001 ? 'Paid' : (totalPaid > 0.001 ? 'Partial' : 'Due');
+                csv += `"${(s.customer_name || '').replace(/"/g, '""')}","${s.customer_phone || ''}","${s.invoice_number || s.sale_id || ''}","${status}","${total}","${s.sale_date || ''}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Sahara_Motors_Sales_Export_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        };
+    </script>
+
+    <!-- Vendor Scripts -->
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="../vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="../vendor/simplebar/dist/simplebar.min.js"></script>
+    <script src="../assets/js/volt.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+</body>
+
+</html>

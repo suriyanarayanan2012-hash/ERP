@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - Staff &amp; Salesperson Directory</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP - Staff Details & Salary Information">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+
+    <!-- Sweet Alert & Notyf -->
+    <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
+
+    <!-- Volt & Custom CSS -->
+    <link type="text/css" href="../css/volt.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+
+    <!-- FontAwesome & Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Standardized Table & Header Modern Styling -->
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+
+    <style>
+        #sidebarMenu,
+        #sidebarMenu .sidebar-inner,
+        #sidebarMenu .simplebar-content,
+        #sidebarMenu .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        .clickable-staff-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .clickable-staff-row:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- 1. Page Header (Sahara Standard) -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="7" r="4"/>
+                            <path d="M5.5 21a8.38 8.38 0 0 1 13 0"/>
+                            <polygon points="12 11 13.5 15 12 18 10.5 15 12 11" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Staff &amp; HR Directory</h4>
+                            <span class="badge rounded-pill fw-bold" id="staffCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">0 Staff Members</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Comprehensive staff directory, employment status, commission models, and monthly payroll disbursement status.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="../salesperson.html" class="btn btn-sm btn-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
+                        <i class="fas fa-user-plus me-1"></i> Register Staff
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Unified Search & Filter Bar (Matching Vehicles Directory) -->
+            <div class="sales-unified-toolbar">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="staffSearchInput" placeholder="Search staff name, ID, CPR, phone, role...">
+                    </div>
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-person-badge text-primary me-1"></i> Role:</span>
+                        <select id="staffRoleFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 140px;">
+                            <option value="all">All Roles</option>
+                            <option value="Sales Associate">Sales Associate</option>
+                            <option value="Sales Manager">Sales Manager</option>
+                            <option value="Accountant">Accountant</option>
+                            <option value="Showroom Coordinator">Showroom Coordinator</option>
+                            <option value="Finance & Insurance Specialist">Finance &amp; Insurance</option>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-shield-check text-success me-1"></i> Status:</span>
+                        <select id="staffStatusFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 130px;">
+                            <option value="all">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Terminated">Terminated</option>
+                            <option value="Medical">Medical</option>
+                            <option value="Runaway">Runaway</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn-export-excel-modern" onclick="exportStaffToExcel()">
+                        <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                    </button>
+                    <select id="staffPageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 3. Staff Records Master Table (Matching Vehicles Directory) -->
+            <div class="sahara-main-card mb-4">
+                <div class="table-responsive">
+                    <table class="table sahara-records-table align-middle mb-0" id="staffTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">STAFF ID</th>
+                                <th>NAME</th>
+                                <th>CONTACT INFO</th>
+                                <th>ROLE</th>
+                                <th class="text-end pe-2">BASIC SALARY</th>
+                                <th>COMMISSION STRUCTURE</th>
+                                <th class="text-end pe-2">NET SALARY</th>
+                                <th>SALARY DUE</th>
+                                <th class="text-center">PAYROLL STATUS</th>
+                                <th class="text-center">STATUS</th>
+                                <th class="text-end pe-4" style="min-width: 155px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer: Pagination & Counts -->
+                <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                    <div id="staffTablePaginationInfo" class="fw-medium text-secondary">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <nav aria-label="Staff page navigation">
+                        <ul class="pagination pagination-sm mb-0" id="staffPaginationList">
+                            <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item disabled"><a class="page-link" href="#">›</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        var allStaffList = [];
+        var filteredStaffList = [];
+        var currentPage = 1;
+        var pageSize = 10;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadDefaultData();
+            loadStaffData();
+
+            // Search and filter event listeners
+            document.getElementById('staffSearchInput').addEventListener('input', applyFilters);
+            document.getElementById('staffRoleFilter').addEventListener('change', applyFilters);
+            document.getElementById('staffStatusFilter').addEventListener('change', applyFilters);
+            document.getElementById('staffPageSize').addEventListener('change', function () {
+                pageSize = parseInt(this.value, 10) || 10;
+                currentPage = 1;
+                renderTable();
+            });
+        });
+
+        // Read staff from localStorage
+        function readStaffStorage() {
+            try {
+                var raw = localStorage.getItem('staff_data');
+                var parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (error) {
+                console.warn('Invalid staff_data in localStorage, resetting default.', error);
+                localStorage.removeItem('staff_data');
+                return [];
+            }
+        }
+
+        // Load default data
+        function loadDefaultData() {
+            if (window.ErpApi && typeof window.ErpApi.syncCurrentPage === 'function') {
+                window.ErpApi.syncCurrentPage();
+            }
+        }
+
+        function loadStaffData() {
+            allStaffList = readStaffStorage();
+            applyFilters();
+        }
+
+        function applyFilters() {
+            var searchTerm = (document.getElementById('staffSearchInput').value || '').trim().toLowerCase();
+            var roleFilter = document.getElementById('staffRoleFilter').value;
+            var statusFilter = document.getElementById('staffStatusFilter').value;
+
+            filteredStaffList = allStaffList.filter(function (staff) {
+                // Search filter
+                var matchSearch = true;
+                if (searchTerm) {
+                    var sId = (staff.staff_id || '').toLowerCase();
+                    var sName = (staff.name || '').toLowerCase();
+                    var sCpr = (staff.cpr || '').toLowerCase();
+                    var sPhone = (staff.phone || '').toLowerCase();
+                    var sEmail = (staff.email || '').toLowerCase();
+                    var sRole = (staff.role || '').toLowerCase();
+                    matchSearch = sId.includes(searchTerm) || sName.includes(searchTerm) ||
+                                  sCpr.includes(searchTerm) || sPhone.includes(searchTerm) ||
+                                  sEmail.includes(searchTerm) || sRole.includes(searchTerm);
+                }
+
+                // Role filter
+                var matchRole = true;
+                if (roleFilter !== 'all') {
+                    matchRole = (staff.role || '').toLowerCase() === roleFilter.toLowerCase();
+                }
+
+                // Status filter
+                var matchStatus = true;
+                var currentStatus = staff.status || (staff.is_active ? 'Active' : 'Inactive');
+                if (statusFilter !== 'all') {
+                    matchStatus = currentStatus.toLowerCase() === statusFilter.toLowerCase();
+                }
+
+                return matchSearch && matchRole && matchStatus;
+            });
+
+            // Update badge count
+            var badge = document.getElementById('staffCountBadge');
+            if (badge) {
+                badge.textContent = allStaffList.length + ' Staff Members';
+            }
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        function renderTable() {
+            var tableBody = document.getElementById('staffTableBody');
+            tableBody.innerHTML = '';
+
+            if (filteredStaffList.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="11" class="text-center py-5 text-muted"><i class="fas fa-users-slash fs-3 d-block mb-2 text-secondary"></i>No staff records found matching your filters.</td></tr>';
+                updatePagination(0, 0, 0);
+                return;
+            }
+
+            var salaries = JSON.parse(localStorage.getItem('salary_data')) || [];
+            var now = new Date();
+            var month = now.getMonth() + 1;
+            var year = now.getFullYear();
+
+            var totalItems = filteredStaffList.length;
+            var totalPages = Math.ceil(totalItems / pageSize) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            var startIndex = (currentPage - 1) * pageSize;
+            var endIndex = Math.min(startIndex + pageSize, totalItems);
+            var pageItems = filteredStaffList.slice(startIndex, endIndex);
+
+            for (var idx = 0; idx < pageItems.length; idx++) {
+                var staff = pageItems[idx];
+                var originalIndex = allStaffList.findIndex(function (s) { return s.staff_id === staff.staff_id; });
+
+                var totalSalary = staff.basic_salary || 0;
+                var allowances = parseFloat(staff.allowances) || 0;
+                var netSalary = totalSalary + allowances;
+
+                var commissionDisplay = '<span class="text-muted">Not set</span>';
+                if (staff.commission_type === 'tiered' || (!staff.commission_type && (staff.tier1_rate || staff.tier2_rate || staff.tier3_rate))) {
+                    var t1 = staff.tier1_rate !== undefined ? staff.tier1_rate : 20;
+                    var t2 = staff.tier2_rate !== undefined ? staff.tier2_rate : 25;
+                    var t3 = staff.tier3_rate !== undefined ? staff.tier3_rate : 30;
+                    commissionDisplay = '<span class="badge bg-light text-dark border" title="1-5 cars: ' + t1 + ' BD | 6-10 cars: ' + t2 + ' BD | 11+ cars: ' + t3 + ' BD">' +
+                        '1-5: ' + t1 + ' | 6-10: ' + t2 + ' | 11+: ' + t3 + ' BD</span>';
+                } else if (staff.commission_type === 'fixed') {
+                    commissionDisplay = 'BHD ' + parseFloat(staff.commission_value || 0).toLocaleString() + ' / car';
+                } else if (staff.commission_type === 'profit_based' || staff.commission_type === 'profit_share') {
+                    commissionDisplay = (staff.commission_value || 0) + '% Profit';
+                } else if (staff.commission_value) {
+                    commissionDisplay = staff.commission_value + '%';
+                }
+
+                var currentStatus = staff.status || (staff.is_active ? 'Active' : 'Inactive');
+                var statusBadge = '<span class="badge bg-success">Active</span>';
+                if (currentStatus === 'Inactive') {
+                    statusBadge = '<span class="badge bg-secondary">Inactive</span>';
+                } else if (currentStatus === 'Terminated') {
+                    statusBadge = '<span class="badge bg-danger">Terminated</span>';
+                } else if (currentStatus === 'Medical') {
+                    statusBadge = '<span class="badge bg-warning text-dark">Medical</span>';
+                } else if (currentStatus === 'Runaway') {
+                    statusBadge = '<span class="badge bg-secondary text-dark border">Runaway</span>';
+                }
+
+                var salary = salaries.find(function(s) { return s.staff_id === staff.staff_id && s.month === month && s.year === year; });
+                var dueDate = salary && salary.salary_due_date ? salary.salary_due_date : '-';
+                var payrollStatus = '<span class="badge bg-secondary">Not Generated</span>';
+                if (salary) {
+                    payrollStatus = salary.is_paid ? '<span class="badge bg-success">Paid</span>' : '<span class="badge bg-warning text-dark">Pending</span>';
+                }
+
+                var tr = document.createElement('tr');
+                tr.className = 'clickable-staff-row';
+
+                var rowHtml = '';
+                rowHtml += '<td class="fw-bold text-primary ps-4"><span class="badge bg-light text-primary border font-monospace px-2 py-1">' + (staff.staff_id || '-') + '</span></td>';
+                rowHtml += '<td><strong class="text-dark">' + (staff.name || '-') + '</strong><br><small class="text-muted"><i class="far fa-calendar-alt me-1"></i>Joined: ' + (staff.join_date || staff.joining_date || 'N/A') + '</small></td>';
+                rowHtml += '<td><div class="fw-semibold text-dark"><i class="fas fa-phone-alt text-muted me-1 small"></i>' + (staff.phone || '-') + '</div><small class="text-muted"><i class="far fa-envelope me-1"></i>' + (staff.email || 'No email') + '</small>';
+                if (staff.address) {
+                    rowHtml += '<br><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i>' + staff.address + '</small>';
+                }
+                if (staff.alternate_contact) {
+                    rowHtml += '<br><small class="text-secondary"><i class="fas fa-phone-square me-1"></i>Alt: ' + staff.alternate_contact + '</small>';
+                }
+                rowHtml += '</td>';
+                rowHtml += '<td><span class="badge bg-info bg-opacity-10 text-primary border border-info px-2 py-1 fw-bold">' + (staff.role || 'Staff') + '</span></td>';
+                rowHtml += '<td class="text-end pe-2"><strong class="text-dark">BHD ' + (staff.basic_salary || 0).toLocaleString(undefined, {minimumFractionDigits: 3, maximumFractionDigits: 3}) + '</strong><br><small class="text-primary">SIO (Co. Paid): ' + (staff.sio_deduction || 0).toLocaleString(undefined, {minimumFractionDigits: 3, maximumFractionDigits: 3}) + '</small></td>';
+                rowHtml += '<td>' + commissionDisplay + '</td>';
+                rowHtml += '<td class="text-end pe-2"><strong class="text-dark font-monospace" style="font-size: 14px;">BHD ' + netSalary.toLocaleString(undefined, {minimumFractionDigits: 3, maximumFractionDigits: 3}) + '</strong></td>';
+                rowHtml += '<td><span class="text-secondary font-monospace">' + dueDate + '</span></td>';
+                rowHtml += '<td class="text-center">' + payrollStatus + '</td>';
+                rowHtml += '<td class="text-center">' + statusBadge + '</td>';
+                rowHtml += '<td class="text-end pe-4 text-nowrap" onclick="event.stopPropagation();">';
+                rowHtml += '<button class="btn btn-sm btn-outline-info me-1 shadow-sm" onclick="openStaffPayslip(\'' + staff.staff_id + '\')" style="padding: 4px 10px; font-size: 12.5px; border-radius: 6px;"><i class="fas fa-file-invoice me-1"></i> Payslip</button>';
+                rowHtml += '<a href="staff-details.html?staff_id=' + encodeURIComponent(staff.staff_id) + '" class="btn btn-sm btn-outline-primary shadow-sm" style="padding: 4px 10px; font-size: 12.5px; border-radius: 6px;"><i class="fas fa-eye me-1"></i> View</a>';
+                rowHtml += '</td>';
+
+                tr.innerHTML = rowHtml;
+                tr.addEventListener('click', (function (oIdx) {
+                    return function () { viewStaff(oIdx); };
+                })(originalIndex));
+
+                tableBody.appendChild(tr);
+            }
+
+            updatePagination(startIndex + 1, endIndex, totalItems);
+        }
+
+        function updatePagination(from, to, total) {
+            var infoEl = document.getElementById('staffTablePaginationInfo');
+            if (infoEl) {
+                infoEl.textContent = 'Showing ' + from + ' to ' + to + ' of ' + total + ' entries';
+            }
+
+            var paginationEl = document.getElementById('staffPaginationList');
+            if (!paginationEl) return;
+            paginationEl.innerHTML = '';
+
+            var totalPages = Math.ceil(total / pageSize) || 1;
+
+            // Previous
+            var prevLi = document.createElement('li');
+            prevLi.className = 'page-item' + (currentPage <= 1 ? ' disabled' : '');
+            prevLi.innerHTML = '<a class="page-link" href="#" aria-label="Previous">‹</a>';
+            if (currentPage > 1) {
+                prevLi.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    currentPage--;
+                    renderTable();
+                });
+            }
+            paginationEl.appendChild(prevLi);
+
+            // Page numbers
+            var maxButtons = 5;
+            var startP = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+            var endP = Math.min(totalPages, startP + maxButtons - 1);
+            if (endP - startP + 1 < maxButtons) {
+                startP = Math.max(1, endP - maxButtons + 1);
+            }
+
+            for (var p = startP; p <= endP; p++) {
+                var pLi = document.createElement('li');
+                pLi.className = 'page-item' + (p === currentPage ? ' active' : '');
+                pLi.innerHTML = '<a class="page-link" href="#">' + p + '</a>';
+                (function (pageNo) {
+                    pLi.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        currentPage = pageNo;
+                        renderTable();
+                    });
+                })(p);
+                paginationEl.appendChild(pLi);
+            }
+
+            // Next
+            var nextLi = document.createElement('li');
+            nextLi.className = 'page-item' + (currentPage >= totalPages ? ' disabled' : '');
+            nextLi.innerHTML = '<a class="page-link" href="#" aria-label="Next">›</a>';
+            if (currentPage < totalPages) {
+                nextLi.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    currentPage++;
+                    renderTable();
+                });
+            }
+            paginationEl.appendChild(nextLi);
+        }
+
+        // Export Staff to Excel
+        window.exportStaffToExcel = function () {
+            var staffList = filteredStaffList.length ? filteredStaffList : allStaffList;
+            if (!staffList || staffList.length === 0) {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'No Data',
+                    text: 'There are no staff records to export.'
+                });
+                return;
+            }
+
+            var openTag = '<';
+            var html = openTag + 'html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
+            html += openTag + 'head><meta charset="utf-8">' + openTag + '/head>' + openTag + 'body>';
+            var csvEscape = function (v) {
+                return '"' + String(v || '').replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"';
+            };
+            var headers = ['Staff ID', 'Full Name', 'CPR / ID', 'Phone', 'Email', 'Address', 'Role', 'Basic Salary (BHD)', 'SIO Deduction (BHD)', 'Commission', 'Status'];
+            var lines = [headers.map(csvEscape).join(',')];
+
+            staffList.forEach(function (s) {
+                lines.push([
+                    s.staff_id || '',
+                    s.name || '',
+                    s.cpr || '',
+                    s.phone || '',
+                    s.email || '',
+                    s.address || '',
+                    s.role || '',
+                    Number(s.basic_salary || 0).toFixed(3),
+                    Number(s.sio_deduction || 0).toFixed(3),
+                    s.commission_type || '',
+                    s.status || (s.is_active ? 'Active' : 'Inactive')
+                ].map(csvEscape).join(','));
+            });
+
+            var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Sahara_Staff_Directory_' + new Date().toISOString().slice(0, 10) + '.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        };
+
+        // Open full dedicated Employee Details Page (Replaces modal pop-up)
+        window.viewStaff = function (index) {
+            var staff = allStaffList[index];
+            if (!staff) return;
+            window.location.href = 'staff-details.html?staff_id=' + encodeURIComponent(staff.staff_id);
+        };
+
+        // Confirm delete
+        window.confirmDelete = function (index) {
+            var staffList = readStaffStorage();
+            var deletedStaff = staffList[index];
+            if (!deletedStaff) return;
+
+            Swal.fire({
+                title: 'Delete Staff Member?',
+                text: 'Are you sure you want to delete "' + (deletedStaff.name || deletedStaff.staff_name || deletedStaff.staff_id) + '"?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#0f172a',
+                cancelButtonColor: '#dc2626',
+                confirmButtonText: 'Yes, Delete',
+                cancelButtonText: 'Cancel',
+                customClass: {
+                    cancelButton: 'btn-cancel-red'
+                }
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    if (window.ErpAuth && typeof window.ErpAuth.guardAction === 'function') {
+                        window.ErpAuth.guardAction({
+                            module: 'staff',
+                            action: 'd',
+                            target_id: deletedStaff.staff_id,
+                            target_name: deletedStaff.name || deletedStaff.staff_name || deletedStaff.staff_id,
+                            summary: 'Delete Staff record "' + (deletedStaff.name || deletedStaff.staff_name) + '" (' + deletedStaff.staff_id + ')',
+                            before_data: deletedStaff,
+                            payload: { staff_id: deletedStaff.staff_id, recordId: deletedStaff.staff_id, name: deletedStaff.name || deletedStaff.staff_name },
+                            executor_key: 'delete_staff',
+                            executeDirectFn: function () {
+                                var list = readStaffStorage();
+                                var idx = list.findIndex(function (s) { return s.staff_id === deletedStaff.staff_id; });
+                                if (idx !== -1) list.splice(idx, 1);
+                                localStorage.setItem('staff_data', JSON.stringify(list));
+
+                                var salaries = JSON.parse(localStorage.getItem('salary_data')) || [];
+                                var newSalaries = salaries.filter(function (s) { return s.staff_id !== deletedStaff.staff_id; });
+                                localStorage.setItem('salary_data', JSON.stringify(newSalaries));
+
+                                if (deletedStaff.id && window.ErpApi && typeof window.ErpApi.staff?.delete === 'function') {
+                                    window.ErpApi.staff.delete(deletedStaff.id).catch(function (e) { console.warn(e.message); });
+                                }
+                            },
+                            onFinished: function () {
+                                loadStaffData();
+                            }
+                        });
+                    } else {
+                        staffList.splice(index, 1);
+                        localStorage.setItem('staff_data', JSON.stringify(staffList));
+                        loadStaffData();
+                    }
+                }
+            });
+        };
+
+        // Quick Branded Payslip Viewer & Print Engine (No Prompts)
+        window.openStaffPayslip = function (staffId) {
+            var staffList = readStaffStorage();
+            var staff = staffList.find(function (s) { return s.staff_id === staffId; });
+            if (!staff) return;
+
+            var now = new Date();
+            var monthStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+            var salary = window.SaharaERP && window.SaharaERP.recalculateStaffMonthlySalary ? SaharaERP.recalculateStaffMonthlySalary(staffId, monthStr) : null;
+            if (!salary) {
+                salary = {
+                    basic_salary: staff.basic_salary || 0,
+                    sales_commission: 0,
+                    allowances: staff.allowances || 0,
+                    sio_deduction: staff.sio_deduction || 0,
+                    net_salary: (staff.basic_salary || 0) + (staff.allowances || 0),
+                    cars_sold_count: 0
+                };
+            }
+
+            var html = `
+                <div id="printPayslipDossier" style="background:#fff; padding:20px; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color:#1e293b; text-align:left;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:16px;">
+                        <div>
+                            <h4 style="margin:0; font-weight:800; color:#0f172a; text-transform:uppercase;">Sahara Motors W.L.L.</h4>
+                            <p style="margin:2px 0 0; font-size: 14px; color:#64748b;">Kingdom of Bahrain &bull; CR: 78219-1 &bull; Auto Dealership Showroom</p>
+                        </div>
+                        <div style="text-align:right;">
+                            <span class="badge ${salary.is_paid ? 'bg-success' : 'bg-warning text-dark'}" style="font-size: 14px; padding:6px 12px;">${salary.is_paid ? 'SALARY DISBURSED (PAID)' : 'PAYMENT PENDING'}</span>
+                            <div style="font-size: 14px; color:#64748b; margin-top:4px;">Period: <strong>${monthStr}</strong></div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0; font-size: 14px;">
+                        <div>
+                            <p style="margin:3px 0;"><strong>Staff Name:</strong> ${staff.name}</p>
+                            <p style="margin:3px 0;"><strong>Staff ID:</strong> <span style="font-family:monospace; color:#2563eb;">${staff.staff_id}</span></p>
+                            <p style="margin:3px 0;"><strong>Designation / Role:</strong> ${staff.role || 'Sales Associate'}</p>
+                            <p style="margin:3px 0;"><strong>CPR / National ID:</strong> ${staff.cpr || '-'}</p>
+                        </div>
+                        <div>
+                            <p style="margin:3px 0;"><strong>Bank Name:</strong> ${staff.bank_name || 'National Bank of Bahrain'}</p>
+                            <p style="margin:3px 0;"><strong>IBAN:</strong> <span style="font-family:monospace;">${staff.iban_number || 'N/A'}</span></p>
+                            <p style="margin:3px 0;"><strong>Salary Due Date:</strong> ${salary.salary_due_date || '-'}</p>
+                            <p style="margin:3px 0;"><strong>Cars Sold This Month:</strong> <span class="badge bg-primary">${salary.cars_sold_count || 0} Cars</span></p>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+                        <div>
+                            <table style="width:100%; border-collapse:collapse; font-size: 14px; border:1px solid #e2e8f0;">
+                                <thead>
+                                    <tr style="background:#0f172a; color:#fff;">
+                                        <th style="padding:8px 12px; text-align:left;">Earnings Component</th>
+                                        <th style="padding:8px 12px; text-align:right;">Amount (BHD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">Basic Salary</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:600;">${Number(salary.basic_salary || 0).toFixed(3)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">
+                                            Vehicle Volume Commission<br>
+                                            <small style="color:#64748b;">${salary.cars_sold_count || 0} unit(s) sold under tiered slabs</small>
+                                        </td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:600; color:#16a34a;">+ ${Number(salary.sales_commission || 0).toFixed(3)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">Monthly Allowances</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right;">+ ${Number(salary.allowances || 0).toFixed(3)}</td>
+                                    </tr>
+                                    <tr style="background:#f1f5f9; font-weight:bold;">
+                                        <td style="padding:8px 12px;">Gross Earnings</td>
+                                        <td style="padding:8px 12px; text-align:right; color:#0f172a;">${(Number(salary.basic_salary || 0) + Number(salary.sales_commission || 0) + Number(salary.allowances || 0)).toFixed(3)} BHD</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <table style="width:100%; border-collapse:collapse; font-size: 14px; border:1px solid #e2e8f0;">
+                                <thead>
+                                    <tr style="background:#0f172a; color:#fff;">
+                                        <th style="padding:8px 12px; text-align:left;">Deductions & Statutory</th>
+                                        <th style="padding:8px 12px; text-align:right;">Amount (BHD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">SIO Social Insurance (Company Paid)</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; color:#0369a1; font-weight:600;">${Number(salary.sio_deduction || 0).toFixed(3)} (Co. Paid)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">Salary Advances / Loans</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; color:#dc2626;">- 0.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">Unpaid Leave / Other Deductions</td>
+                                        <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; text-align:right; color:#dc2626;">- ${Number(salary.other_deductions || 0).toFixed(3)}</td>
+                                    </tr>
+                                    <tr style="background:#f1f5f9; font-weight:bold;">
+                                        <td style="padding:8px 12px;">Total Deductions</td>
+                                        <td style="padding:8px 12px; text-align:right; color:#dc2626;">- ${Number(salary.other_deductions || 0).toFixed(3)} BHD</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="background:#eff6ff; border:2px solid #2563eb; border-radius:8px; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                        <div>
+                            <span style="font-size: 14px; font-weight:700; text-transform:uppercase; color:#1e40af; letter-spacing:0.5px;">Net Salary Payable</span>
+                            <div style="font-size: 14px; color:#64748b;">Formula: Gross Earnings - Statutory Deductions</div>
+                        </div>
+                        <div style="font-size:22px; font-weight:800; color:#1e3a8a;">
+                            BHD ${Number(salary.net_salary || 0).toFixed(3)}
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; margin-top:30px; padding-top:16px; border-top:1px dashed #cbd5e1; font-size: 14px; color:#64748b;">
+                        <div style="text-align:center; width:30%;">
+                            <div style="border-bottom:1px solid #94a3b8; height:35px;"></div>
+                            <div style="margin-top:4px;">Prepared by (Accounts)</div>
+                        </div>
+                        <div style="text-align:center; width:30%;">
+                            <div style="border-bottom:1px solid #94a3b8; height:35px;"></div>
+                            <div style="margin-top:4px;">Verified by (HR Manager)</div>
+                        </div>
+                        <div style="text-align:center; width:30%;">
+                            <div style="border-bottom:1px solid #94a3b8; height:35px;"></div>
+                            <div style="margin-top:4px;">Employee Signature & Date</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            Swal.fire({
+                title: 'Staff Salary Payslip',
+                width: 850,
+                html: html,
+                showCancelButton: true,
+                confirmButtonText: '<i class="fas fa-print me-1"></i> Print Payslip',
+                cancelButtonText: 'Close',
+                confirmButtonColor: '#0f172a',
+                cancelButtonColor: '#dc2626',
+                customClass: {
+                    cancelButton: 'btn-cancel-red'
+                }
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    var printWin = window.open('', '_blank', 'width=900,height=700');
+                    if (!printWin) return;
+                    printWin.document.title = 'Payslip - ' + staff.name;
+                    var style = printWin.document.createElement('style');
+                    style.textContent = '@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; padding: 20px; } table { width: 100%; border-collapse: collapse; } }';
+                    printWin.document.head.appendChild(style);
+                    printWin.document.body.innerHTML = document.getElementById('printPayslipDossier').outerHTML;
+                    setTimeout(function () {
+                        printWin.focus();
+                        printWin.print();
+                        printWin.close();
+                    }, 300);
+                }
+            });
+        };
+
+        window.loadStaffData = loadStaffData;
+        window.loadSalespersons = loadStaffData;
+    </script>
+
+    <!-- Core Scripts -->
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="../vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="../vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="../vendor/notyf/notyf.min.js"></script>
+    <script src="../vendor/simplebar/dist/simplebar.min.js"></script>
+    <script src="../assets/js/volt.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Expense &amp; Disbursement Ledger | Sahara Motors ERP</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP - Expense Ledger & Multi-Installment Management">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+    <!-- FontAwesome, Bootstrap Icons, SweetAlert -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Volt, Custom ERP, and Sahara Split View Design System CSS -->
+    <link type="text/css" href="../css/volt.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+</head>
+
+<style>
+    #sidebarMenu,
+    #sidebarMenu .sidebar-inner,
+    #sidebarMenu .simplebar-content,
+    #sidebarMenu .simplebar-content-wrapper {
+        overflow-x: hidden !important;
+    }
+    .expense-header-icon-box {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        background-color: #2563eb;
+        border-radius: 13px;
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+    }
+    .sahara-records-table thead th {
+        white-space: nowrap !important;
+        font-size: 11.5px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        color: #0f172a !important;
+        background-color: #eef2fa !important;
+        padding: 12px 14px !important;
+    }
+    .sahara-records-table tbody td {
+        padding: 12px 14px !important;
+        font-size: 13.5px !important;
+        vertical-align: middle !important;
+    }
+</style>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- 1. Page Header (Sahara Standard) -->
+            <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="sales-header-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Daily Expense &amp; Payout Ledger</h4>
+                            <span class="badge rounded-pill fw-bold" id="expenseCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">5 Vouchers</span>
+                        </div>
+                        <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Audit trail for vehicle overhaul costs, multi-installment vendor disbursements, and operating overheads.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Four Modern Pastel Stat Cards with Wave SVG -->
+            <div class="row g-3 mb-4" id="expenseStatCardsRow">
+                <!-- Card 1: Total Invoiced / Bill -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #edf5ff 0%, #dbeafe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(191, 219, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #cce3fe; color: #0066ff;">
+                            <i class="fas fa-receipt fs-5" style="color: #0066ff;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Total Invoiced / Bill</div>
+                            <div class="fw-bold text-dark font-monospace" id="kpiTotalBill" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Total Disbursed / Paid -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(167, 243, 208, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #a7f3d0; color: #10b981;">
+                            <i class="fas fa-check-circle fs-5" style="color: #10b981;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Total Disbursed / Paid</div>
+                            <div class="fw-bold text-success font-monospace" id="kpiTotalPaid" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Outstanding Due Balance -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(254, 205, 211, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #fecdd3; color: #e11d48;">
+                            <i class="fas fa-clock fs-5" style="color: #e11d48;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Outstanding Due Balance</div>
+                            <div class="fw-bold text-danger font-monospace" id="kpiTotalDue" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Claimable Input VAT (10%) -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card-modern gap-3" style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);">
+                        <svg class="stat-card-wave" viewBox="0 0 120 60" preserveAspectRatio="none">
+                            <path d="M0,60 C40,20 80,50 120,10 L120,60 Z" fill="rgba(221, 214, 254, 0.45)"/>
+                        </svg>
+                        <div class="stat-icon-badge" style="background-color: #ddd6fe; color: #8b5cf6;">
+                            <i class="fas fa-percentage fs-5" style="color: #8b5cf6;"></i>
+                        </div>
+                        <div class="stat-info-group">
+                            <div class="text-secondary fw-semibold" style="font-size: 12px; margin-bottom: 2px;">Claimable Input VAT (10%)</div>
+                            <div class="fw-bold text-dark font-monospace" id="kpiTotalVat" style="font-size: 20px; line-height: 1;">BHD 0.000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Scenario Filters & Top Action Buttons Row (Sahara Standard) -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <!-- Left: Type Scenario Filter Buttons -->
+                <div class="d-flex align-items-center gap-2">
+                    <span class="scenario-label">TYPE:</span>
+                    <div class="d-flex align-items-center gap-2 flex-wrap" role="group" id="expenseTypeFilterGroup">
+                        <input type="hidden" id="filterType" value="">
+                        <button type="button" class="scenario-btn active" data-expense-type="">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="me-1.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                            All
+                        </button>
+                        <button type="button" class="scenario-btn" data-expense-type="vehicle">
+                            <i class="fas fa-car me-1.5" style="color: #0066ff;"></i> Vehicle Direct
+                        </button>
+                        <button type="button" class="scenario-btn" data-expense-type="overhead">
+                            <i class="fas fa-building me-1.5" style="color: #0284c7;"></i> Showroom Overhead
+                        </button>
+                        <button type="button" class="scenario-btn" data-expense-type="payout">
+                            <i class="fas fa-handshake me-1.5" style="color: #10b981;"></i> Direct Payout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Export Excel & Record Expense Buttons -->
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button type="button" class="btn-export-excel-modern" onclick="exportExpensesToExcel()">
+                        <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                    </button>
+                    <a href="../expenses.html" class="btn-scenario-new-sale">
+                        <i class="fas fa-plus me-1.5"></i> Record Expense
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. Single Unified Search & Date Range Toolbar (No cutoff, perfectly aligned) -->
+            <div class="sales-unified-toolbar">
+                <div class="d-flex align-items-center flex-wrap gap-2 flex-grow-1">
+                    <!-- Search Box -->
+                    <div class="sales-search-box">
+                        <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                        <input type="text" id="tableSearch" placeholder="Search voucher, payee, vehicle, bill #...">
+                    </div>
+
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+
+                    <!-- Payment Status Select Filter -->
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-credit-card-2-front text-primary" style="font-size: 14px;"></i>
+                        <span class="fw-bold text-dark" style="font-size: 13px;">Status:</span>
+                        <select id="filterStatus" class="form-select form-select-sm" style="border-radius: 8px; width: 140px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; height: 35px; color: #1e293b; background-color: #ffffff; cursor: pointer;">
+                            <option value="" selected>All Statuses</option>
+                            <option value="Full Payment">Paid in Full</option>
+                            <option value="Partial Payment">Partial (Due)</option>
+                            <option value="Due / Unpaid">Unpaid / Due</option>
+                        </select>
+                    </div>
+
+                    <div class="sales-toolbar-divider d-none d-md-block"></div>
+
+                    <!-- Date Range Filter -->
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <i class="bi bi-calendar3 text-muted" style="font-size: 14px;"></i>
+                        <span class="fw-bold text-dark" style="font-size: 13px;">Date:</span>
+                        <input type="date" id="tableDateFrom" class="date-filter-box" placeholder="dd-mm-yyyy">
+                        <span class="text-muted" style="font-size: 13px;">to</span>
+                        <input type="date" id="tableDateTo" class="date-filter-box" placeholder="dd-mm-yyyy">
+                        <button type="button" class="btn-clear-date-filter" id="tableDateReset" title="Clear dates">✕</button>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted small">Show:</span>
+                    <select id="expensePageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 5. Main Records Table Container (Sahara Main Card) -->
+            <div class="sahara-main-card mb-4">
+                <div class="table-responsive">
+                    <table class="table sahara-records-table align-middle mb-0" id="mainErpTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="width: 38px;">
+                                    <input type="checkbox" class="form-check-input select-all-cb">
+                                </th>
+                                <th class="ps-3" style="width: 140px;">VOUCHER / DATE</th>
+                                <th style="min-width: 170px;">PAYEE / VENDOR</th>
+                                <th style="min-width: 160px;">CATEGORY</th>
+                                <th style="min-width: 170px;">TARGET VEHICLE</th>
+                                <th class="text-end pe-3" style="width: 130px;">TOTAL BILL</th>
+                                <th class="text-end pe-3" style="width: 140px;">PAID AMOUNT</th>
+                                <th class="text-end pe-3" style="width: 130px;">BALANCE DUE</th>
+                                <th class="text-center" style="width: 150px;">STATUS</th>
+                                <th class="text-center" style="width: 110px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseTableBody">
+                            <!-- Populated dynamically by expense-tables.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 1: View Expense Voucher & Multi-Installment History -->
+        <div class="modal fade" id="viewExpenseModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+                    <div class="modal-header py-3 px-4 bg-dark text-white d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <div class="d-flex align-items-center justify-content-center rounded-2 bg-primary text-white" style="width: 36px; height: 36px;">
+                                <i class="fas fa-file-invoice-dollar fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title mb-0 fw-bold text-white">Expense &amp; Disbursement Voucher Statement</h5>
+                                <small class="text-white-50">Complete voucher audit record including multi-installment disbursement timeline.</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4 bg-light" id="viewExpenseModalBody">
+                        <!-- Dynamic Voucher Details & Installment History -->
+                    </div>
+                    <div class="modal-footer py-2.5 px-4 bg-white border-top d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary px-3" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-1"></i> Close
+                        </button>
+                        <button type="button" class="btn btn-primary px-4 fw-semibold" onclick="window.print()">
+                            <i class="fas fa-print me-1.5"></i> Print Voucher
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 2: Record Subsequent Installment / Pay Balance -->
+        <div class="modal fade" id="addInstallmentModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+                    <div class="modal-header py-3 px-4 bg-primary text-white d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fas fa-hand-holding-usd fs-5"></i>
+                            <h5 class="modal-title mb-0 fw-bold text-white">Record Next Installment Payment</h5>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4 bg-light">
+                        <!-- Voucher Quick Header -->
+                        <div class="p-3 mb-3 rounded bg-white border">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-muted small">Voucher ID:</span>
+                                <span class="fw-bold font-monospace text-primary" id="instVoucherId">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-muted small">Payee / Vendor:</span>
+                                <span class="fw-bold text-dark" id="instPayee">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-muted small">Total Bill:</span>
+                                <span class="font-monospace fw-bold" id="instTotalBill">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-muted small">Previously Paid:</span>
+                                <span class="font-monospace fw-bold text-success" id="instPaidSoFar">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-1 mt-1">
+                                <span class="text-muted small fw-bold">Remaining Due:</span>
+                                <span class="font-monospace fw-bold text-danger fs-6" id="instDueBalance">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Installment Input Form -->
+                        <form id="installmentForm">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Payment Date <span class="text-danger">*</span></label>
+                                <input type="date" id="instDate" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Installment Amount to Disburse (BHD) <span class="text-danger">*</span></label>
+                                <input type="number" step="0.001" min="0.001" id="instAmount" class="form-control font-monospace fw-bold fs-6 text-success" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Disbursement Mode <span class="text-danger">*</span></label>
+                                <select id="instMethod" class="form-select">
+                                    <option value="Petty Cash Till">Petty Cash Till (Showroom Cashier)</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="BenefitPay">BenefitPay QR / Mobile</option>
+                                    <option value="Cheque">Cheque Payout</option>
+                                    <option value="Corporate Card">Corporate Card</option>
+                                </select>
+                            </div>
+                            <div class="mb-3" id="instBankCol" style="display: none;">
+                                <label class="form-label small fw-bold">Bank Account</label>
+                                <select id="instBank" class="form-select">
+                                    <option value="National Bank of Bahrain (NBB)">National Bank of Bahrain (NBB)</option>
+                                    <option value="Bank of Bahrain & Kuwait (BBK)">Bank of Bahrain & Kuwait (BBK)</option>
+                                    <option value="Ahli United Bank (AUB)">Ahli United Bank (AUB)</option>
+                                    <option value="BenefitPay Corporate (39112233)">BenefitPay Corporate</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Cheque # or Bank Transaction Reference</label>
+                                <input type="text" id="instRef" class="form-control" placeholder="e.g. TRX-99214 / CHQ-1049">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Disbursed By <span class="text-danger">*</span></label>
+                                <input type="text" id="instDisbursedBy" class="form-control" value="Suriya (Admin)" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Installment Note / Remarks</label>
+                                <input type="text" id="instNote" class="form-control" placeholder="e.g. 2nd Installment / Final Balance Settlement">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer py-2.5 px-4 bg-white border-top d-flex justify-content-between">
+                        <button type="button" class="btn btn-cancel-red btn-sm px-3" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-1"></i> Cancel
+                        </button>
+                        <button type="button" class="btn btn-success btn-sm px-4 fw-bold" id="btnSaveInstallment">
+                            <i class="fas fa-check-circle me-1.5"></i> Save &amp; Disburse Payment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Essential Scripts -->
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+    <!-- Modular Expense Ledger Logic -->
+    <script src="../assets/js/expenses/expense-tables.js"></script>
+</body>
+
+</html>

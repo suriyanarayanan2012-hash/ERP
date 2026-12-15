@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <script>
+        // Redirect legacy manual VAT page to official NBR Government VAT ledger in Accounting Dashboard
+        window.location.replace("../accounting-dashboard.html#tab-gov-vat");
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - ERP Dashboard - View VAT Records</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP Dashboard">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="../assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="../assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Sweet Alert -->
+    <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Notyf -->
+    <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS -->
+    <link type="text/css" href="../css/volt.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+    <style>
+        #sidebarMenu,
+        .sidebar,
+        #sidebarMenu .sidebar-inner,
+        .sidebar .sidebar-inner,
+        #sidebarMenu .simplebar-content-wrapper,
+        .sidebar .simplebar-content-wrapper {
+            overflow-x: hidden !important;
+        }
+        #sidebarMenu .simplebar-track.simplebar-horizontal,
+        .sidebar .simplebar-track.simplebar-horizontal {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+        }
+        .sidebar .multi-level .nav-link,
+        #sidebarMenu .multi-level .nav-link {
+            white-space: normal !important;
+        }
+    </style>
+</head>
+
+<body>
+        <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content">
+        <!-- Overdue Alerts Panel -->
+        <div class="alert alert-danger shadow-sm d-none align-items-center justify-content-between mb-4 p-3" id="vatOverdueBanner" style="border-radius: 8px;">
+            <div class="d-flex align-items-center">
+                <span class="fs-4 me-3"><i class="fas fa-exclamation-triangle"></i></span>
+                <div>
+                    <h6 class="alert-heading fw-bold mb-1">Filing Deadlines Approaching or Overdue!</h6>
+                    <p class="mb-0 small" id="vatOverdueMessage">One or more of your active VAT returns has exceeded its submission quarter deadline. Please finalize submissions immediately.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Panel -->
+        <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 12px; background: #fff;">
+            <div class="row g-3">
+                <!-- Search & Date Range Row -->
+                <div class="col-12 col-lg-7">
+                    <label class="form-label fw-bold text-muted small"><i class="fas fa-search me-1"></i> SEARCH REGISTER</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search Customer, CPR, VAT ID..." style="border-radius: 6px;">
+                </div>
+                <div class="col-12 col-lg-5">
+                    <label class="form-label fw-bold text-muted small"><i class="fas fa-filter me-1"></i> DATE RANGE</label>
+                    <div class="d-flex gap-2">
+                        <input type="date" id="dateFromFilter" class="form-control" style="border-radius: 8px; font-size: 1.025rem;" placeholder="From">
+                        <input type="date" id="dateToFilter" class="form-control" style="border-radius: 8px; font-size: 1.025rem;" placeholder="To">
+                        <button type="button" id="dateResetBtn" class="btn btn-sm btn-outline-secondary" title="Clear Date Filter" style="border-radius: 6px;"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Dropdowns Row -->
+                <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted small"><i class="fas fa-calendar-alt me-1"></i> FILING QUARTER</label>
+                    <select id="quarterFilter" class="form-select" style="border-radius: 6px;">
+                        <option value="">All Quarters</option>
+                        <option value="Q1">Q1 (Jan - Mar)</option>
+                        <option value="Q2">Q2 (Apr - Jun)</option>
+                        <option value="Q3">Q3 (Jul - Sep)</option>
+                        <option value="Q4">Q4 (Oct - Dec)</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted small"><i class="fas fa-info-circle me-1"></i> STATUS</label>
+                    <select id="statusFilter" class="form-select" style="border-radius: 6px;">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Submitted">Submitted</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Table Grid -->
+        <div class="card border-0 shadow mb-4" style="border-radius: 12px; overflow: hidden; background: #fff;">
+            <div class="card-header text-dark py-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); color: #0f172a; border-bottom: 2px solid #dbeafe;">
+                <h5 class="mb-0 fw-bold"><i class="fas fa-list me-2 text-info"></i>VAT Registry Ledger</h5>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-info" id="vatCountBadge">0 Records</span>
+                    <button type="button" class="btn btn-sm btn-success text-white d-inline-flex align-items-center gap-1 font-monospace shadow-sm" onclick="exportTableToExcel('vatTable', 'vat_registry.xls')" style="font-weight: 600;">
+                        <i class="fas fa-file-excel"></i> Export Excel
+                    </button>
+                    <a href="../vat.html" class="btn btn-sm btn-primary d-inline-flex align-items-center ms-1" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1.5px solid #1e40af;">
+                        <svg class="icon icon-xs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Add VAT Record
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table id="vatTable" class="table table-centered table-nowrap mb-0 rounded align-middle" style="width: 100%; border-collapse: collapse;">
+                        <thead style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                            <tr>
+                                <th class="ps-4 py-3 text-secondary fw-bold" style="font-size: 14px;">VAT ID</th>
+                                <th class="py-3 text-secondary fw-bold" style="font-size: 14px;">CUSTOMER / CPR</th>
+                                <th class="py-3 text-secondary fw-bold" style="font-size: 14px;">QUARTER & DATES</th>
+                                <th class="py-3 text-secondary fw-bold text-end" style="font-size: 14px;">PURCHASES</th>
+                                <th class="py-3 text-secondary fw-bold text-end" style="font-size: 14px;">SALES</th>
+                                <th class="py-3 text-secondary fw-bold text-end" style="font-size: 14px;">VAT (10%)</th>
+                                <th class="py-3 text-secondary fw-bold text-center" style="font-size: 14px;">STATUS</th>
+                                <th class="py-3 text-secondary fw-bold text-center" style="font-size: 14px;">DOC</th>
+                                <th class="pe-4 py-3 text-secondary fw-bold text-end" style="font-size: 14px;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vatTableBody">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Detail Modal (Landscape Widescreen with Print) -->
+        <div class="modal fade" id="vatDetailsModal" tabindex="-1" aria-labelledby="vatDetailsModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow: hidden;">
+                    <div class="modal-header p-4 text-dark d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border-bottom: 2px solid #dbeafe;">
+                        <div class="d-flex align-items-center gap-2">
+                            <span style="color:#f59e0b; font-size:1.25rem;">&#9889;</span>
+                            <h5 class="modal-title fw-bold text-white mb-0" id="vatDetailsModalLabel">Full VAT Record Specifications (Landscape)</h5>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="button" class="btn btn-sm btn-primary px-3 py-1 shadow-sm fw-bold" id="btnPrintVatModalHeader">
+                                <i class="fas fa-print me-1"></i> Print VAT Record
+                            </button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="modal-body p-4" id="modalDetailsContent" style="background: #f8fafc; max-height: 75vh; overflow-y: auto;">
+                        <!-- Content will be injected dynamically -->
+                    </div>
+                    <div class="modal-footer bg-light p-3 border-top-0 d-flex justify-content-between align-items-center" style="border-radius: 0 0 12px 12px;">
+                        <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal" style="border-radius: 6px;">Close</button>
+                        <div id="modalFooterActions" class="d-flex align-items-center gap-2">
+                            <!-- Dynamic edit and print inject -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="../vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="../vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="../vendor/chartist/dist/chartist.min.js"></script>
+    <script src="../vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script>
+    <script src="../vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script>
+    <script src="../vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.27.0/moment.min.js"></script>
+    <script src="../vendor/notyf/notyf.min.js"></script>
+    <script src="../vendor/simplebar/dist/simplebar.min.js"></script>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="../assets/js/volt.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const notyf = new Notyf({ duration: 4000, position: { x: 'right', y: 'top' } });
+            
+            const SaharaERP = {
+                read: function(key) {
+                    try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e) { return []; }
+                },
+                write: function(key, val) {
+                    localStorage.setItem(key, JSON.stringify(val));
+                }
+            };
+
+            // Seed VAT Data if empty
+            const seedData = [
+                {
+                    vat_id: "VAT-2026-8021",
+                    customer_name: "Sahara Logistics Co.",
+                    cpr_number: "201948831",
+                    contact_number: "+973 17822941",
+                    email: "accounts@saharalogistics.com",
+                    period_start_date: "2026-01-15",
+                    period_end_date: "2026-03-31",
+                    quarter: "Q1 (2026)",
+                    submission_month: "April",
+                    purchase_amount: "15400.000",
+                    sales_amount: "28250.000",
+                    vat_percentage: "10",
+                    profit_margin: "12850.000",
+                    profit_margin_percentage: "83.44",
+                    full_margin_percentage: "45.49",
+                    vat_amount: "2825.000",
+                    status: "Approved",
+                    remarks: "First quarter tax submission approved without revisions.",
+                    document_filename: "q1_filing_completed.pdf",
+                    created_at: "2026-03-31T11:00:00Z"
+                },
+                {
+                    vat_id: "VAT-2026-4412",
+                    customer_name: "Red Bull Bahrain WLL",
+                    cpr_number: "98341258",
+                    contact_number: "+973 39441255",
+                    email: "taxation@redbull.com.bh",
+                    period_start_date: "2026-04-01",
+                    period_end_date: "2026-06-30",
+                    quarter: "Q2 (2026)",
+                    submission_month: "July",
+                    purchase_amount: "4190.000",
+                    sales_amount: "9850.000",
+                    vat_percentage: "10",
+                    profit_margin: "5660.000",
+                    profit_margin_percentage: "135.08",
+                    full_margin_percentage: "57.46",
+                    vat_amount: "985.000",
+                    status: "Pending",
+                    remarks: "Calculated draft for mid-year submission filing review.",
+                    document_filename: null,
+                    created_at: "2026-05-19T06:00:00Z"
+                }
+            ];
+
+            let rawData = SaharaERP.read('vat_data');
+            if (rawData.length === 0) {
+                SaharaERP.write('vat_data', seedData);
+                rawData = seedData;
+            }
+
+            const tableBody = document.getElementById('vatTableBody');
+            const vatCountBadge = document.getElementById('vatCountBadge');
+
+            const searchInput = document.getElementById('searchInput');
+            const quarterFilter = document.getElementById('quarterFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const dateFromFilter = document.getElementById('dateFromFilter');
+            const dateToFilter = document.getElementById('dateToFilter');
+
+            // Render Table function
+            function renderTable() {
+                const searchVal = searchInput.value.toLowerCase();
+                const quarterVal = quarterFilter.value;
+                const statusVal = statusFilter.value;
+                const dateFromVal = dateFromFilter.value;
+                const dateToVal = dateToFilter.value;
+
+                let data = SaharaERP.read('vat_data');
+                let overdueCount = 0;
+                const now = new Date();
+
+                // Compute overdue deadlines
+                data.forEach(item => {
+                    if (item.status !== "Approved" && item.status !== "Submitted" && item.period_end_date) {
+                        const end = new Date(item.period_end_date);
+                        if (!isNaN(end.getTime())) {
+                            let deadline = null;
+                            const year = end.getFullYear();
+                            const month = end.getMonth();
+                            if (month >= 0 && month <= 2) deadline = new Date(year, 3, 30);
+                            else if (month >= 3 && month <= 5) deadline = new Date(year, 6, 31);
+                            else if (month >= 6 && month <= 8) deadline = new Date(year, 9, 31);
+                            else deadline = new Date(year + 1, 0, 31);
+
+                            if (deadline < now) {
+                                overdueCount++;
+                            }
+                        }
+                    }
+                });
+
+                // Overdue warning banner
+                const banner = document.getElementById('vatOverdueBanner');
+                if (overdueCount > 0) {
+                    banner.classList.remove('d-none');
+                    banner.classList.add('d-flex');
+                    document.getElementById('vatOverdueMessage').innerHTML = `You have <strong>${overdueCount} pending VAT return(s)</strong> that have passed their legislative filing quarterly deadlines. Please review and approve these immediately to mitigate penalty compliance risks.`;
+                } else {
+                    banner.classList.remove('d-flex');
+                    banner.classList.add('d-none');
+                }
+
+                // Filter Loop
+                let filtered = data.filter(item => {
+                    // Text Search
+                    const searchMatch = !searchVal || 
+                        item.vat_id.toLowerCase().includes(searchVal) ||
+                        (item.customer_name || '').toLowerCase().includes(searchVal) ||
+                        (item.cpr_number || '').toLowerCase().includes(searchVal);
+
+                    // Quarter
+                    const quarterMatch = !quarterVal || (item.quarter || '').includes(quarterVal);
+
+                    // Status
+                    const statusMatch = !statusVal || item.status === statusVal;
+
+                    // Date range
+                    let dateMatch = true;
+                    if (dateFromVal || dateToVal) {
+                        if (!item.period_start_date) {
+                            dateMatch = false;
+                        } else {
+                            const date = new Date(item.period_start_date);
+                            if (dateFromVal && date < new Date(dateFromVal)) dateMatch = false;
+                            if (dateToVal && date > new Date(dateToVal)) dateMatch = false;
+                        }
+                    }
+
+                    return searchMatch && quarterMatch && statusMatch && dateMatch;
+                });
+
+                tableBody.innerHTML = '';
+                vatCountBadge.textContent = `${filtered.length} Record(s)`;
+
+                if (filtered.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-muted">
+                                <i class="fas fa-folder-open fs-2 mb-3 d-block text-secondary"></i>
+                                No VAT return records match the active search filters.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                filtered.forEach(item => {
+                    // Status styling badge
+                    let badgeClass = 'bg-warning';
+                    if (item.status === 'Approved') badgeClass = 'bg-success';
+                    else if (item.status === 'Submitted') badgeClass = 'bg-info';
+                    else if (item.status === 'Rejected') badgeClass = 'bg-danger';
+
+                    // Document tag representation
+                    const docTag = item.document_filename 
+                        ? `<button type="button" class="btn btn-sm btn-outline-info py-0 px-2" onclick="event.stopPropagation(); viewVatDoc('${item.vat_id}')"><i class="fas fa-file-pdf me-1"></i> View / Download</button>` 
+                        : '<span class="text-muted small">None</span>';
+
+                    const tr = document.createElement('tr');
+                    tr.style.cursor = 'pointer';
+                    tr.className = 'hover-bg-light';
+                    tr.innerHTML = `
+                        <td class="ps-4 py-3 fw-bold text-dark">${item.vat_id}</td>
+                        <td class="py-3">
+                            <div class="d-block">
+                                <span class="fw-semibold text-dark">${item.customer_name}</span>
+                                <small class="text-muted d-block" style="font-size: 14px;">CPR/VAT: ${item.cpr_number}</small>
+                            </div>
+                        </td>
+                        <td class="py-3">
+                            <div class="d-block">
+                                <span class="badge bg-gray-600">${item.quarter}</span>
+                                <small class="text-muted d-block" style="font-size: 14px;">${item.period_start_date} to ${item.period_end_date}</small>
+                            </div>
+                        </td>
+                        <td class="py-3 text-end fw-bold text-danger">${parseFloat(item.purchase_amount).toFixed(3)}</td>
+                        <td class="py-3 text-end fw-bold text-success">${parseFloat(item.sales_amount).toFixed(3)}</td>
+                        <td class="py-3 text-end fw-bold text-primary">${parseFloat(item.vat_amount).toFixed(3)}</td>
+                        <td class="py-3 text-center"><span class="badge ${badgeClass} text-white">${item.status}</span></td>
+                        <td class="py-3 text-center">${docTag}</td>
+                        <td class="pe-4 py-3 text-end" onclick="event.stopPropagation();">
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-link text-info p-0 fs-6" onclick="viewDetails('${item.vat_id}')" title="View Full Specs"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </td>
+                    `;
+                    tr.addEventListener('click', () => viewDetails(item.vat_id));
+                    tableBody.appendChild(tr);
+                });
+            }
+
+            // View specification details
+            window.viewDetails = function(vatId) {
+                const data = SaharaERP.read('vat_data');
+                const item = data.find(v => v.vat_id === vatId);
+
+                if (!item) {
+                    notyf.error('VAT Record details could not be parsed.');
+                    return;
+                }
+
+                let detailsHtml = `
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <h6 class="text-secondary small fw-bold">VAT RECORD PARAMETERS</h6>
+                            <table class="table table-sm table-borderless small mb-0">
+                                <tr><td class="fw-bold text-muted" width="40%">VAT Record ID:</td><td class="text-dark fw-bold">${item.vat_id}</td></tr>
+                                <tr><td class="fw-bold text-muted">Customer Name:</td><td class="text-dark">${item.customer_name}</td></tr>
+                                <tr><td class="fw-bold text-muted">CPR / VAT Number:</td><td class="text-dark">${item.cpr_number}</td></tr>
+                                <tr><td class="fw-bold text-muted">Contact Number:</td><td class="text-dark">${item.contact_number}</td></tr>
+                                <tr><td class="fw-bold text-muted">Email Address:</td><td class="text-dark">${item.email}</td></tr>
+                                <tr><td class="fw-bold text-muted">Created Timestamp:</td><td class="text-dark">${new Date(item.created_at || '').toLocaleString()}</td></tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-secondary small fw-bold">LEGISLATIVE TIMING & CALCULATIONS</h6>
+                            <table class="table table-sm table-borderless small mb-0">
+                                <tr><td class="fw-bold text-muted" width="45%">Start Period Date:</td><td class="text-dark">${item.period_start_date}</td></tr>
+                                <tr><td class="fw-bold text-muted">End Period Date:</td><td class="text-dark">${item.period_end_date}</td></tr>
+                                <tr><td class="fw-bold text-muted">Auto Quarter:</td><td class="text-dark fw-bold text-success">${item.quarter}</td></tr>
+                                <tr><td class="fw-bold text-muted">Submission Month:</td><td class="text-dark fw-bold text-primary">${item.submission_month}</td></tr>
+                                <tr><td class="fw-bold text-muted">Status:</td><td><span class="badge bg-gray-700 text-white">${item.status}</span></td></tr>
+                                <tr><td class="fw-bold text-muted">Document:</td><td class="text-success fw-semibold">${item.document_filename || 'Not Attached'}</td></tr>
+                            </table>
+                        </div>
+                        <div class="col-12 mt-3 pt-3 border-top">
+                            <h6 class="text-primary small fw-bold">FINANCIAL COMPUTATIONS</h6>
+                            <div class="row text-center g-2">
+                                <div class="col-md-3 bg-light p-2 rounded">
+                                    <small class="text-muted fw-bold d-block">PURCHASES</small>
+                                    <span class="fs-5 fw-bold text-danger">BD ${parseFloat(item.purchase_amount).toFixed(3)}</span>
+                                </div>
+                                <div class="col-md-3 bg-light p-2 rounded">
+                                    <small class="text-muted fw-bold d-block">SALES</small>
+                                    <span class="fs-5 fw-bold text-success">BD ${parseFloat(item.sales_amount).toFixed(3)}</span>
+                                </div>
+                                <div class="col-md-3 bg-light p-2 rounded">
+                                    <small class="text-muted fw-bold d-block">PROFIT MARGIN</small>
+                                    <span class="fs-5 fw-bold text-dark">BD ${parseFloat(item.profit_margin).toFixed(3)}</span>
+                                    <small class="text-muted d-block" style="font-size: 13px;">Marg: ${item.profit_margin_percentage}% / Full: ${item.full_margin_percentage}%</small>
+                                </div>
+                                <div class="col-md-3 bg-primary text-white p-2 rounded">
+                                    <small class="text-white-50 fw-bold d-block">VAT DUE (${item.vat_percentage}%)</small>
+                                    <span class="fs-5 fw-bold text-white">BD ${parseFloat(item.vat_amount).toFixed(3)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-2 bg-light p-3 rounded" style="border-left: 4px solid #cbd5e1;">
+                            <h6 class="small fw-bold text-secondary mb-1">Supplementary Remarks / Notes:</h6>
+                            <p class="mb-0 text-dark small" style="white-space: pre-wrap;">${item.remarks || 'No remarks provided.'}</p>
+                        </div>
+                    </div>
+                `;
+
+                const printVatRecord = function () {
+                    const printConfig = {
+                        title: `VAT Compliance Record: ${item.vat_id}`,
+                        subtitle: `Client: ${item.customer_name} &bull; Quarter: ${item.quarter} &bull; Sahara Motors ERP`,
+                        badge: (item.status || 'Active').toUpperCase(),
+                        sections: [
+                            {
+                                title: 'Client & Period Parameters',
+                                fields: [
+                                    ['VAT Record ID', item.vat_id],
+                                    ['Customer Name', item.customer_name],
+                                    ['CPR / VAT Number', item.cpr_number],
+                                    ['Contact Number', item.contact_number],
+                                    ['Period Date Range', `${item.period_start_date} to ${item.period_end_date}`],
+                                    ['Auto Quarter / Month', `${item.quarter} (${item.submission_month})`]
+                                ]
+                            },
+                            {
+                                title: 'Financials & Tax Computations (BHD)',
+                                fields: [
+                                    ['Purchases Total', `BHD ${parseFloat(item.purchase_amount).toFixed(3)}`],
+                                    ['Sales Total', `BHD ${parseFloat(item.sales_amount).toFixed(3)}`],
+                                    ['Gross Profit Margin', `BHD ${parseFloat(item.profit_margin).toFixed(3)}`],
+                                    ['VAT Due Percentage', `${item.vat_percentage}%`],
+                                    ['Net VAT Due', `BHD ${parseFloat(item.vat_amount).toFixed(3)}`],
+                                    ['Audit Document', item.document_filename || 'Not Attached']
+                                ]
+                            }
+                        ],
+                        notes: item.remarks || 'No supplementary remarks provided.'
+                    };
+                    if (window.SaharaERP && window.SaharaERP.printLandscapeRecord) {
+                        SaharaERP.printLandscapeRecord(printConfig);
+                    } else {
+                        window.print();
+                    }
+                };
+
+                document.getElementById('modalDetailsContent').innerHTML = detailsHtml;
+                document.getElementById('modalFooterActions').innerHTML = `
+                    <button type="button" class="btn btn-primary px-3 shadow-sm fw-bold me-2" id="btnPrintVatModalFooter">
+                        <i class="fas fa-print me-1"></i> Print VAT Record
+                    </button>
+                    <a href="../vat.html?edit_id=${encodeURIComponent(item.vat_id)}" class="btn btn-warning px-4 text-dark fw-bold me-2" style="border-radius: 6px;"><i class="fas fa-edit me-1"></i> Edit</a>
+                    <button type="button" class="btn btn-danger px-4 fw-bold" id="btnDeleteVatModalFooter" style="border-radius: 6px;"><i class="fas fa-trash me-1"></i> Delete</button>
+                `;
+                const delVatBtn = document.getElementById('btnDeleteVatModalFooter');
+                if (delVatBtn) {
+                    delVatBtn.onclick = function () {
+                        const inst = bootstrap.Modal.getInstance(document.getElementById('vatDetailsModal'));
+                        if (inst) inst.hide();
+                        deleteRecord(item.vat_id);
+                    };
+                }
+
+                const headerBtn = document.getElementById('btnPrintVatModalHeader');
+                if (headerBtn) headerBtn.onclick = printVatRecord;
+                const footerBtn = document.getElementById('btnPrintVatModalFooter');
+                if (footerBtn) footerBtn.onclick = printVatRecord;
+
+                const modal = new bootstrap.Modal(document.getElementById('vatDetailsModal'));
+                modal.show();
+            };
+
+            // Delete Record
+            window.deleteRecord = function(vatId) {
+                Swal.fire({
+                    title: 'Remove VAT Record?',
+                    text: `Are you sure you want to permanently delete VAT record: ${vatId}?`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, Delete Record'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        let data = SaharaERP.read('vat_data');
+                        const filtered = data.filter(v => v.vat_id !== vatId);
+                        SaharaERP.write('vat_data', filtered);
+                        notyf.success('VAT record deleted successfully.');
+                        renderTable();
+                    }
+                });
+            };
+
+            // Filter Event Listeners
+            searchInput.addEventListener('input', renderTable);
+            quarterFilter.addEventListener('change', renderTable);
+            statusFilter.addEventListener('change', renderTable);
+            dateFromFilter.addEventListener('change', renderTable);
+            dateToFilter.addEventListener('change', renderTable);
+            const dateResetBtn = document.getElementById('dateResetBtn');
+            if (dateResetBtn) {
+                dateResetBtn.addEventListener('click', function () {
+                    dateFromFilter.value = '';
+                    dateToFilter.value = '';
+                    renderTable();
+                });
+            }
+
+            window.viewVatDoc = function(vatId) {
+                const list = SaharaERP.read('vat_data');
+                const item = list.find(v => v.vat_id === vatId);
+                if (!item || !item.document_filename) return;
+                if (window.SaharaERP?.viewStoredDocument) {
+                    SaharaERP.viewStoredDocument(item.document_filename, item.document_data || null, 'VAT Audit Attachment');
+                }
+            };
+
+            // Initial render
+            renderTable();
+            window.notyf = notyf;
+        });
+    </script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+</body>
+
+</html>

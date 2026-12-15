@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Record Daily Expense &amp; Payouts | Sahara Motors ERP</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP - Record workshop expenses, vendor bills, and multi-installment disbursements">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
+    <!-- FontAwesome & SweetAlert -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Volt & Custom CSS -->
+    <link type="text/css" href="css/volt.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+</head>
+
+<style>
+    #sidebarMenu,
+    #sidebarMenu .sidebar-inner,
+    #sidebarMenu .simplebar-content,
+    #sidebarMenu .simplebar-content-wrapper {
+        overflow-x: hidden !important;
+    }
+    .expense-header-banner {
+        background: #ffffff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 22px 28px !important;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
+    }
+    .expense-form-outer-card {
+        background: #ffffff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 32px 34px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+        margin-bottom: 40px;
+    }
+    .expense-form-card {
+        background: #ffffff;
+        border: 1.5px solid #dbeafe;
+        border-radius: 16px;
+        padding: 26px 28px;
+        box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
+        margin-bottom: 24px;
+        transition: all 0.2s ease;
+    }
+    .expense-form-card:hover {
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
+    }
+    .modern-input-group {
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #cbd5e1;
+        transition: all 0.2s ease;
+        background: #ffffff;
+        height: 42px;
+        display: flex;
+        align-items: stretch;
+    }
+    .modern-input-group .input-group-text {
+        background-color: #ffffff !important;
+        border: none;
+        color: #2563eb;
+        padding: 0 12px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .modern-input-group .form-control,
+    .modern-input-group .form-select {
+        border: none;
+        font-size: 13.5px;
+        height: 100%;
+        color: #1e293b;
+        padding-left: 4px;
+        padding-right: 12px;
+        box-shadow: none !important;
+    }
+    .modern-input-group:focus-within {
+        border-color: #2563eb !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    }
+    .form-label {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        color: #334155 !important;
+        margin-bottom: 6px !important;
+        letter-spacing: -0.1px;
+    }
+    .type-pill-btn {
+        cursor: pointer;
+        border-radius: 10px;
+        border: 1.5px solid #cbd5e1;
+        padding: 12px 18px;
+        transition: all 0.2s;
+        background: #ffffff;
+    }
+    .type-pill-btn:hover {
+        border-color: #2563eb;
+        background: #f8fafc;
+    }
+    input[name="expense_type"]:checked + .type-pill-btn {
+        border-color: #2563eb;
+        background: #eff6ff;
+        color: #1e40af;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+</style>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <div class="pt-0 pb-4 px-0" style="width: 100%;">
+            <!-- Header Card Banner -->
+            <div class="expense-header-banner d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-3.5 z-1">
+                    <div class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm" style="width: 48px; height: 48px; background: #2563eb; flex-shrink: 0; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);">
+                        <i class="fas fa-file-invoice-dollar fs-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1 fw-bold" style="color: #0f172a; font-size: 21px; letter-spacing: -0.3px;">Daily Expense &amp; Payout Registration</h4>
+                        <p class="mb-0 text-muted" style="font-size: 13.5px; font-weight: 500;">Record vehicle preparation repairs, vendor bills, multiple installment disbursements, and operating overheads.</p>
+                    </div>
+                </div>
+                <div>
+                    <a href="tables/expense-tables.html" class="btn btn-sm btn-white bg-white text-dark border px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2 rounded-3 shadow-xs" style="border-color: #cbd5e1 !important; font-size: 13.5px;">
+                        <i class="fas fa-list text-primary"></i> View Expense Ledger
+                    </a>
+                </div>
+            </div>
+
+            <!-- Form Outer Card -->
+            <div class="expense-form-outer-card">
+                <form id="expenseForm">
+                    <!-- SECTION 1: Expense Type Pill Selector -->
+                    <div class="expense-form-card">
+                        <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                            <i class="fas fa-layer-group text-primary fs-5"></i>
+                            <h5 class="mb-0 fw-bold text-dark" style="font-size: 16.5px;">1. Expense Classification &amp; Purpose</h5>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="w-100 mb-0">
+                                    <input type="radio" name="expense_type" value="vehicle" class="d-none" checked>
+                                    <div class="type-pill-btn d-flex align-items-center gap-3">
+                                        <div class="rounded-circle p-2 bg-primary text-white d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                            <i class="fas fa-car"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">Vehicle Direct Cost</div>
+                                            <small class="text-muted d-block" style="font-size: 11.5px;">Repairs, bodywork, passing, detailing</small>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="w-100 mb-0">
+                                    <input type="radio" name="expense_type" value="overhead" class="d-none">
+                                    <div class="type-pill-btn d-flex align-items-center gap-3">
+                                        <div class="rounded-circle p-2 bg-info text-white d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                            <i class="fas fa-building"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">Showroom Overhead</div>
+                                            <small class="text-muted d-block" style="font-size: 11.5px;">Rent, EWA utilities, fuel, staff pantry</small>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="w-100 mb-0">
+                                    <input type="radio" name="expense_type" value="payout" class="d-none">
+                                    <div class="type-pill-btn d-flex align-items-center gap-3">
+                                        <div class="rounded-circle p-2 bg-success text-white d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                            <i class="fas fa-handshake"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">Direct Payout / Person</div>
+                                            <small class="text-muted d-block" style="font-size: 11.5px;">Consignor advance, staff commission, refund</small>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Basic Voucher Meta -->
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Voucher Reference #</label>
+                                <div class="modern-input-group bg-light">
+                                    <span class="input-group-text"><i class="fas fa-hashtag"></i></span>
+                                    <input type="text" id="expenseVoucherId" class="form-control bg-light font-monospace fw-bold text-primary" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Expense Date <span class="text-danger">*</span></label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                                    <input type="date" id="expenseDate" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Expense Category <span class="text-danger">*</span></label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-tags"></i></span>
+                                    <select id="expenseCategory" class="form-select" required></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: Vehicle Linking & Landed Cost (Active if Vehicle Direct) -->
+                    <div class="expense-form-card" id="vehicleSection">
+                        <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                            <i class="fas fa-car-side text-primary fs-5"></i>
+                            <h5 class="mb-0 fw-bold text-dark" style="font-size: 16.5px;">2. Vehicle Stock Association &amp; Landed Cost Impact</h5>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-7">
+                                <label class="form-label">Target Inventory Vehicle <span class="text-danger">*</span></label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-car"></i></span>
+                                    <select id="linkedVehicle" class="form-select"></select>
+                                </div>
+                                <small class="text-muted mt-1 d-block" style="font-size: 11.5px;">Select vehicle to capitalize repair expenses into stock landed cost or consignor settlement.</small>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">Cost Allocation Policy <span class="text-danger">*</span></label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-balance-scale"></i></span>
+                                    <select id="costAllocation" class="form-select">
+                                        <option value="own_stock">Showroom Landed Cost (Own Inventory)</option>
+                                        <option value="consignor_deduction">Consignor Deduction (Park &amp; Sale Settlement)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: Payee / Vendor & Invoice Particulars -->
+                    <div class="expense-form-card">
+                        <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                            <i class="fas fa-user-tag text-primary fs-5"></i>
+                            <h5 class="mb-0 fw-bold text-dark" style="font-size: 16.5px;">3. Payee / Supplier &amp; Bill Reference</h5>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" id="payeeLabel">Payee / Vendor Name <span class="text-danger">*</span></label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-store"></i></span>
+                                    <input type="text" id="payeeName" class="form-control" placeholder="e.g. Al-Doy Mechanical Workshop" required>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Payee Phone / Mobile</label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                    <input type="text" id="payeePhone" class="form-control" placeholder="+973 39XX XXXX">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Payee CPR / CR / TRN</label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                    <input type="text" id="payeeCprCr" class="form-control" placeholder="e.g. CR-992144-1">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Vendor Tax Invoice / Bill #</label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-receipt"></i></span>
+                                    <input type="text" id="vendorInvoiceRef" class="form-control" placeholder="e.g. INV-2026-8812">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Bahrain VAT Treatment (NBR)</label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-percent"></i></span>
+                                    <select id="vatTreatment" class="form-select">
+                                        <option value="standard_10">Standard 10% VAT (Claimable Input Tax)</option>
+                                        <option value="zero_0">0% Zero-Rated / Exempt / Government Fee</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4: Financial Amounts & Bahrain 10% VAT -->
+                    <div class="expense-form-card">
+                        <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                            <i class="fas fa-calculator text-primary fs-5"></i>
+                            <h5 class="mb-0 fw-bold text-dark" style="font-size: 16.5px;">4. Financial Amounts &amp; Tax Calculation (BHD 3 Decimals)</h5>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Net Expense Amount (BHD) <span class="text-danger">*</span></label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-money-bill"></i></span>
+                                    <input type="number" step="0.001" min="0.001" id="netAmount" class="form-control font-monospace fw-bold" placeholder="0.000" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Input VAT Amount (10% BHD)</label>
+                                <div class="modern-input-group bg-light">
+                                    <span class="input-group-text"><i class="fas fa-percentage"></i></span>
+                                    <input type="text" id="vatAmount" class="form-control bg-light font-monospace text-info fw-bold" value="0.000" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Total Bill Amount (BHD) <span class="text-danger">*</span></label>
+                                <div class="modern-input-group" style="border: 2px solid #2563eb;">
+                                    <span class="input-group-text bg-primary text-white"><i class="fas fa-coins text-white"></i></span>
+                                    <input type="text" id="totalBillAmount" class="form-control font-monospace fw-bold fs-6 text-primary" value="0.000" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 5: Payment Disbursement & Multiple Installments -->
+                    <div class="expense-form-card">
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom flex-wrap gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-hand-holding-usd text-primary fs-5"></i>
+                                <h5 class="mb-0 fw-bold text-dark" style="font-size: 16.5px;">5. Payment Disbursement &amp; Multi-Installment Schedule</h5>
+                            </div>
+                            <span class="badge bg-light text-primary border px-2.5 py-1.5" style="font-size: 11.5px;">
+                                <i class="fas fa-info-circle me-1"></i>Supports Full, Partial Advances, and Multiple Installments
+                            </span>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Payment Status Policy <span class="text-danger">*</span></label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-tasks"></i></span>
+                                    <select id="paymentStatus" class="form-select fw-semibold">
+                                        <option value="full">Full Payment (Paid in Full Today)</option>
+                                        <option value="partial">Partial / Advance Payment (Pay in Installments)</option>
+                                        <option value="due">Due / Unpaid Bill (Pay Later)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Amount Paid / Disbursed Now (BHD)</label>
+                                <div class="modern-input-group">
+                                    <span class="input-group-text"><i class="fas fa-check-circle text-success"></i></span>
+                                    <input type="number" step="0.001" min="0" id="amountPaidNow" class="form-control font-monospace fw-bold text-success" placeholder="0.000">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Remaining Balance Due (BHD)</label>
+                                <div class="modern-input-group bg-light">
+                                    <span class="input-group-text"><i class="fas fa-clock text-danger"></i></span>
+                                    <input type="text" id="balanceDue" class="form-control bg-light font-monospace fw-bold text-danger" value="0.000" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Source Details -->
+                        <div id="paymentDetailsCard" class="p-3 rounded-3" style="background: #f8fafc; border: 1.5px dashed #cbd5e1;">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Disbursement Mode <span class="text-danger">*</span></label>
+                                    <div class="modern-input-group">
+                                        <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                                        <select id="paymentMethod" class="form-select">
+                                            <option value="Petty Cash Till">Petty Cash Till (Showroom Cashier)</option>
+                                            <option value="Bank Transfer">Bank Transfer</option>
+                                            <option value="BenefitPay">BenefitPay QR / Mobile</option>
+                                            <option value="Cheque">Cheque Payout</option>
+                                            <option value="Corporate Card">Corporate Debit/Credit Card</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" id="bankAccountCol" style="display: none;">
+                                    <label class="form-label">Dealership Bank Account</label>
+                                    <div class="modern-input-group">
+                                        <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                        <select id="bankAccount" class="form-select">
+                                            <option value="National Bank of Bahrain (NBB) - 1002345">National Bank of Bahrain (NBB) - A/C 1002345</option>
+                                            <option value="Bank of Bahrain & Kuwait (BBK) - 991204">Bank of Bahrain & Kuwait (BBK) - A/C 991204</option>
+                                            <option value="Ahli United Bank (AUB) - 441029">Ahli United Bank (AUB) - A/C 441029</option>
+                                            <option value="BenefitPay Corporate - 39112233">BenefitPay Corporate - 39112233</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" id="paymentRefCol">
+                                    <label class="form-label">Cheque / Transaction Reference</label>
+                                    <div class="modern-input-group">
+                                        <span class="input-group-text"><i class="fas fa-barcode"></i></span>
+                                        <input type="text" id="paymentRef" class="form-control" placeholder="e.g. CHQ-8812 / TRX-99214">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Disbursed / Paid By <span class="text-danger">*</span></label>
+                                    <div class="modern-input-group">
+                                        <span class="input-group-text"><i class="fas fa-user-check"></i></span>
+                                        <input type="text" id="paidBy" class="form-control" value="Suriya (Admin)" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 6: Description & Document Upload -->
+                    <div class="expense-form-card">
+                        <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+                            <i class="fas fa-paperclip text-primary fs-5"></i>
+                            <h5 class="mb-0 fw-bold text-dark" style="font-size: 16.5px;">6. Operational Remarks &amp; Bill Document Upload</h5>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Expense Description &amp; Particulars <span class="text-danger">*</span></label>
+                                <textarea id="expenseDescription" class="form-control" rows="2" placeholder="e.g. Painted front bumper and replaced brake pads prior to showroom display" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Attach Scanned Bill / Invoice / Receipt</label>
+                                <input type="file" id="receiptAttachment" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                <small class="text-muted mt-1 d-block" style="font-size: 11.5px;">Attach physical vendor bill or receipt slip for auditing (PDF, PNG, JPG accepted).</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Toolbar -->
+                    <div class="d-flex align-items-center justify-content-between flex-wrap pt-3 border-top" style="gap: 14px;">
+                        <div class="d-flex align-items-center" style="gap: 14px;">
+                            <button type="button" class="btn btn-primary px-4 py-2.5 fw-semibold d-inline-flex align-items-center gap-2 rounded-3 text-white shadow-sm" id="btnPreviewExpense" style="background: linear-gradient(135deg, #1d68f5 0%, #1754c6 100%); border: none; font-size: 14.5px;">
+                                <i class="fas fa-eye"></i> Review &amp; Save Expense
+                            </button>
+                            <button type="reset" class="btn btn-white bg-white border px-4 py-2.5 fw-semibold d-inline-flex align-items-center gap-2 rounded-3 text-dark shadow-xs" style="border-color: #cbd5e1 !important; font-size: 14.5px;">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                        <div>
+                            <a href="tables/expense-tables.html" class="btn btn-cancel-red">
+                                <i class="fas fa-times-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Expense Voucher Pre-Commit Preview Modal -->
+        <div class="modal fade" id="expensePreviewModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+                    <div class="modal-header py-3 px-4 bg-dark text-white d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <div class="d-flex align-items-center justify-content-center rounded-2 bg-primary text-white" style="width: 36px; height: 36px;">
+                                <i class="fas fa-receipt fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title mb-0 fw-bold text-white">Expense &amp; Disbursement Voucher Audit Preview</h5>
+                                <small class="text-white-50">Confirm voucher classification, VAT input tax, and multi-installment schedule before saving.</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4 bg-light" id="expensePreviewModalBody">
+                        <!-- Dynamic Voucher Summary -->
+                    </div>
+                    <div class="modal-footer py-2.5 px-4 bg-white border-top d-flex justify-content-between align-items-center">
+                        <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">
+                            <i class="fas fa-edit me-1.5"></i> Edit Information
+                        </button>
+                        <button type="button" class="btn btn-success fw-bold px-4 d-inline-flex align-items-center gap-2" id="btnConfirmSaveExpense">
+                            <i class="fas fa-check-circle"></i> Confirm &amp; Save Expense Voucher
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Essential Scripts -->
+    <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-core.js"></script>
+    <!-- Modular Expense Form Logic -->
+    <script src="assets/js/expenses/expense-form.js"></script>
+    <script src="assets/js/form-validator.js"></script>
+</body>
+
+</html>

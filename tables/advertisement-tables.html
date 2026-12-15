@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Sahara Motors - Campaign Management</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <meta name="description" content="Sahara Motors ERP Dashboard - Ads Register">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="../assets/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="../assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Sweet Alert -->
+    <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Notyf -->
+    <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
+    <!-- Volt CSS -->
+    <link type="text/css" href="../css/volt.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+</head>
+<style>
+    #sidebarMenu,
+    #sidebarMenu .sidebar-inner,
+    #sidebarMenu .simplebar-content,
+    #sidebarMenu .simplebar-content-wrapper {
+        overflow-x: hidden !important;
+    }
+
+    .expired-row {
+        background-color: rgba(239, 68, 68, 0.05) !important;
+        border-left: 4px solid #ef4444 !important;
+    }
+
+    .repost-row {
+        background-color: rgba(245, 158, 11, 0.04) !important;
+        border-left: 4px solid #f59e0b !important;
+    }
+
+    .platform-badge {
+        font-size: 10.5px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: 600;
+        display: inline-block;
+        margin: 1px;
+        background-color: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        white-space: nowrap;
+    }
+
+    .platform-icon-pill {
+        width: 32px;
+        height: 32px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        border: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+        transition: transform 0.15s ease;
+    }
+
+    .platform-icon-pill:hover {
+        transform: translateY(-1px);
+    }
+
+    #adTable th,
+    #adTable td {
+        padding: 8px 10px !important;
+        font-size: 12.5px;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    #adTable .btn-action-square {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .platform-label-edit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border: 2px solid #e2e8f0;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 0.8rem;
+        transition: all 0.2s ease;
+        background-color: #fff;
+        color: #4a5568;
+        text-align: center;
+        height: 100%;
+    }
+
+    .platform-checkbox-edit {
+        display: none;
+    }
+
+    .platform-checkbox-edit:checked + .platform-label-edit {
+        border-color: #2563eb;
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1.5px solid #1e40af;
+        color: #fff;
+    }
+</style>
+
+<body>
+    <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
+    <div id="erp-sidebar-container"></div>
+    <script src="../assets/js/components/erp-shell-loader.js"></script>
+
+    <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
+        <!-- Top Modern Search & User Profile Bar -->
+        <div id="erp-navbar-container"></div>
+
+        <!-- Page Header -->
+        <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <div class="sales-header-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m3 11 18-5v12L3 14v-3z"/>
+                        <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Campaign Management</h4>
+                    <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Create, track and manage marketing campaigns across platforms.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Filter Card -->
+        <div class="filter-toolbar-card">
+            <!-- Row 1: Search, Date Range, Add Campaign -->
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pb-3 mb-3 border-bottom">
+                <div class="sales-search-box flex-grow-1" style="min-width: 280px; max-width: 520px;">
+                    <i class="bi bi-search text-muted me-2" style="font-size: 13px;"></i>
+                    <input type="text" id="searchBar" placeholder="Search by Ad ID, Stock No, Title...">
+                </div>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-calendar3 text-muted" style="font-size: 14px;"></i>
+                        <input type="date" id="filterStartDate" class="date-filter-box" placeholder="dd-mm-yyyy" title="Start Date">
+                        <span class="text-muted" style="font-size: 13px;">to</span>
+                        <input type="date" id="filterEndDate" class="date-filter-box" placeholder="dd-mm-yyyy" title="Expiry Date">
+                        <button id="clearFilters" class="btn-clear-date-filter" title="Clear Filters">✕</button>
+                    </div>
+                    <a href="../advertisement.html" class="btn-scenario-new-sale" style="border-radius: 8px; padding: 7px 18px; font-size: 13px; font-weight: 700; white-space: nowrap;">
+                        <i class="fas fa-plus me-1.5"></i> Add Campaign
+                    </a>
+                </div>
+            </div>
+
+            <!-- Row 2: Dropdowns (Platforms, Statuses, Staff) -->
+            <div class="row g-3">
+                <div class="col-12 col-md-4">
+                    <div class="position-relative">
+                        <i class="bi bi-stack position-absolute text-muted" style="left: 14px; top: 11px; font-size: 14px;"></i>
+                        <select id="filterPlatform" class="form-select ps-5" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 600; height: 38px;">
+                            <option value="">All Platforms</option>
+                            <option value="Sahara Motors Website">Website</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="OpenSooq">OpenSooq</option>
+                            <option value="OLX">OLX</option>
+                            <option value="Dubizzle">Dubizzle</option>
+                            <option value="Facebook Marketplace">Facebook</option>
+                            <option value="Expatriates">Expatriates</option>
+                            <option value="YallaMotor">YallaMotor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="position-relative">
+                        <i class="bi bi-bar-chart-line position-absolute text-muted" style="left: 14px; top: 11px; font-size: 14px;"></i>
+                        <select id="filterStatus" class="form-select ps-5" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 600; height: 38px;">
+                            <option value="">All Statuses</option>
+                            <option value="Draft">Draft</option>
+                            <option value="Posted">Posted</option>
+                            <option value="Pending Approval">Pending Approval</option>
+                            <option value="Active">Active</option>
+                            <option value="Expired">Expired</option>
+                            <option value="Repost Required">Repost Required</option>
+                            <option value="Sold (Close Ad)">Sold (Closed)</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="position-relative">
+                        <i class="bi bi-people position-absolute text-muted" style="left: 14px; top: 11px; font-size: 14px;"></i>
+                        <select id="filterStaff" class="form-select ps-5" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 600; height: 38px;">
+                            <option value="">All Staff</option>
+                            <option value="Sharath">Sharath</option>
+                            <option value="Ashraf">Ashraf</option>
+                            <option value="Sales Team">Sales Team</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active & Legacy Campaign Records Card -->
+        <div class="sahara-main-card mb-4">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center justify-content-center rounded-3" style="width: 38px; height: 38px; background-color: #eff6ff; color: #0066ff;">
+                        <i class="bi bi-stack fs-5"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0 fw-bold text-dark" style="font-size: 16px;">Active &amp; Legacy Campaign Records</h6>
+                        <p class="text-muted mb-0" style="font-size: 12.5px;">All current and past marketing campaigns in one place.</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge rounded-pill fw-bold" id="recordsCounter" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 12px; padding: 6px 14px;">
+                        <i class="bi bi-database me-1.5"></i> 0 Records
+                    </span>
+                    <button type="button" class="btn-export-excel-modern" onclick="exportTableToExcel('adTable', 'advertisement_campaigns.xls')">
+                        <i class="bi bi-file-earmark-excel-fill text-success me-1.5" style="font-size: 14px;"></i> Export Excel
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="adTable" class="table sahara-records-table align-middle mb-0">
+                    <thead>
+                        <tr style="background-color: #eef2fa;">
+                            <th class="ps-4">AD ID <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th>STOCK NO <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th>CAMPAIGN TITLE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th>DATES (START / EXPIRY) <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th>REPOST DATE <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th>PLATFORMS <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th>ASSIGNED STAFF <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th class="text-end">BUDGET (BHD) <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th class="text-center">STATUS <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th class="text-center pe-4">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer: Pagination & Counts -->
+            <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+                <div id="campaignTablePaginationInfo" class="fw-medium text-secondary">
+                    Showing 0 to 0 of 0 entries (Total: 0)
+                </div>
+                <nav aria-label="Page navigation">
+                    <ul class="pagination pagination-sm mb-0 align-items-center gap-1">
+                        <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">&lt; Previous</a></li>
+                        <li class="page-item active"><a class="page-link text-white fw-bold d-flex align-items-center justify-content-center" style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;" href="#">1</a></li>
+                        <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">Next &gt;</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- 1. VIEW DETAILS MODAL -->
+    <div class="modal fade" id="viewAdModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+                <div class="modal-header bg-light text-dark" style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+                    <h5 class="modal-title fw-bold" id="viewTitle">AD-00000 — Campaign Full Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="viewModalBody">
+                    <!-- Dynamic details insert -->
+                </div>
+                <div class="modal-footer bg-light" style="border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;">
+                    <button type="button" class="btn btn-cancel-red px-4" data-bs-dismiss="modal" style="border-radius: 6px;">Close Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. EDIT DETAILS MODAL -->
+    <div class="modal fade" id="editAdModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
+                <div class="modal-header bg-light text-dark" style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+                    <h5 class="modal-title fw-bold">Edit Advertisement Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editForm">
+                    <div class="modal-body p-4">
+                        <input type="hidden" name="ad_id" id="editAdId">
+                        
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Ad Display Name</label>
+                                <input type="text" name="display_name" id="editDisplayName" class="form-control" required style="border-radius: 6px;">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">Vehicle Stock No</label>
+                                <select name="vehicle_stock_no" id="editVehicleStockNo" class="form-select" required style="border-radius: 6px;">
+                                    <!-- Dynamic -->
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">Ad Status</label>
+                                <select name="status" id="editStatus" class="form-select" required style="border-radius: 6px;">
+                                    <option value="Draft">Draft</option>
+                                    <option value="Posted">Posted</option>
+                                    <option value="Pending Approval">Pending Approval</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Expired">Expired</option>
+                                    <option value="Repost Required">Repost Required</option>
+                                    <option value="Sold (Close Ad)">Sold (Close Ad)</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Ad Start Date</label>
+                                <input type="date" name="ad_start_date" id="editStartDate" class="form-control" required style="border-radius: 6px;">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Ad Expiry Date</label>
+                                <input type="date" name="end_date" id="editEndDate" class="form-control" required style="border-radius: 6px;">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Next Repost Date</label>
+                                <input type="date" name="re_ad_date" id="editRepostDate" class="form-control" required style="border-radius: 6px;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Assigned Staff (Responsible)</label>
+                                <select name="responsible_person" id="editStaff" class="form-select" required style="border-radius: 6px;">
+                                    <option value="Sharath">Sharath</option>
+                                    <option value="Ashraf">Ashraf</option>
+                                    <option value="Sales Team">Sales Team</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Ad Budget (BHD)</label>
+                                <input type="number" step="0.001" name="budget" id="editBudget" class="form-control" required style="border-radius: 6px;">
+                            </div>
+                        </div>
+
+                        <!-- Platforms checkboxes edit -->
+                        <div class="fw-bold mb-2">Selected Advertising Platforms</div>
+                        <div class="row g-2 mb-4">
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <input type="checkbox" name="edit_platforms" value="Sahara Motors Website" id="eplat_web" class="platform-checkbox-edit">
+                                <label for="eplat_web" class="platform-label-edit">Sahara Motors Website</label>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <input type="checkbox" name="edit_platforms" value="Instagram" id="eplat_insta" class="platform-checkbox-edit">
+                                <label for="eplat_insta" class="platform-label-edit">Instagram</label>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <input type="checkbox" name="edit_platforms" value="OpenSooq" id="eplat_op" class="platform-checkbox-edit">
+                                <label for="eplat_op" class="platform-label-edit">OpenSooq</label>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <input type="checkbox" name="edit_platforms" value="OLX" id="eplat_olx" class="platform-checkbox-edit">
+                                <label for="eplat_olx" class="platform-label-edit">OLX</label>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <input type="checkbox" name="edit_platforms" value="Dubizzle" id="eplat_dub" class="platform-checkbox-edit">
+                                <label for="eplat_dub" class="platform-label-edit">Dubizzle</label>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <input type="checkbox" name="edit_platforms" value="Facebook Marketplace" id="eplat_fb" class="platform-checkbox-edit">
+                                <label for="eplat_fb" class="platform-label-edit">Facebook Marketplace</label>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <input type="checkbox" name="edit_platforms" value="Expatriates" id="eplat_expat" class="platform-checkbox-edit">
+                                <label for="eplat_expat" class="platform-label-edit">Expatriates</label>
+                            </div>
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <input type="checkbox" name="edit_platforms" value="YallaMotor" id="eplat_yalla" class="platform-checkbox-edit">
+                                <label for="eplat_yalla" class="platform-label-edit">YallaMotor</label>
+                            </div>
+                        </div>
+
+                        <!-- Live metrics edit -->
+                        <div class="fw-bold mb-2 border-bottom pb-1">Performance Metrics & Conversion</div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Total Views</label>
+                                <input type="number" name="views" id="editViews" class="form-control" style="border-radius: 6px;">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Inquiries</label>
+                                <input type="number" name="inquiries" id="editInquiries" class="form-control" style="border-radius: 6px;">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">WhatsApp Clicks</label>
+                                <input type="number" name="whatsapp_clicks" id="editWa" class="form-control" style="border-radius: 6px;">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Leads Generated</label>
+                                <input type="number" name="leads_generated" id="editLeads" class="form-control" style="border-radius: 6px;">
+                            </div>
+                        </div>
+
+                        <!-- Remarks edit -->
+                        <div class="mb-2">
+                            <label class="form-label fw-bold">Campaign Remarks</label>
+                            <textarea name="remarks" id="editRemarks" class="form-control" rows="2" style="border-radius: 6px;"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light" style="border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;">
+                        <button type="button" class="btn btn-cancel-red px-4" data-bs-dismiss="modal" style="border-radius: 6px;">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1.5px solid #1e40af; border-radius: 6px;">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="../vendor/@popperjs/core/dist/umd/popper.min.js"></script>
+    <script src="../vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="../vendor/onscreen/dist/on-screen.umd.min.js"></script>
+    <script src="../vendor/nouislider/dist/nouislider.min.js"></script>
+    <script src="../vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <script src="../vendor/chartist/dist/chartist.min.js"></script>
+    <script src="../vendor/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script>
+    <script src="../vendor/vanillajs-datepicker/dist/js/datepicker.min.js"></script>
+    <script src="../vendor/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.27.0/moment.min.js"></script>
+    <script src="../vendor/notyf/notyf.min.js"></script>
+    <script src="../vendor/simplebar/dist/simplebar.min.js"></script>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="../assets/js/volt.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const notyf = new Notyf({ duration: 4000, position: { x: 'right', y: 'top' } });
+            const tableBody = document.getElementById('adTableBody');
+
+            function getAdsData() {
+                try {
+                    const raw = localStorage.getItem('advertisement_data') || localStorage.getItem('ad_data') || '[]';
+                    return JSON.parse(raw) || [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveAdsData(list) {
+                const json = JSON.stringify(list || []);
+                localStorage.setItem('advertisement_data', json);
+                localStorage.setItem('ad_data', json);
+            }
+
+            function populateStaffDropdowns() {
+                const staffList = JSON.parse(localStorage.getItem('staff_data')) || [];
+                const filterStaff = document.getElementById('filterStaff');
+                const editStaff = document.getElementById('editStaff');
+
+                const curFilter = filterStaff ? filterStaff.value : '';
+                const curEdit = editStaff ? editStaff.value : '';
+
+                if (filterStaff) {
+                    filterStaff.innerHTML = '<option value="">All Staff</option>';
+                }
+                if (editStaff) {
+                    editStaff.innerHTML = '<option value="">Select Responsible Officer</option>';
+                }
+
+                staffList.forEach(s => {
+                    const name = s.name || s.full_name || '';
+                    if (!name) return;
+                    const role = s.role || 'Staff';
+                    const label = `${name} (${role})`;
+
+                    if (filterStaff) {
+                        const opt = document.createElement('option');
+                        opt.value = name;
+                        opt.textContent = label;
+                        filterStaff.appendChild(opt);
+                    }
+                    if (editStaff) {
+                        const opt = document.createElement('option');
+                        opt.value = name;
+                        opt.textContent = label;
+                        editStaff.appendChild(opt);
+                    }
+                });
+
+                if (curFilter && filterStaff) filterStaff.value = curFilter;
+                if (curEdit && editStaff) editStaff.value = curEdit;
+            }
+            populateStaffDropdowns();
+            
+            // Expiry helper
+            function daysDiff(a, b) {
+                const x = new Date(a); const y = new Date(b);
+                x.setHours(0,0,0,0); y.setHours(0,0,0,0);
+                return Math.ceil((y - x) / 86400000);
+            }
+
+            function getStatusBadge(status) {
+                const s = (status || "Active").trim();
+                if (s === 'Draft') return '<span class="badge rounded-pill fw-bold" style="background:#f1f5f9; color:#475569; font-size:11.5px; padding:4px 10px;">Draft</span>';
+                if (s === 'Posted') return '<span class="badge rounded-pill fw-bold" style="background:#e0f2fe; color:#0369a1; font-size:11.5px; padding:4px 10px;">Posted</span>';
+                if (s === 'Pending Approval') return '<span class="badge rounded-pill fw-bold" style="background:#fef3c7; color:#b45309; font-size:11.5px; padding:4px 10px;">Pending Approval</span>';
+                if (s === 'Expired') return '<span class="badge rounded-pill fw-bold" style="background:#fee2e2; color:#b91c1c; font-size:11.5px; padding:4px 10px;">Expired</span>';
+                if (s === 'Repost Required') return '<span class="badge rounded-pill fw-bold" style="background:#ffedd5; color:#c2410c; font-size:11.5px; padding:4px 10px;">Repost Required</span>';
+                if (s === 'Sold (Close Ad)' || s === 'Sold (Closed)') return '<span class="badge rounded-pill fw-bold" style="background:#dcfce7; color:#15803d; font-size:11.5px; padding:4px 10px;">Sold</span>';
+                if (s === 'Cancelled') return '<span class="badge rounded-pill fw-bold" style="background:#f1f5f9; color:#64748b; font-size:11.5px; padding:4px 10px;">Cancelled</span>';
+                return '<span class="badge rounded-pill fw-bold" style="background:#dcfce7; color:#15803d; font-size:11.5px; padding:4px 10px;">Active</span>';
+            }
+
+            function getStaticVehicles() {
+                return [];
+            }
+
+            function populateVehicleDropdownEdit() {
+                const select = document.getElementById('editVehicleStockNo');
+                const staticVehicles = getStaticVehicles();
+                const dynamicVehicles = JSON.parse(localStorage.getItem('vehicle_data')) || [];
+                const merged = [...staticVehicles];
+                const staticIds = new Set(staticVehicles.map(v => v.stock_no));
+                
+                dynamicVehicles.forEach(v => {
+                    const id = v.stock_no || v.vehicle_id;
+                    if (id && !staticIds.has(id)) {
+                        merged.push(v);
+                    }
+                });
+
+                select.innerHTML = '';
+                merged.forEach(v => {
+                    const id = v.stock_no || v.vehicle_id || '';
+                    const label = `${id} — ${v.make || v.brand || ''} ${v.model || ''}`.trim();
+                    const option = document.createElement('option');
+                    option.value = id;
+                    option.textContent = label;
+                    select.appendChild(option);
+                });
+            }
+
+            function processExpiryStatus(ad) {
+                if (ad.status === 'Sold (Close Ad)' || ad.status === 'Sold (Closed)' || ad.status === 'Cancelled') {
+                    return ad.status;
+                }
+                const now = new Date();
+                now.setHours(0,0,0,0);
+                
+                if (ad.end_date) {
+                    const expiry = new Date(ad.end_date);
+                    expiry.setHours(0,0,0,0);
+                    if (now > expiry) {
+                        return 'Expired';
+                    }
+                }
+                if (ad.re_ad_date) {
+                    const repost = new Date(ad.re_ad_date);
+                    repost.setHours(0,0,0,0);
+                    if (now >= repost) {
+                        return 'Repost Required';
+                    }
+                }
+                return ad.status || 'Active';
+            }
+
+            function renderTable() {
+                let list = getAdsData();
+                
+                // Expiry and Repost state dynamic sync check
+                list = list.map(ad => {
+                    const nextStatus = processExpiryStatus(ad);
+                    if (nextStatus !== ad.status) {
+                        ad.status = nextStatus;
+                    }
+                    return ad;
+                });
+                saveAdsData(list);
+
+                // Filters
+                const q = document.getElementById('searchBar').value.toLowerCase().trim();
+                const fPlatform = document.getElementById('filterPlatform').value;
+                const fStatus = document.getElementById('filterStatus').value;
+                const fStaff = document.getElementById('filterStaff').value;
+                const fStart = document.getElementById('filterStartDate').value;
+                const fEnd = document.getElementById('filterEndDate').value;
+
+                let filtered = list.filter(ad => {
+                    // Query search
+                    const matchesQuery = !q || 
+                        (ad.ad_id || '').toLowerCase().includes(q) ||
+                        (ad.vehicle_stock_no || '').toLowerCase().includes(q) ||
+                        (ad.display_name || '').toLowerCase().includes(q);
+
+                    // Platform Filter
+                    let matchesPlatform = true;
+                    if (fPlatform) {
+                        matchesPlatform = Array.isArray(ad.platforms)
+                            ? ad.platforms.includes(fPlatform)
+                            : String(ad.platform || '').includes(fPlatform);
+                    }
+
+                    // Status Filter
+                    const matchesStatus = !fStatus || ad.status === fStatus;
+
+                    // Staff Filter
+                    const matchesStaff = !fStaff || ad.responsible_person === fStaff;
+
+                    // Date Filters
+                    let matchesDates = true;
+                    if (fStart) {
+                        matchesDates = matchesDates && ad.ad_start_date >= fStart;
+                    }
+                    if (fEnd) {
+                        matchesDates = matchesDates && ad.end_date <= fEnd;
+                    }
+
+                    return matchesQuery && matchesPlatform && matchesStatus && matchesStaff && matchesDates;
+                });
+
+                document.getElementById('recordsCounter').innerHTML = `<i class="bi bi-database me-1.5"></i> ${filtered.length} Records`;
+                tableBody.innerHTML = '';
+
+                const paginationInfo = document.getElementById('campaignTablePaginationInfo');
+
+                if (filtered.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="10" class="text-center py-5 border-0">
+                                <div class="d-flex flex-column align-items-center justify-content-center py-4">
+                                    <div class="d-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; border-radius: 50%; background-color: #f1f5f9;">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m3 11 18-5v12L3 14v-3z"/>
+                                            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                                            <path d="m21 15 2 1"/>
+                                            <path d="m21 9 2-1"/>
+                                            <path d="M22 12h1"/>
+                                        </svg>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-1" style="font-size: 18px; letter-spacing: -0.2px;">No Campaign Records Found</h5>
+                                    <p class="text-muted mb-4" style="font-size: 13.5px;">There are no campaigns matching your current filters.</p>
+                                    <a href="../advertisement.html" class="btn btn-primary fw-bold px-4 py-2 d-inline-flex align-items-center shadow-sm" style="background-color: #0066ff; border-radius: 8px; font-size: 13.5px; border: none;">
+                                        <i class="fas fa-plus me-1.5"></i> Add Campaign
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                    if (paginationInfo) {
+                        paginationInfo.textContent = `Showing 0 to 0 of 0 entries (Total: ${list.length})`;
+                    }
+                    return;
+                }
+
+                if (paginationInfo) {
+                    paginationInfo.textContent = `Showing 1 to ${filtered.length} of ${filtered.length} entries (Total: ${list.length})`;
+                }
+
+                filtered.forEach(ad => {
+                    const tr = document.createElement('tr');
+                    
+                    // Expiry alert row warning decoration
+                    if (ad.status === 'Expired') {
+                        tr.classList.add('expired-row');
+                    } else if (ad.status === 'Repost Required') {
+                        tr.classList.add('repost-row');
+                    }
+
+                    // Platform icon pills (compact with hover tooltip)
+                    function getPlatformIconHtml(p) {
+                        const key = String(p || '').toLowerCase();
+                        let icon = '<i class="bi bi-broadcast"></i>';
+                        let color = '#475569';
+                        let bg = '#f8fafc';
+                        let border = '#e2e8f0';
+                        if (key.includes('instagram')) {
+                            icon = '<i class="fab fa-instagram"></i>';
+                            color = '#e1306c'; bg = '#fdf2f8'; border = '#fbcfe8';
+                        } else if (key.includes('facebook')) {
+                            icon = '<i class="fab fa-facebook-f"></i>';
+                            color = '#1877f2'; bg = '#eff6ff'; border = '#bfdbfe';
+                        } else if (key.includes('website') || key.includes('sahara')) {
+                            icon = '<i class="bi bi-globe2"></i>';
+                            color = '#0284c7'; bg = '#f0f9ff'; border = '#bae6fd';
+                        } else if (key.includes('opensooq')) {
+                            icon = '<i class="bi bi-shop"></i>';
+                            color = '#4f46e5'; bg = '#eef2ff'; border = '#c7d2fe';
+                        } else if (key.includes('olx')) {
+                            icon = '<i class="bi bi-tag-fill"></i>';
+                            color = '#059669'; bg = '#ecfdf5'; border = '#a7f3d0';
+                        } else if (key.includes('dubizzle')) {
+                            icon = '<i class="bi bi-car-front-fill"></i>';
+                            color = '#dc2626'; bg = '#fef2f2'; border = '#fecaca';
+                        } else if (key.includes('expatriates')) {
+                            icon = '<i class="bi bi-people-fill"></i>';
+                            color = '#d97706'; bg = '#fffbeb'; border = '#fde68a';
+                        } else if (key.includes('yallamotor')) {
+                            icon = '<i class="bi bi-speedometer2"></i>';
+                            color = '#0891b2'; bg = '#ecfeff'; border = '#a5f3fc';
+                        }
+                        return `<span class="platform-icon-pill" title="${p}" style="color:${color};background:${bg};border-color:${border};">${icon}</span>`;
+                    }
+
+                    let platBadges = '';
+                    const platArr = Array.isArray(ad.platforms)
+                        ? ad.platforms
+                        : (ad.platform ? String(ad.platform).split(',').map(s => s.trim()).filter(Boolean) : []);
+                    if (platArr.length > 0) {
+                        platBadges = `<div class="d-inline-flex align-items-center gap-1">${platArr.map(getPlatformIconHtml).join('')}</div>`;
+                    } else {
+                        platBadges = `<span class="platform-badge">N/A</span>`;
+                    }
+
+                    // Expiry warning label days remaining (compact inline)
+                    let daysLeftSpan = '';
+                    if (ad.end_date) {
+                        const days = daysDiff(new Date(), new Date(ad.end_date));
+                        if (days < 0) {
+                            daysLeftSpan = ` <span class="text-danger fw-bold" style="font-size:11px;">(${Math.abs(days)}d overdue)</span>`;
+                        } else if (days <= 3) {
+                            daysLeftSpan = ` <span class="text-warning fw-bold" style="font-size:11px;">(${days}d left)</span>`;
+                        } else {
+                            daysLeftSpan = ` <span class="text-success" style="font-size:11px;">(${days}d left)</span>`;
+                        }
+                    }
+
+                    const startDateFmt = ad.ad_start_date ? String(ad.ad_start_date).slice(0, 10) : '-';
+                    const endDateFmt = ad.end_date ? String(ad.end_date).slice(0, 10) : '-';
+                    const reAdDateFmt = ad.re_ad_date ? String(ad.re_ad_date).slice(0, 10) : 'N/A';
+
+                    tr.innerHTML = `
+                        <td class="ps-3 fw-bold text-primary">${ad.ad_id}</td>
+                        <td><span class="badge bg-light text-dark border fw-bold" style="font-size: 11px; padding: 3px 6px;">${ad.vehicle_stock_no || '-'}</span></td>
+                        <td>
+                            <div class="fw-bold text-dark" style="font-size: 12.5px;">${ad.display_name || 'N/A'}</div>
+                        </td>
+                        <td>
+                            <span class="text-secondary" style="font-size: 12px;">${startDateFmt} → ${endDateFmt}</span>${daysLeftSpan}
+                        </td>
+                        <td><span class="fw-bold" style="color: #d97706 !important; font-size: 12px;">${reAdDateFmt}</span></td>
+                        <td>${platBadges}</td>
+                        <td>
+                            <span class="badge bg-light text-secondary border d-inline-flex align-items-center" style="font-size: 11px; padding: 3px 7px;">
+                                <i class="bi bi-person me-1 text-primary"></i> ${ad.responsible_person || 'N/A'}
+                            </span>
+                        </td>
+                        <td class="fw-bold text-end text-dark">${(parseFloat(ad.budget) || 0).toFixed(3)} BHD</td>
+                        <td class="text-center">${getStatusBadge(ad.status)}</td>
+                        <td class="text-center pe-3">
+                            <div class="d-flex align-items-center justify-content-center gap-1.5">
+                                <button type="button" class="btn-action-square btn-action-view btn-view" data-id="${ad.ad_id}" title="View Details">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button type="button" class="btn-action-square btn-action-sell btn-sold" data-id="${ad.ad_id}" title="Mark as Sold">
+                                    <i class="bi bi-check2-circle"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+
+                // Attach actions triggers
+                document.querySelectorAll('.btn-view').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        window.location.href = `../record-detail.html?type=campaign&id=${encodeURIComponent(id)}`;
+                    });
+                });
+
+                document.querySelectorAll('.btn-edit').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        openEditModal(id);
+                    });
+                });
+
+                document.querySelectorAll('.btn-sold').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        triggerSold(id);
+                    });
+                });
+            }
+
+            // View modal logic (fallback if invoked directly)
+            function openViewModal(id) {
+                const list = getAdsData();
+                const ad = list.find(a => a.ad_id === id);
+                if (!ad) return;
+
+                document.getElementById('viewTitle').textContent = `${ad.ad_id} — Campaign Specifications`;
+
+                let platBadges = '';
+                if (Array.isArray(ad.platforms)) {
+                    platBadges = ad.platforms.map(p => `<span class="badge bg-light text-dark border p-2 m-1">${p}</span>`).join('');
+                }
+
+                let remindersCheck = '';
+                const remindersMap = { '3days': '3 Days Before Expiry Reminder', 'expiry': 'Expiry Date Urgent Alert', 'weekly': 'Weekly Performance Review Reminder' };
+                if (Array.isArray(ad.reminders)) {
+                    remindersCheck = ad.reminders.map(r => `<li>✅ <strong>${remindersMap[r] || r}</strong></li>`).join('');
+                }
+                if (!remindersCheck) remindersCheck = '<li>None Configured</li>';
+
+                let channelsCheck = '';
+                const channelMap = { 'dashboard': 'Admin Dashboard Alert', 'email': 'Email Dispatch', 'whatsapp': 'WhatsApp Immediate Ping', 'push': 'Mobile Push Signal' };
+                if (Array.isArray(ad.delivery_methods)) {
+                    channelsCheck = ad.delivery_methods.map(c => `<li>✔️ <strong>${channelMap[c] || c}</strong></li>`).join('');
+                }
+                if (!channelsCheck) channelsCheck = '<li>None Configured</li>';
+
+                const body = document.getElementById('viewModalBody');
+                body.innerHTML = `
+                    <div class="row g-3">
+                        <div class="col-md-6 border-end">
+                            <h6 class="fw-bold text-gray-500 mb-1">Display Campaign Title</h6>
+                            <h4 class="fw-bold mb-3">${ad.display_name || 'N/A'}</h4>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Vehicle Stock No</small>
+                                    <strong class="text-dark">${ad.vehicle_stock_no}</strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Ad Status</small>
+                                    ${getStatusBadge(ad.status)}
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <small class="text-muted d-block">Start Date</small>
+                                    <strong class="text-dark">${ad.ad_start_date}</strong>
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <small class="text-muted d-block">Expiry Date</small>
+                                    <strong class="text-dark">${ad.end_date}</strong>
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <small class="text-muted d-block">Next Repost Date</small>
+                                    <strong class="text-warning">${ad.re_ad_date}</strong>
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <small class="text-muted d-block">Campaign Budget</small>
+                                    <strong class="text-dark">${(ad.budget || 0).toFixed(3)} BHD</strong>
+                                </div>
+                                <div class="col-12 mt-3">
+                                    <small class="text-muted d-block mb-1">Target Advertising Platforms</small>
+                                    <div>${platBadges}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5 class="fw-bold mb-3 border-bottom pb-1">Performance & Analytics</h5>
+                            
+                            <div class="row g-2 mb-4 text-center">
+                                <div class="col-4 bg-light p-2 rounded">
+                                    <small class="text-muted d-block">VIEWS</small>
+                                    <h4 class="mb-0 fw-bold">${ad.views || 0}</h4>
+                                </div>
+                                <div class="col-4 bg-light p-2 rounded">
+                                    <small class="text-muted d-block">INQUIRIES</small>
+                                    <h4 class="mb-0 fw-bold">${ad.inquiries || 0}</h4>
+                                </div>
+                                <div class="col-4 bg-light p-2 rounded">
+                                    <small class="text-muted d-block">CALLS</small>
+                                    <h4 class="mb-0 fw-bold">${ad.calls || 0}</h4>
+                                </div>
+                                <div class="col-4 bg-light p-2 rounded mt-2">
+                                    <small class="text-muted d-block">WA CLICKS</small>
+                                    <h4 class="mb-0 fw-bold text-success">${ad.whatsapp_clicks || 0}</h4>
+                                </div>
+                                <div class="col-4 bg-light p-2 rounded mt-2">
+                                    <small class="text-muted d-block">LEADS</small>
+                                    <h4 class="mb-0 fw-bold text-primary">${ad.leads_generated || 0}</h4>
+                                </div>
+                                <div class="col-4 bg-light p-2 rounded mt-2">
+                                    <small class="text-muted d-block">CONVERSION</small>
+                                    <strong class="text-success small">${ad.sold_conversion || 'Active'}</strong>
+                                </div>
+                            </div>
+
+                            <h6 class="fw-bold mb-2">Configured Reminder Alerts</h6>
+                            <ul class="list-unstyled mb-3" style="font-size: 1.025rem; line-height: 1.6;">
+                                ${remindersCheck}
+                            </ul>
+
+                            <h6 class="fw-bold mb-2">Notification Delivery Targets</h6>
+                            <ul class="list-unstyled" style="font-size: 1.025rem; line-height: 1.6;">
+                                ${channelsCheck}
+                            </ul>
+                        </div>
+
+                        <div class="col-12 mt-2">
+                            <h6 class="fw-bold mb-1">Assigned Campaign Staff Member</h6>
+                            <span class="badge bg-light text-dark p-2 border">👤 ${ad.responsible_person || 'N/A'}</span>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <h6 class="fw-bold mb-1">Remarks & Campaign Notes</h6>
+                            <p class="bg-light p-3 rounded text-muted mb-0 small" style="white-space: pre-wrap;">${ad.remarks || 'No remarks provided.'}</p>
+                        </div>
+                    </div>
+                `;
+
+                const myModal = new bootstrap.Modal(document.getElementById('viewAdModal'));
+                myModal.show();
+            }
+
+            // Edit modal logic
+            let editActiveAd = null;
+            function openEditModal(id) {
+                const list = getAdsData();
+                const ad = list.find(a => a.ad_id === id);
+                if (!ad) return;
+
+                editActiveAd = ad;
+
+                // Populate stock selector & staff
+                populateVehicleDropdownEdit();
+                populateStaffDropdowns();
+
+                document.getElementById('editAdId').value = ad.ad_id;
+                document.getElementById('editDisplayName').value = ad.display_name || '';
+                document.getElementById('editVehicleStockNo').value = ad.vehicle_stock_no;
+                document.getElementById('editStatus').value = ad.status || 'Active';
+                document.getElementById('editStartDate').value = ad.ad_start_date || '';
+                document.getElementById('editEndDate').value = ad.end_date || '';
+                document.getElementById('editRepostDate').value = ad.re_ad_date || '';
+                document.getElementById('editStaff').value = ad.responsible_person || '';
+                document.getElementById('editBudget').value = ad.budget || 0.0;
+                
+                // Metrics
+                document.getElementById('editViews').value = ad.views || 0;
+                document.getElementById('editInquiries').value = ad.inquiries || 0;
+                document.getElementById('editWa').value = ad.whatsapp_clicks || 0;
+                document.getElementById('editLeads').value = ad.leads_generated || 0;
+                
+                // Remarks
+                document.getElementById('editRemarks').value = ad.remarks || '';
+
+                // Setup platforms checks
+                document.querySelectorAll('input[name="edit_platforms"]').forEach(cb => {
+                    cb.checked = Array.isArray(ad.platforms) && ad.platforms.includes(cb.value);
+                });
+
+                const myModal = new bootstrap.Modal(document.getElementById('editAdModal'));
+                myModal.show();
+            }
+
+            // Next repost date edit modal calculation helper
+            const editExpiry = document.getElementById('editEndDate');
+            const editRepost = document.getElementById('editRepostDate');
+            editExpiry.addEventListener('change', function() {
+                if (editExpiry.value) {
+                    const expiry = new Date(editExpiry.value);
+                    const repost = new Date(expiry);
+                    repost.setDate(expiry.getDate() - 3);
+                    const yyyy = repost.getFullYear();
+                    const mm = String(repost.getMonth() + 1).padStart(2, '0');
+                    const dd = String(repost.getDate()).padStart(2, '0');
+                    editRepost.value = `${yyyy}-${mm}-${dd}`;
+                }
+            });
+
+            // Form Edit Submit
+            document.getElementById('editForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const list = getAdsData();
+                const idx = list.findIndex(a => a.ad_id === editActiveAd.ad_id);
+                if (idx === -1) return;
+
+                const checkedPlats = Array.from(document.querySelectorAll('input[name="edit_platforms"]:checked')).map(cb => cb.value);
+                if (checkedPlats.length === 0) {
+                    notyf.error('Please select at least one Advertising Platform.');
+                    return;
+                }
+
+                const updated = {
+                    ...list[idx],
+                    display_name: document.getElementById('editDisplayName').value,
+                    vehicle_stock_no: document.getElementById('editVehicleStockNo').value,
+                    status: document.getElementById('editStatus').value,
+                    ad_start_date: document.getElementById('editStartDate').value,
+                    end_date: document.getElementById('editEndDate').value,
+                    re_ad_date: document.getElementById('editRepostDate').value,
+                    responsible_person: document.getElementById('editStaff').value,
+                    budget: parseFloat(document.getElementById('editBudget').value) || 0.0,
+                    platforms: checkedPlats,
+                    views: parseInt(document.getElementById('editViews').value) || 0,
+                    inquiries: parseInt(document.getElementById('editInquiries').value) || 0,
+                    whatsapp_clicks: parseInt(document.getElementById('editWa').value) || 0,
+                    leads_generated: parseInt(document.getElementById('editLeads').value) || 0,
+                    remarks: document.getElementById('editRemarks').value
+                };
+
+                // Sync sold conversion
+                if (updated.status === 'Sold (Close Ad)' || updated.status === 'Sold (Closed)') {
+                    updated.sold_conversion = 'Sold (Closed)';
+                }
+
+                list[idx] = updated;
+                saveAdsData(list);
+
+                // Close modal
+                const modalEl = document.getElementById('editAdModal');
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                modal.hide();
+
+                notyf.success('Campaign specifications updated successfully.');
+                renderTable();
+            });
+
+            // Sold Action
+            function triggerSold(id) {
+                Swal.fire({
+                    title: 'Mark as Sold?',
+                    text: `Are you sure you want to mark advertisement ${id} as Sold?`,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#28a745',
+                    cancelButtonColor: '#dc2626',
+                    confirmButtonText: 'Yes, Mark as Sold',
+                    cancelButtonText: 'Cancel',
+                    customClass: {
+                        cancelButton: 'btn-cancel-red'
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const list = getAdsData();
+                        const idx = list.findIndex(a => a.ad_id === id);
+                        if (idx !== -1) {
+                            list[idx].status = 'Sold (Closed)';
+                            list[idx].sold_conversion = 'Sold (Closed)';
+                            saveAdsData(list);
+                            notyf.success('Campaign marked as Sold successfully.');
+                            renderTable();
+                        }
+                    }
+                });
+            }
+
+            // Real-time table filters
+            document.getElementById('searchBar').addEventListener('input', renderTable);
+            document.getElementById('filterPlatform').addEventListener('change', renderTable);
+            document.getElementById('filterStatus').addEventListener('change', renderTable);
+            document.getElementById('filterStaff').addEventListener('change', renderTable);
+            document.getElementById('filterStartDate').addEventListener('change', renderTable);
+            document.getElementById('filterEndDate').addEventListener('change', renderTable);
+
+            // Clear Filters
+            document.getElementById('clearFilters').addEventListener('click', function() {
+                document.getElementById('searchBar').value = '';
+                document.getElementById('filterPlatform').value = '';
+                document.getElementById('filterStatus').value = '';
+                document.getElementById('filterStaff').value = '';
+                document.getElementById('filterStartDate').value = '';
+                document.getElementById('filterEndDate').value = '';
+                renderTable();
+                notyf.success('Active filtering criteria cleared.');
+            });
+
+            // First render call
+            renderTable();
+            window.addEventListener('sahara:data-synced', function () {
+                populateStaffDropdowns();
+                renderTable();
+            });
+        });
+
+        // Client-side Excel/CSV Export
+        window.exportTableToExcel = function(tableOrId, filename) {
+            if (typeof window.SaharaCore !== 'undefined' && window.SaharaCore.exportTableToExcel) {
+                return window.SaharaCore.exportTableToExcel(tableOrId, filename);
+            }
+            const table = document.getElementById(tableOrId) || document.querySelector('table');
+            if (!table) return;
+            let csv = [];
+            const rows = table.querySelectorAll('tr');
+            for (let i = 0; i < rows.length; i++) {
+                let row = [], cols = rows[i].querySelectorAll('td, th');
+                if (cols.length <= 1) continue; // skip empty state row
+                for (let j = 0; j < cols.length - 1; j++) {
+                    let text = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, ' ').replace(/\s+/g, ' ').replace(/"/g, '""').trim();
+                    row.push('"' + text + '"');
+                }
+                csv.push(row.join(','));
+            }
+            if (csv.length === 0) {
+                alert('No data available to export.');
+                return;
+            }
+            const csvBlob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(csvBlob);
+            link.download = (filename || 'advertisement_campaigns.csv').replace('.xls', '.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+    </script>
+    <script src="../assets/js/erp-auth.js"></script>
+    <script src="../assets/js/erp-api.js"></script>
+    <script src="../assets/js/erp-core.js"></script>
+</body>
+
+</html>
