@@ -90,6 +90,124 @@
             return nextId;
         }
 
+        // Make / Model Master Catalog for Bahrain Used & New Car Market
+        const VEHICLE_MAKE_MODELS = {
+            'Toyota': ['Land Cruiser', 'Prado', 'Camry', 'Corolla', 'RAV4', 'Hilux', 'Fortuner', 'Yaris', 'Highlander', 'Crown', 'FJ Cruiser', 'Hiace', 'Coaster'],
+            'Nissan': ['Patrol', 'X-Trail', 'Altima', 'Sunny', 'Kicks', 'Pathfinder', 'Maxima', 'Navara', 'Urvan', 'Juke'],
+            'Lexus': ['LX 570', 'LX 600', 'GX 460', 'RX 350', 'ES 350', 'IS 300', 'LS 500', 'NX 300', 'UX 200'],
+            'Honda': ['Accord', 'Civic', 'CR-V', 'Pilot', 'HR-V', 'City', 'Odyssey'],
+            'Hyundai': ['Tucson', 'Santa Fe', 'Elantra', 'Sonata', 'Accent', 'Creta', 'Palisade', 'Kona'],
+            'Kia': ['Sportage', 'Sorento', 'K5', 'Cerato', 'Telluride', 'Seltos', 'Carnival', 'Picanto'],
+            'Mitsubishi': ['Pajero', 'Montero Sport', 'Outlander', 'ASX', 'L200', 'Eclipse Cross', 'Attrage'],
+            'Mazda': ['CX-5', 'CX-9', 'CX-30', 'Mazda 6', 'Mazda 3'],
+            'GMC': ['Yukon', 'Sierra', 'Acadia', 'Terrain'],
+            'Chevrolet': ['Tahoe', 'Suburban', 'Silverado', 'Traverse', 'Captiva', 'Camaro', 'Malibu'],
+            'Ford': ['Expedition', 'Explorer', 'F-150', 'Ranger', 'Mustang', 'Edge', 'Territory', 'Bronco'],
+            'Jeep': ['Wrangler', 'Grand Cherokee', 'Gladiator', 'Compass'],
+            'Mercedes-Benz': ['G-Class', 'S-Class', 'E-Class', 'C-Class', 'GLE', 'GLC', 'GLS', 'A-Class'],
+            'BMW': ['X5', 'X7', 'X3', 'X6', '7 Series', '5 Series', '3 Series', '4 Series'],
+            'Audi': ['Q7', 'Q8', 'Q5', 'A6', 'A4', 'A8', 'e-tron'],
+            'Land Rover': ['Range Rover', 'Range Rover Sport', 'Defender', 'Discovery', 'Velar', 'Evoque'],
+            'Porsche': ['Cayenne', 'Macan', 'Panamera', '911', 'Taycan'],
+            'MG': ['RX5', 'RX8', 'HS', 'ZS', 'MG5', 'MG6', 'GT'],
+            'Changan': ['CS95', 'CS75 Plus', 'CS35 Plus', 'UNI-K', 'UNI-T', 'Alsvin'],
+            'Geely': ['Monjaro', 'Tugella', 'Coolray', 'Azkarra', 'Emgrand'],
+            'Haval': ['H6', 'H9', 'Jolion', 'Dargo'],
+            'BYD': ['Atto 3', 'Han', 'Seal', 'Song Plus', 'Dolphin']
+        };
+
+        function initMakeModelMaster(initialMake, initialModel) {
+            const makeSel = document.getElementById('makeMasterSelect');
+            const modelSel = document.getElementById('modelMasterSelect');
+            const makeInp = document.getElementById('makeInput');
+            const modelInp = document.getElementById('modelInput');
+            if (!makeSel || !modelSel || !makeInp || !modelInp) return;
+
+            const curMake = (initialMake !== undefined ? initialMake : makeInp.value) || '';
+            const curModel = (initialModel !== undefined ? initialModel : modelInp.value) || '';
+
+            const populateMakes = () => {
+                makeSel.innerHTML = '<option value="">-- Select Make --</option>';
+                Object.keys(VEHICLE_MAKE_MODELS).sort().forEach(m => {
+                    makeSel.add(new Option(m, m));
+                });
+                makeSel.add(new Option('+ Other / Custom Make', '__custom__'));
+            };
+
+            const populateModels = (makeVal, targetModel) => {
+                modelSel.innerHTML = '<option value="">-- Select Model --</option>';
+                const list = VEHICLE_MAKE_MODELS[makeVal] || [];
+                list.forEach(md => modelSel.add(new Option(md, md)));
+                modelSel.add(new Option('+ Other / Custom Model', '__custom__'));
+
+                if (targetModel) {
+                    if (list.includes(targetModel)) {
+                        modelSel.value = targetModel;
+                        modelInp.classList.add('d-none');
+                        modelInp.value = targetModel;
+                    } else {
+                        modelSel.value = '__custom__';
+                        modelInp.classList.remove('d-none');
+                        modelInp.value = targetModel;
+                    }
+                } else {
+                    modelSel.value = '';
+                    modelInp.classList.add('d-none');
+                    modelInp.value = '';
+                }
+            };
+
+            if (!makeSel._bound) {
+                makeSel._bound = true;
+                populateMakes();
+                makeSel.addEventListener('change', () => {
+                    if (makeSel.value === '__custom__') {
+                        makeInp.classList.remove('d-none');
+                        makeInp.value = '';
+                        makeInp.focus();
+                        populateModels('', '');
+                    } else {
+                        makeInp.classList.add('d-none');
+                        makeInp.value = makeSel.value;
+                        populateModels(makeSel.value, '');
+                    }
+                });
+                modelSel.addEventListener('change', () => {
+                    if (modelSel.value === '__custom__') {
+                        modelInp.classList.remove('d-none');
+                        modelInp.value = '';
+                        modelInp.focus();
+                    } else {
+                        modelInp.classList.add('d-none');
+                        modelInp.value = modelSel.value;
+                    }
+                });
+            }
+
+            if (curMake) {
+                if (VEHICLE_MAKE_MODELS[curMake]) {
+                    makeSel.value = curMake;
+                    makeInp.classList.add('d-none');
+                    makeInp.value = curMake;
+                    populateModels(curMake, curModel);
+                } else {
+                    makeSel.value = '__custom__';
+                    makeInp.classList.remove('d-none');
+                    makeInp.value = curMake;
+                    populateModels('', curModel);
+                }
+            } else {
+                populateMakes();
+                populateModels('', '');
+            }
+        }
+
+        const entryDateEl = document.getElementById('entryDateInput');
+        if (entryDateEl && !entryDateEl.value) {
+            entryDateEl.value = new Date().toISOString().slice(0, 10);
+        }
+        initMakeModelMaster();
+
         const urlParams = new URLSearchParams(window.location.search);
         const editVehicleId = urlParams.get('edit_id');
 
@@ -181,12 +299,19 @@
             setVal('mileage', data.mileage || '');
             setVal('make', data.make || '');
             setVal('model', data.model || '');
+            initMakeModelMaster(data.make || '', data.model || '');
             setVal('variant', data.variant || '');
             setVal('year', data.year || '');
             setVal('color', data.color || '');
             if (data.fuel_type) setVal('fuel_type', data.fuel_type.toLowerCase());
             if (data.transmission) setVal('transmission', data.transmission.toLowerCase());
             if (data.classification) setVal('classification', data.classification.toLowerCase());
+            setVal('condition_grade', data.condition_grade || 'Good');
+            if (data.keys_count !== undefined && data.keys_count !== null) setVal('keys_count', String(data.keys_count));
+            setVal('min_selling_price', data.min_selling_price || '');
+            if (data.entry_date) setVal('entry_date', String(data.entry_date).slice(0, 10));
+            if (data.passing_expiry_date || data.passing_date) setVal('passing_expiry_date', String(data.passing_expiry_date || data.passing_date).slice(0, 10));
+            if (data.consignment_terms) setVal('consignment_terms', data.consignment_terms);
             
             const source = data.purchase_source || (data.ownership_type === 'park_and_sale' ? 'park_and_sale' : 'direct');
             setVal('purchase_source', source);
@@ -225,6 +350,15 @@
                     staffSel.appendChild(opt);
                 }
                 setVal('assigned_staff', data.assigned_staff);
+            }
+            window._lockedVehicleAssignedStaff = data.assigned_staff || '';
+            const canReassignVehStaff = Boolean(window.ErpAuth && typeof window.ErpAuth.canAssignSalesExecutive === 'function' && window.ErpAuth.canAssignSalesExecutive());
+            const vehStaffSel = document.getElementById('assignedStaffSelect');
+            if (editVehicleId && vehStaffSel && !canReassignVehStaff) {
+                vehStaffSel.disabled = true;
+                vehStaffSel.style.backgroundColor = '#f1f5f9';
+                const hintEl = document.getElementById('assignedStaffHint');
+                if (hintEl) hintEl.innerHTML = '<span class="text-warning-emphasis fw-semibold"><i class="fas fa-lock me-1"></i>Locked after creation &mdash; only Super Admin (or delegated user) can reassign Sales Executive.</span>';
             }
 
             if (data.status === 'sold' && data.sold_details) {
@@ -949,6 +1083,10 @@
         function validateVehicleForm(form) {
             const formData = new FormData(form);
             const formObj = Object.fromEntries(formData.entries());
+            const canReassignVehStaff = Boolean(window.ErpAuth && typeof window.ErpAuth.canAssignSalesExecutive === 'function' && window.ErpAuth.canAssignSalesExecutive());
+            if (editVehicleId && !canReassignVehStaff && window._lockedVehicleAssignedStaff !== undefined) {
+                formObj.assigned_staff = window._lockedVehicleAssignedStaff;
+            }
 
             // Remove any previous invalid markings
             form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
@@ -970,32 +1108,20 @@
                 errors.push({ name: name, label: label, el: el });
             };
 
-            // 1. Mandatory Identity & Technical Specs
-            if (!formObj.plate_number || !formObj.plate_number.trim()) addErr('plate_number', 'Registration Plate Number');
-            if (!formObj.chassis_no || !formObj.chassis_no.trim()) addErr('chassis_no', 'Chassis / VIN Number');
-            if (!formObj.engine_no || !formObj.engine_no.trim()) addErr('engine_no', 'Engine No');
-            if (!formObj.engine_size || !formObj.engine_size.trim()) addErr('engine_size', 'Engine Size (CC)');
-            if (formObj.mileage === undefined || formObj.mileage === '' || parseFloat(formObj.mileage) < 0) addErr('mileage', 'Mileage (km)');
-            if (!formObj.make || !formObj.make.trim()) addErr('make', 'Vehicle Make');
-            if (!formObj.model || !formObj.model.trim()) addErr('model', 'Vehicle Model');
-            if (!formObj.variant || !formObj.variant.trim()) addErr('variant', 'Variant');
-            if (!formObj.year || !formObj.year.trim()) addErr('year', 'Manufacturing Year');
-            if (!formObj.color || !formObj.color.trim()) addErr('color', 'Color');
-            if (!formObj.fuel_type) addErr('fuel_type', 'Fuel Type');
-            if (!formObj.transmission) addErr('transmission', 'Transmission');
-            if (!formObj.classification) addErr('classification', 'Classification');
-            if (!formObj.location || !formObj.location.trim()) addErr('location', 'Bahrain Location');
+            // 1. Streamlined Mandatory Intake Fields (Keep non-essential technical/paperwork optional at intake)
+            if (!formObj.make || !formObj.make.trim()) addErr('make', 'Vehicle Make', document.getElementById('makeMasterSelect'));
+            if (!formObj.model || !formObj.model.trim()) addErr('model', 'Vehicle Model', document.getElementById('modelMasterSelect'));
+            if (!formObj.year || !String(formObj.year).trim()) addErr('year', 'Manufacturing Year');
+            if (!formObj.entry_date) addErr('entry_date', 'Showroom Entry Date');
+            if (formObj.mileage !== '' && parseFloat(formObj.mileage) < 0) addErr('mileage', 'Mileage (km) cannot be negative');
 
             // 2. Mandatory Source & Source-conditional Fields
             if (!formObj.purchase_source) {
-                addErr('purchase_source', 'Vehicle Intake Source (Direct Purchase or Park & Sale)');
+                addErr('purchase_source', 'Vehicle Intake Source (Own Source or Park & Sale)');
             } else if (formObj.purchase_source === 'direct') {
-                if (!formObj.supplier_name || !formObj.supplier_name.trim()) addErr('supplier_name', 'Purchased From (Supplier / Seller)');
-                if (!formObj.supplier_cr || !formObj.supplier_cr.trim()) addErr('supplier_cr', 'Seller CR / CPR No.');
-                if (!formObj.supplier_phone || !formObj.supplier_phone.trim()) addErr('supplier_phone', 'Seller / Supplier Phone');
-                if (!formObj.purchase_date) addErr('purchase_date', 'Purchase Date (Direct Source)');
                 const price = parseFloat(formObj.purchase_price);
                 if (isNaN(price) || price <= 0) addErr('purchase_price', 'Purchase Price BHD (Must be greater than 0)');
+                if (!formObj.supplier_name || !formObj.supplier_name.trim()) addErr('supplier_name', 'Purchased From (Supplier / Seller Name)');
             } else if (formObj.purchase_source === 'park_and_sale') {
                 if (!formObj.seller_name || !formObj.seller_name.trim()) addErr('seller_name', 'Owner / Consignor Name (Park & Sale)');
                 const reserve = parseFloat(formObj.agreed_owner_reserve);
@@ -1007,14 +1133,6 @@
             const sellingPrice = parseFloat(formObj.selling_price);
             if (isNaN(sellingPrice) || sellingPrice <= 0) addErr('selling_price', 'Target Selling Price BHD (Must be greater than 0)');
             if (!formObj.assigned_staff) addErr('assigned_staff', 'Assigned Salesperson / Staff');
-
-            // 4. Mandatory Documentation: Vehicle RC (not required when editing an existing record)
-            const rcInput = document.getElementById('vehicleRcInput');
-            const hasExistingRc = Boolean(editVehicleId || window._currentEditingVehicleDocRc);
-            const hasRcFiles = rcInput && rcInput.files && rcInput.files.length > 0;
-            if (!hasRcFiles && !hasExistingRc) {
-                addErr('vehicle_rc', 'Vehicle RC Document (Mandatory upload in DOCUMENTATION)');
-            }
 
             if (errors.length > 0) {
                 const errorItems = errors.map(err => '<li class="mb-1">' + err.label + '</li>').join('');
@@ -1342,8 +1460,8 @@
 
             let vehicleData = {
                 vehicle_id: formObject.vehicle_id,
-                plate_number: formObject.plate_number,
-                chassis_no: formObject.chassis_no,
+                plate_number: formObject.plate_number || '',
+                chassis_no: formObject.chassis_no ? formObject.chassis_no.toUpperCase().trim() : '',
                 engine_no: formObject.engine_no || '',
                 engine_size: formObject.engine_size || '',
                 mileage: formObject.mileage || '',
@@ -1352,21 +1470,26 @@
                 variant: formObject.variant || '',
                 year: formObject.year,
                 color: formObject.color || '',
-                fuel_type: formObject.fuel_type,
-                transmission: formObject.transmission,
+                fuel_type: formObject.fuel_type || 'petrol',
+                transmission: formObject.transmission || 'automatic',
                 classification: formObject.classification || 'used',
+                condition_grade: formObject.condition_grade || 'Good',
+                keys_count: formObject.keys_count !== undefined && formObject.keys_count !== '' ? parseInt(formObject.keys_count, 10) : 2,
                 purchase_source: formObject.purchase_source || '',
-                purchase_date: formObject.purchase_date || '',
-                entry_date: formObject.purchase_date || '',
+                entry_date: formObject.entry_date || formObject.purchase_date || new Date().toISOString().slice(0, 10),
+                purchase_date: formObject.purchase_date || formObject.entry_date || '',
                 purchase_price: parseFloat(formObject.purchase_price) || 0,
                 vat_percentage: parseFloat(formObject.vat_percentage) || 0,
                 vat_amount: parseFloat(formObject.vat_amount) || 0,
                 selling_price: parseFloat(formObject.selling_price) || 0,
                 target_selling_price: parseFloat(formObject.selling_price) || 0,
+                min_selling_price: parseFloat(formObject.min_selling_price) || 0,
                 agreed_owner_reserve: parseFloat(formObject.agreed_owner_reserve) || 0,
                 consignor_name: formObject.seller_name || '',
                 consignor_cpr: formObject.consignor_cpr || '',
                 consignor_phone: formObject.consignor_phone || '',
+                consignment_terms: formObject.consignment_terms || '',
+                passing_expiry_date: formObject.passing_expiry_date || '',
                 location: formObject.location || '',
                 assigned_staff: formObject.assigned_staff || '',
                 status: formObject.status,
@@ -1485,16 +1608,20 @@
                     fuel_type: vehicleData.fuel_type || null,
                     transmission: vehicleData.transmission || null,
                     classification: vehicleData.classification || 'used',
+                    condition_grade: vehicleData.condition_grade || 'Good',
+                    keys_count: vehicleData.keys_count,
+                    entry_date: vehicleData.entry_date || null,
                     purchase_date: vehicleData.purchase_date || null,
-                    vin: vehicleData.chassis_no,
-                    chassis_no: vehicleData.chassis_no,
-                    registration_no: vehicleData.plate_number,
-                    plate_number: vehicleData.plate_number,
+                    vin: vehicleData.chassis_no || null,
+                    chassis_no: vehicleData.chassis_no || null,
+                    registration_no: vehicleData.plate_number || null,
+                    plate_number: vehicleData.plate_number || null,
                     purchase_price: vehicleData.purchase_price,
                     vat_percentage: vehicleData.vat_percentage,
                     vat_amount: vehicleData.vat_amount,
                     target_selling_price: vehicleData.selling_price,
                     selling_price: vehicleData.selling_price,
+                    min_selling_price: vehicleData.min_selling_price || 0,
                     agreed_owner_reserve: vehicleData.agreed_owner_reserve,
                     location: vehicleData.location || null,
                     assigned_staff: vehicleData.assigned_staff || null,
@@ -1505,8 +1632,10 @@
                     consignor_cpr: vehicleData.consignor_cpr || null,
                     consignor_phone: vehicleData.consignor_phone || null,
                     commission_agreement: formObject.commission_agreement || null,
+                    consignment_terms: vehicleData.consignment_terms || null,
                     commission_type: formObject.commission_type || null,
                     commission_value: parseFloat(formObject.commission_value || 0) || 0,
+                    passing_expiry_date: vehicleData.passing_expiry_date || null,
                     insurance_provider: formObject.insurance_provider || null,
                     insurance_status: formObject.legal_status || null,
                     insurance_expiry_date: formObject.insurance_expiry_date || null,

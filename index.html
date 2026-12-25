@@ -8,14 +8,40 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Sahara Motors - ERP Dashboard</title>
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('erp_logged_out') === '1') {
+                    document.documentElement.style.visibility = 'hidden';
+                    window.location.replace('login.html');
+                    return;
+                }
+                var raw = localStorage.getItem('erp_active_session');
+                var sess = raw ? JSON.parse(raw) : null;
+                var expired = !sess || !sess.username || !sess.role || (sess.expires_at && Date.now() > Number(sess.expires_at));
+                var isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+                var hasCookie = !isHttp || document.cookie.split(';').some(function (c) { return c.trim().indexOf('sahara_erp_live=1') === 0; });
+                if (expired || !hasCookie) {
+                    localStorage.setItem('erp_logged_out', '1');
+                    localStorage.removeItem('erp_active_session');
+                    localStorage.removeItem('sahara_auth_token');
+                    document.documentElement.style.visibility = 'hidden';
+                    window.location.replace('login.html');
+                }
+            } catch (e) {
+                document.documentElement.style.visibility = 'hidden';
+                window.location.replace('login.html');
+            }
+        })();
+    </script>
     <meta name="description" content="Sahara Motors ERP Dashboard">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
-    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
     <!-- Sweet Alert -->
     <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
@@ -23,25 +49,24 @@
     <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
     <!-- Volt CSS -->
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+    <link rel="stylesheet" href="css/pages/index.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
-<style>
-    #sidebarMenu,
-    #sidebarMenu .sidebar-inner,
-    #sidebarMenu .simplebar-content,
-    #sidebarMenu .simplebar-content-wrapper {
-        overflow-x: hidden !important;
-    }
-</style>
+
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js?v=20261125_4"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content">
         <!-- Top Modern Search & User Profile Bar -->
@@ -53,8 +78,8 @@
                 <h2 class="fw-bold text-dark mb-1" style="font-size: 24px; letter-spacing: -0.3px;">Business Overview</h2>
                 <p class="mb-0 text-muted" style="font-size: 13.5px;">Real-time tracking of your showroom performance.</p>
             </div>
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-                <select id="globalMonthFilter" class="form-select shadow-sm" style="height: 38px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #1e293b; background-color: #fff; min-width: 150px;">
+            <div class="d-flex align-items-center gap-2 flex-wrap w-100 w-lg-auto">
+                <select id="globalMonthFilter" class="form-select shadow-sm" style="height: 38px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #1e293b; background-color: #fff; width: auto !important; min-width: 150px;">
                     <option value="all">All Months (2026)</option>
                     <option value="2026-12">December 2026</option>
                     <option value="2026-11">November 2026</option>
@@ -70,11 +95,11 @@
                     <option value="2026-01">January 2026</option>
                     <option value="custom">Custom Range</option>
                 </select>
-                <div class="d-flex align-items-center gap-2 bg-white px-3 py-1.5 border shadow-sm" style="border-radius: 8px; border-color: #e2e8f0; height: 38px;">
+                <div class="erp-date-range-pill d-flex align-items-center gap-2 bg-white px-3 py-1.5 border shadow-sm" style="border-radius: 8px; border-color: #e2e8f0;">
                     <i class="bi bi-calendar3 text-muted" style="font-size: 13px;"></i>
-                    <input type="date" id="globalStartDateFilter" class="border-0 bg-transparent text-dark fw-semibold" style="font-size: 13px; outline: none; width: 125px;" title="Start Date">
+                    <input type="date" id="globalStartDateFilter" class="erp-date-input border-0 bg-transparent text-dark fw-semibold" style="font-size: 13px; outline: none; width: 120px;" title="Start Date">
                     <span class="text-muted small">to</span>
-                    <input type="date" id="globalEndDateFilter" class="border-0 bg-transparent text-dark fw-semibold" style="font-size: 13px; outline: none; width: 125px;" title="End Date">
+                    <input type="date" id="globalEndDateFilter" class="erp-date-input border-0 bg-transparent text-dark fw-semibold" style="font-size: 13px; outline: none; width: 120px;" title="End Date">
                 </div>
                 <button type="button" class="btn btn-white border shadow-sm d-inline-flex align-items-center gap-1.5" onclick="window.print()" style="height: 38px; border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 600; color: #1e293b; background: #ffffff;">
                     <i class="bi bi-printer" style="font-size: 14px;"></i> Print Overview
@@ -356,7 +381,7 @@
                         </div>
                         <h6 class="fw-bold text-dark mb-0" style="font-size: 16px;">Module Performance</h6>
                     </div>
-                    
+
                     <div class="mb-3.5">
                         <div class="d-flex justify-content-between align-items-center mb-1.5">
                             <span class="text-secondary fw-semibold" style="font-size: 13.5px;">Vehicle Data Completion</span>
@@ -419,7 +444,7 @@
         </div>
     </main>
 
-    <script src="assets/js/erp-api.js"></script>
+    <script src="assets/js/erp-api.js?v=20261223_2"></script>
     <script src="assets/js/erp-core.js?v=20261125_4"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -440,7 +465,8 @@
 
             ensureOverviewDemoData();
 
-            const today = '2026-11-21';
+            const nowDate = new Date();
+            const today = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, '0')}-${String(nowDate.getDate()).padStart(2, '0')}`;
 
             // 2. Comprehensive Dynamic Dashboard Renderer
             function renderDashboard(selectedMonth, startDate, endDate) {
@@ -508,13 +534,21 @@
                     return s === 'new' || s.includes('follow') || s === 'negotiation';
                 }).length;
 
-                // 4. Filter Sales & Deliveries
-                const periodSales = allSaleData.filter(s => {
-                    const sDate = s.sale_date || s.created_at;
-                    const sTime = sDate ? new Date(sDate + 'T00:00:00').getTime() : NaN;
-                    return isNaN(sTime) || sTime <= end;
+                // 4. Filter Sales & Deliveries (exclude cancelled sales)
+                const activeSaleData = allSaleData.filter(s => {
+                    const st = String(s.status || '').toLowerCase();
+                    const pst = String(s.payment_status || '').toLowerCase();
+                    return st !== 'cancelled' && pst !== 'cancelled';
                 });
-                const pendingSales = periodSales.filter(s => {
+                const periodSales = activeSaleData.filter(s => {
+                    const sDate = s.sale_date || s.created_at;
+                    const sTime = sDate ? new Date(String(sDate).slice(0, 10) + 'T00:00:00').getTime() : NaN;
+                    return isNaN(sTime) || (sTime >= start && sTime <= end);
+                });
+                const pendingSales = activeSaleData.filter(s => {
+                    const sDate = s.sale_date || s.created_at;
+                    const sTime = sDate ? new Date(String(sDate).slice(0, 10) + 'T00:00:00').getTime() : NaN;
+                    if (!isNaN(sTime) && sTime > end) return false;
                     const st = (s.delivery_status || s.status || '').toLowerCase();
                     return st.includes('pending') || st.includes('process') || st === 'new';
                 }).length;
@@ -567,11 +601,12 @@
                 const elLeadConverted = document.getElementById('kpiLeadConverted');
                 if (elLeadConverted) elLeadConverted.innerText = leadConverted;
 
-                // Overdue Follow-ups
-                const overdueCount = periodLeads.filter(l => {
-                    if (!l.next_followup_date) return false;
+                // Overdue Follow-ups (check all open leads against today's date)
+                const overdueCount = allLeadData.filter(l => {
+                    const fDate = String(l.next_followup_date || l.followup_date || '').slice(0, 10);
+                    if (!fDate) return false;
                     const st = (l.status || '').toLowerCase();
-                    return l.next_followup_date < today && st !== 'converted' && st !== 'closed' && st !== 'lost';
+                    return fDate < today && !['converted', 'closed', 'lost', 'dead'].includes(st);
                 }).length;
                 const elOverdue = document.getElementById('kpiOverdueFollowups');
                 if (elOverdue) elOverdue.innerText = overdueCount;
@@ -675,16 +710,25 @@
                 // ============================================
                 const followupTable = document.getElementById('dashboardFollowupTable');
                 if (followupTable) {
-                    const upcoming = periodLeads.filter(l => l.next_followup_date || l.customer_name).slice(0, 5);
+                    const openLeadsWithDates = allLeadData.filter(l => {
+                        const st = (l.status || '').toLowerCase();
+                        return (l.next_followup_date || l.followup_date) && !['converted', 'closed', 'lost', 'dead'].includes(st);
+                    });
+                    const upcoming = (openLeadsWithDates.length > 0 ? openLeadsWithDates : periodLeads.filter(l => l.next_followup_date || l.customer_name))
+                        .slice()
+                        .sort((a, b) => String(a.next_followup_date || a.followup_date || '').localeCompare(String(b.next_followup_date || b.followup_date || '')))
+                        .slice(0, 5);
                     if (upcoming.length === 0) {
                         followupTable.innerHTML = `<tr><td colspan="3" class="text-center py-4 text-muted"><i class="bi bi-calendar-x fs-4 d-block mb-1"></i>No upcoming follow-ups scheduled for the selected period.</td></tr>`;
                     } else {
                         followupTable.innerHTML = upcoming.map(l => {
+                            const fDate = String(l.next_followup_date || l.followup_date || '').slice(0, 10);
+                            const isOverdue = fDate && fDate < today;
                             return `
                                 <tr>
                                     <td class="ps-4 fw-bold font-monospace text-dark" style="font-size: 13px;">${l.lead_id}</td>
                                     <td class="fw-semibold text-dark" style="font-size: 13.5px;">${l.customer_name}</td>
-                                    <td class="text-muted font-monospace" style="font-size: 13px;">${l.next_followup_date || l.followup_date || today}</td>
+                                    <td class="font-monospace ${isOverdue ? 'text-danger fw-bold' : 'text-muted'}" style="font-size: 13px;">${fDate || '-'} ${isOverdue ? '<span class="badge bg-danger ms-1" style="font-size:10px;">Overdue</span>' : ''}</td>
                                 </tr>
                             `;
                         }).join('');
@@ -692,45 +736,62 @@
                 }
 
                 // ============================================
-                // UPDATE DYNAMIC SALES GRAPH (CHARTIST)
+                // UPDATE DYNAMIC SALES GRAPH (CHARTIST - REAL DATA ONLY)
                 // ============================================
                 const daySpan = Math.round((end - start) / (1000 * 60 * 60 * 24));
                 let chartLabels = [];
                 let chartSeries = [];
 
-                const hasSalesOrTxns = (allSaleData.length > 0 || allTxnData.length > 0);
+                const chartSourceRecords = activeSaleData.length > 0
+                    ? activeSaleData.map(s => ({
+                        date: String(s.sale_date || s.created_at || '').slice(0, 10),
+                        amount: parseFloat(s.total_amount || s.sold_price || s.sale_price) || 0
+                    }))
+                    : allTxnData.map(t => ({
+                        date: String(t.transaction_date || '').slice(0, 10),
+                        amount: (String(t.transaction_type || 'credit').toLowerCase() === 'credit') ? (parseFloat(t.amount) || 0) : 0
+                    }));
+
+                const isArDash = window.SaharaI18n && window.SaharaI18n.isArabic();
                 if (selectedMonth === 'all' || daySpan > 60) {
-                    chartLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                    chartSeries = hasSalesOrTxns
-                        ? [28500, 32000, 41500, 39000, 52000, 48000, 61000, 57000, 63500, 78000, 94500, 42000]
-                        : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+                    const targetYear = String(endStr).slice(0, 4) || today.slice(0, 4);
+                    chartLabels = isArDash
+                        ? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+                        : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    chartSeries = new Array(12).fill(0);
+                    chartSourceRecords.forEach(r => {
+                        if (r.date && r.date.startsWith(targetYear + '-')) {
+                            const mIdx = parseInt(r.date.slice(5, 7), 10) - 1;
+                            if (mIdx >= 0 && mIdx < 12) chartSeries[mIdx] += Math.round(r.amount);
+                        }
+                    });
                 } else if (daySpan > 7) {
-                    chartLabels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
-                    if (selectedMonth === '2026-10') {
-                        chartSeries = [18500, 24000, 31500, 26000];
-                    } else if (selectedMonth === '2026-09') {
-                        chartSeries = [15000, 19500, 27000, 22000];
-                    } else {
-                        chartSeries = [21500, 29000, 43500, 31000];
-                    }
+                    chartLabels = isArDash
+                        ? ['الأسبوع 1', 'الأسبوع 2', 'الأسبوع 3', 'الأسبوع 4']
+                        : ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+                    chartSeries = [0, 0, 0, 0];
+                    chartSourceRecords.forEach(r => {
+                        if (!r.date || r.date < startStr || r.date > endStr) return;
+                        const dayOfMonth = parseInt(r.date.slice(8, 10), 10) || 1;
+                        const wIdx = Math.min(3, Math.floor((dayOfMonth - 1) / 7));
+                        chartSeries[wIdx] += Math.round(r.amount);
+                    });
                 } else {
                     chartLabels = [];
                     chartSeries = [];
-                    const cur = new Date(startStr);
-                    const stop = new Date(endStr);
-                    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                    const cur = new Date(startStr + 'T00:00:00');
+                    const stop = new Date(endStr + 'T00:00:00');
+                    const dayNames = isArDash
+                        ? ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
+                        : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                     while (cur <= stop) {
-                        const dStr = cur.toISOString().split('T')[0];
-                        const dayLabel = `${dayNames[cur.getDay()]} ${cur.getDate()}`;
-                        chartLabels.push(dayLabel);
-                        const dayTxns = periodTxns.filter(t => t.transaction_date === dStr);
-                        const daySum = dayTxns.reduce((acc, t) => acc + (parseFloat(t.amount) || 0), 0);
-                        chartSeries.push(daySum > 0 ? Math.round(daySum) : (dStr === today ? 15000 : 8500));
+                        const dStr = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
+                        chartLabels.push(`${dayNames[cur.getDay()]} ${cur.getDate()}`);
+                        const daySum = chartSourceRecords
+                            .filter(r => r.date === dStr)
+                            .reduce((acc, r) => acc + (parseFloat(r.amount) || 0), 0);
+                        chartSeries.push(Math.round(daySum));
                         cur.setDate(cur.getDate() + 1);
-                    }
-                    if (chartLabels.length === 1) {
-                        chartLabels = ['Yesterday', 'Selected Day', 'Forecast'];
-                        chartSeries = [12000, chartSeries[0] || 15000, 18500];
                     }
                 }
 
@@ -922,6 +983,13 @@
             renderDashboard(initYm, initS, initE);
 
             window.addEventListener('sahara:data-synced', function () {
+                const m = globalMonthFilter ? globalMonthFilter.value : initYm;
+                const s = globalStartDateFilter ? globalStartDateFilter.value : initS;
+                const e = globalEndDateFilter ? globalEndDateFilter.value : initE;
+                renderDashboard(m, s, e);
+            });
+
+            window.addEventListener('erp-lang-changed', function () {
                 const m = globalMonthFilter ? globalMonthFilter.value : initYm;
                 const s = globalStartDateFilter ? globalStartDateFilter.value : initS;
                 const e = globalEndDateFilter ? globalEndDateFilter.value : initE;

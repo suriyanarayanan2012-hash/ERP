@@ -10,12 +10,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <meta name="description" content="Sahara Motors ERP - Staff & HR Registration">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
-    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
     <!-- FontAwesome & Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -25,227 +22,20 @@
     <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
     <!-- Volt CSS & Sahara Styles -->
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
-    <style>
-        #sidebarMenu,
-        .sidebar,
-        #sidebarMenu .sidebar-inner,
-        .sidebar .sidebar-inner,
-        #sidebarMenu .simplebar-content-wrapper,
-        .sidebar .simplebar-content-wrapper {
-            overflow-x: hidden !important;
-        }
-
-        #sidebarMenu .simplebar-track.simplebar-horizontal,
-        .sidebar .simplebar-track.simplebar-horizontal {
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            height: 0 !important;
-        }
-
-        .sidebar .multi-level .nav-link,
-        #sidebarMenu .multi-level .nav-link {
-            white-space: normal !important;
-        }
-
-        body {
-            background-color: #f1f6fd !important;
-        }
-
-        main.content,
-        .content {
-            background-color: #f1f6fd !important;
-            padding-left: 14px !important;
-            padding-right: 14px !important;
-            padding-top: 0 !important;
-        }
-
-        #erp-navbar-container {
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 1020 !important;
-        }
-
-        .sahara-topbar {
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 1020 !important;
-            width: calc(100% + 28px) !important;
-            max-width: calc(100% + 28px) !important;
-            margin-top: 0 !important;
-            margin-left: -14px !important;
-            margin-right: -14px !important;
-            margin-bottom: 16px !important;
-            border-radius: 0 !important;
-            border-top: none !important;
-            border-left: none !important;
-            border-right: none !important;
-            border-bottom: 1px solid #e2e8f0 !important;
-            padding: 10px 24px !important;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
-            background: #ffffff !important;
-        }
-
-        /* Staff Header Banner matching Vehicle Stock Registration */
-        .staff-header-banner {
-            background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
-            border: 1.5px solid #dbeafe;
-            border-radius: 18px;
-            padding: 22px 28px !important;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
-        }
-
-        .staff-icon-circle {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #2563eb;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-            flex-shrink: 0;
-        }
-
-        .staff-header-title {
-            font-size: 21px;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 2px;
-            letter-spacing: -0.02em;
-        }
-
-        .staff-header-subtitle {
-            font-size: 13.5px;
-            color: #64748b;
-            font-weight: 500;
-        }
-
-        /* Form Outer & Inner Cards matching vehicle.html */
-        .staff-form-outer-card {
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 20px;
-            padding: 32px 34px;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-            margin-bottom: 40px;
-        }
-
-        .staff-form-card {
-            background: #ffffff;
-            border: 1.5px solid #dbeafe;
-            border-radius: 16px;
-            padding: 26px 28px;
-            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
-            margin-bottom: 24px;
-            transition: all 0.2s ease;
-        }
-
-        .staff-form-card:hover {
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
-        }
-
-        .staff-card-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 1.5px solid #f1f5f9;
-        }
-
-        .staff-card-header h5 {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1e293b;
-            margin: 0;
-        }
-
-        .staff-card-header i {
-            font-size: 18px;
-            color: #2563eb;
-        }
-
-        /* Modern Input Groups matching Vehicle Form */
-        .modern-input-group {
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #cbd5e1;
-            transition: all 0.2s ease;
-            background: #ffffff;
-            height: 42px;
-            display: flex;
-            align-items: stretch;
-        }
-
-        .modern-input-group:focus-within {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-
-        .modern-input-group .input-group-text {
-            background-color: #ffffff !important;
-            border: none;
-            color: #2563eb;
-            padding: 0 12px;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modern-input-group .form-control,
-        .modern-input-group .form-select {
-            border: none;
-            font-size: 13.5px;
-            height: 100%;
-            color: #1e293b;
-            padding-left: 4px;
-            padding-right: 12px;
-            box-shadow: none !important;
-        }
-
-        .modern-input-group .form-control::placeholder,
-        .form-control::placeholder,
-        input::placeholder,
-        textarea::placeholder {
-            font-size: 12.5px !important;
-            color: #94a3b8 !important;
-            font-weight: 400 !important;
-            opacity: 0.9 !important;
-        }
-
-        .form-label {
-            font-size: 13px !important;
-            font-weight: 700 !important;
-            color: #1e293b !important;
-            margin-bottom: 6px !important;
-        }
-
-        .btn-cancel-red {
-            background-color: #dc2626 !important;
-            border-color: #dc2626 !important;
-            color: #ffffff !important;
-        }
-
-        .btn-cancel-red:hover {
-            background-color: #b91c1c !important;
-            border-color: #b91c1c !important;
-            color: #ffffff !important;
-        }
-    </style>
+    <link rel="stylesheet" href="css/pages/salesperson.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content">
         <!-- Sticky Navbar Container -->
@@ -321,12 +111,14 @@
                                     <span class="input-group-text"><i class="fas fa-briefcase"></i></span>
                                     <select name="role" class="form-select" required>
                                         <option value="">Select Role</option>
-                                        <option value="sales">Sales Executive</option>
-                                        <option value="accounts">Accounts</option>
-                                        <option value="admin">Admin</option>
-                                        <option value="super_admin">Super Admin</option>
-                                        <option value="mechanic">Mechanic</option>
-                                        <option value="driver">Driver</option>
+                                        <option value="Sales Executive">Sales Executive</option>
+                                        <option value="Sales Manager">Sales Manager</option>
+                                        <option value="Accountant">Accountant</option>
+                                        <option value="Showroom Coordinator">Showroom Coordinator</option>
+                                        <option value="Admin">Admin</option>
+                                        <option value="Super Admin">Super Admin</option>
+                                        <option value="Mechanic">Mechanic</option>
+                                        <option value="Driver">Driver</option>
                                     </select>
                                 </div>
                             </div>
@@ -688,7 +480,7 @@
             const singleContainer = document.getElementById('singleCommissionContainer');
             const singleCommLabel = document.getElementById('singleCommLabel');
             const commissionSymbol = document.getElementById('commissionSymbol');
-            
+
             function updateCommissionView() {
                 const val = commissionType ? commissionType.value : 'tiered';
                 if (val === 'tiered') {
@@ -835,7 +627,7 @@
             // Form Submission
             document.getElementById('staffForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                
+
                 const formData = new FormData(this);
                 const staff = Object.fromEntries(formData.entries());
 
@@ -855,7 +647,7 @@
                     Swal.fire({ icon: 'warning', title: 'Invalid Salary', text: 'Basic Salary must be greater than 0 BHD.' });
                     return;
                 }
-                
+
                 staff.staff_id = document.getElementById('staffId').value;
                 const addrParts = [
                     staff.building_number ? `${staff.address_type || 'Flat'} ${staff.building_number.trim()}` : '',
@@ -879,7 +671,7 @@
                 staff.bank_name = staff.bank_name || '';
                 staff.iban_number = (staff.iban_number || '').toUpperCase();
                 staff.created_at = staff.created_at || new Date().toISOString();
-                
+
                 let staffList = JSON.parse(localStorage.getItem('staff_data')) || [];
                 let existingIdx = staffList.findIndex(s => s.staff_id === staff.staff_id);
 
@@ -1019,7 +811,7 @@
                 // Auto-generate salary for current month
                 generateMonthlySalary(staff.staff_id, staff.payroll_month, staff.salary_due_date);
                 if (window.SaharaERP) SaharaERP.upsertAutoNotifications();
-                
+
                 Swal.fire({ icon: 'success', title: existingIdx !== -1 ? 'Staff updated successfully' : 'Staff registered successfully' });
                 if (existingIdx === -1) {
                     this.reset();
@@ -1030,18 +822,18 @@
                 }
                 loadStaffList();
             });
-            
+
             // Auto-generate salary for staff
             function generateMonthlySalary(staffId, payrollMonth, salaryDueDate) {
                 let staffList = JSON.parse(localStorage.getItem('staff_data')) || [];
                 let staff = staffList.find(s => s.staff_id === staffId);
                 if (!staff) return;
-                
+
                 let salaries = JSON.parse(localStorage.getItem('salary_data')) || [];
                 const baseDate = payrollMonth ? new Date(payrollMonth + '-01') : new Date();
                 let currentMonth = baseDate.getMonth() + 1;
                 let currentYear = baseDate.getFullYear();
-                
+
                 // Check if salary already exists
                 let exists = salaries.some(s => s.staff_id === staffId && s.month === currentMonth && s.year === currentYear);
                 if (!exists) {
@@ -1077,18 +869,18 @@
                 let staffList = JSON.parse(localStorage.getItem('staff_data')) || [];
                 let staff = staffList.find(s => s.staff_id === staffId);
                 if (!staff) return { salesComm: 0, insuranceComm: 0 };
-                
+
                 let salesCommission = 0;
-                
+
                 // Check total cars sold this month by this salesperson
                 let salesRecords = JSON.parse(localStorage.getItem('sales_records')) || [];
                 let currentMonthSalesCount = salesRecords.filter(r => r.staff_id === staffId && r.month === month && r.year === year).length + 1;
-                
+
                 if (staff.commission_type === 'tiered' || !staff.commission_type || staff.commission_type === 'percentage') {
                     const t1 = parseFloat(staff.tier1_rate) || 20;
                     const t2 = parseFloat(staff.tier2_rate) || 25;
                     const t3 = parseFloat(staff.tier3_rate) || 30;
-                    
+
                     if (currentMonthSalesCount <= 5) {
                         salesCommission = t1; // Up to 5 cars: e.g. 20 BD
                     } else if (currentMonthSalesCount <= 10) {
@@ -1101,11 +893,11 @@
                 } else if (staff.commission_type === 'profit_based') {
                     salesCommission = (profitAmount * (parseFloat(staff.commission_value) || 0)) / 100;
                 }
-                
+
                 // Update salary record with commission
                 let salaries = JSON.parse(localStorage.getItem('salary_data')) || [];
                 let salaryIndex = salaries.findIndex(s => s.staff_id === staffId && s.month === month && s.year === year);
-                
+
                 if (salaryIndex !== -1) {
                     salaries[salaryIndex].sales_commission = (salaries[salaryIndex].sales_commission || 0) + salesCommission;
                     salaries[salaryIndex].insurance_commission = 0;
@@ -1113,7 +905,7 @@
                     salaries[salaryIndex].net_salary = salaries[salaryIndex].basic_salary + salaries[salaryIndex].total_commission + (salaries[salaryIndex].allowances || 0) - (salaries[salaryIndex].sio_deduction || 0);
                     localStorage.setItem('salary_data', JSON.stringify(salaries));
                 }
-                
+
                 return { salesComm: salesCommission, insuranceComm: 0 };
             };
 
@@ -1322,14 +1114,14 @@
                 let modal = new bootstrap.Modal(document.getElementById('payslipModal'));
                 modal.show();
             }
-            
+
             // Add sales record
             window.addSalesRecord = function() {
                 loadStaffList();
                 let modal = new bootstrap.Modal(document.getElementById('salesModal'));
                 modal.show();
             };
-            
+
             // Save sales record and calculate commission
             window.saveSalesRecord = function() {
                 let staffId = document.getElementById('salesStaffSelect').value;
@@ -1337,18 +1129,18 @@
                 let insuranceAmount = 0;
                 let profitAmount = parseFloat(document.getElementById('profitAmount').value) || 0;
                 let saleDate = new Date(document.getElementById('saleDate').value);
-                
+
                 if (!staffId || !saleAmount) {
                     alert('Please select staff and enter sale amount!');
                     return;
                 }
-                
+
                 let month = saleDate.getMonth() + 1;
                 let year = saleDate.getFullYear();
-                
+
                 // Calculate commission automatically
                 let commission = calculateSalesCommission(staffId, saleAmount, profitAmount, insuranceAmount, month, year);
-                
+
                 // Save sales record
                 let salesRecords = JSON.parse(localStorage.getItem('sales_records')) || [];
                 let record = {
@@ -1366,24 +1158,29 @@
                 };
                 salesRecords.push(record);
                 localStorage.setItem('sales_records', JSON.stringify(salesRecords));
-                
+
                 alert(`Sales Record Added!\n\nSales Commission: BHD ${commission.salesComm.toFixed(2)}\nTotal Commission: BHD ${commission.salesComm.toFixed(2)}`);
-                
+
                 // Close modal and reset form
                 bootstrap.Modal.getInstance(document.getElementById('salesModal')).hide();
                 document.getElementById('salesForm').reset();
                 document.getElementById('saleDate').valueAsDate = new Date();
             };
-            
+
             // Print payslip
             window.printPayslip = function() {
                 var el = document.getElementById('printPayslipDossier') || document.getElementById('payslipContent');
                 if (!el) return;
+                var isArPrint = (window.SaharaI18n && window.SaharaI18n.isArabic()) || (localStorage.getItem('erp_lang') === 'ar');
                 var printWin = window.open('', '_blank', 'width=900,height=700');
                 if (!printWin) return;
-                printWin.document.title = 'Staff Payslip - Sahara Motors';
+                printWin.document.title = isArPrint ? 'قسيمة راتب الموظف - سيارات الصحراء' : 'Staff Payslip - Sahara Motors';
+                if (printWin.document.documentElement) {
+                    printWin.document.documentElement.lang = isArPrint ? 'ar' : 'en';
+                    printWin.document.documentElement.dir = isArPrint ? 'rtl' : 'ltr';
+                }
                 var style = printWin.document.createElement('style');
-                style.textContent = '@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; padding: 20px; } table { width: 100%; border-collapse: collapse; } }';
+                style.textContent = '@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; padding: 20px; direction: ' + (isArPrint ? 'rtl' : 'ltr') + '; text-align: ' + (isArPrint ? 'right' : 'left') + '; } table { width: 100%; border-collapse: collapse; } } body { font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; direction: ' + (isArPrint ? 'rtl' : 'ltr') + '; text-align: ' + (isArPrint ? 'right' : 'left') + '; }';
                 printWin.document.head.appendChild(style);
                 printWin.document.body.innerHTML = el.outerHTML;
                 setTimeout(function() {
@@ -1392,7 +1189,7 @@
                     printWin.close();
                 }, 350);
             };
-            
+
             // Initial load
             loadStaffList();
         });

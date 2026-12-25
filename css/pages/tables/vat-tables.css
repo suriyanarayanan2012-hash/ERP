@@ -1,0 +1,6 @@
+/* Page-specific styles for vat-tables.html. */
+
+        .sidebar .multi-level .nav-link,
+        #sidebarMenu .multi-level .nav-link {
+            white-space: normal !important;
+        }

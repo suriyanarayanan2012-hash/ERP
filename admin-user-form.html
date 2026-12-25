@@ -6,103 +6,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sahara Motors ERP - User Access Form</title>
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
     <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
     <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/modules/sale-split-view.css?v=20261125_3">
-    <style>
-        #sidebarMenu,
-        #sidebarMenu .sidebar-inner,
-        #sidebarMenu .simplebar-content,
-        #sidebarMenu .simplebar-content-wrapper {
-            overflow-x: hidden !important;
-        }
-        body { background-color: #f1f6fd !important; }
-        main.content, .content {
-            background-color: #f1f6fd !important;
-            padding-left: 14px !important;
-            padding-right: 14px !important;
-            padding-top: 0 !important;
-        }
-        #erp-navbar-container {
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 1020 !important;
-        }
-        .sahara-topbar {
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 1020 !important;
-        }
-        .form-card {
-            background: #fff;
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-        }
-        .form-card .card-header-custom {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            border-radius: 16px 16px 0 0;
-            padding: 20px 28px;
-            color: #fff;
-        }
-        .menu-perm-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px 16px;
-            background: #ffffff;
-            transition: all 0.2s ease;
-        }
-        .menu-perm-card.enabled {
-            border-color: #93c5fd;
-            background: #f8fafc;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
-        }
-        .menu-perm-card .form-check-input:checked {
-            background-color: #0066ff;
-            border-color: #0066ff;
-        }
-        .crud-box {
-            display: none;
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px dashed #cbd5e1;
-        }
-        .menu-perm-card.enabled .crud-box {
-            display: flex;
-        }
-        .section-divider {
-            border-top: 1.5px dashed #e2e8f0;
-            margin: 24px 0 20px 0;
-        }
-        .btn-cancel-red {
-            background-color: #dc2626 !important;
-            border-color: #dc2626 !important;
-            color: #ffffff !important;
-        }
-        .btn-cancel-red:hover {
-            background-color: #b91c1c !important;
-        }
-        .sticky-footer-bar {
-            position: sticky;
-            bottom: 0;
-            background: #fff;
-            border-top: 1px solid #e2e8f0;
-            padding: 14px 28px;
-            z-index: 100;
-            border-radius: 0 0 16px 16px;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
-        }
-    </style>
+    <link rel="stylesheet" href="css/pages/admin-user-form.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 <body>
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js?v=20261125"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <div id="erp-navbar-container"></div>
@@ -165,7 +86,7 @@
                             <div class="form-text small text-muted mt-1.5" id="employeeSelectHint">
                                 <i class="fas fa-info-circle text-primary me-1"></i> Selecting an employee instantly links their staff record, auto-populates their full name, official email, suggested username, and matches their role permissions.
                             </div>
-                            
+
                             <!-- Existing Account Notice -->
                             <div id="employeeExistingAccountNotice" class="alert alert-warning py-2 px-3 mt-2.5 small d-none d-flex align-items-center justify-content-between flex-wrap gap-2 mb-0" style="border-radius: 8px;">
                                 <div>
@@ -261,12 +182,24 @@
                     </div>
                     <div class="p-4">
                         <div class="row g-2" id="menuPermissionsContainer"></div>
+                        <div class="mt-3 p-3 rounded-3 border" style="background: #fffbeb; border-color: #fde68a !important;">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                <div>
+                                    <div class="fw-bold text-dark" style="font-size: 13.5px;"><i class="fas fa-user-shield text-warning me-1.5"></i>Special Authority: Sales Executive Reassignment</div>
+                                    <div class="small text-muted">After initial form creation, changing Assigned Sales Executive on Leads, Customers, Vehicles, and Sales is restricted to Super Admin unless granted here.</div>
+                                </div>
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" id="perm_special_assign_sales_exec">
+                                    <label class="form-check-label fw-bold text-dark" for="perm_special_assign_sales_exec">Allow Reassignment</label>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Sticky Save Footer -->
                 <div class="form-card">
-                    <div class="sticky-footer-bar d-flex align-items-center justify-content-between">
+                    <div class="sticky-footer-bar d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <a href="admin-users.html" class="btn btn-sm btn-cancel-red fw-semibold px-4" style="border-radius:8px;">
                             <i class="fas fa-times me-1"></i> Cancel
                         </a>
@@ -282,7 +215,7 @@
     <script src="vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="assets/js/erp-api.js"></script>
-    <script src="assets/js/erp-auth.js?v=20261125"></script>
+    <script src="assets/js/erp-auth.js?v=20261221"></script>
     <script>
         const CATALOG = window.ErpAuth.MODULE_CATALOG;
 
@@ -407,6 +340,11 @@
                     </div>
                 </div>`;
             }).join('');
+
+            const assignToggle = document.getElementById('perm_special_assign_sales_exec');
+            if (assignToggle) {
+                assignToggle.checked = Boolean(userPerms && userPerms.special && userPerms.special.assign_sales_executive);
+            }
         }
 
         function onMenuToggleChange(modKey, enabled) {
@@ -460,6 +398,8 @@
                     if (el) el.checked = Boolean(p && Array.isArray(p.gated) && p.gated.includes(act));
                 });
             });
+            const assignToggle = document.getElementById('perm_special_assign_sales_exec');
+            if (assignToggle) assignToggle.checked = roleKey === 'super_admin';
         }
 
         // ── Staff Directory & Employee Flow ──────────────────────────────
@@ -509,7 +449,7 @@
             // Group: employees without accounts first, then employees with accounts
             let optionsHtml = '<option value="">-- Choose Employee to Create Login Account --</option>';
             optionsHtml += '<optgroup label="Available Employees (No Login Account Yet)">';
-            
+
             const withoutAcc = [];
             const withAcc = [];
 
@@ -666,6 +606,9 @@
                     out[m.key] = { enabled: false, c: false, r: false, u: false, d: false, x: false, gated: [] };
                 }
             });
+            out.special = {
+                assign_sales_executive: Boolean(document.getElementById('perm_special_assign_sales_exec')?.checked)
+            };
             return out;
         }
 

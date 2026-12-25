@@ -62,21 +62,39 @@
                 v?.policy_expiry_date ||
                 v?.available_details?.insurance_expiry ||
                 "";
-            if (!expiry) return;
-            const diff = daysBetween(now, expiry);
-            if (Number.isNaN(diff)) return;
-            if (diff <= 90) {
-                let priority = "info";
-                if (diff <= 30) priority = "warning";
-                if (diff <= 0) priority = "danger";
-                notifications.push({
-                    id: "INS-" + (v.vehicle_id || v.stock_no || "VEH") + "-" + expiry,
-                    title: "Insurance Reminder",
-                    message: `${v.vehicle_id || v.stock_no || "Vehicle"} insurance ${diff <= 0 ? "expired" : "expires in " + diff + " day(s)"}`,
-                    timestamp: new Date().toISOString(),
-                    read: false,
-                    priority
-                });
+            const vehicleKey = v.vehicle_id || v.stock_no || "VEH";
+            if (expiry) {
+                const diff = daysBetween(now, expiry);
+                if (!Number.isNaN(diff) && diff <= 90) {
+                    let priority = "info";
+                    if (diff <= 30) priority = "warning";
+                    if (diff <= 0) priority = "danger";
+                    notifications.push({
+                        id: "INS-" + vehicleKey + "-" + expiry,
+                        title: "Insurance Reminder",
+                        message: `${vehicleKey} insurance ${diff <= 0 ? "expired" : "expires in " + diff + " day(s)"} (${formatDateBahrain(expiry)})`,
+                        link: `vehicle.html?edit_id=${encodeURIComponent(vehicleKey)}`,
+                        timestamp: new Date().toISOString(),
+                        read: false,
+                        priority
+                    });
+                }
+            }
+            const passExpiry = v?.passing_expiry_date || v?.passing_date || "";
+            if (passExpiry && String(v.status || "").toLowerCase() !== "sold") {
+                const pDiff = daysBetween(now, passExpiry);
+                if (!Number.isNaN(pDiff) && pDiff <= 30) {
+                    const pPriority = pDiff <= 0 ? "danger" : "warning";
+                    notifications.push({
+                        id: "PASSING-VEH-" + vehicleKey + "-" + passExpiry,
+                        title: "GDT Passing Expiry",
+                        message: `${v.make || ""} ${v.model || ""} (${vehicleKey}) passing ${pDiff <= 0 ? "has expired" : "due in " + pDiff + " day(s)"} (${formatDateBahrain(passExpiry)})`,
+                        link: `vehicle.html?edit_id=${encodeURIComponent(vehicleKey)}`,
+                        timestamp: new Date().toISOString(),
+                        read: false,
+                        priority: pPriority
+                    });
+                }
             }
         });
 
@@ -195,6 +213,50 @@
                 read: false,
                 priority
             });
+        });
+
+        // Stock Aging + Price-Drop Suggestions & Reservation Reminders directly from vehicle_data
+        vehicles.forEach((v) => {
+            const st = String(v.status || "available").toLowerCase();
+            const vehicleKey = v.vehicle_id || v.stock_no || "";
+            const label = `${v.make || ""} ${v.model || ""} (${v.stock_no || vehicleKey})`.trim();
+
+            if (st === "available") {
+                const inDate = String(v.entry_date || v.purchase_date || (v.created_at ? String(v.created_at).slice(0, 10) : "")).slice(0, 10);
+                if (inDate) {
+                    const ageDays = Math.floor((now.getTime() - new Date(inDate + "T00:00:00").getTime()) / 86400000);
+                    if (ageDays >= 45) {
+                        const askPrice = parseFloat(v.selling_price || v.target_selling_price) || 0;
+                        const minPrice = parseFloat(v.min_selling_price) || 0;
+                        const suggestedDrop = askPrice > 0 ? Math.max(minPrice, +(askPrice * 0.95).toFixed(3)) : 0;
+                        const priceHint = suggestedDrop > 0 && suggestedDrop < askPrice
+                            ? ` Consider price drop from BHD ${askPrice.toFixed(3)} to BHD ${suggestedDrop.toFixed(3)}.`
+                            : "";
+                        notifications.push({
+                            id: "AGING-VEH-" + (vehicleKey || Math.random().toString(36).slice(2)),
+                            title: ageDays >= 75 ? "Critical Stock Aging Alert" : "Stock Aging & Price-Drop Suggestion",
+                            message: `${label} has been in showroom ${ageDays} days.${priceHint}`,
+                            link: "tables/vehicle-tables.html",
+                            timestamp: new Date().toISOString(),
+                            read: false,
+                            priority: ageDays >= 75 ? "danger" : "warning"
+                        });
+                    }
+                }
+            } else if (st === "reserved" && v.reservation_details?.expiry_date) {
+                const rDiff = daysBetween(now, v.reservation_details.expiry_date);
+                if (!Number.isNaN(rDiff) && rDiff <= 3) {
+                    notifications.push({
+                        id: "RESERVE-" + vehicleKey + "-" + v.reservation_details.expiry_date,
+                        title: "Vehicle Reservation Expiring",
+                        message: `${label} reserved for ${v.reservation_details.customer_name || "Buyer"} ${rDiff <= 0 ? "expired" : "expires in " + rDiff + " day(s)"}.`,
+                        link: "tables/vehicle-tables.html",
+                        timestamp: new Date().toISOString(),
+                        read: false,
+                        priority: rDiff <= 0 ? "danger" : "warning"
+                    });
+                }
+            }
         });
 
         leads.forEach((l) => {
@@ -622,9 +684,14 @@
 
     function printLandscapeRecord(config) {
         config = config || {};
-        const title = config.title || "Record Details";
-        const subtitle = config.subtitle || "Official Sahara Motors ERP Record - Kingdom of Bahrain";
-        const badge = config.badge || "";
+        const isAr = (window.SaharaI18n && typeof window.SaharaI18n.isArabic === 'function')
+            ? window.SaharaI18n.isArabic()
+            : (localStorage.getItem('erp_lang') === 'ar');
+        const tr = (txt) => (isAr && window.SaharaI18n && typeof window.SaharaI18n.t === 'function') ? window.SaharaI18n.t(txt) : txt;
+
+        const title = tr(config.title || "Record Details");
+        const subtitle = tr(config.subtitle || "Official Sahara Motors ERP Record - Kingdom of Bahrain");
+        const badge = tr(config.badge || "");
         const notes = config.notes || "";
         const extraHtml = config.extraHtml || "";
 
@@ -645,8 +712,8 @@
             rightFields = config.items.slice(half);
         }
 
-        const leftTitle = (config.sections && config.sections[0] && config.sections[0].title) || "Primary Profile / Specifications";
-        const rightTitle = (config.sections && config.sections[1] && config.sections[1].title) || "Commercial & Operations Data";
+        const leftTitle = tr((config.sections && config.sections[0] && config.sections[0].title) || (isAr ? "البيانات الأساسية والمواصفات" : "Primary Profile / Specifications"));
+        const rightTitle = tr((config.sections && config.sections[1] && config.sections[1].title) || (isAr ? "البيانات التجارية والتشغيلية" : "Commercial & Operations Data"));
 
         const iframe = document.createElement("iframe");
         iframe.style.position = "fixed";
@@ -663,17 +730,17 @@
         const refNo = "REF-" + Date.now().toString(36).toUpperCase();
 
         const renderTable = function(fields) {
-            if (!fields || !fields.length) return '<p style="padding:10px;color:#94a3b8;font-size:12px;">No records recorded</p>';
+            if (!fields || !fields.length) return `<p style="padding:10px;color:#94a3b8;font-size:12px;">${isAr ? 'لا توجد سجلات مسجلة' : 'No records recorded'}</p>`;
             return `
                 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
                     <tbody>
                         ${fields.map(function(item) {
-                            const k = item[0] || "";
+                            const k = tr(item[0] || "");
                             const v = item[1] || "-";
                             return `
                                 <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <th style="padding: 7px 10px; text-align: left; background: #f8fafc; color: #475569; width: 44%; font-weight: 600; border-right: 1px solid #edf2f7;">${k}</th>
-                                    <td style="padding: 7px 10px; text-align: left; color: #0f172a; font-weight: 500;">${v}</td>
+                                    <th style="padding: 7px 10px; text-align: ${isAr ? 'right' : 'left'}; background: #f8fafc; color: #475569; width: 44%; font-weight: 600; ${isAr ? 'border-left' : 'border-right'}: 1px solid #edf2f7;">${k}</th>
+                                    <td style="padding: 7px 10px; text-align: ${isAr ? 'right' : 'left'}; color: #0f172a; font-weight: 500;">${v}</td>
                                 </tr>
                             `;
                         }).join("")}
@@ -685,27 +752,27 @@
         doc.open();
         doc.write(`
             <!DOCTYPE html>
-            <html>
+            <html lang="${isAr ? 'ar' : 'en'}" dir="${isAr ? 'rtl' : 'ltr'}">
             <head>
                 <meta charset="utf-8">
-                <title>${title} - Sahara Motors ERP</title>
+                <title>${title} - ${isAr ? 'سيارات الصحراء ERP' : 'Sahara Motors ERP'}</title>
                 <style>
                     @page {
                         size: landscape;
                         margin: 10mm 14mm;
                     }
-                    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-                    body { margin: 0; padding: 15px; color: #0f172a; background: #ffffff; }
+                    * { box-sizing: border-box; font-family: ${isAr ? '"Cairo", Tahoma, "Segoe UI", Arial, sans-serif' : '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'}; }
+                    body { margin: 0; padding: 15px; color: #0f172a; background: #ffffff; direction: ${isAr ? 'rtl' : 'ltr'}; text-align: ${isAr ? 'right' : 'left'}; }
                     .print-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2563eb; padding-bottom: 10px; margin-bottom: 14px; }
                     .company-name { font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: 0.5px; }
                     .company-name span { color: #f59e0b; }
-                    .company-sub { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-                    .doc-meta { text-align: right; font-size: 12px; color: #475569; }
+                    .company-sub { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: ${isAr ? '0' : '1px'}; margin-top: 2px; }
+                    .doc-meta { text-align: ${isAr ? 'left' : 'right'}; font-size: 12px; color: #475569; }
                     .doc-title { font-size: 16px; font-weight: 700; color: #1d4ed8; margin-bottom: 3px; }
                     .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
                     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
                     .card { border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #ffffff; }
-                    .card-header { background: #f1f5f9; padding: 7px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #1e293b; border-bottom: 1px solid #cbd5e1; letter-spacing: 0.5px; }
+                    .card-header { background: #f1f5f9; padding: 7px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #1e293b; border-bottom: 1px solid #cbd5e1; letter-spacing: ${isAr ? '0' : '0.5px'}; }
                     .notes-card { border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
                     .notes-body { padding: 8px 12px; font-size: 12px; color: #334155; line-height: 1.4; }
                     .sign-row { margin-top: 18px; display: flex; justify-content: space-between; padding: 0 20px; }
@@ -717,17 +784,18 @@
                 <div class="print-header">
                     <div>
                         <div class="company-name d-flex align-items-center">
-                            <img src="assets/img/brand/sahara-motors-logo.png" alt="Sahara Motors" style="max-height: 38px; margin-right: 10px;">
+                            <img src="assets/img/brand/sahara-motors-logo.png" alt="Sahara Motors" style="max-height: 38px; ${isAr ? 'margin-left: 10px;' : 'margin-right: 10px;'}">
                         </div>
                         <div class="company-sub">${subtitle}</div>
                     </div>
                     <div class="doc-meta">
-                        <div class="doc-title">${title.toUpperCase()}</div>
-                        <div>Date: <strong>${dateStr}</strong></div>
-                        ${badge ? `<div>Classification: <span class="badge">${badge}</span></div>` : ""}
+                        <div class="doc-title">${isAr ? title : title.toUpperCase()}</div>
+                        <div>${isAr ? 'التاريخ:' : 'Date:'} <strong dir="ltr">${dateStr}</strong></div>
+                        ${badge ? `<div>${isAr ? 'التصنيف:' : 'Classification:'} <span class="badge">${badge}</span></div>` : ""}
                     </div>
                 </div>
 
+                ${(leftFields.length || rightFields.length) ? `
                 <div class="grid-2">
                     <div class="card">
                         <div class="card-header">${leftTitle}</div>
@@ -737,11 +805,11 @@
                         <div class="card-header">${rightTitle}</div>
                         ${renderTable(rightFields)}
                     </div>
-                </div>
+                </div>` : ''}
 
                 ${notes ? `
                     <div class="notes-card">
-                        <div class="card-header">Notes & Remarks</div>
+                        <div class="card-header">${isAr ? 'ملاحظات وتفاصيل' : 'Notes & Remarks'}</div>
                         <div class="notes-body">${notes}</div>
                     </div>
                 ` : ""}
@@ -749,15 +817,15 @@
                 ${extraHtml || ""}
 
                 <div class="sign-row">
-                    <div class="sign-box">Prepared By (Staff)</div>
-                    <div class="sign-box">Verified By (Management)</div>
-                    <div class="sign-box">Authorized Seal & Signature</div>
+                    <div class="sign-box">${isAr ? 'أُعد بواسطة (الموظف)' : 'Prepared By (Staff)'}</div>
+                    <div class="sign-box">${isAr ? 'روجع بواسطة (الإدارة)' : 'Verified By (Management)'}</div>
+                    <div class="sign-box">${isAr ? 'الختم والتوقيع المعتمد' : 'Authorized Seal & Signature'}</div>
                 </div>
 
                 <div class="print-footer">
-                    <div>Doc ID: ${refNo}</div>
-                    <div>Confidential &bull; Sahara Motors ERP Official Master Record</div>
-                    <div>Landscape Mode &bull; Page 1 of 1</div>
+                    <div>${isAr ? 'رقم المستند:' : 'Doc ID:'} <span dir="ltr">${refNo}</span></div>
+                    <div>${isAr ? 'سري • السجل الرسمي المعتمد لنظام سيارات الصحراء ERP' : 'Confidential &bull; Sahara Motors ERP Official Master Record'}</div>
+                    <div>${isAr ? 'طباعة أفقية • صفحة 1 من 1' : 'Landscape Mode &bull; Page 1 of 1'}</div>
                 </div>
             </body>
             </html>
@@ -1035,14 +1103,50 @@
 
         // Matches 56247-13 (1).docx: Total Amount Include VAT = Sold Amount + VAT + Transfer Fee
         const totalAmount = +(soldPrice + vatAmount + transferFee).toFixed(3);
+        const hasTradeIn = Boolean(payload.has_trade_in) && (parseFloat(payload.trade_in_allowance) || 0) > 0;
+        const tradeInAllowance = hasTradeIn ? (parseFloat(payload.trade_in_allowance) || 0) : 0;
+        const netCashPayable = Math.max(0, +(totalAmount - tradeInAllowance).toFixed(3));
         
-        const advanceReceived = parseFloat(payload.advance_received) || (payload.receipt_type === "Full Payment" ? totalAmount : 0);
-        const balanceDue = Math.max(0, totalAmount - advanceReceived);
-        const paymentStatus = balanceDue === 0 ? "Full Payment" : (advanceReceived > 0 ? "Partially Paid" : "Pending");
+        const hasAdvInput = payload.advance_received !== undefined && payload.advance_received !== null && payload.advance_received !== '';
+        const advanceReceived = hasAdvInput ? (parseFloat(payload.advance_received) || 0) : (payload.receipt_type === "Full Payment" ? netCashPayable : 0);
+        const balanceDue = Math.max(0, +(netCashPayable - advanceReceived).toFixed(3));
+        const paymentStatus = balanceDue <= 0.001 ? "Full Payment" : ((advanceReceived > 0 || tradeInAllowance > 0) ? "Partially Paid" : "Pending");
 
-        const saleId = payload.sale_id || ("SALE-" + new Date().getFullYear() + "-" + String(Date.now()).slice(-4));
-        const invoiceNumber = payload.invoice_number || ("INV-" + String(Date.now()).slice(-6));
+        const existingSalesList = read(STORAGE_KEYS.sales);
+        const curYear = new Date().getFullYear();
+        let nextSaleSeq = existingSalesList.length + 1;
+        existingSalesList.forEach(s => {
+            const m = String(s.sale_id || '').match(/(\d+)$/);
+            if (m) nextSaleSeq = Math.max(nextSaleSeq, parseInt(m[1], 10) + 1);
+            const mInv = String(s.invoice_number || '').match(/(\d+)$/);
+            if (mInv) nextSaleSeq = Math.max(nextSaleSeq, parseInt(mInv[1], 10) + 1);
+        });
+        let candidateSaleId = payload.sale_id;
+        let candidateInvNo = payload.invoice_number;
+        while (!candidateSaleId || (!payload.sale_id && existingSalesList.some(s => s.sale_id === candidateSaleId))) {
+            candidateSaleId = `SALE-${curYear}-${String(nextSaleSeq).padStart(5, '0')}`;
+            if (existingSalesList.some(s => s.sale_id === candidateSaleId)) nextSaleSeq++;
+        }
+        while (!candidateInvNo || (!payload.invoice_number && existingSalesList.some(s => s.invoice_number === candidateInvNo))) {
+            candidateInvNo = `INV-${curYear}-${String(nextSaleSeq).padStart(5, '0')}`;
+            if (existingSalesList.some(s => s.invoice_number === candidateInvNo)) nextSaleSeq++;
+        }
+        const saleId = candidateSaleId;
+        const invoiceNumber = candidateInvNo;
         const saleDate = payload.sale_date || new Date().toISOString().slice(0, 10);
+
+        const usedReceiptNos = new Set();
+        existingSalesList.forEach(s => {
+            if (Array.isArray(s.payment_history)) {
+                s.payment_history.forEach(p => { if (p && p.receipt_no) usedReceiptNos.add(p.receipt_no); });
+            }
+        });
+        let recIdx = 1;
+        let initialReceiptNo = `REC-${invoiceNumber.replace(/^INV-/, '')}-01`;
+        while (usedReceiptNos.has(initialReceiptNo)) {
+            recIdx++;
+            initialReceiptNo = `REC-${invoiceNumber.replace(/^INV-/, '')}-${String(recIdx).padStart(2, '0')}`;
+        }
 
         const masterSale = {
             ...payload,
@@ -1067,7 +1171,7 @@
             payment_mode: payload.payment_mode || payload.payment_type || "Benefit",
             payment_history: (payload.payment_history && payload.payment_history.length) ? payload.payment_history : [
                 {
-                    receipt_no: "REC-" + invoiceNumber.replace('INV-', '') + "-01",
+                    receipt_no: initialReceiptNo,
                     date: saleDate,
                     time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                     type: balanceDue <= 0.001 ? "Full Settlement" : "Initial Advance / Booking Deposit",
@@ -1195,12 +1299,13 @@
             write(STORAGE_KEYS.ownerSettlements, settlements);
         }
 
-        // 5. Update vehicle status to Sold in vehicle_data
+        // 5. Update vehicle status to Sold in vehicle_data (or restore to Available if cancelled)
+        const isCancelledSale = (masterSale.status || "").toLowerCase() === "cancelled" || (masterSale.payment_status || "").toLowerCase() === "cancelled";
         const vehicles = read(STORAGE_KEYS.vehicles);
         const vIdx = vehicles.findIndex(v => (v.stock_no || "").toLowerCase() === (masterSale.vehicle_stock_no || "").toLowerCase());
         if (vIdx >= 0) {
-            vehicles[vIdx].status = masterSale.status === "cancelled" ? "returned" : "sold";
-            vehicles[vIdx].sold_details = {
+            vehicles[vIdx].status = isCancelledSale ? "available" : "sold";
+            vehicles[vIdx].sold_details = isCancelledSale ? null : {
                 customer_name: masterSale.customer_name,
                 invoice_number: masterSale.invoice_number,
                 payment_status: paymentStatus
@@ -1387,7 +1492,158 @@
         const invoiceNo = sale.invoice_number || ("INV-" + (sale.sale_id || "2026"));
         const saleDate = sale.sale_date || new Date().toISOString().slice(0, 10);
 
-        const receiptHtml = `
+        const isAr = (window.SaharaI18n && typeof window.SaharaI18n.isArabic === 'function')
+            ? window.SaharaI18n.isArabic()
+            : (localStorage.getItem('erp_lang') === 'ar');
+        const fmtAmt = (val) => Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + (isAr ? ' د.ب' : ' BHD');
+
+        const receiptHtml = isAr ? `
+            <div class="card border-0 shadow-sm mx-auto" dir="rtl" style="max-width: 900px; background: #ffffff; border-radius: 8px; overflow: hidden; text-align: right;" id="saharaPrintableReceiptArea">
+                <div class="p-4 p-md-5 border-bottom" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <img src="assets/img/brand/sahara-motors-logo.png" alt="Sahara Motors" style="max-height: 48px; max-width: 195px; object-fit: contain;">
+                            </div>
+                            <p class="mb-0 small text-white-50">السجل التجاري: <strong dir="ltr">139456-3</strong> &bull; الحساب الضريبي: <strong dir="ltr">220016566000002</strong></p>
+                            <p class="mb-0 small text-white-50">هاتف: <strong dir="ltr">17553868</strong> &bull; البريد: <strong dir="ltr">SAHARAMOTORS.BH@GMAIL.COM</strong></p>
+                            <p class="mb-0 small text-white-50">الموقع: <strong>السلمانية - المنامة، مملكة البحرين</strong></p>
+                        </div>
+                        <div class="text-md-start">
+                            <span class="badge ${isParkAndSale ? 'bg-warning text-dark' : 'bg-info text-white'} px-3 py-1.5 fw-bold mb-2">
+                                ${isParkAndSale ? 'عرض وبيع (سيارة عميل)' : 'بيع مركبة المعرض (المخزون)'}
+                            </span>
+                            <h5 class="fw-bold mb-0 text-white">فاتورة ضريبية وسند قبض رسمي</h5>
+                            <p class="mb-0 small text-white-50">رقم السند: <strong dir="ltr">${invoiceNo.replace('INV', 'REC')}</strong></p>
+                            <p class="mb-0 small text-white-50">التاريخ: <strong dir="ltr">${saleDate}</strong> &bull; طريقة الدفع: <strong>${paymentMode}</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="p-3 rounded border h-100" style="background: #f8fafc;">
+                                <h6 class="fw-bold text-primary small mb-3 border-bottom pb-2">
+                                    <i class="fas fa-user-check me-1.5"></i> استُلم من (المشتري)
+                                </h6>
+                                <table class="table table-sm table-borderless mb-0 small">
+                                    <tr><th class="text-muted pe-0" style="width: 38%;">الاسم:</th><td class="fw-bold text-dark">${sale.customer_name || 'عميل محترم'}</td></tr>
+                                    <tr><th class="text-muted pe-0">البطاقة / السجل:</th><td class="fw-semibold text-dark" dir="ltr">${sale.customer_cpr || sale.buyer_cpr || '-'}</td></tr>
+                                    <tr><th class="text-muted pe-0">رقم الهاتف:</th><td class="fw-semibold text-dark" dir="ltr">${sale.customer_phone || '-'}</td></tr>
+                                    <tr><th class="text-muted pe-0">العنوان:</th><td class="text-dark">${sale.customer_address || 'مملكة البحرين'}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-3 rounded border h-100" style="background: #f8fafc;">
+                                <h6 class="fw-bold text-primary small mb-3 border-bottom pb-2">
+                                    <i class="fas fa-car me-1.5"></i> تفاصيل المركبة
+                                </h6>
+                                <table class="table table-sm table-borderless mb-0 small">
+                                    <tr><th class="text-muted pe-0" style="width: 38%;">النوع والموديل:</th><td class="fw-bold text-dark">${sale.vehicle_details || '-'}</td></tr>
+                                    <tr><th class="text-muted pe-0">رقم اللوحة:</th><td class="fw-bold text-primary" dir="ltr">${sale.vehicle_reg_no || '-'}</td></tr>
+                                    <tr><th class="text-muted pe-0">رقم المخزون:</th><td class="fw-semibold text-dark" dir="ltr">${sale.vehicle_stock_no || '-'}</td></tr>
+                                    <tr><th class="text-muted pe-0">رقم الشاصي (VIN):</th><td class="fw-semibold text-dark" dir="ltr">${sale.chassis_no || '-'}</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr class="small fw-bold text-dark">
+                                    <th style="width: 8%;">#</th>
+                                    <th>البيان المالي / الوصف</th>
+                                    <th class="text-center" style="width: 25%;">المعاملة المحاسبية</th>
+                                    <th class="text-start" style="width: 25%;">المبلغ (د.ب)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-center fw-bold">1</td>
+                                    <td>
+                                        <div class="fw-bold text-dark">سعر بيع المركبة المتفق عليه</div>
+                                        <small class="text-muted">سعر الشراء الأساسي المتفق عليه لصفقة المركبة</small>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border">إجمالي بيع المركبة</span></td>
+                                    <td class="text-start fw-bold">${fmtAmt(soldPrice)}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center fw-bold">2</td>
+                                    <td>
+                                        <div class="fw-bold text-dark">هامش الربح الخاضع للضريبة</div>
+                                        <small class="text-muted">نظام هامش الربح القانوني وفق المادة 46 من قانون الضريبة البحريني</small>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-warning text-dark">نظام الهامش NBR</span></td>
+                                    <td class="text-start text-muted">(${fmtAmt(taxable)})</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center fw-bold">3</td>
+                                    <td>
+                                        <div class="fw-bold text-dark">ضريبة القيمة المضافة (10%)</div>
+                                        <small class="text-muted">نسبة الضريبة القانونية 10% المحتسبة على هامش الربح</small>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-info text-white">ضريبة مخرجات 10%</span></td>
+                                    <td class="text-start fw-bold text-primary">${fmtAmt(vat)}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center fw-bold">4</td>
+                                    <td>
+                                        <div class="fw-bold text-dark">رسوم نقل الملكية والمرور</div>
+                                        <small class="text-muted">رسوم إدارة المرور الرسمية لنقل ملكية المركبة</small>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-light text-secondary border">رسوم المرور</span></td>
+                                    <td class="text-start fw-bold">${fmtAmt(transfer)}</td>
+                                </tr>
+                                <tr class="table-primary fw-bold" style="font-size: 1.05rem;">
+                                    <td colspan="3" class="text-start text-dark">إجمالي قيمة العقد شاملاً الضريبة:</td>
+                                    <td class="text-start text-primary">${fmtAmt(total)}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="text-start fw-semibold text-success">الدفعة المقدمة المستلمة (${paymentMode}):</td>
+                                    <td class="text-start fw-bold text-success">${fmtAmt(advance)}</td>
+                                </tr>
+                                <tr class="table-warning fw-bold" style="font-size: 1.05rem;">
+                                    <td colspan="3" class="text-start text-dark">الرصيد المتبقي المستحق للدفع:</td>
+                                    <td class="text-start ${balance > 0 ? 'text-danger' : 'text-success'}">
+                                        ${fmtAmt(balance)}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-3.5 rounded border bg-light mb-4 small text-muted" style="border-radius: 8px;">
+                        <h6 class="fw-bold text-dark mb-2 small"><i class="fas fa-file-contract me-1.5 text-primary"></i> الشروط والأحكام</h6>
+                        <ol class="mb-0 pe-3 text-secondary" style="font-size: 11.5px; line-height: 1.7;">
+                            <li>يسري السعر المتفق عليه للمركبة عند التسليم ويخضع لكافة مواصفات العقد.</li>
+                            <li>في حال استبدال مركبة، يجب تسليم مركبة الاستبدال خلال 10 أيام من توقيع هذه الاتفاقية.</li>
+                            <li>يجب سداد الرصيد المتبقي خلال 3 أيام عمل من تاريخ إشعار جاهزية المركبة للتسليم.</li>
+                            <li>تُسدد رسوم نقل الملكية والتسجيل المروري والتأمين وفق المتفق عليه في عقد البيع.</li>
+                            <li>تم فحص المركبة وتجربة قيادتها وقبولها بحالتها الراهنة ميكانيكياً وفنياً من قِبل المشتري.</li>
+                            <li>تُطبق رسوم شهادة التخليص المروري (10 د.ب) في حال الإلغاء بعد بدء إجراءات التسجيل.</li>
+                            <li>في حال الإلغاء أو الإخلال من المشتري، فإن العربون غير قابل للاسترداد، وتخضع جميع النزاعات لاختصاص محاكم مملكة البحرين.</li>
+                        </ol>
+                    </div>
+
+                    <div class="row pt-4 text-center mt-3 border-top">
+                        <div class="col-6">
+                            <p class="mb-5 text-muted small">توقيع المشتري / الدافع</p>
+                            <div class="border-top mx-auto" style="width: 60%; border-color: #94a3b8 !important;"></div>
+                            <p class="mt-1 small fw-bold text-dark">${sale.customer_name || 'توقيع المشتري'}</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="mb-5 text-muted small">التوقيع المعتمد والختم - سيارات الصحراء</p>
+                            <div class="border-top mx-auto" style="width: 60%; border-color: #94a3b8 !important;"></div>
+                            <p class="mt-1 small fw-bold text-dark">الختم والتوقيع الرسمي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ` : `
             <div class="card border-0 shadow-sm mx-auto" style="max-width: 900px; background: #ffffff; border-radius: 8px; overflow: hidden;" id="saharaPrintableReceiptArea">
                 <div class="p-4 p-md-5 border-bottom" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;">
                     <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
@@ -1403,7 +1659,7 @@
                             <span class="badge ${isParkAndSale ? 'bg-warning text-dark' : 'bg-info text-white'} px-3 py-1.5 fw-bold mb-2">
                                 ${isParkAndSale ? 'PARK AND SALE (CUSTOMER CAR)' : 'OWN VEHICLE SALE (COMPANY INVENTORY)'}
                             </span>
-                            <h5 class="fw-bold mb-0 text-white">RECEIPT VOUCHER / سند قبض</h5>
+                            <h5 class="fw-bold mb-0 text-white">TAX INVOICE &amp; RECEIPT VOUCHER / فاتورة ضريبية وسند قبض</h5>
                             <p class="mb-0 small text-white-50">Voucher No: <strong>${invoiceNo.replace('INV', 'REC')}</strong></p>
                             <p class="mb-0 small text-white-50">Date: <strong>${saleDate}</strong> &bull; Payment Mode: <strong>${paymentMode}</strong></p>
                         </div>
@@ -1416,7 +1672,7 @@
                         <div class="col-md-6">
                             <div class="p-3 rounded border h-100" style="background: #f8fafc;">
                                 <h6 class="fw-bold text-uppercase text-primary small mb-3 border-bottom pb-2">
-                                    <i class="fas fa-user-check me-1.5"></i> Received From (Payee / Buyer)
+                                    <i class="fas fa-user-check me-1.5"></i> Received From (Buyer / المشتري)
                                 </h6>
                                 <table class="table table-sm table-borderless mb-0 small">
                                     <tr><th class="text-muted ps-0" style="width: 38%;">Name:</th><td class="fw-bold text-dark">${sale.customer_name || 'Valued Customer'}</td></tr>
@@ -1431,7 +1687,7 @@
                         <div class="col-md-6">
                             <div class="p-3 rounded border h-100" style="background: #f8fafc;">
                                 <h6 class="fw-bold text-uppercase text-primary small mb-3 border-bottom pb-2">
-                                    <i class="fas fa-car me-1.5"></i> Vehicle Details
+                                    <i class="fas fa-car me-1.5"></i> Vehicle Details / تفاصيل المركبة
                                 </h6>
                                 <table class="table table-sm table-borderless mb-0 small">
                                     <tr><th class="text-muted ps-0" style="width: 38%;">Make & Model:</th><td class="fw-bold text-dark">${sale.vehicle_details || '-'}</td></tr>
@@ -1492,15 +1748,15 @@
                                     <td class="text-end fw-bold">${transfer.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} BHD</td>
                                 </tr>
                                 <tr class="table-primary fw-bold" style="font-size: 1.05rem;">
-                                    <td colspan="3" class="text-end text-dark">TOTAL CONTRACT VALUE INCLUDING VAT:</td>
+                                    <td colspan="3" class="text-end text-dark">TOTAL CONTRACT VALUE INCLUDING VAT / الإجمالي شامل الضريبة:</td>
                                     <td class="text-end text-primary">${total.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} BHD</td>
                                 </tr>
                                 <tr>
-                                    <td colspan="3" class="text-end fw-semibold text-success">Advance Payment Received (${paymentMode}):</td>
+                                    <td colspan="3" class="text-end fw-semibold text-success">Advance Payment Received / الدفعة المستلمة (${paymentMode}):</td>
                                     <td class="text-end fw-bold text-success">${advance.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} BHD</td>
                                 </tr>
                                 <tr class="table-warning fw-bold" style="font-size: 1.05rem;">
-                                    <td colspan="3" class="text-end text-dark">REMAINING BALANCE PAYMENT DUE:</td>
+                                    <td colspan="3" class="text-end text-dark">REMAINING BALANCE PAYMENT DUE / المبلغ المتبقي المستحق:</td>
                                     <td class="text-end ${balance > 0 ? 'text-danger' : 'text-success'}">
                                         ${balance.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} BHD
                                     </td>
@@ -1541,14 +1797,16 @@
         `;
 
         const modalEl = getOrCreateSaleReceiptModal();
-        document.getElementById("saharaReceiptModalTitle").textContent = `Sales Receipt Voucher: ${invoiceNo} (${sale.vehicle_details || 'Vehicle'})`;
+        document.getElementById("saharaReceiptModalTitle").textContent = isAr
+            ? `سند قبض المبيعات: ${invoiceNo} (${sale.vehicle_details || 'مركبة'})`
+            : `Sales Receipt Voucher: ${invoiceNo} (${sale.vehicle_details || 'Vehicle'})`;
         document.getElementById("saharaReceiptModalBody").innerHTML = receiptHtml;
 
         document.getElementById("saharaReceiptModalPrintBtn").onclick = function () {
             printLandscapeRecord({
-                title: `Official Receipt Voucher: ${invoiceNo}`,
-                subtitle: `Sahara Motors W.L.L. &bull; Kingdom of Bahrain`,
-                badge: isParkAndSale ? 'PARK AND SALE' : 'OWN VEHICLE SALE',
+                title: isAr ? `سند قبض رسمي: ${invoiceNo}` : `Official Receipt Voucher: ${invoiceNo}`,
+                subtitle: isAr ? `سيارات الصحراء ذ.م.م • مملكة البحرين` : `Sahara Motors W.L.L. &bull; Kingdom of Bahrain`,
+                badge: isAr ? (isParkAndSale ? 'عرض وبيع' : 'بيع مخزون المعرض') : (isParkAndSale ? 'PARK AND SALE' : 'OWN VEHICLE SALE'),
                 extraHtml: receiptHtml
             });
         };
@@ -1703,8 +1961,15 @@
      *  STAFF SALARY & PAYROLL MANAGEMENT ENGINE (BAHRAIN COMPLIANT)
      * ========================================================= */
 
+    function isCancelledSaleRecord(s) {
+        if (!s) return true;
+        return String(s.status || '').toLowerCase() === 'cancelled'
+            || String(s.sale_status || '').toLowerCase() === 'cancelled'
+            || String(s.payment_status || '').toLowerCase() === 'cancelled';
+    }
+
     function recordSalespersonCommission(staffId, sale) {
-        if (!staffId) return;
+        if (!staffId || !sale) return;
         const staffList = read(STORAGE_KEYS.staff);
         const staff = staffList.find(s => s.staff_id === staffId);
         if (!staff) return;
@@ -1714,8 +1979,14 @@
         const year = saleDate.getFullYear();
         const monthStr = `${year}-${String(month).padStart(2, '0')}`;
 
-        // Save sales record
-        const salesRecords = read(STORAGE_KEYS.salesRecords);
+        // Save or remove sales record depending on cancellation state
+        let salesRecords = read(STORAGE_KEYS.salesRecords);
+        if (isCancelledSaleRecord(sale)) {
+            salesRecords = salesRecords.filter(r => r.sale_id !== sale.sale_id);
+            write(STORAGE_KEYS.salesRecords, salesRecords);
+            recalculateStaffMonthlySalary(staffId, monthStr);
+            return;
+        }
         const existingRecIdx = salesRecords.findIndex(r => r.sale_id === sale.sale_id);
         const record = {
             record_id: 'SAL-REC-' + (sale.sale_id || Date.now()),
@@ -1753,15 +2024,20 @@
         const year = parseInt(yearStr, 10);
         const month = parseInt(monthNumStr, 10);
 
-        // Count cars sold by this staff in this month from sale_data and sales_records
+        // Count completed (non-cancelled) cars sold by this staff in this month
         const sales = read(STORAGE_KEYS.sales);
+        const cancelledSaleIds = new Set(
+            sales.filter(s => isCancelledSaleRecord(s)).map(s => s.sale_id).filter(Boolean)
+        );
         const staffSales = sales.filter(s => {
+            if (isCancelledSaleRecord(s)) return false;
             if (s.salesperson_id !== staffId) return false;
             const d = new Date(s.sale_date || s.date);
             return !isNaN(d.getTime()) && d.getFullYear() === year && (d.getMonth() + 1) === month;
         });
 
         const salesRecords = read(STORAGE_KEYS.salesRecords).filter(r => {
+            if (isCancelledSaleRecord(r) || (r.sale_id && cancelledSaleIds.has(r.sale_id))) return false;
             return r.staff_id === staffId && r.month === month && r.year === year && !staffSales.some(s => s.sale_id === r.sale_id);
         });
 
@@ -2188,12 +2464,131 @@
         disburseSalary,
         disburseAllPendingSalaries,
         generateWPSFile,
+        canViewUnmaskedPii,
+        maskCpr,
+        maskIban,
+        formatDateBahrain,
+        openWhatsAppTemplateModal,
         clearAllStorage,
         readFileAsStoredObject,
         readFilesAsStoredList,
         downloadStoredDocument,
         viewStoredDocument
     };
+
+    function formatDateBahrain(val) {
+        if (!val || val === '-') return '-';
+        const s = String(val).trim();
+        const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (isoMatch) return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+        const d = new Date(s);
+        if (isNaN(d.getTime())) return s;
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function openWhatsAppTemplateModal(phone, ctx) {
+        const raw = String(phone || '').replace(/\D+/g, '');
+        const waPhone = raw.length === 8 ? ('973' + raw) : raw;
+        const isAr = (window.SaharaI18n && typeof window.SaharaI18n.isArabic === 'function')
+            ? window.SaharaI18n.isArabic()
+            : (localStorage.getItem('erp_lang') === 'ar');
+        const c = ctx || {};
+        const name = c.customerName || (isAr ? 'عميلنا العزيز' : 'Customer');
+        const veh = c.vehicle || (isAr ? 'المركبة المعروضة لدينا' : 'our showroom vehicle');
+        const priceStr = c.price ? (isAr ? `${Number(c.price).toFixed(3)} د.ب` : `BHD ${Number(c.price).toFixed(3)}`) : (isAr ? 'عرض المعرض الخاص' : 'special showroom offer');
+
+        const templates = {
+            followup_en: `Hello ${c.customerName || 'Customer'}, thank you for contacting Sahara Motors W.L.L. Bahrain regarding ${c.vehicle || 'our showroom vehicle'}. Let us know when you would like to visit Salmaniya Showroom for a viewing!`,
+            followup_ar: `مرحباً ${name}، شكراً لتواصلكم مع معرض صحارى موتورز البحرين بخصوص ${veh}. يسعدنا تحديد موعد لزيارتكم في معرض السلمانية.`,
+            testdrive_en: `Hi ${c.customerName || 'Customer'}, your Test Drive & Inspection for ${c.vehicle || 'our showroom vehicle'} at Sahara Motors (Salmaniya) is confirmed! Location: Manama, Kingdom of Bahrain. Call 17553868 for assistance.`,
+            testdrive_ar: `مرحباً ${name}، تم تأكيد موعد تجربة القيادة والفحص لمركبة ${veh} لدى سيارات الصحراء (السلمانية - المنامة). للاستفسار يرجى الاتصال على 17553868.`,
+            pricedrop_en: `Special Price Update from Sahara Motors Bahrain! ${c.vehicle || 'our showroom vehicle'} is now offered at BHD ${c.price ? Number(c.price).toFixed(3) : 'special offer'}. Reply to reserve with a refundable deposit today.`,
+            pricedrop_ar: `تحديث خاص على السعر من سيارات الصحراء البحرين! تتوفر الآن ${veh} بسعر ${priceStr}. تواصل معنا اليوم للحجز بعربون.`,
+            docs_en: `Hello ${c.customerName || 'Customer'}, your vehicle transfer / receipt documents from Sahara Motors W.L.L. are ready. Please let us know how you'd like to collect them.`,
+            docs_ar: `مرحباً ${name}، مستندات نقل الملكية / الإيصال الخاصة بمركبتك من شركة سيارات الصحراء ذ.م.م أصبحت جاهزة. يرجى إعلامنا بالوقت المناسب للاستلام.`
+        };
+
+        const openWa = (msgText) => {
+            if (!waPhone) {
+                if (window.Swal) Swal.fire(isAr ? 'رقم الهاتف مفقود' : 'Missing Phone', isAr ? 'لم يتم توفير رقم هاتف صالح للواتساب.' : 'No valid phone number provided for WhatsApp.', 'warning');
+                return;
+            }
+            window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msgText)}`, '_blank', 'noopener,noreferrer');
+        };
+
+        if (!window.Swal) {
+            openWa(isAr ? templates.followup_ar : templates.followup_en);
+            return;
+        }
+
+        const defaultKey = isAr ? 'followup_ar' : 'followup_en';
+        Swal.fire({
+            title: `<i class="fab fa-whatsapp text-success me-2"></i>${isAr ? 'قوالب رسائل واتساب السريعة' : 'WhatsApp Quick Template'}`,
+            width: 580,
+            html: `
+                <div class="${isAr ? 'text-end' : 'text-start'}" dir="${isAr ? 'rtl' : 'ltr'}">
+                    <label class="form-label small fw-bold">${isAr ? 'اختر القالب' : 'Choose Template'}</label>
+                    <select id="waTplSelect" class="form-select form-select-sm mb-2">
+                        <option value="followup_ar" ${isAr ? 'selected' : ''}>متابعة عميل (عربي)</option>
+                        <option value="followup_en" ${!isAr ? 'selected' : ''}>Lead Follow-Up (English)</option>
+                        <option value="testdrive_ar">تأكيد تجربة قيادة (عربي)</option>
+                        <option value="testdrive_en">Test-Drive Confirmation (English)</option>
+                        <option value="pricedrop_ar">تنبيه تخفيض السعر (عربي)</option>
+                        <option value="pricedrop_en">Price Drop / Offer Alert (English)</option>
+                        <option value="docs_ar">جاهزية المستندات ونقل الملكية (عربي)</option>
+                        <option value="docs_en">Receipt / Transfer Docs Ready (English)</option>
+                    </select>
+                    <label class="form-label small fw-bold">${isAr ? 'معاينة الرسالة (قابلة للتعديل)' : 'Message Preview (Editable)'}</label>
+                    <textarea id="waTplBody" class="form-control form-control-sm" rows="4">${templates[defaultKey]}</textarea>
+                </div>
+            `,
+            showCancelButton: true,
+            confirmButtonColor: '#16a34a',
+            cancelButtonText: isAr ? 'إلغاء' : 'Cancel',
+            confirmButtonText: `<i class="fab fa-whatsapp me-1"></i> ${isAr ? 'إرسال عبر واتساب' : 'Send via WhatsApp'}`,
+            didOpen: () => {
+                const sel = document.getElementById('waTplSelect');
+                const body = document.getElementById('waTplBody');
+                if (sel && body) {
+                    sel.addEventListener('change', () => { body.value = templates[sel.value] || ''; });
+                }
+            },
+            preConfirm: () => document.getElementById('waTplBody')?.value || ''
+        }).then((res) => {
+            if (res.isConfirmed) openWa(res.value);
+        });
+    }
+
+    function canViewUnmaskedPii() {
+        try {
+            const u = window.ErpAuth && typeof window.ErpAuth.getCurrentUser === 'function'
+                ? window.ErpAuth.getCurrentUser()
+                : null;
+            if (!u) return false;
+            return u.role === 'super_admin' || u.role === 'accountant';
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function maskCpr(val, forceMask) {
+        const s = String(val == null ? '' : val).trim();
+        if (!s || s === '-') return '-';
+        if (!forceMask && canViewUnmaskedPii()) return s;
+        if (s.length <= 4) return '****';
+        return s.slice(0, 2) + '*'.repeat(Math.max(3, s.length - 4)) + s.slice(-2);
+    }
+
+    function maskIban(val, forceMask) {
+        const s = String(val == null ? '' : val).trim();
+        if (!s || s === '-' || s.toUpperCase() === 'N/A') return s || '-';
+        if (!forceMask && canViewUnmaskedPii()) return s;
+        if (s.length <= 8) return '****' + s.slice(-4);
+        return s.slice(0, 4) + '********' + s.slice(-4);
+    }
 
     function clearAllStorage(preserveAuth) {
         const keepAuth = preserveAuth !== false;

@@ -9,119 +9,27 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <meta name="description" content="Sahara Motors ERP - Record workshop expenses, vendor bills, and multi-installment disbursements">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
-    <!-- FontAwesome & SweetAlert -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<!-- FontAwesome & SweetAlert -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
     <!-- Volt & Custom CSS -->
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
+    <link rel="stylesheet" href="css/pages/expenses.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
-<style>
-    #sidebarMenu,
-    #sidebarMenu .sidebar-inner,
-    #sidebarMenu .simplebar-content,
-    #sidebarMenu .simplebar-content-wrapper {
-        overflow-x: hidden !important;
-    }
-    .expense-header-banner {
-        background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 18px;
-        padding: 22px 28px !important;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
-    }
-    .expense-form-outer-card {
-        background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 32px 34px;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-        margin-bottom: 40px;
-    }
-    .expense-form-card {
-        background: #ffffff;
-        border: 1.5px solid #dbeafe;
-        border-radius: 16px;
-        padding: 26px 28px;
-        box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
-        margin-bottom: 24px;
-        transition: all 0.2s ease;
-    }
-    .expense-form-card:hover {
-        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
-    }
-    .modern-input-group {
-        border-radius: 8px;
-        overflow: hidden;
-        border: 1px solid #cbd5e1;
-        transition: all 0.2s ease;
-        background: #ffffff;
-        height: 42px;
-        display: flex;
-        align-items: stretch;
-    }
-    .modern-input-group .input-group-text {
-        background-color: #ffffff !important;
-        border: none;
-        color: #2563eb;
-        padding: 0 12px;
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .modern-input-group .form-control,
-    .modern-input-group .form-select {
-        border: none;
-        font-size: 13.5px;
-        height: 100%;
-        color: #1e293b;
-        padding-left: 4px;
-        padding-right: 12px;
-        box-shadow: none !important;
-    }
-    .modern-input-group:focus-within {
-        border-color: #2563eb !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
-    }
-    .form-label {
-        font-size: 13px !important;
-        font-weight: 600 !important;
-        color: #334155 !important;
-        margin-bottom: 6px !important;
-        letter-spacing: -0.1px;
-    }
-    .type-pill-btn {
-        cursor: pointer;
-        border-radius: 10px;
-        border: 1.5px solid #cbd5e1;
-        padding: 12px 18px;
-        transition: all 0.2s;
-        background: #ffffff;
-    }
-    .type-pill-btn:hover {
-        border-color: #2563eb;
-        background: #f8fafc;
-    }
-    input[name="expense_type"]:checked + .type-pill-btn {
-        border-color: #2563eb;
-        background: #eff6ff;
-        color: #1e40af;
-        font-weight: 700;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
-    }
-</style>
+
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <!-- Top Modern Search & User Profile Bar -->

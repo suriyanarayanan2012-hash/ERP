@@ -16,6 +16,36 @@
 
     const MAX_AUDIT_LOGS = 3000;
     const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+    const LIVE_COOKIE_NAME = 'sahara_erp_live';
+
+    function isHttpOrigin() {
+        try {
+            return window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function setLiveSessionCookie(active) {
+        if (!isHttpOrigin()) return;
+        try {
+            const sec = window.location.protocol === 'https:' ? '; Secure' : '';
+            if (active) {
+                document.cookie = LIVE_COOKIE_NAME + '=1; path=/; SameSite=Lax' + sec;
+            } else {
+                document.cookie = LIVE_COOKIE_NAME + '=; path=/; Max-Age=0; SameSite=Lax' + sec;
+            }
+        } catch (e) {}
+    }
+
+    function hasLiveSessionCookie() {
+        if (!isHttpOrigin()) return true;
+        try {
+            return document.cookie.split(';').some(c => c.trim().indexOf(LIVE_COOKIE_NAME + '=1') === 0);
+        } catch (e) {
+            return false;
+        }
+    }
 
     // 1. Canonical Sidebar Menu Catalog (Menu-First Selection -> Then CRUD Permissions)
     const MODULE_CATALOG = [
@@ -103,7 +133,7 @@
     }
 
     function buildPresetPermissions(roleKey) {
-        const perms = {};
+        const perms = { special: { assign_sales_executive: roleKey === 'super_admin' } };
         if (roleKey === 'super_admin') {
             MODULE_CATALOG.forEach(m => {
                 if (m.key === 'approvals') {
@@ -187,39 +217,14 @@
                     permissions: buildPresetPermissions('super_admin'),
                     created_at: new Date().toISOString(),
                     created_by: 'System',
-                    last_login_at: new Date().toISOString()
-                },
-                {
-                    user_id: 'USR-860012',
-                    username: 'raja@123',
-                    email: 'suriya@gmail.com',
-                    full_name: 'Raja',
-                    role: 'accountant',
-                    password_hash: fastFallbackHash('admin123'),
-                    status: 'Active',
-                    permissions: buildPresetPermissions('accountant'),
-                    created_at: new Date().toISOString(),
-                    created_by: 'Super Admin',
                     last_login_at: null
                 }
             ];
             writeJson(KEYS.USERS, users);
         } else {
-            // Ensure Raja exists if only admin was present
-            if (!users.some(u => u.username === 'raja@123' || u.user_id === 'USR-860012')) {
-                users.push({
-                    user_id: 'USR-860012',
-                    username: 'raja@123',
-                    email: 'suriya@gmail.com',
-                    full_name: 'Raja',
-                    role: 'accountant',
-                    password_hash: fastFallbackHash('admin123'),
-                    status: 'Active',
-                    permissions: buildPresetPermissions('accountant'),
-                    created_at: new Date().toISOString(),
-                    created_by: 'Super Admin',
-                    last_login_at: null
-                });
+            const adminUser = users.find(u => String(u.username || '').toLowerCase() === 'admin');
+            if (adminUser && !adminUser.password_hash) {
+                adminUser.password_hash = fastFallbackHash('admin123');
                 writeJson(KEYS.USERS, users);
             }
         }
@@ -233,6 +238,10 @@
     }
 
     function getCurrentUser(force) {
+        if (!hasLiveSessionCookie()) {
+            logout(true);
+            return null;
+        }
         if (!force && _mem.session) {
             if (_mem.session.expires_at && Date.now() > _mem.session.expires_at) {
                 logout(true);
@@ -245,19 +254,13 @@
 
         let sess = readJson(KEYS.SESSION, null);
         if (!sess) {
-            const users = ensureBootstrapUsers();
-            const superUser = users.find(u => u.role === 'super_admin') || users[0];
-            sess = {
-                user_id: superUser.user_id,
-                username: superUser.username,
-                full_name: superUser.full_name,
-                role: superUser.role,
-                permissions: superUser.permissions || buildPresetPermissions(superUser.role),
-                login_at: new Date().toISOString(),
-                expires_at: Date.now() + SESSION_TTL_MS
-            };
-            writeJson(KEYS.SESSION, sess);
-        } else {
+            return null;
+        }
+        if (sess.expires_at && Date.now() > sess.expires_at) {
+            logout(true);
+            return null;
+        }
+        {
             // Sync latest permissions from user directory if user was updated
             const users = ensureBootstrapUsers();
             const fresh = users.find(u =>
@@ -323,6 +326,13 @@
         return Boolean(p.approve !== false);
     }
 
+    function canAssignSalesExecutive(user) {
+        const u = user || getCurrentUser();
+        if (!u) return false;
+        if (u.role === 'super_admin') return true;
+        return Boolean(u.permissions && u.permissions.special && u.permissions.special.assign_sales_executive);
+    }
+
     function canRejectRequests(user) {
         const u = user || getCurrentUser();
         if (!u) return false;
@@ -343,10 +353,6 @@
     async function verifyPassword(user, plain) {
         if (!user || !user.password_hash) return false;
         const plainStr = String(plain || '');
-        // Super Admin credentials convenience & backward compatibility
-        if (user.username === 'admin' && (plainStr === 'admin123' || plainStr === 'Sahara@2026')) {
-            return true;
-        }
         if (user.password_hash.startsWith('sha256_')) {
             const h = await hashPassword(plainStr);
             return h === user.password_hash;
@@ -354,14 +360,33 @@
         return fastFallbackHash(plainStr) === user.password_hash;
     }
 
+    function getLoginAttemptsMap() {
+        return readJson('erp_login_attempts', {});
+    }
+
+    function setLoginAttemptsMap(map) {
+        writeJson('erp_login_attempts', map);
+    }
+
     async function login(usernameOrEmail, password) {
         const idf = String(usernameOrEmail || '').trim().toLowerCase();
+        const attemptsMap = getLoginAttemptsMap();
+        const attemptRec = attemptsMap[idf] || { count: 0, lockedUntil: 0 };
+        if (attemptRec.lockedUntil && Date.now() < attemptRec.lockedUntil) {
+            const mins = Math.max(1, Math.ceil((attemptRec.lockedUntil - Date.now()) / 60000));
+            return { ok: false, error: `Too many failed login attempts. Try again in ${mins} minute(s).` };
+        }
 
         // 1. Live Backend Authentication Sync (MySQL Verification)
         if (window.ErpApi && typeof window.ErpApi.admin?.login === 'function') {
             try {
                 const apiRes = await window.ErpApi.admin.login(idf, password);
                 if (apiRes && apiRes.success && apiRes.user) {
+                    delete attemptsMap[idf];
+                    setLoginAttemptsMap(attemptsMap);
+                    if (apiRes.token) {
+                        try { localStorage.setItem('sahara_auth_token', apiRes.token); } catch (e) {}
+                    }
                     const dbUser = apiRes.user;
                     const sess = {
                         user_id: 'USR-' + dbUser.id,
@@ -375,19 +400,21 @@
                         expires_at: Date.now() + SESSION_TTL_MS
                     };
                     localStorage.removeItem(KEYS.LOGGED_OUT);
+                    setLiveSessionCookie(true);
                     const sessRec = recordLoginSession(sess);
                     if (sessRec) sess.session_id = sessRec.session_id;
                     writeJson(KEYS.SESSION, sess);
                     _mem.session = sess;
 
-                    // Sync local user cache
+                    // Sync local user cache while preserving local fallback hash for offline login
                     const users = getUsers(true);
                     let localUser = users.find(u => u.username.toLowerCase() === idf || (u.id && u.id === dbUser.id));
+                    const localHash = await hashPassword(password);
                     if (!localUser) {
-                        localUser = { ...sess, created_at: new Date().toISOString() };
+                        localUser = { ...sess, password_hash: localHash, created_at: new Date().toISOString() };
                         users.push(localUser);
                     } else {
-                        Object.assign(localUser, sess);
+                        Object.assign(localUser, sess, { password_hash: localHash });
                     }
                     writeJson(KEYS.USERS, users);
                     _mem.users = users;
@@ -406,7 +433,7 @@
                 }
             } catch (err) {
                 console.warn('[ErpAuth] Backend login error, evaluating local store:', err.message);
-                if (err.status === 401 || err.status === 403) {
+                if (err.status === 401 || err.status === 403 || err.status === 429) {
                     return { ok: false, error: err.message || 'Invalid username or password.' };
                 }
             }
@@ -418,19 +445,30 @@
             String(u.username || '').toLowerCase() === idf ||
             String(u.email || '').toLowerCase() === idf
         );
+        const recordLocalFail = () => {
+            const nextCount = (attemptRec.count || 0) + 1;
+            const lockedUntil = nextCount >= 5 ? (Date.now() + 15 * 60 * 1000) : 0;
+            attemptsMap[idf] = { count: nextCount >= 5 ? 0 : nextCount, lockedUntil };
+            setLoginAttemptsMap(attemptsMap);
+            return lockedUntil
+                ? 'Too many failed login attempts. Account locked for 15 minutes.'
+                : `Invalid username or password. ${5 - nextCount} attempt(s) remaining.`;
+        };
         if (!user) {
             logAction({ module: 'admin', action_type: 'LOGIN_FAILED', target_id: idf, summary: `Failed login attempt for "${idf}" (unknown user)`, status: 'Denied' });
-            return { ok: false, error: 'Invalid username or password.' };
+            return { ok: false, error: recordLocalFail() };
         }
-        if (user.status !== 'Active') {
+        if (String(user.status || '').toLowerCase() !== 'active') {
             logAction({ module: 'admin', action_type: 'LOGIN_BLOCKED', target_id: user.user_id, summary: `Blocked login for suspended account "${user.username}"`, status: 'Denied' });
             return { ok: false, error: 'Account is suspended. Contact Super Admin.' };
         }
         const valid = await verifyPassword(user, password);
         if (!valid) {
             logAction({ module: 'admin', action_type: 'LOGIN_FAILED', target_id: user.user_id, summary: `Wrong password entered for "${user.username}"`, status: 'Denied' });
-            return { ok: false, error: 'Invalid username or password.' };
+            return { ok: false, error: recordLocalFail() };
         }
+        delete attemptsMap[idf];
+        setLoginAttemptsMap(attemptsMap);
 
         user.last_login_at = new Date().toISOString();
         writeJson(KEYS.USERS, users);
@@ -446,6 +484,7 @@
             expires_at: Date.now() + SESSION_TTL_MS
         };
         localStorage.removeItem(KEYS.LOGGED_OUT);
+        setLiveSessionCookie(true);
         const sessRec = recordLoginSession(sess);
         if (sessRec) sess.session_id = sessRec.session_id;
         writeJson(KEYS.SESSION, sess);
@@ -631,8 +670,8 @@
 
     async function changeUserPassword(userId, newPlainPassword) {
         if (!isSuperAdmin()) throw new Error('Only Super Admin can change user passwords.');
-        if (!newPlainPassword || String(newPlainPassword).length < 6) {
-            throw new Error('Password must be at least 6 characters long.');
+        if (!newPlainPassword || String(newPlainPassword).length < 8) {
+            throw new Error('Password must be at least 8 characters long.');
         }
 
         const users = getUsers(true);
@@ -683,6 +722,8 @@
         }
         localStorage.setItem(KEYS.LOGGED_OUT, '1');
         localStorage.removeItem(KEYS.SESSION);
+        localStorage.removeItem('sahara_auth_token');
+        setLiveSessionCookie(false);
         _mem.session = null;
     }
 
@@ -761,7 +802,10 @@
                 created_by: target.created_by || 'Super Admin'
             };
             if (!isEdit) {
-                apiPayload.password = input.password || 'admin123';
+                if (!input.password || String(input.password).trim().length < 8) {
+                    throw new Error('A password of at least 8 characters is required for new accounts.');
+                }
+                apiPayload.password = input.password;
             } else if (input.password && String(input.password).trim().length > 0) {
                 apiPayload.password = input.password;
             }
@@ -1489,6 +1533,7 @@
         rejectRequest,
         canApproveRequests,
         canRejectRequests,
+        canAssignSalesExecutive,
         getLoginHistory,
         changeUserPassword,
         recordLoginSession,

@@ -14,6 +14,7 @@ class InsurancePolicy extends Model
         'commission_earned' => 'decimal:3',
         'start_date' => 'date',
         'expiry_date' => 'date',
+        'passing_expiry_date' => 'date',
     ];
 
     public function vehicle(): BelongsTo

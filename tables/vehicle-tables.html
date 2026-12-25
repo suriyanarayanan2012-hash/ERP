@@ -8,14 +8,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Sahara Motors - Vehicles Directory</title>
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
-    <!-- Vendor & Custom CSS -->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<!-- Vendor & Custom CSS -->
     <link rel="stylesheet" href="../vendor/sweetalert2/dist/sweetalert2.min.css">
     <link rel="stylesheet" href="../vendor/notyf/notyf.min.css">
     <link rel="stylesheet" href="../css/volt.css">
-    <link rel="stylesheet" href="../css/erp-custom.css">
+    <link rel="stylesheet" href="../css/erp-custom.css?v=20261223_21">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
@@ -31,6 +29,7 @@
             cursor: pointer;
             transition: background-color 0.15s ease;
         }
+
         .clickable-vehicle-row:hover {
             background-color: #f8fafc !important;
         }
@@ -48,12 +47,17 @@
             margin-right: 10px;
         }
     </style>
+    <link rel="shortcut icon" href="../assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="../assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="../assets/js/components/erp-shell-loader.js"></script>
+    <script src="../assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content">
         <!-- Top Modern Search & User Profile Bar -->
@@ -63,23 +67,38 @@
         <div class="sales-header-container d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
             <div class="d-flex align-items-center gap-3">
                 <div class="sales-header-icon-box">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.2 1 12 1 13v3c0 .6.4 1 1 1h2"/>
-                        <circle cx="7" cy="17" r="2"/>
-                        <path d="M9 17h6"/>
-                        <circle cx="17" cy="17" r="2"/>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.2 1 12 1 13v3c0 .6.4 1 1 1h2" />
+                        <circle cx="7" cy="17" r="2" />
+                        <path d="M9 17h6" />
+                        <circle cx="17" cy="17" r="2" />
                     </svg>
                 </div>
                 <div>
                     <div class="d-flex align-items-center gap-2">
-                        <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Vehicles Directory</h4>
-                        <span class="badge rounded-pill fw-bold" id="vehicleCountBadge" style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">10 Vehicles</span>
+                        <h4 class="mb-0 fw-bold text-dark" style="font-size: 22px; letter-spacing: -0.3px;">Vehicles
+                            Directory</h4>
+                        <span class="badge rounded-pill fw-bold" id="vehicleCountBadge"
+                            style="background-color: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 4px 12px;">10
+                            Vehicles</span>
                     </div>
-                    <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Manage and track your vehicle inventory, status and sales.</p>
+                    <p class="text-muted mb-0" style="font-size: 13.5px; margin-top: 2px;">Manage and track your vehicle
+                        inventory, status and sales.</p>
                 </div>
             </div>
-            <div>
-                <button type="button" class="btn btn-sm btn-white border fw-semibold d-inline-flex align-items-center shadow-sm" id="resetFiltersBtn" style="border-radius: 8px; font-size: 13px; padding: 7px 16px; background: #ffffff; color: #1e293b; border-color: #d1d5db;">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <button type="button"
+                    class="btn btn-sm btn-outline-primary fw-semibold d-inline-flex align-items-center shadow-sm"
+                    onclick="openBulkImportVehiclesModal()"
+                    style="border-radius: 8px; font-size: 13px; padding: 7px 14px; background: #ffffff;">
+                    <i class="bi bi-file-earmark-arrow-up me-1.5" style="font-size: 14px;"></i> Bulk Import CSV/Excel
+                </button>
+                <button type="button"
+                    class="btn btn-sm btn-white border fw-semibold d-inline-flex align-items-center shadow-sm"
+                    id="resetFiltersBtn"
+                    style="border-radius: 8px; font-size: 13px; padding: 7px 16px; background: #ffffff; color: #1e293b; border-color: #d1d5db;">
                     <i class="bi bi-arrow-repeat me-1.5" style="font-size: 14px;"></i> Reset Filters
                 </button>
             </div>
@@ -102,6 +121,9 @@
                         <button type="button" class="filter-pill-btn" data-status="sold">
                             <span class="filter-dot" style="background-color: #ef4444;"></span> Sold
                         </button>
+                        <button type="button" class="filter-pill-btn" data-status="reserved">
+                            <span class="filter-dot" style="background-color: #0284c7;"></span> Reserved
+                        </button>
                         <button type="button" class="filter-pill-btn" data-status="returned">
                             <span class="filter-dot" style="background-color: #f59e0b;"></span> Returned
                         </button>
@@ -117,7 +139,8 @@
                 <!-- Source Filter Group -->
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     <span class="scenario-label d-inline-flex align-items-center">
-                        <i class="bi bi-tag-fill text-primary me-1.5" style="font-size: 13px; transform: rotate(90deg);"></i> SOURCE:
+                        <i class="bi bi-tag-fill text-primary me-1.5"
+                            style="font-size: 13px; transform: rotate(90deg);"></i> SOURCE:
                     </span>
                     <div class="d-flex align-items-center gap-2 flex-wrap" role="group" id="sourceFilterGroup">
                         <button type="button" class="filter-pill-btn active" data-source="">All</button>
@@ -139,13 +162,16 @@
                 <div class="d-flex align-items-center gap-2 flex-wrap" role="group" id="priorityFilterGroup">
                     <button type="button" class="filter-pill-btn active" data-priority="">All</button>
                     <button type="button" class="filter-pill-btn" data-priority="high">
-                        <i class="bi bi-chevron-double-up text-danger me-1" style="font-size: 12px; font-weight: 800;"></i> High
+                        <i class="bi bi-chevron-double-up text-danger me-1"
+                            style="font-size: 12px; font-weight: 800;"></i> High
                     </button>
                     <button type="button" class="filter-pill-btn" data-priority="medium">
-                        <span style="color: #f59e0b; font-size: 14px; font-weight: 800; line-height: 1;" class="me-1">&#x3D;</span> Medium
+                        <span style="color: #f59e0b; font-size: 14px; font-weight: 800; line-height: 1;"
+                            class="me-1">&#x3D;</span> Medium
                     </button>
                     <button type="button" class="filter-pill-btn" data-priority="low">
-                        <i class="bi bi-chevron-double-down text-success me-1" style="font-size: 12px; font-weight: 800;"></i> Low
+                        <i class="bi bi-chevron-double-down text-success me-1"
+                            style="font-size: 12px; font-weight: 800;"></i> Low
                     </button>
                 </div>
             </div>
@@ -165,14 +191,17 @@
                     <input type="date" id="vehicleFilterStartDate" class="date-filter-box" placeholder="dd-mm-yyyy">
                     <span class="text-muted" style="font-size: 13px;">to</span>
                     <input type="date" id="vehicleFilterEndDate" class="date-filter-box" placeholder="dd-mm-yyyy">
-                    <button type="button" class="btn-clear-date-filter" id="btnClearDateFilter" title="Clear dates">✕</button>
+                    <button type="button" class="btn-clear-date-filter" id="btnClearDateFilter"
+                        title="Clear dates">✕</button>
                 </div>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <button type="button" class="btn-export-excel-modern" onclick="exportVehiclesToExcel()">
-                    <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export Excel
+                    <i class="bi bi-file-earmark-excel-fill me-1.5" style="color: #10b981; font-size: 14px;"></i> Export
+                    Excel
                 </button>
-                <select id="vehiclePageSize" class="form-select form-select-sm" style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
+                <select id="vehiclePageSize" class="form-select form-select-sm"
+                    style="border-radius: 8px; width: 68px; border-color: #e2e8f0; font-size: 13px; font-weight: 500;">
                     <option value="10" selected>10</option>
                     <option value="25">25</option>
                     <option value="50">50</option>
@@ -200,15 +229,21 @@
             </div>
 
             <!-- Table Footer: Pagination & Counts -->
-            <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted" style="font-size: 13px;">
+            <div class="p-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted"
+                style="font-size: 13px;">
                 <div id="vehicleTablePaginationInfo" class="fw-medium text-secondary">
                     Showing 1 to 10 of 10 entries (Total: 10)
                 </div>
                 <nav aria-label="Page navigation">
                     <ul class="pagination pagination-sm mb-0 align-items-center gap-1">
-                        <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">&lt; Previous</a></li>
-                        <li class="page-item active"><a class="page-link text-white fw-bold d-flex align-items-center justify-content-center" style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;" href="#">1</a></li>
-                        <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2" href="#" style="font-size: 13px;">Next &gt;</a></li>
+                        <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2"
+                                href="#" style="font-size: 13px;">&lt; Previous</a></li>
+                        <li class="page-item active"><a
+                                class="page-link text-white fw-bold d-flex align-items-center justify-content-center"
+                                style="background-color: #0066ff; border-radius: 8px; width: 32px; height: 32px; border: none; font-size: 13px;"
+                                href="#">1</a></li>
+                        <li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent px-2"
+                                href="#" style="font-size: 13px;">Next &gt;</a></li>
                     </ul>
                 </nav>
             </div>
@@ -405,6 +440,8 @@
                     let statusHtml = '';
                     if (v.status === 'sold') {
                         statusHtml = `<span class="badge rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" style="background-color: #fee2e2; color: #dc2626; font-size: 12px;"><i class="bi bi-check-circle-fill"></i> Sold</span>`;
+                    } else if (v.status === 'reserved') {
+                        statusHtml = `<span class="badge rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" style="background-color: #e0f2fe; color: #0369a1; font-size: 12px;"><i class="bi bi-bookmark-check-fill"></i> Reserved</span>`;
                     } else if (v.status === 'returned') {
                         statusHtml = `<span class="badge rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" style="background-color: #fef3c7; color: #b45309; font-size: 12px;"><i class="bi bi-arrow-return-left"></i> Returned</span>`;
                     } else if (v.status === 'park_and_sell') {
@@ -422,27 +459,51 @@
                     const profitStr = v.sold_details?.profit != null ? `BHD ${Number(v.sold_details.profit).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}` : '-';
                     const paymentStr = v.sold_details?.payment_status ? v.sold_details.payment_status : '-';
 
+                    const fmtDate = (dStr) => (window.SaharaERP && window.SaharaERP.formatDateBahrain) ? window.SaharaERP.formatDateBahrain(dStr) : (dStr || '-');
+                    const inDateRaw = v.entry_date || v.purchase_date || (v.created_at ? String(v.created_at).slice(0, 10) : '');
+                    const inDateDisplay = inDateRaw ? fmtDate(inDateRaw) : '-';
+                    let agingHtml = '';
+                    let ageDays = 0;
+                    if (inDateRaw && (v.status || 'available') !== 'sold') {
+                        ageDays = Math.max(0, Math.floor((Date.now() - new Date(String(inDateRaw).slice(0, 10) + 'T00:00:00').getTime()) / 86400000));
+                        const ageBadgeCls = ageDays >= 60 ? 'bg-danger-subtle text-danger border border-danger' : (ageDays >= 30 ? 'bg-warning-subtle text-warning-emphasis border border-warning' : 'bg-success-subtle text-success border border-success');
+                        agingHtml = `<span class="badge ${ageBadgeCls} ms-1" style="font-size:10px; font-weight:700;">${ageDays}d in stock</span>`;
+                    }
+                    const syncBadges = [];
+                    if (v.syndication_channels?.dubizzle) syncBadges.push('<span class="badge bg-danger-subtle text-danger border" style="font-size:9.5px;">Dubizzle</span>');
+                    if (v.syndication_channels?.opensooq) syncBadges.push('<span class="badge bg-indigo-subtle text-primary border" style="font-size:9.5px;">OpenSooq</span>');
+                    if (v.syndication_channels?.website) syncBadges.push('<span class="badge bg-info-subtle text-info-emphasis border" style="font-size:9.5px;">Website</span>');
+                    const thumbFile = v.documents?.media_files?.[0];
+                    const thumbSrc = thumbFile && (thumbFile.url || thumbFile.data);
+                    const thumbHtml = thumbSrc
+                        ? `<img src="${thumbSrc}" alt="Vehicle" style="width:40px; height:40px; object-fit:cover; border-radius:8px; border:1px solid #cbd5e1; margin-right:10px; flex-shrink:0;">`
+                        : `<div class="vehicle-id-badge" style="margin-right:10px;"><i class="bi bi-car-front" style="font-size: 14px;"></i></div>`;
+                    const mileageText = v.mileage ? `${Number(v.mileage).toLocaleString()} km` : '-';
+                    const vinText = v.chassis_no || v.vin || '-';
+
                     return `
                         <tr class="clickable-vehicle-row" onclick="viewVehicle('${v.vehicle_id}')" title="Click to view complete vehicle master">
                             <td class="ps-4">
                                 <div class="d-flex align-items-center">
-                                    <div class="vehicle-id-badge">
-                                        <i class="bi bi-car-front" style="font-size: 14px;"></i>
+                                    ${thumbHtml}
+                                    <div>
+                                        <span class="fw-bold font-monospace text-dark d-block" style="font-size: 13px;">${v.vehicle_id || '-'}</span>
+                                        <small class="text-muted" style="font-size:11px;">In: ${inDateDisplay}${agingHtml}</small>
                                     </div>
-                                    <span class="fw-bold font-monospace text-dark" style="font-size: 13.5px;">${v.vehicle_id || '-'}</span>
                                 </div>
                             </td>
                             <td>
                                 <div>
-                                    <div class="fw-bold text-dark" style="font-size: 13.5px;">${v.stock_no || '-'}</div>
-                                    <div class="text-secondary" style="font-size: 12px;">${v.registration_no || v.plate_no || '-'}</div>
+                                    <div class="fw-bold text-dark" style="font-size: 13px;">${v.stock_no || '-'}</div>
+                                    <div class="text-secondary" style="font-size: 12px;">Plate: <strong>${v.registration_no || v.plate_no || '-'}</strong></div>
+                                    <div class="text-muted font-monospace" style="font-size: 11px;" title="Chassis / VIN">VIN: ${vinText}</div>
                                 </div>
                             </td>
                             <td>
                                 <div>
                                     <div class="fw-bold text-dark" style="font-size: 13.5px;">${v.make || '-'} ${v.model || ''}</div>
-                                    <div class="text-secondary" style="font-size: 12px;">${v.year || '-'} | ${v.color || '-'}</div>
-                                    <div>${scenarioBadge}</div>
+                                    <div class="text-secondary" style="font-size: 12px;">${v.year || '-'} | ${v.color || '-'} | <span class="fw-semibold">${mileageText}</span></div>
+                                    <div class="d-flex align-items-center flex-wrap gap-1">${scenarioBadge}${syncBadges.join('')}</div>
                                 </div>
                             </td>
                             <td class="text-center">
@@ -471,6 +532,17 @@
                                     <a href="../advertisement.html?stock_no=${encodeURIComponent(v.stock_no || v.vehicle_id || '')}" class="btn-action-square text-decoration-none" title="Launch Ad Campaign" style="width: 32px; height: 32px; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;">
                                         <i class="bi bi-megaphone"></i>
                                     </a>
+                                    ${v.status !== 'sold' ? `
+                                    <button type="button" class="btn-action-square" onclick="openTestDriveOrReserveModal('${v.vehicle_id}')" title="Book Test Drive / Reserve" style="width: 32px; height: 32px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 6px;">
+                                        <i class="bi bi-calendar2-check"></i>
+                                    </button>
+                                    <button type="button" class="btn-action-square" onclick="openSyndicationModal('${v.vehicle_id}')" title="Syndicate to Dubizzle / OpenSooq / Website" style="width: 32px; height: 32px; background: #fef3c7; color: #b45309; border: 1px solid #fde68a; border-radius: 6px;">
+                                        <i class="bi bi-share"></i>
+                                    </button>` : ''}
+                                    ${ageDays >= 45 && v.status === 'available' ? `
+                                    <button type="button" class="btn-action-square" onclick="openPriceDropModal('${v.vehicle_id}')" title="Aging ${ageDays}d — Adjust Price" style="width: 32px; height: 32px; background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; border-radius: 6px;">
+                                        <i class="bi bi-graph-down-arrow"></i>
+                                    </button>` : ''}
                                 </div>
                             </td>
                         </tr>
@@ -569,7 +641,10 @@
                                     ['Ownership Source', isPark ? 'Park & Sale (Consignment)' : 'Own Showroom Stock'],
                                     ['Target Selling Price', `BHD ${sellFormatted}`],
                                     ['Total Landed Cost', `BHD ${landedFormatted}`],
-                                    ['Purchase / Entry Date', (item.purchase_date || item.entry_date) ? String(item.purchase_date || item.entry_date).slice(0, 10) : '-'],
+                                    ['Purchase / Entry Date', (window.SaharaERP && window.SaharaERP.formatDateBahrain) ? window.SaharaERP.formatDateBahrain(item.entry_date || item.purchase_date) : ((item.entry_date || item.purchase_date) ? String(item.entry_date || item.purchase_date).slice(0, 10) : '-')],
+                                    ['Condition & Keys', `${item.condition_grade || 'Good'} • ${item.keys_count !== undefined && item.keys_count !== null ? item.keys_count : 2} key(s)`],
+                                    ['Min Floor Price', item.min_selling_price ? `BHD ${Number(item.min_selling_price).toFixed(3)}` : '-'],
+                                    ['GDT Passing Expiry', (window.SaharaERP && window.SaharaERP.formatDateBahrain) ? window.SaharaERP.formatDateBahrain(item.passing_expiry_date || item.passing_date) : ((item.passing_expiry_date || item.passing_date) ? String(item.passing_expiry_date || item.passing_date).slice(0, 10) : '-')],
                                     ['Consignor / Owner', item.consignor_name || item.seller_name || (isPark ? '-' : 'Sahara Motors Own Stock')],
                                     ['Consignor Phone / CPR', `${item.consignor_phone || '-'} / ${item.consignor_cpr || '-'}`],
                                     ['Linked Customer ID', item.linked_customer_id || item.documents?.linked_customer_id || '-'],
@@ -587,7 +662,7 @@
                                 icon: 'fas fa-folder-open',
                                 fields: [
                                     ['Insurance Provider', insProvider],
-                                    ['Insurance Expiry Date', insExpiry ? String(insExpiry).slice(0, 10) : '-'],
+                                    ['Insurance Expiry Date', (window.SaharaERP && window.SaharaERP.formatDateBahrain) ? window.SaharaERP.formatDateBahrain(insExpiry) : (insExpiry ? String(insExpiry).slice(0, 10) : '-')],
                                     ['Legal / Passing Status', insLegal],
                                     ['Vehicle RC Document', docs.vehicle_rc_filename || 'Not Uploaded'],
                                     ['Insurance Document', docs.insurance_docs_filename || 'Not Uploaded'],
@@ -739,6 +814,267 @@
                 link.href = URL.createObjectURL(blob);
                 link.download = `Sahara_Motors_Vehicles_Export_${new Date().toISOString().split('T')[0]}.csv`;
                 link.click();
+            };
+
+            // ── P3: Test-Drive Booking & Vehicle Reservation ──────────────────────
+            window.openTestDriveOrReserveModal = function (vehicleId) {
+                const idx = combinedData.findIndex(v => v.vehicle_id === vehicleId);
+                if (idx === -1) return;
+                const v = combinedData[idx];
+                const todayStr = new Date().toISOString().slice(0, 10);
+
+                Swal.fire({
+                    title: `<i class="bi bi-calendar2-check text-primary me-2"></i>Test Drive / Reserve: ${v.make || ''} ${v.model || ''}`,
+                    width: 560,
+                    html: `
+                        <div class="text-start">
+                            <div class="mb-2">
+                                <label class="form-label small fw-bold">Booking Action</label>
+                                <select id="tdActionType" class="form-select form-select-sm">
+                                    <option value="test_drive">Schedule Showroom Test Drive (Keep Available)</option>
+                                    <option value="reserve" ${v.status === 'reserved' ? 'selected' : ''}>Reserve Vehicle with Deposit (Lock Inventory)</option>
+                                </select>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label small fw-bold">Customer Name *</label>
+                                    <input id="tdCustName" class="form-control form-control-sm" value="${v.reservation_details?.customer_name || ''}" placeholder="Full Name">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label small fw-bold">Phone Number *</label>
+                                    <input id="tdCustPhone" class="form-control form-control-sm" value="${v.reservation_details?.customer_phone || ''}" placeholder="+973 3...">
+                                </div>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label small fw-bold">Date / Expiry</label>
+                                    <input type="date" id="tdDate" class="form-control form-control-sm" value="${v.reservation_details?.expiry_date || todayStr}">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="form-label small fw-bold">Booking Deposit (BHD)</label>
+                                    <input type="number" step="0.001" min="0" id="tdDeposit" class="form-control form-control-sm" value="${v.reservation_details?.deposit_amount || 0}">
+                                </div>
+                            </div>
+                        </div>
+                    `,
+                    showCancelButton: true,
+                    confirmButtonColor: '#0284c7',
+                    confirmButtonText: 'Save Booking',
+                    preConfirm: () => {
+                        const action = document.getElementById('tdActionType').value;
+                        const name = document.getElementById('tdCustName').value.trim();
+                        const phone = document.getElementById('tdCustPhone').value.trim();
+                        const date = document.getElementById('tdDate').value;
+                        const deposit = parseFloat(document.getElementById('tdDeposit').value) || 0;
+                        if (!name || !phone) {
+                            Swal.showValidationMessage('Customer Name and Phone are required.');
+                            return false;
+                        }
+                        return { action, name, phone, date, deposit };
+                    }
+                }).then((res) => {
+                    if (!res.isConfirmed) return;
+                    const d = res.value;
+                    if (!Array.isArray(v.test_drives)) v.test_drives = [];
+                    v.test_drives.unshift({ type: d.action, customer_name: d.name, customer_phone: d.phone, date: d.date, deposit: d.deposit, created_at: new Date().toISOString() });
+                    if (d.action === 'reserve') {
+                        v.status = 'reserved';
+                        v.reservation_details = { customer_name: d.name, customer_phone: d.phone, expiry_date: d.date, deposit_amount: d.deposit };
+                        if (v.id && window.ErpApi?.vehicles?.update) {
+                            window.ErpApi.vehicles.update(v.id, { status: 'reserved' }).catch(() => { });
+                        }
+                    }
+                    combinedData[idx] = v;
+                    SaharaERP.write('vehicle_data', combinedData);
+                    if (window.SaharaERP?.upsertAutoNotifications) SaharaERP.upsertAutoNotifications();
+                    render();
+                    notyf.success(d.action === 'reserve' ? `Vehicle reserved for ${d.name}` : `Test drive scheduled for ${d.name}`);
+                });
+            };
+
+            // ── P3: Stock Syndication (Dubizzle / OpenSooq / Showroom Website) ────
+            window.openSyndicationModal = function (vehicleId) {
+                const idx = combinedData.findIndex(v => v.vehicle_id === vehicleId);
+                if (idx === -1) return;
+                const v = combinedData[idx];
+                const ch = v.syndication_channels || {};
+                const title = `${v.year || ''} ${v.make || ''} ${v.model || ''} ${v.variant || ''}`.trim();
+                const price = Number(v.selling_price || v.target_selling_price || 0).toFixed(3);
+                const listingCopy =
+                    `${title} — FOR SALE IN BAHRAIN\n` +
+                    `Price: BHD ${price} (${v.ownership_type === 'park_and_sale' ? 'Direct Owner Consignment' : 'Showroom Stock'})\n` +
+                    `Mileage: ${v.mileage ? Number(v.mileage).toLocaleString() + ' km' : 'Low Mileage'} | Color: ${v.color || 'Available'}\n` +
+                    `Transmission: ${(v.transmission || 'Automatic').toUpperCase()} | Fuel: ${(v.fuel_type || 'Petrol').toUpperCase()}\n` +
+                    `Showroom: Sahara Motors W.L.L., Salmaniya, Manama | Tel: +973 1755 3868\n` +
+                    `للبيع في البحرين: ${title} بسعر ${price} د.ب - معرض صحارى موتورز السلمانية`;
+
+                Swal.fire({
+                    title: '<i class="bi bi-share text-warning me-2"></i>Stock Syndication Channels',
+                    width: 600,
+                    html: `
+                        <div class="text-start">
+                            <div class="d-flex flex-wrap gap-3 mb-3 p-2.5 bg-light rounded border">
+                                <label class="form-check"><input type="checkbox" class="form-check-input" id="synDubizzle" ${ch.dubizzle ? 'checked' : ''}> <span class="fw-semibold">Dubizzle Bahrain</span></label>
+                                <label class="form-check"><input type="checkbox" class="form-check-input" id="synOpenSooq" ${ch.opensooq ? 'checked' : ''}> <span class="fw-semibold">OpenSooq Bahrain</span></label>
+                                <label class="form-check"><input type="checkbox" class="form-check-input" id="synWebsite" ${ch.website ? 'checked' : ''}> <span class="fw-semibold">Showroom Website</span></label>
+                            </div>
+                            <label class="form-label small fw-bold">Ready-to-Post Bilingual Listing Copy</label>
+                            <textarea id="synCopyText" class="form-control form-control-sm font-monospace" rows="6">${listingCopy}</textarea>
+                        </div>
+                    `,
+                    showDenyButton: true,
+                    denyButtonText: '<i class="bi bi-clipboard me-1"></i> Copy Listing Text',
+                    denyButtonColor: '#4f46e5',
+                    confirmButtonText: 'Save Syndication Status',
+                    confirmButtonColor: '#10b981',
+                    showCancelButton: true
+                }).then((res) => {
+                    if (res.isDenied) {
+                        const txt = document.getElementById('synCopyText')?.value || listingCopy;
+                        navigator.clipboard?.writeText(txt).catch(() => { });
+                        notyf.success('Listing copy copied to clipboard!');
+                    } else if (res.isConfirmed) {
+                        v.syndication_channels = {
+                            dubizzle: Boolean(document.getElementById('synDubizzle')?.checked),
+                            opensooq: Boolean(document.getElementById('synOpenSooq')?.checked),
+                            website: Boolean(document.getElementById('synWebsite')?.checked),
+                            updated_at: new Date().toISOString()
+                        };
+                        combinedData[idx] = v;
+                        SaharaERP.write('vehicle_data', combinedData);
+                        render();
+                        notyf.success('Syndication channels updated.');
+                    }
+                });
+            };
+
+            // ── P3: Stock Aging Price-Drop Helper ────────────────────────────────
+            window.openPriceDropModal = function (vehicleId) {
+                const idx = combinedData.findIndex(v => v.vehicle_id === vehicleId);
+                if (idx === -1) return;
+                const v = combinedData[idx];
+                const curPrice = parseFloat(v.selling_price || v.target_selling_price) || 0;
+                const floorPrice = parseFloat(v.min_selling_price) || 0;
+                const suggested = Math.max(floorPrice, +(curPrice * 0.95).toFixed(3));
+
+                Swal.fire({
+                    title: '<i class="bi bi-graph-down-arrow text-danger me-2"></i>Stock Aging Price Adjustment',
+                    html: `
+                        <div class="text-start">
+                            <p class="small text-muted mb-2">${v.make || ''} ${v.model || ''} (${v.stock_no || ''}) &bull; Floor Price: <strong>BHD ${floorPrice.toFixed(3)}</strong></p>
+                            <label class="form-label small fw-bold">New Target Selling Price (BHD)</label>
+                            <input type="number" step="0.001" id="pdNewPrice" class="form-control fw-bold" value="${suggested.toFixed(3)}">
+                        </div>
+                    `,
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Apply New Price',
+                    preConfirm: () => parseFloat(document.getElementById('pdNewPrice').value) || 0
+                }).then((res) => {
+                    if (!res.isConfirmed || res.value <= 0) return;
+                    v.selling_price = res.value;
+                    v.target_selling_price = res.value;
+                    if (v.id && window.ErpApi?.vehicles?.update) {
+                        window.ErpApi.vehicles.update(v.id, { target_selling_price: res.value }).catch(() => { });
+                    }
+                    combinedData[idx] = v;
+                    SaharaERP.write('vehicle_data', combinedData);
+                    if (window.SaharaERP?.upsertAutoNotifications) SaharaERP.upsertAutoNotifications();
+                    render();
+                    notyf.success(`Selling price updated to BHD ${res.value.toFixed(3)}`);
+                });
+            };
+
+            // ── P3: Bulk CSV / Excel Template Import ─────────────────────────────
+            window.openBulkImportVehiclesModal = function () {
+                const sampleCsv = 'make,model,year,plate_number,vin,color,mileage,purchase_source,purchase_price,selling_price,entry_date\nToyota,Corolla,2022,612345,JTDBR32E200999001,White,42000,direct,5800.000,6650.000,' + new Date().toISOString().slice(0, 10);
+                Swal.fire({
+                    title: '<i class="bi bi-file-earmark-arrow-up text-primary me-2"></i>Bulk Import Vehicles (CSV / Excel)',
+                    width: 620,
+                    html: `
+                        <div class="text-start">
+                            <p class="small text-muted mb-2">Upload a <code>.csv</code> file (saved from Excel) or paste rows below. <a href="#" id="dlCsvTplLink" class="fw-bold text-primary">Download Sample CSV Template</a></p>
+                            <input type="file" id="bulkVehCsvFile" class="form-control form-control-sm mb-2" accept=".csv,.txt">
+                            <textarea id="bulkVehCsvText" class="form-control form-control-sm font-monospace" rows="5" placeholder="Paste CSV with header row..."></textarea>
+                        </div>
+                    `,
+                    showCancelButton: true,
+                    confirmButtonText: 'Import Vehicles',
+                    confirmButtonColor: '#0066ff',
+                    didOpen: () => {
+                        const dl = document.getElementById('dlCsvTplLink');
+                        const fi = document.getElementById('bulkVehCsvFile');
+                        const ta = document.getElementById('bulkVehCsvText');
+                        if (dl) dl.onclick = (e) => {
+                            e.preventDefault();
+                            const b = new Blob([sampleCsv], { type: 'text/csv;charset=utf-8;' });
+                            const a = document.createElement('a');
+                            a.href = URL.createObjectURL(b);
+                            a.download = 'Sahara_Vehicles_Import_Template.csv';
+                            a.click();
+                        };
+                        if (fi && ta) fi.addEventListener('change', () => {
+                            const f = fi.files[0];
+                            if (!f) return;
+                            const r = new FileReader();
+                            r.onload = () => { ta.value = r.result || ''; };
+                            r.readAsText(f);
+                        });
+                    },
+                    preConfirm: () => (document.getElementById('bulkVehCsvText')?.value || '').trim()
+                }).then(async (res) => {
+                    if (!res.isConfirmed || !res.value) return;
+                    const lines = res.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                    if (lines.length < 2) {
+                        notyf.error('CSV must include a header row and at least 1 vehicle row.');
+                        return;
+                    }
+                    const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+                    const d = new Date();
+                    const dayPrefix = `VEH-${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}${d.getFullYear()}-`;
+                    let importedCount = 0;
+
+                    for (let i = 1; i < lines.length; i++) {
+                        const vals = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+                        const row = {};
+                        headers.forEach((h, hi) => { row[h] = vals[hi] || ''; });
+                        if (!row.make || !row.model || !row.year) continue;
+                        let seq = combinedData.length + 1;
+                        let vehId = `${dayPrefix}${seq}`;
+                        while (combinedData.some(v => v.vehicle_id === vehId)) { seq++; vehId = `${dayPrefix}${seq}`; }
+                        const src = (row.purchase_source || '').toLowerCase() === 'park_and_sale' ? 'park_and_sale' : 'direct';
+                        const vehObj = {
+                            vehicle_id: vehId,
+                            stock_no: 'STK-' + vehId,
+                            make: row.make,
+                            model: row.model,
+                            year: parseInt(row.year, 10) || new Date().getFullYear(),
+                            plate_number: row.plate_number || '',
+                            registration_no: row.plate_number || '',
+                            chassis_no: (row.vin || '').toUpperCase(),
+                            vin: (row.vin || '').toUpperCase(),
+                            color: row.color || '',
+                            mileage: parseInt(row.mileage || '0', 10) || 0,
+                            purchase_source: src,
+                            ownership_type: src === 'park_and_sale' ? 'park_and_sale' : 'own_inventory',
+                            purchase_price: parseFloat(row.purchase_price || '0') || 0,
+                            selling_price: parseFloat(row.selling_price || '0') || 0,
+                            target_selling_price: parseFloat(row.selling_price || '0') || 0,
+                            entry_date: row.entry_date || new Date().toISOString().slice(0, 10),
+                            purchase_date: row.entry_date || new Date().toISOString().slice(0, 10),
+                            status: 'available',
+                            created_at: new Date().toISOString()
+                        };
+                        combinedData.unshift(vehObj);
+                        importedCount++;
+                        if (window.ErpApi?.vehicles?.create) {
+                            await window.ErpApi.vehicles.create(vehObj).catch(() => { });
+                        }
+                    }
+                    SaharaERP.write('vehicle_data', combinedData);
+                    render();
+                    notyf.success(`Imported ${importedCount} vehicle(s) into inventory.`);
+                });
             };
         })();
     </script>

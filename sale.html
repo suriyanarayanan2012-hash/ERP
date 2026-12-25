@@ -6,16 +6,13 @@
     <meta name="googlebot" content="noindex, nofollow">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Sahara Motors - ERP Dashboard</title>
+    <title>Sahara Motors ERP - Vehicle Sales &amp; Delivery</title>
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <meta name="description" content="Sahara Motors ERP Dashboard">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
-    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
     <!-- FontAwesome, Bootstrap Icons, SweetAlert, Notyf -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -24,188 +21,21 @@
     <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
     <!-- Volt CSS, Custom ERP, and Sahara Split View Design System -->
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+    <link rel="stylesheet" href="css/pages/sale.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
-<style>
-    #sidebarMenu,
-    #sidebarMenu .sidebar-inner,
-    #sidebarMenu .simplebar-content,
-    #sidebarMenu .simplebar-content-wrapper {
-        overflow-x: hidden !important;
-    }
 
-    body {
-        background-color: #f1f6fd !important;
-    }
-    main.content,
-    .content {
-        background-color: #f1f6fd !important;
-        padding-left: 14px !important;
-        padding-right: 14px !important;
-        padding-top: 0 !important;
-    }
-    .sale-header-banner {
-        background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
-        border: 1.5px solid #dbeafe;
-        border-radius: 18px;
-        padding: 22px 28px !important;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
-    }
-    #erp-navbar-container {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 1020 !important;
-    }
-    .sale-form-outer-card {
-        background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 32px 34px;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-        margin-bottom: 40px;
-    }
-    .sale-form-card {
-        background: #ffffff;
-        border: 1.5px solid #dbeafe;
-        border-radius: 16px;
-        padding: 26px 28px;
-        box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
-        margin-bottom: 24px;
-        transition: all 0.2s ease;
-    }
-    .sale-form-card:hover {
-        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
-    }
-    .modern-input-group {
-        border-radius: 8px;
-        overflow: hidden;
-        border: 1px solid #cbd5e1;
-        transition: all 0.2s ease;
-        background: #ffffff;
-        height: 42px;
-        display: flex;
-        align-items: stretch;
-    }
-    .modern-input-group .input-group-text {
-        background-color: #ffffff !important;
-        border: none;
-        color: #2563eb;
-        padding: 0 12px;
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .modern-input-group .form-control,
-    .modern-input-group .form-select {
-        border: none;
-        font-size: 13.5px;
-        height: 100%;
-        color: #1e293b;
-        padding-left: 4px;
-        padding-right: 12px;
-        box-shadow: none !important;
-    }
-    .modern-input-group .form-control::placeholder,
-    .form-control::placeholder,
-    input::placeholder,
-    textarea::placeholder {
-        font-size: 12.5px !important;
-        color: #94a3b8 !important;
-        font-weight: 400 !important;
-        opacity: 0.9 !important;
-    }
-    .modern-input-group:focus-within {
-        border-color: #2563eb !important;
-    }
-    .sale-type-card {
-        cursor: pointer;
-        border: 1.5px solid #cbd5e1 !important;
-        background-color: #ffffff !important;
-        transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .sale-type-card:hover {
-        border-color: #93c5fd !important;
-    }
-    .sale-type-card.is-selected,
-    .sale-type-card:has(input[type="radio"]:checked) {
-        border-color: #2563eb !important;
-        background-color: #eff6ff !important;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
-    }
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
-    }
-    .vehicle-id-field {
-        background-color: #e8f1fd !important;
-        border: 1px solid #cfe0fc !important;
-        color: #0f172a !important;
-        font-weight: 700;
-        font-size: 14px;
-        height: 42px;
-        border-radius: 8px !important;
-        padding: 0 14px;
-    }
-    .btn-cancel-red {
-        background-color: #dc2626 !important;
-        border-color: #dc2626 !important;
-        color: #ffffff !important;
-        font-weight: 600 !important;
-        padding: 9px 22px !important;
-        border-radius: 8px !important;
-        font-size: 14px !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 6px !important;
-        text-decoration: none !important;
-        transition: all 0.2s ease !important;
-    }
-    .btn-cancel-red:hover {
-        background-color: #b91c1c !important;
-        border-color: #b91c1c !important;
-        color: #ffffff !important;
-    }
-
-    /* Searchable Select Premium Styles */
-    .searchable-dropdown {
-        position: relative;
-    }
-    .searchable-dropdown .dropdown-menu {
-        width: 100%;
-        padding: 8px;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        margin-top: 5px;
-        z-index: 1000;
-    }
-    .searchable-dropdown .dropdown-item {
-        padding: 10px 14px;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
-    .searchable-dropdown .dropdown-item:hover {
-        background-color: #f3f4f6;
-        padding-left: 18px;
-    }
-    .searchable-dropdown .dropdown-item .stock-id {
-        font-weight: 600;
-        color: #111827;
-        font-size: 0.9rem;
-    }
-    .searchable-dropdown .dropdown-item .details {
-        font-size: 0.95rem;
-        color: #6b7280;
-    }
-</style>
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
     <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <!-- Top Modern Search & User Profile Bar -->
         <div id="erp-navbar-container"></div>
@@ -275,9 +105,9 @@
                                 <label class="form-label fw-bold text-dark mb-2" style="font-size: 13px;">Select Vehicle Sale Scenario <span class="text-danger">*</span></label>
                                 <div class="row g-3">
                                     <div class="col-md-6">
-                                        <div class="p-3 border rounded-3 sale-type-card is-selected cursor-pointer" id="cardParkAndSale">
+                                        <div class="p-3 border rounded-3 sale-type-card cursor-pointer" id="cardParkAndSale">
                                             <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="sale_type" id="typeParkAndSale" value="park_and_sale" checked>
+                                                <input class="form-check-input" type="radio" name="sale_type" id="typeParkAndSale" value="park_and_sale">
                                                 <label class="form-check-label fw-bold text-dark cursor-pointer" for="typeParkAndSale">
                                                     <i class="fas fa-handshake text-primary me-1.5"></i> Park and Sale (Customer Consignment Car)
                                                 </label>
@@ -286,9 +116,9 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="p-3 border rounded-3 sale-type-card cursor-pointer" id="cardOwnSale">
+                                        <div class="p-3 border rounded-3 sale-type-card is-selected cursor-pointer" id="cardOwnSale">
                                             <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="sale_type" id="typeOwnSale" value="own_vehicle_sale">
+                                                <input class="form-check-input" type="radio" name="sale_type" id="typeOwnSale" value="own_vehicle_sale" checked>
                                                 <label class="form-check-label fw-bold text-dark cursor-pointer" for="typeOwnSale">
                                                     <i class="fas fa-warehouse text-info me-1.5"></i> Own Vehicle Sale (Sahara Motors Inventory)
                                                 </label>
@@ -489,12 +319,12 @@
                             </div>
 
                             <div class="col-md-3">
-                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Taxable Margin (BHD) <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Taxable Margin (BHD)</label>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-percentage text-primary"></i></span>
-                                    <input type="number" step="0.001" name="taxable_amount" id="taxableAmount" class="form-control fw-bold" placeholder="150.000" value="150.000">
+                                    <input type="number" step="0.001" min="0" name="taxable_amount" id="taxableAmount" class="form-control fw-bold" placeholder="0.000" value="0.000">
                                 </div>
-                                <small class="text-muted" style="font-size: 11.5px;">Profit margin subject to Bahrain VAT.</small>
+                                <small class="text-muted" style="font-size: 11.5px;">Auto-calculated on margin when Sold Price is entered.</small>
                             </div>
 
                             <div class="col-md-3">
@@ -507,12 +337,18 @@
                             </div>
 
                             <div class="col-md-3">
-                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Transfer Fee (BHD)</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1.5">
+                                    <label class="form-label fw-bold text-dark mb-0" style="font-size: 13px;">Transfer Fee (BHD)</label>
+                                    <div class="d-flex gap-1">
+                                        <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-1.5" style="font-size: 10px;" onclick="const el=document.getElementById('ownershipTransferFee'); el.value='15.000'; el.dispatchEvent(new Event('input'));">15</button>
+                                        <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-1.5" style="font-size: 10px;" onclick="const el=document.getElementById('ownershipTransferFee'); el.value='35.000'; el.dispatchEvent(new Event('input'));">35</button>
+                                    </div>
+                                </div>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-exchange-alt text-primary"></i></span>
-                                    <input type="number" step="0.001" name="ownership_transfer_fee" id="ownershipTransferFee" class="form-control" placeholder="35.000" value="35.000">
+                                    <input type="number" step="0.001" min="0" name="ownership_transfer_fee" id="ownershipTransferFee" class="form-control" placeholder="0.000" value="0.000">
                                 </div>
-                                <small class="text-muted" style="font-size: 11.5px;">Traffic Directorate deed fee.</small>
+                                <small class="text-muted" style="font-size: 11.5px;">Traffic Directorate deed fee (optional).</small>
                             </div>
 
                             <div class="col-md-3" id="sec4ForOwnerCol">
@@ -579,6 +415,62 @@
                                     <input type="number" step="0.001" min="0" id="collectBalanceAmount" class="form-control fw-bold text-primary" placeholder="0.000">
                                 </div>
                                 <small class="text-muted" style="font-size: 11.5px;">Record new payment toward remaining balance.</small>
+                            </div>
+
+                            <!-- PART-EXCHANGE / TRADE-IN SECTION -->
+                            <div class="col-12 mt-2">
+                                <div class="p-3 rounded-3 border" style="background: #f8fafc; border-color: #cbd5e1 !important;">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div class="form-check form-switch mb-0">
+                                            <input class="form-check-input" type="checkbox" id="hasTradeIn" name="has_trade_in">
+                                            <label class="form-check-label fw-bold text-dark" for="hasTradeIn">
+                                                <i class="fas fa-sync-alt text-primary me-1.5"></i> Customer Part-Exchange / Trade-In Vehicle
+                                            </label>
+                                        </div>
+                                        <span class="small text-muted" id="tradeInSummaryBadge">Enable if buyer is trading in an existing car toward this purchase</span>
+                                    </div>
+                                    <div id="tradeInDetailsBox" class="row g-3 mt-2 pt-2 border-top" style="display: none;">
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Trade-In Make / Model / Year <span class="text-danger">*</span></label>
+                                            <input type="text" name="trade_in_vehicle_details" id="tradeInVehicleDetails" class="form-control form-control-sm" placeholder="e.g. Toyota Camry 2019 (White)">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Plate No.</label>
+                                            <input type="text" name="trade_in_plate" id="tradeInPlate" class="form-control form-control-sm" placeholder="Plate No.">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Chassis / VIN</label>
+                                            <input type="text" name="trade_in_vin" id="tradeInVin" class="form-control form-control-sm" placeholder="VIN / Chassis">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-success mb-1" style="font-size: 12.5px;">Trade-In Allowance (BHD) <span class="text-danger">*</span></label>
+                                            <input type="number" step="0.001" min="0" name="trade_in_allowance" id="tradeInAllowance" class="form-control form-control-sm fw-bold text-success" placeholder="0.000" value="0.000">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Mileage (km)</label>
+                                            <input type="number" min="0" name="trade_in_mileage" id="tradeInMileage" class="form-control form-control-sm" placeholder="e.g. 85000">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Appraised Condition</label>
+                                            <select name="trade_in_condition" id="tradeInCondition" class="form-select form-select-sm">
+                                                <option value="Good">Good</option>
+                                                <option value="Excellent">Excellent</option>
+                                                <option value="Fair">Fair</option>
+                                                <option value="Needs Work">Needs Work</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 d-flex align-items-end">
+                                            <div class="form-check mb-1">
+                                                <input class="form-check-input" type="checkbox" id="tradeInAddToStock" name="trade_in_add_to_stock" checked>
+                                                <label class="form-check-label small fw-semibold text-dark" for="tradeInAddToStock">Auto-add Trade-In to Inventory Stock</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-primary mb-1" style="font-size: 12.5px;">Net Cash Payable After Trade-In</label>
+                                            <input type="text" id="netPayableAfterTradeIn" class="form-control form-control-sm fw-bold text-primary" readonly style="background: #eff6ff;" value="0.000 BHD">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- LIVE STATUTORY / DUAL ACCOUNTING PREVIEW (Stealth Vault Protected) -->
@@ -687,6 +579,75 @@
                                 <input type="hidden" name="receipt_type" id="receiptTypeHidden" value="Advance">
                                 <div class="mt-1">
                                     <span id="receiptTypeBadge" class="badge bg-light text-muted border small"><i class="fas fa-lock me-1 text-primary"></i>Auto-locked default</span>
+                                </div>
+                            </div>
+
+                            <!-- BANK / AUTO FINANCE PANEL (Revealed when Payment Mode === 'Loan') -->
+                            <div class="col-12" id="autoFinancePanel" style="display: none;">
+                                <div class="p-3 rounded-3 border" style="background: #f0f9ff; border-color: #bae6fd !important;">
+                                    <div class="fw-bold text-dark mb-2" style="font-size: 13.5px;">
+                                        <i class="fas fa-university text-primary me-1.5"></i> Bank Auto-Finance, EMI &amp; Approval Tracking
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Finance Bank <span class="text-danger">*</span></label>
+                                            <select name="finance_bank" id="financeBank" class="form-select form-select-sm">
+                                                <option value="">-- Select Bahrain Bank --</option>
+                                                <option value="National Bank of Bahrain (NBB)">National Bank of Bahrain (NBB)</option>
+                                                <option value="Ahli United Bank (AUB)">Ahli United Bank (AUB)</option>
+                                                <option value="Bank of Bahrain &amp; Kuwait (BBK)">Bank of Bahrain &amp; Kuwait (BBK)</option>
+                                                <option value="Bahrain Islamic Bank (BisB)">Bahrain Islamic Bank (BisB)</option>
+                                                <option value="Kuwait Finance House (KFH)">Kuwait Finance House (KFH)</option>
+                                                <option value="Al Salam Bank">Al Salam Bank</option>
+                                                <option value="Khaleeji Bank">Khaleeji Bank</option>
+                                                <option value="Ithmaar Bank">Ithmaar Bank</option>
+                                                <option value="Tashilat / Bahrain Commercial Facilities">Tashilat / BCFC</option>
+                                                <option value="Other Finance Co.">Other Finance Co.</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Approval Status</label>
+                                            <select name="finance_status" id="financeStatus" class="form-select form-select-sm">
+                                                <option value="Pending">Pending Bank Review</option>
+                                                <option value="Pre-Approved">Pre-Approved</option>
+                                                <option value="LPO Issued">LPO Issued (Ready)</option>
+                                                <option value="Disbursed">Bank Disbursed</option>
+                                                <option value="Rejected">Rejected</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">LPO / Approval Ref No.</label>
+                                            <input type="text" name="finance_approval_ref" id="financeApprovalRef" class="form-control form-control-sm" placeholder="e.g. LPO-2026-4412">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Down Payment (BHD)</label>
+                                            <input type="number" step="0.001" min="0" name="finance_down_payment" id="financeDownPayment" class="form-control form-control-sm" placeholder="0.000" value="0.000">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Loan Tenure (Months)</label>
+                                            <select name="finance_tenure_months" id="financeTenureMonths" class="form-select form-select-sm">
+                                                <option value="12">12 Months (1 Yr)</option>
+                                                <option value="24">24 Months (2 Yrs)</option>
+                                                <option value="36">36 Months (3 Yrs)</option>
+                                                <option value="48">48 Months (4 Yrs)</option>
+                                                <option value="60" selected>60 Months (5 Yrs)</option>
+                                                <option value="72">72 Months (6 Yrs)</option>
+                                                <option value="84">84 Months (7 Yrs)</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-dark mb-1" style="font-size: 12.5px;">Profit / Interest Rate (% p.a.)</label>
+                                            <input type="number" step="0.01" min="0" id="financeRatePercent" class="form-control form-control-sm" placeholder="e.g. 3.5" value="0">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-primary mb-1" style="font-size: 12.5px;">Financed Principal (BHD)</label>
+                                            <input type="text" id="financePrincipalDisplay" class="form-control form-control-sm fw-bold text-primary" readonly style="background: #fff;" value="0.000 BHD">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label fw-bold text-success mb-1" style="font-size: 12.5px;">Est. Monthly EMI (BHD)</label>
+                                            <input type="number" step="0.001" min="0" name="finance_monthly_emi" id="financeMonthlyEmi" class="form-control form-control-sm fw-bold text-success" readonly style="background: #fff;" value="0.000">
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -862,10 +823,10 @@
                 <!-- ═══════════════════════════════════════════════════════════
                      STEP 2: SALE PREVIEW & CONFIRMATION (hidden by default)
                 ════════════════════════════════════════════════════════════════ -->
-                <div id="salePreviewPanel" style="display:none;" class="p-4">
+                <div id="salePreviewPanel" style="display:none;" class="p-3 p-md-4">
 
                     <!-- Step indicator -->
-                    <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 pb-3 border-bottom">
                         <div>
                             <span class="badge bg-secondary me-2 px-3 py-2">Step 1</span>
                             <i class="fas fa-chevron-right text-muted me-2"></i>
@@ -954,7 +915,9 @@
                                         <tr><td class="text-muted">Taxable Margin</td><td id="pvTaxable">—</td></tr>
                                         <tr><td class="text-muted">VAT (10%)</td><td id="pvVat">—</td></tr>
                                         <tr><td class="text-muted">Transfer Fee</td><td id="pvTransfer">—</td></tr>
+                                        <tr id="pvTradeInRow" style="display:none;"><td class="text-success">Less: Trade-In Allowance</td><td class="fw-semibold text-success" id="pvTradeIn">—</td></tr>
                                         <tr class="border-top"><td class="fw-bold">Total Contract Value</td><td class="fw-bold text-primary fs-6" id="pvTotal">—</td></tr>
+                                        <tr id="pvNetPayableRow" style="display:none;"><td class="fw-bold text-dark">Net Payable After Trade-In</td><td class="fw-bold text-dark" id="pvNetPayable">—</td></tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -968,6 +931,7 @@
                                         <tr><td class="text-muted">Balance Due</td><td class="fw-semibold text-danger" id="pvBalance">—</td></tr>
                                         <tr><td class="text-muted">Receipt Type</td><td id="pvReceiptBadge">—</td></tr>
                                         <tr><td class="text-muted">Sale Status</td><td id="pvStatusBadge">—</td></tr>
+                                        <tr id="pvFinanceRow" style="display:none;"><td class="text-muted">Auto Finance</td><td class="fw-semibold text-primary" id="pvFinanceSummary">—</td></tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -997,7 +961,7 @@
                     </div>
 
                     <!-- Action Buttons -->
-                    <div class="d-flex align-items-center justify-content-between border-top pt-4">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 border-top pt-4">
                         <button type="button" id="btnBackToEdit" class="btn btn-outline-secondary px-4 py-2 fw-semibold">
                             <i class="fas fa-arrow-left me-1"></i> Back to Edit
                         </button>

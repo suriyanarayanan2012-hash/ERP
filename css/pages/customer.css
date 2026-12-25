@@ -1,0 +1,143 @@
+/* Page-specific styles for customer.html. */
+
+        .sidebar .multi-level .nav-link,
+        #sidebarMenu .multi-level .nav-link {
+            white-space: normal !important;
+        }
+
+        body {
+            background-color: #f1f6fd !important;
+        }main.content, .content {
+    background-color: #f1f6fd !important;
+}
+
+        .customer-header-banner {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
+            border: 1.5px solid #dbeafe;
+            border-radius: 18px;
+            padding: 22px 28px !important;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
+        }
+        .customer-form-outer-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 32px 34px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            margin-bottom: 40px;
+        }
+        .customer-form-card {
+            background: #ffffff;
+            border: 1.5px solid #dbeafe;
+            border-radius: 16px;
+            padding: 26px 28px;
+            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
+            margin-bottom: 24px;
+            transition: all 0.2s ease;
+        }
+        .customer-form-card:hover {
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
+        }
+        .modern-input-group {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            height: 42px;
+            display: flex;
+            align-items: stretch;
+        }
+        .modern-input-group .input-group-text {
+            background-color: #ffffff !important;
+            border: none;
+            color: #2563eb;
+            padding: 0 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modern-input-group .form-control,
+        .modern-input-group .form-select {
+            border: none;
+            font-size: 13.5px;
+            height: 100%;
+            color: #1e293b;
+            padding-left: 4px;
+            padding-right: 12px;
+            box-shadow: none !important;
+        }
+        .modern-input-group .form-control::placeholder,
+        .form-control::placeholder,
+        input::placeholder,
+        textarea::placeholder {
+            font-size: 12.5px !important;
+            color: #94a3b8 !important;
+            font-weight: 400 !important;
+            opacity: 0.9 !important;
+        }
+        .modern-input-group:focus-within {
+            border-color: #2563eb !important;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+        }
+        .modern-file-input {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            height: 42px;
+            padding: 5px 12px;
+            background-color: #ffffff;
+            color: #64748b;
+            transition: all 0.2s ease;
+        }
+        .modern-file-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .modern-file-input::file-selector-button {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #1e293b;
+            margin-right: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .modern-file-input::file-selector-button:hover {
+            background: #e2e8f0;
+        }
+        .vehicle-id-field {
+            background-color: #e8f1fd !important;
+            border: 1px solid #cfe0fc !important;
+            color: #0f172a !important;
+            font-weight: 700;
+            font-size: 14px;
+            height: 42px;
+            border-radius: 8px !important;
+            padding: 0 14px;
+        }
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            padding: 9px 22px !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            text-decoration: none !important;
+            transition: all 0.2s ease !important;
+        }
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }

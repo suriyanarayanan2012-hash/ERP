@@ -1,0 +1,1092 @@
+/* Sahara Motors ERP - Core Base: Design Tokens, Typography, Content Width, Cards, Forms, Tables, Badges & Buttons */
+/**
+ * Sahara Motors ERP - Premium Design System & Alignment Engine
+ * Pure CSS - Zero runtime overhead - Maximizes legibility, contrast & responsiveness
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css');
+
+/* ==========================================================================
+   1. Design Tokens & Root Variables
+   ========================================================================== */
+:root {
+    --bs-font-sans-serif: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    --bs-body-font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    --erp-primary: #1e40af;
+    --erp-primary-hover: #1d4ed8;
+    --erp-primary-light: #eff6ff;
+    --erp-primary-border: #bfdbfe;
+
+    --erp-dark: #0f172a;
+    --erp-dark-hover: #1e293b;
+
+    --erp-text-main: #0f172a;
+    --erp-text-secondary: #334155;
+    --erp-text-muted: #475569;
+    --erp-text-light: #64748b;
+
+    --erp-border: #cbd5e1;
+    --erp-border-light: #e2e8f0;
+    --erp-bg-body: #f8fafc;
+    --erp-bg-card: #ffffff;
+    --erp-bg-subtle: #f1f5f9;
+
+    --erp-success: #15803d;
+    --erp-success-bg: #dcfce7;
+    --erp-danger: #b91c1c;
+    --erp-danger-bg: #fee2e2;
+    --erp-warning: #b45309;
+    --erp-warning-bg: #fef3c7;
+    --erp-info: #0369a1;
+    --erp-info-bg: #e0f2fe;
+
+    --erp-shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+    --erp-shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.06);
+    --erp-shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+    --erp-shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+}
+
+/* ==========================================================================
+   2. Typography & Font Rendering
+   ========================================================================== */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body,
+input,
+button,
+select,
+textarea,
+.form-control,
+.form-select,
+.btn,
+.table,
+.card,
+.modal,
+.dropdown-menu {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+body {
+    color: var(--erp-text-main) !important;
+    background-color: var(--erp-bg-body) !important;
+    -webkit-font-smoothing: subpixel-antialiased !important;
+    -moz-osx-font-smoothing: auto !important;
+    text-rendering: optimizeLegibility !important;
+    font-size: 1.05rem !important;
+    line-height: 1.6 !important;
+    letter-spacing: -0.01em;
+}
+
+/* Headings with high contrast, prominent size & crisp punch */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--erp-text-main) !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+}
+
+h1, .h1 {
+    font-size: 1.85rem !important;
+    font-weight: 800 !important;
+}
+
+h2, .h2 {
+    font-size: 1.6rem !important;
+    font-weight: 800 !important;
+}
+
+h3, .h3 {
+    font-size: 1.4rem !important;
+    font-weight: 750 !important;
+}
+
+h2.h4, .h4, h4 {
+    font-size: 1.25rem !important;
+    font-weight: 750 !important;
+}
+
+h5, .h5 {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+}
+
+h6, .h6 {
+    font-size: 1.025rem !important;
+    font-weight: 700 !important;
+}
+
+/* Enhanced contrast for secondary / muted text (fixes washed out gray) */
+.text-muted {
+    color: var(--erp-text-muted) !important;
+    font-weight: 550 !important;
+}
+
+.text-gray-400,
+.text-gray-500 {
+    color: var(--erp-text-secondary) !important;
+    font-weight: 550 !important;
+}
+
+.text-secondary {
+    color: var(--erp-text-secondary) !important;
+    font-weight: 550 !important;
+}
+
+small, .small {
+    font-size: 0.925rem !important;
+    font-weight: 500 !important;
+    color: var(--erp-text-secondary) !important;
+}
+
+/* Emphasized values */
+.fw-bold, strong, b {
+    font-weight: 750 !important;
+}
+
+.fw-extrabold {
+    font-weight: 800 !important;
+    color: var(--erp-text-main) !important;
+}
+
+/* Cross-Document View Transitions disabled to prevent InvalidStateError on JS redirects */
+/* @view-transition { navigation: auto; } */
+
+#sidebarMenu {
+    view-transition-name: erp-sidebar;
+}
+
+.sahara-topbar {
+    view-transition-name: erp-topbar;
+}
+
+::view-transition-old(erp-sidebar),
+::view-transition-new(erp-sidebar),
+::view-transition-old(erp-topbar),
+::view-transition-new(erp-topbar) {
+    animation: none !important;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    animation: 70ms ease-out both erpVtOut;
+}
+
+::view-transition-new(root) {
+    animation: 90ms ease-in both erpVtIn;
+}
+
+@keyframes erpVtOut {
+    from { opacity: 1; }
+    to { opacity: 0.92; }
+}
+
+@keyframes erpVtIn {
+    from { opacity: 0.92; }
+    to { opacity: 1; }
+}
+
+/* ==========================================================================
+   3. Content Width & Container Normalization (Eliminates Horizontal Shift)
+   ========================================================================== */
+@keyframes erpPageSmoothEntrance {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.content,
+main.content {
+    min-height: 100vh;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-top: 0 !important;
+    padding-bottom: 2.5rem !important;
+    transition: margin-left 0.28s ease;
+    animation: erpPageSmoothEntrance 0.25s ease-out;
+    transform: none !important;
+    will-change: auto !important;
+    filter: none !important;
+    backface-visibility: visible !important;
+    -webkit-font-smoothing: subpixel-antialiased !important;
+}
+
+@media (min-width: 992px) {
+    .content {
+        margin-left: 260px !important;
+    }
+}
+
+/* Override .container inside .content so all pages align seamlessly to the same width */
+.content > .container,
+.content .container,
+.content .container-fluid {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* ==========================================================================
+   4. Modern Cards & Elevated Surfaces
+   ========================================================================== */
+.card {
+    border: 1px solid var(--erp-border-light) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--erp-shadow-sm) !important;
+    background-color: var(--erp-bg-card) !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    margin-bottom: 1.5rem;
+}
+
+.card:hover {
+    box-shadow: var(--erp-shadow-md) !important;
+}
+
+.card-header {
+    background-color: var(--erp-bg-card) !important;
+    border-bottom: 1px solid var(--erp-border-light) !important;
+    padding: 1.15rem 1.5rem !important;
+    font-weight: 700;
+}
+
+.card-header h5,
+.card-header h6 {
+    margin-bottom: 0;
+}
+
+.card-body {
+    padding: 1.5rem !important;
+}
+
+/* KPI Overview Cards on Dashboard */
+.icon-shape {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px !important;
+}
+
+.icon-shape-primary {
+    background-color: #eff6ff !important;
+    color: #1e40af !important;
+}
+
+.icon-shape-secondary {
+    background-color: #f0fdf4 !important;
+    color: #166534 !important;
+}
+
+.icon-shape-tertiary {
+    background-color: #faf5ff !important;
+    color: #6b21a8 !important;
+}
+
+.icon-shape-warning {
+    background-color: #fffbeb !important;
+    color: #b45309 !important;
+}
+
+/* ==========================================================================
+   5. Form Controls, Labels & Input Alignment Engine
+   ========================================================================== */
+/* Standardized label height & alignment */
+.form-label,
+label {
+    color: var(--erp-text-main) !important;
+    font-weight: 650 !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 6px !important;
+    letter-spacing: -0.01em;
+    display: inline-block;
+    min-height: 20px;
+}
+
+.form-label .text-danger,
+label .text-danger {
+    color: #dc2626 !important;
+    font-weight: 750;
+    margin-left: 2px;
+}
+
+/* Strict Height & Padding Alignment: 46px across inputs, selects, input groups */
+.form-control,
+.form-select,
+.input-group,
+.input-group > .form-control,
+.input-group > .form-select,
+.input-group > .input-group-text {
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    font-size: 1.025rem !important;
+    line-height: 1.5 !important;
+    vertical-align: middle;
+}
+
+.modern-input-group {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+}
+
+.modern-input-group > .form-control,
+.modern-input-group > .form-select,
+.modern-input-group > .input-group-text {
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.modern-input-group > .form-select {
+    padding-right: 2.25rem !important;
+    text-overflow: ellipsis;
+}
+
+/* Exclude table controls, compact controls, and date range pills from 46px force */
+.table .form-select,
+.table .form-control,
+.table-priority-select,
+.form-control-sm,
+.form-select-sm,
+.input-group-sm,
+.input-group-sm > .form-control,
+.input-group-sm > .form-select,
+.input-group-sm > .input-group-text,
+.erp-date-range-pill,
+.erp-date-range-pill input,
+.erp-date-input {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+}
+
+/* Compact Toolbars: form-control-sm, form-select-sm, input-group-sm (38px aligned) */
+.form-control-sm,
+.form-select-sm,
+.input-group-sm,
+.input-group-sm > .form-control,
+.input-group-sm > .form-select,
+.input-group-sm > .input-group-text {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    font-size: 0.925rem !important;
+    line-height: 1.4 !important;
+    padding: 0.4rem 0.75rem !important;
+}
+
+.form-control,
+.form-select {
+    color: var(--erp-text-main) !important;
+    font-weight: 550 !important;
+    border: 1.5px solid var(--erp-border) !important;
+    border-radius: 8px !important;
+    background-color: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control {
+    padding: 0.55rem 0.85rem !important;
+}
+
+.form-select {
+    padding: 0.55rem 2.25rem 0.55rem 0.85rem !important;
+    background-position: right 0.75rem center;
+}
+
+html[dir="rtl"] .form-select {
+    padding: 0.55rem 0.85rem 0.55rem 2.25rem !important;
+    background-position: left 0.75rem center;
+}
+
+/* Form Utility overrides so border-0, p-0, bg-transparent always take effect */
+.form-control.border-0,
+.form-select.border-0,
+.input-group .form-control.border-0 {
+    border: none !important;
+}
+.form-control.border-start-0 {
+    border-left: none !important;
+}
+.form-control.border-end-0 {
+    border-right: none !important;
+}
+.form-control.p-0 {
+    padding: 0 !important;
+}
+.form-control.ps-0 {
+    padding-left: 0 !important;
+}
+.form-control.pe-0 {
+    padding-right: 0 !important;
+}
+.form-control.bg-transparent,
+.form-select.bg-transparent {
+    background-color: transparent !important;
+}
+
+/* Universal Native Date Input Formatting - Prevents Calendar Icon Collisions */
+input[type="date"] {
+    position: relative;
+    min-width: 135px;
+}
+input[type="date"].form-control {
+    padding-left: 0.65rem !important;
+    padding-right: 0.5rem !important;
+}
+input[type="date"].form-control-sm {
+    min-width: 130px !important;
+    max-width: 145px !important;
+    padding-left: 0.45rem !important;
+    padding-right: 0.35rem !important;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+    padding: 0;
+    margin-left: 4px;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* Unified Executive Date Range Filter Pill */
+.erp-date-range-pill {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0 10px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    gap: 4px !important;
+}
+.erp-date-range-pill i.fa-calendar-alt,
+.erp-date-range-pill i.bi-calendar3 {
+    color: #64748b !important;
+    font-size: 13px !important;
+    flex-shrink: 0 !important;
+    margin-right: 4px !important;
+}
+.erp-date-range-pill input[type="date"],
+.erp-date-input {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 4px !important;
+    width: 130px !important;
+    min-width: 130px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #1e40af !important;
+    line-height: normal !important;
+}
+.erp-date-range-pill .date-separator {
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    user-select: none !important;
+    padding: 0 4px !important;
+}
+
+/* Notification Bell Badge Protection - Prevents Avatar Overlap */
+#erpBellBtn {
+    margin-right: 0.5rem !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--erp-primary) !important;
+    box-shadow: 0 0 0 3.5px rgba(30, 64, 175, 0.15) !important;
+    outline: none !important;
+    background-color: #ffffff !important;
+    color: var(--erp-text-main) !important;
+}
+
+.modern-input-group > .form-control:focus,
+.modern-input-group > .form-select:focus {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background-color: transparent !important;
+}
+
+/* Universal Red Cancel Button System */
+.btn-cancel,
+.btn-danger-cancel,
+.btn-cancel-red,
+.btn.btn-cancel-red {
+    background-color: #dc2626 !important;
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border: 1px solid #dc2626 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 8px 18px !important;
+    font-size: 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.22) !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+.btn-cancel:hover,
+.btn-danger-cancel:hover,
+.btn-cancel-red:hover,
+.btn.btn-cancel-red:hover {
+    background-color: #b91c1c !important;
+    background: #b91c1c !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.32) !important;
+    transform: translateY(-1px);
+    text-decoration: none !important;
+}
+
+.btn-cancel i,
+.btn-danger-cancel i,
+.btn-cancel-red i,
+.btn.btn-cancel-red i {
+    color: #ffffff !important;
+}
+
+/* Fractional gap utilities */
+.gap-1\.5, [class*="gap-1.5"] { gap: 0.375rem !important; }
+.gap-2\.5, [class*="gap-2.5"] { gap: 0.875rem !important; }
+.gap-3\.5, [class*="gap-3.5"] { gap: 1.25rem !important; }
+
+/* Universal Refined Form Placeholders - Lighter & Small */
+::placeholder,
+input::placeholder,
+textarea::placeholder,
+.form-control::placeholder,
+.form-select::placeholder {
+    font-size: 12.5px !important;
+    color: #94a3b8 !important; /* Soft Slate 400 - gentle, refined, clean */
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.01em !important;
+    line-height: normal !important;
+}
+
+::-webkit-input-placeholder,
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder,
+.form-control::-webkit-input-placeholder {
+    font-size: 12.5px !important;
+    color: #94a3b8 !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.01em !important;
+    line-height: normal !important;
+}
+
+::-moz-placeholder,
+input::-moz-placeholder,
+textarea::-moz-placeholder {
+    font-size: 12.5px !important;
+    color: #94a3b8 !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+}
+
+:-ms-input-placeholder,
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder {
+    font-size: 12.5px !important;
+    color: #94a3b8 !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+}
+
+.form-control-sm::placeholder,
+.form-select-sm::placeholder,
+input.form-control-sm::placeholder,
+.input-group-sm > .form-control::placeholder {
+    font-size: 11.5px !important;
+    color: #94a3b8 !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+}
+
+.form-control-sm::-webkit-input-placeholder,
+input.form-control-sm::-webkit-input-placeholder,
+.input-group-sm > .form-control::-webkit-input-placeholder {
+    font-size: 11.5px !important;
+    color: #94a3b8 !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+}
+
+/* Select Unselected / Placeholder Options across all form dropdowns */
+select:required:invalid,
+select:has(option[value=""]:checked),
+select:has(option[value=""][selected]),
+select.form-select:has(option[value=""]:checked),
+.modern-input-group .form-select:has(option[value=""]:checked),
+select option[value=""],
+select option:disabled,
+select option:first-child:not([value]:not([value=""])) {
+    color: #94a3b8 !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+}
+
+select option {
+    color: #0f172a !important;
+    font-size: 1.05rem !important;
+    background-color: #ffffff !important;
+    padding: 8px 12px !important;
+}
+
+/* Choices.js Global Enhanced Placeholder & Sizing */
+.choices {
+    font-size: 1.05rem !important;
+    margin-bottom: 0 !important;
+}
+
+.choices__inner {
+    min-height: 46px !important;
+    height: 46px !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    font-size: 1.05rem !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0.45rem 1rem !important;
+}
+
+.choices[data-type*="select-one"] .choices__inner {
+    padding-bottom: 0.45rem !important;
+}
+
+.choices__placeholder,
+.choices[data-type*="select-one"] .choices__item--selectable.choices__placeholder,
+.choices .choices__placeholder,
+.choices__list--single .choices__placeholder,
+.choices__list--single .choices__item.choices__placeholder,
+.choices[data-type*="select-one"] .choices__list--single .choices__item {
+    font-size: 12.5px !important;
+    color: #94a3b8 !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.01em !important;
+    line-height: normal !important;
+}
+
+.choices__list--single .choices__item {
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+}
+
+.choices__input {
+    font-size: 1.05rem !important;
+    color: #0f172a !important;
+    margin-bottom: 0 !important;
+}
+
+.choices__input::placeholder {
+    font-size: 12.5px !important;
+    color: #94a3b8 !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+}
+
+.choices__list--dropdown .choices__item {
+    font-size: 1.05rem !important;
+    padding: 0.75rem 1.15rem !important;
+    color: #0f172a !important;
+}
+
+.choices[data-type*="select-one"]::after {
+    border-color: #475569 transparent transparent transparent !important;
+    margin-top: -3px !important;
+}
+
+/* Readonly & Auto-generated input fields */
+.form-control[readonly],
+.form-control:disabled,
+.form-select:disabled {
+    background-color: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: var(--erp-text-secondary) !important;
+    font-weight: 600 !important;
+    cursor: default;
+}
+
+/* Input Group styling */
+.input-group {
+    border-radius: 8px;
+}
+
+.input-group .input-group-text {
+    background-color: #f1f5f9 !important;
+    border: 1.5px solid var(--erp-border) !important;
+    color: var(--erp-text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px 0 0 8px !important;
+    border-right: none !important;
+}
+
+.input-group .form-control {
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* Vehicle & General Pill Filter Button Groups - Ensures Clean Button Spacing */
+.vehicle-filter-group {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+}
+
+.vehicle-filter-group .filter-btn {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-radius: 6px !important;
+}
+
+/* Textareas */
+textarea.form-control {
+    height: auto !important;
+    min-height: 85px !important;
+    max-height: none !important;
+}
+
+/* Form Helper Texts */
+.form-text,
+small.text-muted {
+    color: #475569 !important;
+    font-size: 0.925rem !important;
+    font-weight: 550 !important;
+    margin-top: 0.35rem;
+    display: block;
+}
+
+/* Form Section Dividers */
+.form-section-title,
+.form-section-header {
+    font-size: 1.125rem !important;
+    font-weight: 750 !important;
+    color: #0f172a !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    padding-bottom: 0.6rem !important;
+    margin-top: 1.85rem !important;
+    margin-bottom: 1.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+}
+
+/* ==========================================================================
+   6. High-Legibility Data Tables & Alignment
+   ========================================================================== */
+.table-responsive {
+    border: 1px solid var(--erp-border-light) !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    box-shadow: var(--erp-shadow-xs) !important;
+    margin-bottom: 1.25rem !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Smooth customized scrollbars for tables */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f8fafc;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.table {
+    color: var(--erp-text-main) !important;
+    font-size: 1.025rem !important;
+    margin-bottom: 0 !important;
+    vertical-align: middle !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+.table thead th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 750 !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    border-bottom: 2.5px solid #cbd5e1 !important;
+    border-top: none !important;
+    padding: 1rem 1.15rem !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--erp-border-light) !important;
+    transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+.table tbody td {
+    padding: 0.95rem 1.15rem !important;
+    color: #0f172a !important;
+    font-weight: 500 !important;
+    font-size: 1.025rem !important;
+    vertical-align: middle !important;
+}
+
+/* Numbers and Financial Data in Tables */
+.table td.fw-bold,
+.table td strong {
+    font-weight: 750 !important;
+}
+
+/* Explicit alignment classes for table cells & headers */
+.table th.text-end,
+.table td.text-end {
+    text-align: right !important;
+}
+
+.table th.text-center,
+.table td.text-center {
+    text-align: center !important;
+}
+
+.table th.text-start,
+.table td.text-start {
+    text-align: left !important;
+}
+
+/* Sorting arrows in headers */
+th.sort-asc,
+th.sort-desc {
+    background-color: #e2e8f0 !important;
+    color: var(--erp-text-main) !important;
+}
+
+/* ==========================================================================
+   7. Crisp, High-Contrast Badges
+   ========================================================================== */
+.badge {
+    font-weight: 700 !important;
+    font-size: 0.875rem !important;
+    letter-spacing: 0.02em !important;
+    padding: 0.45em 0.85em !important;
+    border-radius: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.35rem;
+    line-height: 1.25;
+}
+
+.badge.bg-success {
+    background-color: var(--erp-success-bg) !important;
+    color: var(--erp-success) !important;
+    border: 1px solid #bbf7d0 !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--erp-danger-bg) !important;
+    color: var(--erp-danger) !important;
+    border: 1px solid #fecaca !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--erp-warning-bg) !important;
+    color: var(--erp-warning) !important;
+    border: 1px solid #fde68a !important;
+}
+
+.badge.bg-info {
+    background-color: var(--erp-info-bg) !important;
+    color: var(--erp-info) !important;
+    border: 1px solid #bae6fd !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--erp-primary-light) !important;
+    color: var(--erp-primary) !important;
+    border: 1px solid var(--erp-primary-border) !important;
+}
+
+.badge.bg-secondary {
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+.badge.bg-dark {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1.5px solid #cbd5e1 !important;
+    font-weight: 700 !important;
+}
+
+.badge.bg-light,
+.badge-light {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1.5px solid #cbd5e1 !important;
+}
+
+.badge.text-dark {
+    color: #0f172a !important;
+}
+
+.text-dark {
+    color: #0f172a !important;
+}
+
+/* ==========================================================================
+   8. Modern Button Styling (High Visibility & Light Professional Accents)
+   ========================================================================== */
+.btn {
+    border-radius: 8px !important;
+    font-weight: 650 !important;
+    font-size: 1.025rem !important;
+    padding: 0.55rem 1.25rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.45rem;
+    transition: all 0.15s ease-in-out !important;
+    min-height: 44px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border: 1.5px solid #1e40af !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25) !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    box-shadow: 0 4px 8px -1px rgba(37, 99, 235, 0.35) !important;
+    transform: translateY(-1px);
+    color: #ffffff !important;
+}
+
+.btn-outline-secondary {
+    border: 1.5px solid var(--erp-border) !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-weight: 600 !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}
+
+/* Replaced harsh black .btn-dark with Corporate Royal Blue */
+.btn-dark,
+button[style*="background-color: #0f172a"],
+button[style*="background-color:#0f172a"],
+button[style*="background-color: #1f2937"],
+button[style*="background-color:black"],
+button[style*="background-color: black"] {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    background-color: #2563eb !important;
+    border: 1.5px solid #1e40af !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 1.025rem !important;
+    box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25) !important;
+}
+
+.btn-dark:hover,
+button[style*="background-color: #0f172a"]:hover,
+button[style*="background-color:#0f172a"]:hover,
+button[style*="background-color: #1f2937"]:hover,
+button[style*="background-color:black"]:hover,
+button[style*="background-color: black"]:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    background-color: #1d4ed8 !important;
+    border-color: #1e40af !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 8px -1px rgba(37, 99, 235, 0.35) !important;
+    transform: translateY(-1px);
+}
+
+.btn-sm {
+    min-height: 34px !important;
+    padding: 0.4rem 0.85rem !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+}
+
+.btn-xs {
+    min-height: 24px !important;
+    height: 24px !important;
+    padding: 2px 9px !important;
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+}
+

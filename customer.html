@@ -6,16 +6,13 @@
     <meta name="googlebot" content="noindex, nofollow">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Sahara Motors - ERP Dashboard</title>
+    <title>Sahara Motors ERP - Customer &amp; Lead Registration</title>
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <meta name="description" content="Sahara Motors ERP Dashboard">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
-    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
     <!-- FontAwesome, Bootstrap Icons, SweetAlert, Notyf -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -24,183 +21,20 @@
     <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
     <!-- Volt CSS, Custom ERP, and Sahara Split View Design System -->
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
-    <style>
-        #sidebarMenu,
-        .sidebar,
-        #sidebarMenu .sidebar-inner,
-        .sidebar .sidebar-inner,
-        #sidebarMenu .simplebar-content-wrapper,
-        .sidebar .simplebar-content-wrapper {
-            overflow-x: hidden !important;
-        }
-
-        #sidebarMenu .simplebar-track.simplebar-horizontal,
-        .sidebar .simplebar-track.simplebar-horizontal {
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            height: 0 !important;
-        }
-
-        .sidebar .multi-level .nav-link,
-        #sidebarMenu .multi-level .nav-link {
-            white-space: normal !important;
-        }
-
-        body {
-            background-color: #f1f6fd !important;
-        }
-        main.content,
-        .content {
-            background-color: #f1f6fd !important;
-            padding-left: 14px !important;
-            padding-right: 14px !important;
-            padding-top: 0 !important;
-        }
-        .customer-header-banner {
-            background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
-            border: 1.5px solid #dbeafe;
-            border-radius: 18px;
-            padding: 22px 28px !important;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
-        }
-        #erp-navbar-container {
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 1020 !important;
-        }
-        .customer-form-outer-card {
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 20px;
-            padding: 32px 34px;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-            margin-bottom: 40px;
-        }
-        .customer-form-card {
-            background: #ffffff;
-            border: 1.5px solid #dbeafe;
-            border-radius: 16px;
-            padding: 26px 28px;
-            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
-            margin-bottom: 24px;
-            transition: all 0.2s ease;
-        }
-        .customer-form-card:hover {
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
-        }
-        .modern-input-group {
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #cbd5e1;
-            transition: all 0.2s ease;
-            background: #ffffff;
-            height: 42px;
-            display: flex;
-            align-items: stretch;
-        }
-        .modern-input-group .input-group-text {
-            background-color: #ffffff !important;
-            border: none;
-            color: #2563eb;
-            padding: 0 12px;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .modern-input-group .form-control,
-        .modern-input-group .form-select {
-            border: none;
-            font-size: 13.5px;
-            height: 100%;
-            color: #1e293b;
-            padding-left: 4px;
-            padding-right: 12px;
-            box-shadow: none !important;
-        }
-        .modern-input-group .form-control::placeholder,
-        .form-control::placeholder,
-        input::placeholder,
-        textarea::placeholder {
-            font-size: 12.5px !important;
-            color: #94a3b8 !important;
-            font-weight: 400 !important;
-            opacity: 0.9 !important;
-        }
-        .modern-input-group:focus-within {
-            border-color: #2563eb !important;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
-        }
-        .modern-file-input {
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 13px;
-            height: 42px;
-            padding: 5px 12px;
-            background-color: #ffffff;
-            color: #64748b;
-            transition: all 0.2s ease;
-        }
-        .modern-file-input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-        .modern-file-input::file-selector-button {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 4px 12px;
-            font-weight: 600;
-            font-size: 12.5px;
-            color: #1e293b;
-            margin-right: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .modern-file-input::file-selector-button:hover {
-            background: #e2e8f0;
-        }
-        .vehicle-id-field {
-            background-color: #e8f1fd !important;
-            border: 1px solid #cfe0fc !important;
-            color: #0f172a !important;
-            font-weight: 700;
-            font-size: 14px;
-            height: 42px;
-            border-radius: 8px !important;
-            padding: 0 14px;
-        }
-        .btn-cancel-red {
-            background-color: #dc2626 !important;
-            border-color: #dc2626 !important;
-            color: #ffffff !important;
-            font-weight: 600 !important;
-            padding: 9px 22px !important;
-            border-radius: 8px !important;
-            font-size: 14px !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 6px !important;
-            text-decoration: none !important;
-            transition: all 0.2s ease !important;
-        }
-        .btn-cancel-red:hover {
-            background-color: #b91c1c !important;
-            border-color: #b91c1c !important;
-            color: #ffffff !important;
-        }
-    </style>
+    <link rel="stylesheet" href="css/pages/customer.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
 <body>
         <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <!-- Top Modern Search & User Profile Bar -->
@@ -237,6 +71,19 @@
                         </div>
 
                         <div class="row g-3">
+                            <!-- Quick Enquiry Toggle -->
+                            <div class="col-12">
+                                <div class="p-2.5 px-3 rounded-3 border d-flex justify-content-between align-items-center flex-wrap gap-2" style="background: #f0f9ff; border-color: #bae6fd !important;">
+                                    <div class="form-check form-switch mb-0">
+                                        <input class="form-check-input" type="checkbox" id="quickEnquiryMode" name="quick_enquiry_mode" checked>
+                                        <label class="form-check-label fw-bold text-dark" for="quickEnquiryMode">
+                                            <i class="fas fa-bolt text-warning me-1"></i> Quick Lead / Enquiry Mode (Address &amp; CPR optional — only Name &amp; Phone needed)
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">Uncheck for full KYC contract registration</small>
+                                </div>
+                            </div>
+
                             <!-- Customer ID -->
                             <div class="col-md-4">
                                 <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Customer ID</label>
@@ -254,10 +101,10 @@
 
                             <!-- Owner CPR Number -->
                             <div class="col-md-4">
-                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Customer CPR Number <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Customer CPR Number <span class="text-danger kyc-req-star">*</span></label>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-id-card text-primary"></i></span>
-                                    <input type="text" name="cpr_id" class="form-control" placeholder="Enter Owner CPR Number" required>
+                                    <input type="text" name="cpr_id" id="cprIdInput" class="form-control" placeholder="Enter Customer CPR Number (optional for enquiry)">
                                 </div>
                             </div>
 
@@ -266,8 +113,9 @@
                                 <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Phone Number <span class="text-danger">*</span></label>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-phone text-primary"></i></span>
-                                    <input type="tel" name="phone" class="form-control" placeholder="e.g. +973 39999999" required>
+                                    <input type="tel" name="phone" id="customerPhoneInput" class="form-control" placeholder="e.g. +973 39999999" required>
                                 </div>
+                                <small id="phoneDuplicateWarning" class="text-danger fw-semibold d-none mt-1"></small>
                             </div>
 
                             <!-- Email -->
@@ -332,7 +180,7 @@
                     <div class="customer-form-card mb-4">
                         <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
                             <h5 class="fw-bold mb-0" style="color: #0f172a; font-size: 17.5px;"><i class="fas fa-bullhorn text-warning me-2"></i>2. Lead Inquiry &amp; Vehicle Requirements</h5>
-                           
+
                         </div>
                         <p class="text-muted small mb-4">Directly registers prospective buyer/seller lead requirements into the sales pipeline with a unique, collision-secured Lead ID.</p>
 
@@ -510,37 +358,37 @@
                         <div class="row g-3">
                             <!-- Building Number -->
                             <div class="col-md-3">
-                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Building No. <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Building No. <span class="text-danger kyc-req-star">*</span></label>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-building text-primary"></i></span>
-                                    <input type="text" name="building_number" class="form-control" placeholder="Building No." required>
+                                    <input type="text" name="building_number" class="form-control" placeholder="Building No.">
                                 </div>
                             </div>
 
                             <!-- Road Number -->
                             <div class="col-md-3">
-                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Road No. <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Road No. <span class="text-danger kyc-req-star">*</span></label>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-road text-primary"></i></span>
-                                    <input type="text" name="road_number" class="form-control" placeholder="Road No." required>
+                                    <input type="text" name="road_number" class="form-control" placeholder="Road No.">
                                 </div>
                             </div>
 
                             <!-- Block Number -->
                             <div class="col-md-3">
-                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Block No. <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Block No. <span class="text-danger kyc-req-star">*</span></label>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-th-large text-primary"></i></span>
-                                    <input type="text" name="block_number" class="form-control" placeholder="Block No." required>
+                                    <input type="text" name="block_number" class="form-control" placeholder="Block No.">
                                 </div>
                             </div>
 
                             <!-- Address: Flat or Villa -->
                             <div class="col-md-3">
-                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Property Type <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Property Type <span class="text-danger kyc-req-star">*</span></label>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-home text-primary"></i></span>
-                                    <select name="address_type" class="form-select" required>
+                                    <select name="address_type" class="form-select">
                                         <option value="Flat">Flat</option>
                                         <option value="Villa">Villa</option>
                                     </select>
@@ -549,10 +397,10 @@
 
                             <!-- Area -->
                             <div class="col-md-6">
-                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Area / City <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Area / City <span class="text-danger kyc-req-star">*</span></label>
                                 <div class="input-group modern-input-group">
                                     <span class="input-group-text"><i class="fas fa-map-marker-alt text-primary"></i></span>
-                                    <select name="area" class="form-select" required>
+                                    <select name="area" class="form-select">
                                         <option value="">-- Select Bahrain Area --</option>
                                         <option value="Manama">Manama</option>
                                         <option value="Salmaniya">Salmaniya</option>
@@ -798,7 +646,7 @@
                 function fillCustomerForm(data) {
                     if (!data) return;
                     if (customerIdField) customerIdField.value = data.customer_id || data.customer_code || editId;
-                    
+
                     const nameSpan = document.getElementById('editCustomerBannerName');
                     if (nameSpan) nameSpan.textContent = (data.name || data.full_name || editId) + ' (' + (data.customer_id || data.customer_code || '') + ')';
 
@@ -862,6 +710,21 @@
                         }
                         if (linkedLead.assigned_staff_id) {
                             setVal('assigned_staff_id', linkedLead.assigned_staff_id);
+                        }
+                        const canReassignLead = Boolean(window.ErpAuth && typeof window.ErpAuth.canAssignSalesExecutive === 'function' && window.ErpAuth.canAssignSalesExecutive());
+                        window._lockedLeadAssignedStaff = {
+                            id: linkedLead.assigned_staff_id || null,
+                            name: linkedLead.assigned_to || ''
+                        };
+                        if (leadAssignedStaff && !canReassignLead) {
+                            leadAssignedStaff.disabled = true;
+                            leadAssignedStaff.style.backgroundColor = '#f1f5f9';
+                            if (!leadAssignedStaff.parentElement.nextElementSibling?.classList?.contains('staff-lock-hint')) {
+                                const hint = document.createElement('small');
+                                hint.className = 'text-warning-emphasis fw-semibold d-block mt-1 staff-lock-hint';
+                                hint.innerHTML = '<i class="fas fa-lock me-1"></i>Reassignment after creation is restricted to Super Admin (or delegated users).';
+                                leadAssignedStaff.parentElement.insertAdjacentElement('afterend', hint);
+                            }
                         }
                     }
 
@@ -1103,20 +966,71 @@
                     const storedSellerDoc = (sellerFile && window.SaharaERP?.readFileAsStoredObject)
                         ? await SaharaERP.readFileAsStoredObject(sellerFile) : null;
 
-                    // Validate required customer & address fields
+                    const quickEnquiryToggle = document.getElementById('quickEnquiryMode');
+                    const syncKycStars = () => {
+                        const isQuick = Boolean(quickEnquiryToggle && quickEnquiryToggle.checked);
+                        document.querySelectorAll('.kyc-req-star').forEach(el => {
+                            el.style.display = isQuick ? 'none' : '';
+                        });
+                    };
+                    if (quickEnquiryToggle) {
+                        quickEnquiryToggle.addEventListener('change', syncKycStars);
+                        syncKycStars();
+                    }
+
+                    const normalizePhone = (p) => String(p || '').replace(/\D+/g, '').replace(/^(00973|973)/, '');
+                    const findDuplicateByPhone = (phoneVal) => {
+                        const norm = normalizePhone(phoneVal);
+                        if (!norm || norm.length < 6) return null;
+                        const list = JSON.parse(localStorage.getItem('customer_data')) || [];
+                        return list.find(c => {
+                            if (editCustomerId) {
+                                const isSelf = (c.customer_id && c.customer_id.toLowerCase() === editCustomerId.toLowerCase()) ||
+                                               (c.customer_code && c.customer_code.toLowerCase() === editCustomerId.toLowerCase()) ||
+                                               (c.id && String(c.id) === String(editCustomerId));
+                                if (isSelf) return false;
+                            }
+                            return normalizePhone(c.phone) === norm || normalizePhone(c.secondary_phone) === norm;
+                        }) || null;
+                    };
+
+                    const phoneInput = document.getElementById('customerPhoneInput');
+                    const phoneDupWarn = document.getElementById('phoneDuplicateWarning');
+                    if (phoneInput && !phoneInput._dupBound) {
+                        phoneInput._dupBound = true;
+                        phoneInput.addEventListener('blur', function () {
+                            const match = findDuplicateByPhone(this.value);
+                            if (phoneDupWarn) {
+                                if (match) {
+                                    phoneDupWarn.innerHTML = `<i class="fas fa-exclamation-triangle me-1"></i>Duplicate phone found: <strong>${match.name || match.full_name}</strong> (${match.customer_id || match.customer_code}) &mdash; <a href="customer.html?edit_id=${encodeURIComponent(match.customer_id || match.customer_code)}" class="text-decoration-underline">Edit existing</a>`;
+                                    phoneDupWarn.classList.remove('d-none');
+                                } else {
+                                    phoneDupWarn.classList.add('d-none');
+                                    phoneDupWarn.innerHTML = '';
+                                }
+                            }
+                        });
+                    }
+
+                    // Validate required customer & address fields (Address & CPR optional in Quick Enquiry Mode)
                     this.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+                    const isQuickEnquiry = Boolean(quickEnquiryToggle && quickEnquiryToggle.checked);
                     const requiredFields = [
                         { key: 'name', label: 'Customer Name' },
-                        { key: 'cpr_id', label: 'Customer CPR Number' },
                         { key: 'phone', label: 'Phone Number' },
                         { key: 'customer_type', label: 'Customer Type' },
-                        { key: 'lead_source', label: 'Lead Source' },
-                        { key: 'building_number', label: 'Building No.' },
-                        { key: 'road_number', label: 'Road No.' },
-                        { key: 'block_number', label: 'Block No.' },
-                        { key: 'address_type', label: 'Property Type' },
-                        { key: 'area', label: 'Area / City' }
+                        { key: 'lead_source', label: 'Lead Source' }
                     ];
+                    if (!isQuickEnquiry) {
+                        requiredFields.push(
+                            { key: 'cpr_id', label: 'Customer CPR Number' },
+                            { key: 'building_number', label: 'Building No.' },
+                            { key: 'road_number', label: 'Road No.' },
+                            { key: 'block_number', label: 'Block No.' },
+                            { key: 'address_type', label: 'Property Type' },
+                            { key: 'area', label: 'Area / City' }
+                        );
+                    }
                     if ((formObject.vat_registration_status || '') === 'Registered') {
                         requiredFields.push({ key: 'vat_number', label: 'VAT Number' });
                     }
@@ -1141,7 +1055,7 @@
                             firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
                             firstEl.focus();
                         }
-                        notyf.error('Please fill all required fields including Address: ' + missingFields.map(f => f.label).join(', '));
+                        notyf.error('Please fill required fields: ' + missingFields.map(f => f.label).join(', '));
                         return;
                     }
 
@@ -1149,17 +1063,24 @@
                     const isBuyer = selectedType.startsWith('Buyer');
                     const isSeller = selectedType.startsWith('Seller');
 
-                    // Check duplicate CPR or Phone in local cache (exclude current customer when editing)
+                    // Check duplicate Phone or CPR in local cache (exclude current customer when editing)
                     let customers = JSON.parse(localStorage.getItem('customer_data')) || [];
-                    const duplicateCpr = customers.some(c => {
+                    const dupByPhone = findDuplicateByPhone(formObject.phone);
+                    if (dupByPhone) {
+                        notyf.error(`Phone number already registered to ${dupByPhone.name || dupByPhone.full_name} (${dupByPhone.customer_id || dupByPhone.customer_code})!`);
+                        return;
+                    }
+
+                    const enteredCpr = (formObject.cpr_id || '').trim().toLowerCase();
+                    const duplicateCpr = enteredCpr ? customers.some(c => {
                         if (editCustomerId) {
                             const isSelf = (c.customer_id && c.customer_id.toLowerCase() === editCustomerId.toLowerCase()) ||
                                            (c.customer_code && c.customer_code.toLowerCase() === editCustomerId.toLowerCase()) ||
                                            (c.id && String(c.id) === String(editCustomerId));
                             if (isSelf) return false;
                         }
-                        return (c.cpr_id || c.cpr || '').toLowerCase() === (formObject.cpr_id || '').toLowerCase();
-                    });
+                        return (c.cpr_id || c.cpr || '').toLowerCase() === enteredCpr;
+                    }) : false;
 
                     if (duplicateCpr) {
                         notyf.error('This CPR/ID already exists in another customer record!');
@@ -1204,9 +1125,14 @@
                     };
 
                     // 2. Prepare Lead Entry (for new registrations or inquiry update)
+                    const canReassignPostCreate = Boolean(window.ErpAuth && typeof window.ErpAuth.canAssignSalesExecutive === 'function' && window.ErpAuth.canAssignSalesExecutive());
+                    const isLockedPostCreate = Boolean(editCustomerId && !canReassignPostCreate && window._lockedLeadAssignedStaff);
                     const staffList = JSON.parse(localStorage.getItem('staff_data')) || [];
-                    const assignedStaff = staffList.find(s => String(s.id || s.staff_id) === String(formObject.assigned_staff_id));
-                    const assignedStaffName = assignedStaff ? (assignedStaff.name || assignedStaff.full_name) : '';
+                    const effectiveStaffId = isLockedPostCreate ? window._lockedLeadAssignedStaff.id : formObject.assigned_staff_id;
+                    const assignedStaff = staffList.find(s => String(s.id || s.staff_id) === String(effectiveStaffId));
+                    const assignedStaffName = isLockedPostCreate
+                        ? (window._lockedLeadAssignedStaff.name || (assignedStaff ? (assignedStaff.name || assignedStaff.full_name) : ''))
+                        : (assignedStaff ? (assignedStaff.name || assignedStaff.full_name) : '');
 
                     const leadEntry = {
                         id: Date.now(),
@@ -1229,7 +1155,7 @@
                         linked_ad_id: formObject.linked_ad_id || '',
                         status: 'new',
                         assigned_to: assignedStaffName,
-                        assigned_staff_id: assignedStaff ? (assignedStaff.id || assignedStaff.staff_id) : (formObject.assigned_staff_id || null),
+                        assigned_staff_id: assignedStaff ? (assignedStaff.id || assignedStaff.staff_id) : (effectiveStaffId || null),
                         followup_date: formObject.followup_date || '',
                         next_followup_date: formObject.followup_date || '',
                         notes: '',
@@ -1273,13 +1199,17 @@
 
                     // Save to backend API
                     if (window.SaharaAPI) {
+                        const hasAddrParts = customerEntry.building_number || customerEntry.road_number || customerEntry.block_number || customerEntry.area;
+                        const assembledAddr = hasAddrParts
+                            ? [customerEntry.address_type, customerEntry.building_number, customerEntry.road_number ? ('Rd ' + customerEntry.road_number) : '', customerEntry.block_number ? ('Blk ' + customerEntry.block_number) : '', customerEntry.area].filter(Boolean).join(', ')
+                            : null;
                         const targetId = (existingIdx !== -1 && customers[existingIdx].id) ? customers[existingIdx].id : (customerEntry.customer_id || editCustomerId);
                         const customerPayload = {
                             customer_code: customerEntry.customer_id,
                             full_name: customerEntry.name,
                             name: customerEntry.name,
-                            cpr: customerEntry.cpr_id,
-                            cpr_id: customerEntry.cpr_id,
+                            cpr: customerEntry.cpr_id || null,
+                            cpr_id: customerEntry.cpr_id || null,
                             phone: customerEntry.phone,
                             secondary_phone: null,
                             email: customerEntry.email || null,
@@ -1287,7 +1217,7 @@
                             customer_type: customerEntry.customer_type,
                             vat_registration_status: customerEntry.vat_registration_status,
                             vat_number: customerEntry.vat_number || null,
-                            address: `${customerEntry.address_type || 'Flat'} ${customerEntry.building_number || ''}, Rd ${customerEntry.road_number || ''}, Blk ${customerEntry.block_number || ''}, ${customerEntry.area || ''}`.replace(/\s+/g, ' ').trim() || null,
+                            address: assembledAddr,
                             address_type: customerEntry.address_type || 'Flat',
                             building_number: customerEntry.building_number || null,
                             road_number: customerEntry.road_number || null,
@@ -1312,7 +1242,7 @@
                             car_condition: leadEntry.car_condition || null,
                             lead_source: leadEntry.source,
                             linked_ad_id: leadEntry.linked_ad_id || null,
-                            assigned_staff_id: parseInt(formObject.assigned_staff_id) || null,
+                            assigned_staff_id: parseInt(effectiveStaffId) || null,
                             followup_date: leadEntry.followup_date || null,
                             lead_notes: customerEntry.notes || null
                         };

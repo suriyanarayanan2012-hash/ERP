@@ -192,9 +192,15 @@
             treasuryManual.map(t => t.linked_pc_id).filter(Boolean)
         );
 
-        // 1. Vehicle Sales Receipts (Inflows)
+        // 1. Vehicle Sales Receipts (Inflows - exclude cancelled sales and respect 0 advance_received)
+        const cancelledSaleIds = new Set(
+            sales
+                .filter(s => ['cancelled'].includes(String(s.status || '').toLowerCase()) || ['cancelled'].includes(String(s.payment_status || '').toLowerCase()))
+                .map(s => String(s.sale_id || ''))
+                .filter(Boolean)
+        );
         sales.forEach(sale => {
-            if ((sale.status || '').toLowerCase() === 'cancelled' || (sale.sale_status || '').toLowerCase() === 'cancelled') return;
+            if ((sale.status || '').toLowerCase() === 'cancelled' || (sale.sale_status || '').toLowerCase() === 'cancelled' || (sale.payment_status || '').toLowerCase() === 'cancelled') return;
             const vehicleTitle = sale.vehicle_details || sale.vehicle_stock_no || 'Vehicle Sale';
             const buyer = sale.customer_name || 'Customer';
             const inv = sale.invoice_number || sale.sale_id || '-';
@@ -221,7 +227,8 @@
                     });
                 });
             } else {
-                const amt = parseFloat(sale.advance_received) || (parseFloat(sale.total_amount) || 0);
+                const hasAdv = sale.advance_received !== undefined && sale.advance_received !== null && sale.advance_received !== '';
+                const amt = hasAdv ? (parseFloat(sale.advance_received) || 0) : (parseFloat(sale.total_amount) || 0);
                 if (amt > 0) {
                     const mode = sale.payment_mode || sale.payment_type || 'BenefitPay';
                     entries.push({
@@ -278,7 +285,8 @@
                     });
                 });
             } else {
-                const paid = parseFloat(exp.paid_amount || exp.amount) || 0;
+                const hasPaidField = exp.paid_amount !== undefined && exp.paid_amount !== null && exp.paid_amount !== '';
+                const paid = hasPaidField ? (parseFloat(exp.paid_amount) || 0) : (parseFloat(exp.amount) || 0);
                 if (paid > 0) {
                     const accId = resolveAccountId(exp.payment_method, exp.bank_account);
                     if (accId === 'SHOWROOM_TILL' && claimPettyMatch(expIdLower, paid)) {
@@ -303,9 +311,11 @@
             }
         });
 
-        // 3. Consignor Owner Settlement Payouts (Outflows)
+        // 3. Consignor Owner Settlement Payouts (Outflows - exclude cancelled sales)
         settlements.forEach(stl => {
             if (!stl) return;
+            if (String(stl.sale_status || '').toLowerCase() === 'cancelled') return;
+            if (stl.sale_id && cancelledSaleIds.has(String(stl.sale_id))) return;
             const owner = stl.owner_name || 'Vehicle Consignor';
             const veh = stl.vehicle_details || stl.vehicle_stock_no || '';
 
@@ -543,18 +553,33 @@
             elNet.className = 'fw-bold font-monospace ' + (todayNet >= 0 ? 'text-success' : 'text-danger');
         }
 
-        // Render 5 Interactive Account Cards
+        // Render 5 Interactive Account Cards + Overdraft Alert Banner
         const accountsRow = document.getElementById('treasuryAccountsRow');
         const activeFilter = document.getElementById('treasuryAccountFilter')?.value || 'all';
         if (accountsRow) {
-            accountsRow.innerHTML = Object.values(stats).map(acc => {
+            const negativeAccounts = Object.values(stats).filter(a => a.currentBalance < -0.001);
+            const alertBannerHtml = negativeAccounts.length > 0
+                ? `<div class="col-12">
+                    <div class="alert alert-danger d-flex align-items-center justify-content-between gap-2 mb-1 shadow-sm" role="alert" style="border-left: 4px solid #dc2626;">
+                        <div>
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Negative Balance / Overdraft Warning:</strong>
+                            ${negativeAccounts.map(a => `${escapeHtml(a.shortName)} (<strong>-BHD ${formatBhd(Math.abs(a.currentBalance))}</strong>)`).join(', ')}
+                        </div>
+                        <small class="text-danger-emphasis fw-semibold">Verify opening balance or inter-bank transfer</small>
+                    </div>
+                </div>`
+                : '';
+
+            accountsRow.innerHTML = alertBannerHtml + Object.values(stats).map(acc => {
                 const isSelected = activeFilter === acc.id;
+                const isNegative = acc.currentBalance < -0.001;
                 return `
                     <div class="col-12 col-sm-6 col-xl">
-                        <div class="treasury-account-card ${isSelected ? 'selected' : ''}" onclick="filterByTreasuryAccount('${acc.id}')" title="Click to filter ledger to ${escapeHtml(acc.name)}">
+                        <div class="treasury-account-card ${isSelected ? 'selected' : ''}" onclick="filterByTreasuryAccount('${acc.id}')" title="Click to filter ledger to ${escapeHtml(acc.name)}" style="${isNegative ? 'border-color:#fca5a5; background:linear-gradient(135deg,#fff5f5 0%,#fee2e2 100%);' : ''}">
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <div class="d-flex align-items-center gap-2">
-                                    <div class="d-flex align-items-center justify-content-center rounded-3" style="width: 34px; height: 34px; background-color: ${acc.iconBg}; color: ${acc.accentColor};">
+                                    <div class="d-flex align-items-center justify-content-center rounded-3" style="width: 34px; height: 34px; background-color: ${isNegative ? '#fecaca' : acc.iconBg}; color: ${isNegative ? '#dc2626' : acc.accentColor};">
                                         <i class="${acc.icon}"></i>
                                     </div>
                                     <div>
@@ -562,10 +587,13 @@
                                         <div class="text-muted" style="font-size: 11px;">${escapeHtml(acc.accountNo)}</div>
                                     </div>
                                 </div>
-                                <span class="badge bg-light text-secondary border" style="font-size: 10.5px;">${acc.txCount} Txns</span>
+                                <div class="d-flex flex-column align-items-end gap-1">
+                                    <span class="badge bg-light text-secondary border" style="font-size: 10.5px;">${acc.txCount} Txns</span>
+                                    ${isNegative ? '<span class="badge bg-danger" style="font-size: 9.5px;">OVERDRAFT</span>' : ''}
+                                </div>
                             </div>
-                            <div class="fw-bold font-monospace my-1" style="font-size: 18px; color: ${acc.currentBalance >= 0 ? '#0f172a' : '#dc2626'};">
-                                BHD ${formatBhd(acc.currentBalance)}
+                            <div class="fw-bold font-monospace my-1" style="font-size: 18px; color: ${isNegative ? '#dc2626' : '#0f172a'};">
+                                ${isNegative ? '-BHD ' + formatBhd(Math.abs(acc.currentBalance)) : 'BHD ' + formatBhd(acc.currentBalance)}
                             </div>
                             <div class="d-flex justify-content-between text-muted" style="font-size: 11px; border-top: 1px dashed #e2e8f0; padding-top: 6px; margin-top: 6px;">
                                 <span class="text-success fw-semibold">+${formatBhd(acc.totalIn)}</span>

@@ -1,0 +1,22 @@
+/* Page-specific styles for vehicle-tables.html. */
+
+        .clickable-vehicle-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .clickable-vehicle-row:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .vehicle-id-badge {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            background-color: #eff6ff;
+            color: #0066ff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }

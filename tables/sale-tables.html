@@ -9,25 +9,29 @@
     <title>Sahara Motors - Sales Records</title>
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
-    <!-- Volt & Vendor CSS -->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<!-- Volt & Vendor CSS -->
     <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
     <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
     <link type="text/css" href="../css/volt.css" rel="stylesheet">
-    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
     <!-- Sahara ERP Modern Split-View & Invoice CSS Module -->
     <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+    <link rel="stylesheet" href="../css/pages/tables/sale-tables.css">
+    <link rel="shortcut icon" href="../assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="../assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="../assets/js/components/erp-shell-loader.js"></script>
+    <script src="../assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content">
         <!-- Top Modern Search & User Profile Bar -->
@@ -124,9 +128,9 @@
 
         <!-- Scenario Filters & Action Toolbar Row -->
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center flex-wrap gap-2">
                 <span class="scenario-label">SCENARIO:</span>
-                <div class="d-flex align-items-center gap-2" role="group" id="salesScenarioFilterGroup">
+                <div class="d-flex align-items-center flex-wrap gap-2" role="group" id="salesScenarioFilterGroup">
                     <button type="button" class="scenario-btn active" data-sale-type="">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="me-1.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                         All
@@ -540,7 +544,7 @@
                                 </div>
                             </td>
                             <td class="py-2.5">
-                                <span class="fw-semibold font-monospace" style="font-size: 13.5px; color: #334155; letter-spacing: 0.2px;">${sale.customer_phone || sale.customer_cpr || '-'}</span>
+                                <span class="fw-semibold font-monospace" style="font-size: 13.5px; color: #334155; letter-spacing: 0.2px;">${sale.customer_phone || ((window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(sale.customer_cpr, true) : (sale.customer_cpr || '-'))}</span>
                             </td>
                             <td class="py-2.5 pe-2">
                                 <span class="fw-bold font-monospace text-primary" style="font-size: 13.5px; letter-spacing: 0.3px;">${sale.invoice_number || sale.sale_id || 'N/A'}</span>

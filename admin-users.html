@@ -7,8 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sahara Motors ERP - User &amp; Role Access</title>
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
 
     <!-- Sweet Alert & Notyf -->
     <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
@@ -16,7 +15,7 @@
 
     <!-- Volt & Custom CSS -->
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
 
     <!-- FontAwesome & Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -24,67 +23,17 @@
 
     <!-- Standardized Table & Header Modern Styling -->
     <link rel="stylesheet" href="assets/css/modules/sale-split-view.css?v=20261125_3">
-
-    <style>
-        #sidebarMenu,
-        #sidebarMenu .sidebar-inner,
-        #sidebarMenu .simplebar-content,
-        #sidebarMenu .simplebar-content-wrapper {
-            overflow-x: hidden !important;
-        }
-
-        .stat-card-modern {
-            height: 94px !important;
-            min-height: 94px !important;
-            max-height: 94px !important;
-            padding: 13px 18px !important;
-        }
-        .stat-info-group {
-            line-height: 1.25 !important;
-            overflow: hidden;
-        }
-
-        .menu-perm-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px 16px;
-            background: #ffffff;
-            transition: all 0.2s ease;
-        }
-        .menu-perm-card.enabled {
-            border-color: #93c5fd;
-            background: #f8fafc;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
-        }
-        .menu-perm-card .form-check-input:checked {
-            background-color: #0066ff;
-            border-color: #0066ff;
-        }
-        .crud-box {
-            display: none;
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px dashed #cbd5e1;
-        }
-        .menu-perm-card.enabled .crud-box {
-            display: flex;
-        }
-        .btn-cancel-red {
-            background-color: #dc2626 !important;
-            border-color: #dc2626 !important;
-            color: #ffffff !important;
-        }
-        .btn-cancel-red:hover {
-            background-color: #b91c1c !important;
-            border-color: #b91c1c !important;
-            color: #ffffff !important;
-        }
-    </style>
+    <link rel="stylesheet" href="css/pages/admin-users.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 <body>
     <!-- Common Shell Component -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js?v=20261125"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <!-- Top Modern Search & User Profile Bar -->
@@ -111,6 +60,9 @@
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-dark fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" onclick="openGlobalAuditLogModal()" style="border-radius: 8px; font-size: 13px; padding: 7px 14px; background: #fff;">
+                        <i class="fas fa-history text-primary"></i> Audit Log Trail
+                    </button>
                     <a href="admin-user-form.html" class="btn btn-sm btn-primary fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm" style="border-radius: 8px; font-size: 13px; padding: 7px 16px;">
                         <i class="fas fa-user-plus me-1"></i> Create User Login
                     </a>
@@ -314,7 +266,7 @@
                     const permKeys = u.role === 'super_admin'
                         ? CATALOG.map(m => m.label)
                         : Object.keys(u.permissions || {}).filter(k => u.permissions[k]?.enabled).map(k => CATALOG.find(m => m.key === k)?.label || k);
-                    
+
                     const gatedCount = u.role === 'super_admin' ? 0 : Object.values(u.permissions || {}).reduce((acc, p) => acc + (p?.gated?.length || 0), 0);
                     const isSuper = u.user_id === 'USR-SUPER';
                     const isSuspended = u.status === 'Suspended';
@@ -385,6 +337,67 @@
             }
             renderUsersTable();
         });
+
+        async function openGlobalAuditLogModal() {
+            if (window.ErpApi && typeof window.ErpApi.syncAdmin === 'function') {
+                await window.ErpApi.syncAdmin(true).catch(() => {});
+            }
+            const logs = (window.ErpAuth && typeof window.ErpAuth.getLogs === 'function')
+                ? window.ErpAuth.getLogs(true)
+                : (JSON.parse(localStorage.getItem('erp_audit_logs') || '[]') || []);
+
+            const renderLogRows = (filterQ) => {
+                const q = String(filterQ || '').toLowerCase().trim();
+                const list = q ? logs.filter(l => JSON.stringify(l).toLowerCase().includes(q)) : logs;
+                if (!list.length) return '<tr><td colspan="5" class="text-center text-muted py-4">No audit events recorded yet.</td></tr>';
+                return list.slice(0, 100).map(l => {
+                    const ts = String(l.timestamp || l.created_at || '').slice(0, 19).replace('T', ' ');
+                    const actor = l.actor_name || l.username || 'system';
+                    const mod = l.module || 'system';
+                    const act = l.action_type || l.action || '-';
+                    const st = String(l.status || 'SUCCESS').toUpperCase();
+                    const stCls = (st === 'DENIED' || st === 'LOCKED' || st === 'REJECTED') ? 'bg-danger' : 'bg-success';
+                    const sum = l.summary || l.record_ref || '-';
+                    return `<tr><td class="font-monospace small">${ts}</td><td class="small fw-semibold">${actor}</td><td><span class="badge bg-light text-dark border">${mod}</span></td><td class="small">${act}: ${sum}</td><td><span class="badge ${stCls}">${st}</span></td></tr>`;
+                }).join('');
+            };
+
+            Swal.fire({
+                title: '<i class="fas fa-history text-primary me-2"></i>System Audit Trail',
+                width: 960,
+                html: `
+                    <div class="text-start">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                            <input type="text" id="auditSearchBox" class="form-control form-control-sm" placeholder="Filter by actor, module, event or summary...">
+                            <button type="button" id="auditExportCsvBtn" class="btn btn-sm btn-outline-success text-nowrap"><i class="fas fa-file-csv me-1"></i> Export CSV</button>
+                        </div>
+                        <div style="max-height: 420px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 8px; -webkit-overflow-scrolling: touch;">
+                            <table class="table table-sm table-hover mb-0">
+                                <thead class="table-light sticky-top text-nowrap"><tr><th>Timestamp</th><th>Actor</th><th>Module</th><th>Event / Summary</th><th>Status</th></tr></thead>
+                                <tbody id="auditModalTbody">${renderLogRows('')}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                `,
+                confirmButtonText: 'Close',
+                didOpen: () => {
+                    const inp = document.getElementById('auditSearchBox');
+                    const tbody = document.getElementById('auditModalTbody');
+                    if (inp && tbody) inp.addEventListener('input', () => { tbody.innerHTML = renderLogRows(inp.value); });
+                    const expBtn = document.getElementById('auditExportCsvBtn');
+                    if (expBtn) expBtn.onclick = () => {
+                        let csv = 'Timestamp,Actor,Role,Module,Action,Summary,Status\n';
+                        logs.forEach(l => {
+                            csv += `"${l.timestamp || l.created_at || ''}","${(l.actor_name || l.username || '').replace(/"/g, '""')}","${l.actor_role || l.user_role || ''}","${l.module || ''}","${l.action_type || l.action || ''}","${(l.summary || l.record_ref || '').replace(/"/g, '""')}","${l.status || ''}"\n`;
+                        });
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+                        a.download = `Sahara_Audit_Log_${new Date().toISOString().slice(0, 10)}.csv`;
+                        a.click();
+                    };
+                }
+            });
+        }
     </script>
 </body>
 </html>

@@ -6,16 +6,13 @@
     <meta name="googlebot" content="noindex, nofollow">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Sahara Motors - ERP Dashboard</title>
+    <title>Sahara Motors ERP - Vehicle Stock Registration</title>
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <meta name="description" content="Sahara Motors ERP Dashboard">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
-    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
     <!-- Sweet Alert -->
     <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
@@ -26,199 +23,21 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <!-- Volt CSS -->
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link type="text/css" href="assets/css/modules/sale-split-view.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/pages/vehicle.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
-<style>
-    #sidebarMenu,
-    #sidebarMenu .sidebar-inner,
-    #sidebarMenu .simplebar-content,
-    #sidebarMenu .simplebar-content-wrapper {
-        overflow-x: hidden !important;
-    }
-    body {
-        background-color: #f1f6fd !important;
-    }
-    main.content,
-    .content {
-        background-color: #f1f6fd !important;
-        padding-left: 14px !important;
-        padding-right: 14px !important;
-        padding-top: 0 !important;
-    }
-    .vehicle-header-banner {
-        background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
-        border: 1.5px solid #dbeafe;
-        border-radius: 18px;
-        padding: 22px 28px !important;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
-    }
-    #erp-navbar-container {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 1020 !important;
-    }
-    .sahara-topbar {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 1020 !important;
-        width: calc(100% + 28px) !important;
-        max-width: calc(100% + 28px) !important;
-        margin-top: 0 !important;
-        margin-left: -14px !important;
-        margin-right: -14px !important;
-        margin-bottom: 16px !important;
-        border-radius: 0 !important;
-        border-top: none !important;
-        border-left: none !important;
-        border-right: none !important;
-        border-bottom: 1px solid #e2e8f0 !important;
-        padding: 10px 24px !important;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
-        background: #ffffff !important;
-    }
-    .vehicle-form-outer-card {
-        background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 32px 34px;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-        margin-bottom: 40px;
-    }
-    .vehicle-form-card {
-        background: #ffffff;
-        border: 1.5px solid #dbeafe;
-        border-radius: 16px;
-        padding: 26px 28px;
-        box-shadow: 0 3px 12px rgba(37, 99, 235, 0.03);
-        margin-bottom: 24px;
-        transition: all 0.2s ease;
-    }
-    .vehicle-form-card:hover {
-        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.06);
-    }
-    .modern-input-group {
-        border-radius: 8px;
-        overflow: hidden;
-        border: 1px solid #cbd5e1;
-        transition: all 0.2s ease;
-        background: #ffffff;
-        height: 42px;
-        display: flex;
-        align-items: stretch;
-    }
-    .modern-input-group .input-group-text {
-        background-color: #ffffff !important;
-        border: none;
-        color: #2563eb;
-        padding: 0 12px;
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .modern-input-group .form-control,
-    .modern-input-group .form-select {
-        border: none;
-        font-size: 13.5px;
-        height: 100%;
-        color: #1e293b;
-        padding-left: 4px;
-        padding-right: 12px;
-        box-shadow: none !important;
-    }
-    .modern-input-group .form-control::placeholder,
-    .form-control::placeholder,
-    input::placeholder,
-    textarea::placeholder {
-        font-size: 12.5px !important;
-        color: #94a3b8 !important;
-        font-weight: 400 !important;
-        opacity: 0.9 !important;
-    }
-    .modern-input-group .form-control::-webkit-input-placeholder,
-    .form-control::-webkit-input-placeholder,
-    input::-webkit-input-placeholder,
-    textarea::-webkit-input-placeholder {
-        font-size: 12.5px !important;
-        color: #94a3b8 !important;
-        font-weight: 400 !important;
-        opacity: 0.9 !important;
-    }
-    .modern-input-group .form-control::-moz-placeholder,
-    .form-control::-moz-placeholder,
-    input::-moz-placeholder,
-    textarea::-moz-placeholder {
-        font-size: 12.5px !important;
-        color: #94a3b8 !important;
-        font-weight: 400 !important;
-        opacity: 0.9 !important;
-    }
-    .modern-input-group .form-select:has(option[value=""]:checked),
-    .form-select:has(option[value=""]:checked) {
-        color: #94a3b8 !important;
-        font-size: 12.5px !important;
-        font-weight: 400 !important;
-    }
-    .fw-bold::placeholder,
-    .fw-bold::-webkit-input-placeholder,
-    input.fw-bold::placeholder,
-    input.fw-bold::-webkit-input-placeholder {
-        font-weight: 400 !important;
-        font-size: 12.5px !important;
-        color: #94a3b8 !important;
-    }
-    .modern-input-group:focus-within {
-        border-color: #2563eb !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
-    }
-    .modern-file-input {
-        border: 1px solid #cbd5e1;
-        border-radius: 8px;
-        font-size: 13px;
-        height: 42px;
-        padding: 5px 12px;
-        background-color: #ffffff;
-        color: #64748b;
-        transition: all 0.2s ease;
-    }
-    .modern-file-input:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-    .modern-file-input::file-selector-button {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        padding: 4px 12px;
-        font-weight: 600;
-        font-size: 12.5px;
-        color: #1e293b;
-        margin-right: 12px;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
-    .modern-file-input::file-selector-button:hover {
-        background: #e2e8f0;
-    }
-    .vehicle-id-field {
-        background-color: #e8f1fd !important;
-        border: 1px solid #cfe0fc !important;
-        color: #0f172a !important;
-        font-weight: 700;
-        font-size: 14px;
-        height: 42px;
-        border-radius: 8px !important;
-        padding: 0 14px;
-    }
-</style>
+
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
      <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <!-- Top Modern Search & User Profile Bar -->
         <div id="erp-navbar-container"></div>
@@ -279,75 +98,81 @@
 
                         <!-- Vehicle Plate Number -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle Plate Number <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle Plate Number</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-car text-primary"></i></span>
-                                <input type="text" name="plate_number" class="form-control" placeholder="Enter Vehicle Plate Number" required>
+                                <input type="text" name="plate_number" class="form-control" placeholder="Plate No (or Unregistered)">
                             </div>
                         </div>
 
                         <!-- Chassis / VIN -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Chassis / VIN <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Chassis / VIN</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-barcode text-primary"></i></span>
-                                <input type="text" name="chassis_no" class="form-control" placeholder="Enter Chassis Number" required>
+                                <input type="text" name="chassis_no" class="form-control" placeholder="17-digit Chassis / VIN" style="text-transform: uppercase;">
                             </div>
                         </div>
 
                         <!-- Engine No -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Engine No <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Engine No</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-cog text-primary"></i></span>
-                                <input type="text" name="engine_no" class="form-control" placeholder="Enter Engine Number" required>
+                                <input type="text" name="engine_no" class="form-control" placeholder="Enter Engine Number">
                             </div>
                         </div>
 
                         <!-- Row 2 -->
                         <!-- Engine Size (CC) -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Engine Size (CC) <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Engine Size (CC)</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-cogs text-primary"></i></span>
-                                <input type="text" name="engine_size" class="form-control" placeholder="Eg: 1500, 2000, 3500" required>
+                                <input type="text" name="engine_size" class="form-control" placeholder="Eg: 1500, 2000, 3500">
                             </div>
                         </div>
 
                         <!-- Mileage (km) -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Mileage (km) <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Mileage (km)</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-tachometer-alt text-primary"></i></span>
-                                <input type="number" name="mileage" class="form-control" placeholder="Enter Mileage" min="0" required>
+                                <input type="number" name="mileage" class="form-control" placeholder="Enter Mileage" min="0">
                             </div>
                         </div>
 
-                        <!-- Make -->
+                        <!-- Make (Master Dropdown + Custom) -->
                         <div class="col-md-3">
                             <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Make <span class="text-danger">*</span></label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-car-side text-primary"></i></span>
-                                <input type="text" name="make" class="form-control" placeholder="Eg: Toyota, Nissan" required>
+                                <select id="makeMasterSelect" class="form-select">
+                                    <option value="">-- Select Make --</option>
+                                </select>
                             </div>
+                            <input type="text" name="make" id="makeInput" class="form-control form-control-sm mt-1 d-none" placeholder="Type custom vehicle make">
                         </div>
 
-                        <!-- Model -->
+                        <!-- Model (Master Dropdown + Custom) -->
                         <div class="col-md-3">
                             <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Model <span class="text-danger">*</span></label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-layer-group text-primary"></i></span>
-                                <input type="text" name="model" class="form-control" placeholder="Enter Model" required>
+                                <select id="modelMasterSelect" class="form-select">
+                                    <option value="">-- Select Model --</option>
+                                </select>
                             </div>
+                            <input type="text" name="model" id="modelInput" class="form-control form-control-sm mt-1 d-none" placeholder="Type custom vehicle model">
                         </div>
 
                         <!-- Row 3 -->
                         <!-- Variant -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Variant <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Variant</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-clone text-primary"></i></span>
-                                <input type="text" name="variant" class="form-control" placeholder="Eg: LE, SE, XLE" required>
+                                <input type="text" name="variant" class="form-control" placeholder="Eg: LE, SE, XLE, GXR">
                             </div>
                         </div>
 
@@ -356,27 +181,27 @@
                             <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Year <span class="text-danger">*</span></label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="far fa-calendar-alt text-primary"></i></span>
-                                <input type="number" name="year" class="form-control" placeholder="YYYY" min="1900" max="2030" required>
+                                <input type="number" name="year" class="form-control" placeholder="YYYY" min="1980" max="2030" required>
                             </div>
                         </div>
 
                         <!-- Color -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Color <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Color</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-palette text-primary"></i></span>
-                                <input type="text" name="color" class="form-control" placeholder="Eg: Red, Black, White" required>
+                                <input type="text" name="color" class="form-control" placeholder="Eg: White, Black, Silver">
                             </div>
                         </div>
 
                         <!-- Fuel Type -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Fuel Type <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Fuel Type</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-gas-pump text-primary"></i></span>
-                                <select name="fuel_type" class="form-select" required>
+                                <select name="fuel_type" class="form-select">
                                     <option value="">Select Fuel Type</option>
-                                    <option value="petrol">Petrol</option>
+                                    <option value="petrol" selected>Petrol</option>
                                     <option value="diesel">Diesel</option>
                                     <option value="electric">Electric</option>
                                     <option value="hybrid">Hybrid</option>
@@ -387,23 +212,23 @@
                         <!-- Row 4 -->
                         <!-- Transmission -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Transmission <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Transmission</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-sliders-h text-primary"></i></span>
-                                <select name="transmission" class="form-select" required>
+                                <select name="transmission" class="form-select">
                                     <option value="">Select Transmission</option>
+                                    <option value="automatic" selected>Automatic</option>
                                     <option value="manual">Manual</option>
-                                    <option value="automatic">Automatic</option>
                                 </select>
                             </div>
                         </div>
 
                         <!-- Classification -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Classification <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Classification</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-tag text-primary"></i></span>
-                                <select name="classification" class="form-select" required>
+                                <select name="classification" class="form-select">
                                     <option value="new">New</option>
                                     <option value="used" selected>Used</option>
                                 </select>
@@ -425,20 +250,66 @@
 
                         <!-- Selling Price (BHD) -->
                         <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Selling Price (BHD) <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Target Selling Price (BHD) <span class="text-danger">*</span></label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-calculator text-primary"></i></span>
                                 <input type="number" step="0.001" name="selling_price" class="form-control fw-bold" placeholder="0.000" required>
                             </div>
                         </div>
 
+                        <!-- Minimum Floor Price (BHD) -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Min Floor Price (BHD)</label>
+                            <div class="input-group modern-input-group">
+                                <span class="input-group-text"><i class="fas fa-level-down-alt text-warning"></i></span>
+                                <input type="number" step="0.001" min="0" name="min_selling_price" class="form-control" placeholder="0.000">
+                            </div>
+                        </div>
+
+                        <!-- Showroom Entry Date -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Entry Date <span class="text-danger">*</span></label>
+                            <div class="input-group modern-input-group">
+                                <span class="input-group-text"><i class="far fa-calendar-plus text-primary"></i></span>
+                                <input type="date" name="entry_date" id="entryDateInput" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <!-- Condition Grade -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle Condition</label>
+                            <div class="input-group modern-input-group">
+                                <span class="input-group-text"><i class="fas fa-star text-primary"></i></span>
+                                <select name="condition_grade" class="form-select">
+                                    <option value="Good" selected>Good</option>
+                                    <option value="Excellent">Excellent (Agency Maintained)</option>
+                                    <option value="Fair">Fair</option>
+                                    <option value="Needs Work">Needs Paint / Mechanical</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Number of Keys -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Keys Count</label>
+                            <div class="input-group modern-input-group">
+                                <span class="input-group-text"><i class="fas fa-key text-primary"></i></span>
+                                <select name="keys_count" class="form-select">
+                                    <option value="2" selected>2 Keys (Original + Spare)</option>
+                                    <option value="1">1 Key Only</option>
+                                    <option value="3">3 Keys / Keyless Card</option>
+                                    <option value="0">No Key</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <!-- Row 5 -->
                         <!-- Location -->
                         <div class="col-md-6">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Location <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Location</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="fas fa-map-marker-alt text-primary"></i></span>
-                                <select name="location" id="vehicleLocationSelect" class="form-select" required>
+                                <select name="location" id="vehicleLocationSelect" class="form-select">
                                     <option value="">-- Select Bahrain Location --</option>
                                     <option value="Salmaniya - Manama (Main Showroom)">Salmaniya - Manama (Main Showroom)</option>
                                     <option value="Manama">Manama</option>
@@ -743,6 +614,10 @@
                                 <input type="number" step="0.01" name="commission_value" class="form-control" placeholder="Enter value">
                             </div>
                         </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Park &amp; Sale Terms &amp; Consignment Duration</label>
+                            <textarea name="consignment_terms" class="form-control" rows="2" placeholder="e.g. 60-day showroom display mandate, owner handles traffic fines prior to handover, minimum reserve 6,500 BHD."></textarea>
+                        </div>
                     </div>
                 </div>
 
@@ -792,16 +667,25 @@
                         </div>
 
                         <!-- Insurance Validity -->
-                        <div class="col-md-4">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Insurance Validity</label>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Insurance Expiry Date</label>
                             <div class="input-group modern-input-group">
                                 <span class="input-group-text"><i class="far fa-calendar-alt text-primary"></i></span>
                                 <input type="date" name="insurance_expiry_date" id="insuranceExpiryDate" class="form-control">
                             </div>
                         </div>
 
+                        <!-- GDT Annual Passing Expiry (Separate from Insurance) -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">GDT Passing Expiry Date</label>
+                            <div class="input-group modern-input-group">
+                                <span class="input-group-text"><i class="fas fa-tools text-info"></i></span>
+                                <input type="date" name="passing_expiry_date" id="passingExpiryDate" class="form-control">
+                            </div>
+                        </div>
+
                         <!-- Legal Status -->
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Legal Status</label>
                             <div id="legalStatusBadgeContainer" class="d-flex align-items-center w-100" style="height: 42px;">
                                 <span id="legalStatusDisplay" class="d-flex align-items-center justify-content-center w-100 rounded-3 text-primary fw-bold" style="background: #eff6ff; border: 1.5px solid #bfdbfe; height: 42px; font-size: 13.5px;">
@@ -836,10 +720,10 @@
                     </div>
 
                     <div class="row g-3">
-                        <!-- Vehicle RC (Mandatory) -->
+                        <!-- Vehicle RC (Optional on Intake) -->
                         <div class="col-md-4">
-                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle RC <span class="text-danger">*</span></label>
-                            <input type="file" name="vehicle_rc" id="vehicleRcInput" class="form-control modern-file-input" accept=".pdf,.jpg,.jpeg,.png" multiple required>
+                            <label class="form-label fw-bold text-dark mb-1.5" style="font-size: 13px;">Vehicle RC</label>
+                            <input type="file" name="vehicle_rc" id="vehicleRcInput" class="form-control modern-file-input" accept=".pdf,.jpg,.jpeg,.png" multiple>
                             <div class="d-flex justify-content-between align-items-center mt-1.5">
                                 <small class="text-muted" style="font-size: 11.5px;">Official Registration Card</small>
                                 <span class="badge file-count-badge" id="vehicleRcBadge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 12px; padding: 3px 9px; font-weight: 600; font-size: 11px;">0 files</span>
@@ -948,13 +832,13 @@
             </div>
         </div>
     </main>
-                    
 
-                
+
+
 
 <script src="assets/js/erp-api.js"></script>
 <script src="assets/js/erp-core.js"></script>
-    
+
     <script src="vendor/@popperjs/core/dist/umd/popper.min.js"></script>
     <script src="vendor/bootstrap/dist/js/bootstrap.min.js"></script><!-- Vendor JS -->
     <script src="vendor/onscreen/dist/on-screen.umd.min.js"></script><!-- Slider -->

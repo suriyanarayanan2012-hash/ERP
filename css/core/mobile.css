@@ -1,0 +1,1174 @@
+/* Sahara Motors ERP - Comprehensive Mobile, Tablet & Compact Responsive Overrides */
+/* ==========================================================================
+   25. Comprehensive Mobile & Tablet UI Polish (< 992px / < 768px / < 576px)
+   ========================================================================== */
+#saharaMobileSidebarBackdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 1040;
+}
+
+#saharaMobileSidebarBackdrop.show {
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    html, body {
+        overflow-x: clip !important;
+        max-width: 100vw !important;
+    }
+
+    body.sahara-mobile-drawer-open {
+        overflow: hidden !important;
+    }
+
+    body #sidebarMenu,
+    body:not(.split-sidebar-collapsed) #sidebarMenu,
+    body:not(.split-sidebar-collapsed) .sidebar {
+        z-index: 1045 !important;
+        width: 232px !important;
+        min-width: 0 !important;
+        max-width: 78vw !important;
+    }
+
+    #sidebarMenu .sidebar-inner,
+    .sidebar .sidebar-inner {
+        padding: 10px 8px 16px !important;
+    }
+
+    #sidebarMenu .sidebar-brand-wrapper {
+        padding: 2px 4px 8px !important;
+        margin-bottom: 6px !important;
+    }
+
+    #saharaBrandLogo {
+        padding: 5px 10px !important;
+        border-radius: 9px !important;
+    }
+
+    #saharaBrandLogo .sahara-official-logo,
+    #sidebarMenu .sahara-official-logo {
+        max-height: 30px !important;
+        max-width: 135px !important;
+    }
+
+    #saharaMobileDrawerClose {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 16px !important;
+        padding: 0 !important;
+    }
+
+    #sidebarMenu .nav-item,
+    .sidebar .nav-item {
+        margin-bottom: 1px !important;
+    }
+
+    #sidebarMenu .nav-link,
+    .sidebar .nav-link {
+        font-size: 13px !important;
+        padding: 7px 10px !important;
+        margin: 1px 2px !important;
+        border-radius: 8px !important;
+        min-height: 34px !important;
+    }
+
+    #sidebarMenu .nav-link .sidebar-icon,
+    .sidebar .nav-link .sidebar-icon {
+        width: 18px !important;
+        min-width: 18px !important;
+        margin-right: 9px !important;
+        font-size: 13px !important;
+    }
+
+    html[dir="rtl"] #sidebarMenu .nav-link .sidebar-icon,
+    html[dir="rtl"] .sidebar .nav-link .sidebar-icon {
+        margin-right: 0 !important;
+        margin-left: 9px !important;
+    }
+
+    #sidebarMenu .multi-level,
+    .sidebar .multi-level {
+        margin-left: 18px !important;
+        padding: 1px 0 2px 6px !important;
+    }
+
+    html[dir="rtl"] #sidebarMenu .multi-level,
+    html[dir="rtl"] .sidebar .multi-level {
+        margin-left: 0 !important;
+        margin-right: 18px !important;
+        padding: 1px 6px 2px 0 !important;
+    }
+
+    #sidebarMenu .multi-level .nav-link,
+    .sidebar .multi-level .nav-link {
+        font-size: 12px !important;
+        padding: 5.5px 9px !important;
+        margin: 1px 2px !important;
+        min-height: 30px !important;
+        border-radius: 6px !important;
+    }
+
+    .navbar-theme-primary.d-lg-none {
+        min-height: 46px !important;
+        padding: 6px 6px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    .navbar-theme-primary.d-lg-none .navbar-brand {
+        margin-right: 4px !important;
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+    }
+
+    .navbar-theme-primary.d-lg-none > div:last-child {
+        gap: 4px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .sahara-mobile-logo {
+        max-height: 25px !important;
+        max-width: 120px !important;
+        width: auto !important;
+    }
+
+    .content,
+    main.content {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        padding-top: 0 !important;
+    }
+
+    .sahara-topbar {
+        position: relative !important;
+        top: auto !important;
+        z-index: 1020 !important;
+        width: calc(100% + 16px) !important;
+        max-width: calc(100% + 16px) !important;
+        margin-left: -8px !important;
+        margin-right: -8px !important;
+        padding: 5px 8px !important;
+        margin-bottom: 4px !important;
+        gap: 6px !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        min-height: 44px !important;
+        height: 44px !important;
+    }
+
+    .sahara-topbar > div:first-child {
+        flex: 1 1 0% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 0 !important;
+    }
+
+    .sahara-topbar > div:last-child {
+        flex: 0 0 0 !important;
+        width: 0 !important;
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sahara-topbar #sidebar-toggle,
+    .search-pill-box .search-shortcut-badge,
+    .sahara-topbar #topbarBellLink,
+    .sahara-topbar #topbarLangToggle,
+    .sahara-topbar #topbarHelpTrigger,
+    .sahara-topbar #topbarUserDropdownContainer {
+        display: none !important;
+    }
+
+    #topbarBellMenu,
+    .topbar-notification-menu {
+        position: fixed !important;
+        top: 52px !important;
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: calc(100vw - 20px) !important;
+        z-index: 1080 !important;
+    }
+
+    .search-pill-box {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        flex: 1 1 0% !important;
+    }
+
+    .search-pill-box input,
+    .search-pill-box input.form-control {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        font-size: 13px !important;
+        padding-left: 32px !important;
+        padding-right: 10px !important;
+    }
+
+    html[dir="rtl"] .search-pill-box input,
+    html[dir="rtl"] .search-pill-box input.form-control {
+        padding-left: 10px !important;
+        padding-right: 32px !important;
+    }
+
+    .search-pill-box .search-icon {
+        left: 11px !important;
+        font-size: 12.5px !important;
+    }
+
+    html[dir="rtl"] .search-pill-box .search-icon {
+        left: auto !important;
+        right: 11px !important;
+    }
+
+    /* Hide desktop inline chart/hero decorative boxes cleanly */
+    .sticky-detail-panel {
+        position: static !important;
+        max-height: none !important;
+        overflow-y: visible !important;
+    }
+}
+
+@media screen and (max-width: 767.98px) {
+    /* Standard Project-Wide Mobile Typography Scale (matches modern Android/iOS web apps) */
+    html {
+        font-size: 14px !important;
+    }
+
+    body {
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+    }
+
+    h1, .h1, h2, .h2 {
+        font-size: 18px !important;
+        line-height: 1.3 !important;
+    }
+
+    h3, .h3, h4, .h4 {
+        font-size: 16px !important;
+        line-height: 1.3 !important;
+    }
+
+    h5, .h5 {
+        font-size: 15px !important;
+        line-height: 1.35 !important;
+    }
+
+    h6, .h6 {
+        font-size: 14px !important;
+        line-height: 1.35 !important;
+    }
+
+    small, .small, .text-xs {
+        font-size: 12px !important;
+    }
+
+    p {
+        font-size: 13.5px !important;
+        line-height: 1.45 !important;
+    }
+
+    .form-label, label {
+        font-size: 12.5px !important;
+        margin-bottom: 4px !important;
+        min-height: 0 !important;
+    }
+
+    /* Override large desktop inline font-size headers & KPI numbers across all ERP pages */
+    main.content h2[style*="font-size"],
+    main.content h3[style*="font-size"],
+    main.content h4[style*="font-size"],
+    .sales-header-container h4,
+    #recordTitle,
+    #heroFullName {
+        font-size: 18px !important;
+        line-height: 1.3 !important;
+    }
+
+    main.content h5[style*="font-size"],
+    main.content h6[style*="font-size"] {
+        font-size: 14.5px !important;
+        line-height: 1.35 !important;
+    }
+
+    main.content p[style*="font-size"],
+    .sales-header-container p,
+    #recordSubtitle {
+        font-size: 12.5px !important;
+        line-height: 1.4 !important;
+    }
+
+    .stat-card-accounting [id^="dynamic"],
+    .stat-card-accounting [id^="kpi"],
+    .stat-card-modern [id^="stat"],
+    .stat-card-record-val,
+    [id^="kpi"][style*="font-size"],
+    [id^="stat"][style*="font-size"],
+    [id^="repKpiVal"][style*="font-size"] {
+        font-size: 18px !important;
+        line-height: 1.2 !important;
+    }
+
+    .form-control:not(.form-control-sm),
+    .form-select:not(.form-select-sm),
+    .input-group:not(.input-group-sm),
+    .input-group:not(.input-group-sm) > .form-control,
+    .input-group:not(.input-group-sm) > .form-select,
+    .input-group:not(.input-group-sm) > .input-group-text,
+    .modern-input-group,
+    .modern-input-group > .form-control,
+    .modern-input-group > .form-select,
+    .modern-input-group > .input-group-text {
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        font-size: 14px !important;
+        padding-top: 0.35rem !important;
+        padding-bottom: 0.35rem !important;
+    }
+
+    textarea.form-control:not(.form-control-sm) {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 76px !important;
+        font-size: 14px !important;
+    }
+
+    .form-control-sm,
+    .form-select-sm,
+    .input-group-sm,
+    .input-group-sm > .form-control,
+    .input-group-sm > .form-select,
+    .input-group-sm > .input-group-text,
+    #globalMonthFilter {
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        font-size: 12.5px !important;
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+    }
+
+    .btn {
+        font-size: 13px !important;
+        padding: 0.42rem 0.85rem !important;
+    }
+
+    .btn-sm,
+    .btn-scenario-new-sale,
+    .btn-export-excel-modern,
+    .scenario-btn {
+        font-size: 12px !important;
+        padding: 5px 10px !important;
+    }
+
+    .table thead th {
+        font-size: 11px !important;
+        padding: 8px 10px !important;
+    }
+
+    .table tbody td {
+        font-size: 12.5px !important;
+        padding: 8px 10px !important;
+    }
+
+    .badge {
+        font-size: 11px !important;
+    }
+
+    #sidebarMenu .nav-link,
+    .sidebar .nav-link {
+        font-size: 13px !important;
+        padding: 7px 10px !important;
+    }
+
+    #sidebarMenu .multi-level .nav-link,
+    .sidebar .multi-level .nav-link {
+        font-size: 12px !important;
+        padding: 5.5px 9px !important;
+    }
+
+    .card-header {
+        padding: 9px 12px !important;
+        font-size: 14.5px !important;
+    }
+
+    .card-body {
+        padding: 10px !important;
+    }
+
+    .row.g-3,
+    .row.g-4 {
+        --bs-gutter-x: 0.5rem !important;
+        --bs-gutter-y: 0.5rem !important;
+    }
+
+    /* Topbar Omnisearch dropdown uses full mobile width (6px edge gap); top set dynamically by JS */
+    .global-search-dropdown,
+    html[dir="rtl"] .global-search-dropdown {
+        position: fixed !important;
+        left: 6px !important;
+        right: 6px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: calc(100vw - 12px) !important;
+    }
+
+    .omni-footer-hints {
+        display: none !important;
+    }
+
+    /* Collapse 2-column payslip/summary CSS grids on phones */
+    [style*="grid-template-columns: 1fr 1fr"],
+    [style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Dropdown menus & lookup menus never overflow 360px phones */
+    .searchable-dropdown .dropdown-menu {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Executive Landscape Modal adapts cleanly on mobile */
+    #saharaLandscapeModal .modal-dialog {
+        width: 96% !important;
+        max-width: 96% !important;
+        margin: 0.5rem auto !important;
+    }
+
+    #saharaLandscapeModal .modal-body {
+        padding: 0.85rem !important;
+        max-height: calc(88vh - 110px) !important;
+    }
+
+    /* SweetAlert2 dialogs stay inside viewport on mobile */
+    .swal2-popup {
+        width: calc(100vw - 24px) !important;
+        max-width: 95vw !important;
+        padding: 1.1rem 0.9rem !important;
+    }
+
+    .modal-footer {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+
+    .swal2-html-container {
+        margin: 0.75rem 0.25rem !important;
+        overflow-x: auto !important;
+    }
+
+    /* Navigation tabs & action pills wrap smoothly */
+    #accountingTabs .nav-link,
+    .card-header-pills .nav-link,
+    .tab-pill-btn {
+        font-size: 12.5px !important;
+        padding: 7px 12px !important;
+    }
+
+    .stat-card-accounting,
+    .stat-card-modern,
+    .stat-card-record {
+        padding: 10px 12px !important;
+    }
+
+    /* Footer compact alignment on mobile */
+    main.content footer.bg-white {
+        padding: 10px 12px !important;
+    }
+}
+
+@media screen and (max-width: 575.98px) {
+    .content,
+    main.content {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+    }
+
+    .sahara-topbar {
+        width: calc(100% + 12px) !important;
+        max-width: calc(100% + 12px) !important;
+        margin-left: -6px !important;
+        margin-right: -6px !important;
+        padding: 5px 6px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .card .p-4,
+    .card .p-5,
+    .card-body.p-4,
+    .sahara-main-card .p-4,
+    .sale-form-card,
+    .form-card,
+    #salePreviewPanel,
+    .record-hero-card,
+    .sales-unified-toolbar {
+        padding: 10px !important;
+    }
+
+    /* Notification menu & user menu fit viewport cleanly on small phones */
+    #topbarBellMenu,
+    .topbar-notification-menu {
+        position: fixed !important;
+        top: 52px !important;
+        left: 6px !important;
+        right: 6px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: calc(100vw - 12px) !important;
+    }
+
+    .topbar-notification-header,
+    .topbar-notification-footer {
+        padding: 10px 12px !important;
+    }
+
+    .topbar-notification-header-title {
+        font-size: 12.5px !important;
+    }
+
+    .topbar-notification-item-title,
+    .topbar-notification-item-msg {
+        max-width: calc(100vw - 110px) !important;
+    }
+
+    #topbarUserDropdownMenu,
+    .topbar-user-dropdown-menu {
+        min-width: 210px !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+
+    /* Date Range Pills stay compact on a SINGLE horizontal row on phones */
+    .erp-date-range-pill {
+        width: 100% !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        flex-wrap: nowrap !important;
+        padding: 0 8px !important;
+        gap: 4px !important;
+    }
+
+    .erp-date-range-pill input[type="date"],
+    .erp-date-input {
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        font-size: 11.5px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        padding: 0 2px !important;
+    }
+
+    .btn-sm {
+        padding: 5px 10px !important;
+        font-size: 12px !important;
+    }
+
+    /* Prevent search boxes with inline min-width: 280px from overflowing */
+    .sales-search-box,
+    [style*="min-width: 280px"] {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Stack detail modal table label/value vertically on narrow phones */
+    .erp-modal-table,
+    .erp-modal-table tbody,
+    .erp-modal-table tr,
+    .erp-modal-table th,
+    .erp-modal-table td {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .erp-modal-table th {
+        border-bottom: none !important;
+        padding: 0.55rem 0.75rem 0.15rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    .erp-modal-table td {
+        padding: 0.1rem 0.75rem 0.55rem !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* =======================================================================
+   26. Unified compact mobile layout
+   Applies to every ERP module and directory view. Keep controls readable
+   and touchable while reducing excess page chrome and vertical whitespace.
+   ======================================================================= */
+@media (max-width: 767.98px) {
+    :root {
+        --erp-mobile-gutter: 6px;
+        --erp-mobile-card-radius: 10px;
+        --erp-mobile-field-height: 38px;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow-x: clip !important;
+        box-sizing: border-box !important;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+
+    main.content,
+    .content {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0 var(--erp-mobile-gutter) 12px !important;
+        overflow-x: clip !important;
+    }
+
+    main.content *,
+    main.content *::before,
+    main.content *::after {
+        box-sizing: border-box;
+    }
+
+    /* Prevent flex text blocks & switches from pushing past right edge */
+    main.content [class*="-header-banner"] > div,
+    main.content [class*="-header-banner"] .d-flex,
+    main.content .form-switch,
+    main.content .form-check-label,
+    main.content .modern-input-group,
+    main.content .input-group {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    main.content [class*="-header-banner"] > div > div,
+    main.content h1, main.content h2, main.content h3, main.content h4, main.content p,
+    main.content .form-check-label {
+        min-width: 0 !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+    }
+
+    main.content .sahara-topbar {
+        width: calc(100% + (var(--erp-mobile-gutter) * 2)) !important;
+        max-width: calc(100% + (var(--erp-mobile-gutter) * 2)) !important;
+        margin-left: calc(-1 * var(--erp-mobile-gutter)) !important;
+        margin-right: calc(-1 * var(--erp-mobile-gutter)) !important;
+    }
+
+    main.content > .container,
+    main.content > .container-fluid,
+    .content > .container,
+    .content > .container-fluid {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    main.content h1,
+    main.content .h1 { font-size: 19px !important; line-height: 1.22 !important; }
+    main.content h2,
+    main.content .h2 { font-size: 17px !important; line-height: 1.25 !important; }
+    main.content h3,
+    main.content .h3 { font-size: 15.5px !important; line-height: 1.3 !important; }
+    main.content h4,
+    main.content .h4 { font-size: 14.5px !important; line-height: 1.3 !important; }
+    main.content h5,
+    main.content .h5 { font-size: 13.5px !important; line-height: 1.35 !important; }
+    main.content h6,
+    main.content .h6 { font-size: 12.5px !important; line-height: 1.35 !important; }
+
+    main.content p,
+    main.content .text-muted,
+    main.content .small,
+    main.content small {
+        line-height: 1.38 !important;
+    }
+
+    main.content .mb-4 { margin-bottom: 0.65rem !important; }
+    main.content .mb-5 { margin-bottom: 0.8rem !important; }
+    main.content .mt-4 { margin-top: 0.65rem !important; }
+    main.content .mt-5 { margin-top: 0.8rem !important; }
+    main.content .py-4 { padding-top: 0.55rem !important; padding-bottom: 0.55rem !important; }
+
+    .row {
+        --bs-gutter-x: 0.45rem !important;
+        --bs-gutter-y: 0.5rem !important;
+    }
+
+    .row.g-3,
+    .row.g-4,
+    .row.g-5 {
+        --bs-gutter-x: 0.45rem !important;
+        --bs-gutter-y: 0.5rem !important;
+    }
+
+    main.content .card,
+    main.content .sahara-main-card,
+    main.content .stat-card-accounting,
+    main.content .stat-card-modern,
+    main.content .stat-card-record,
+    main.content .customer-form-outer-card,
+    main.content .vehicle-form-outer-card,
+    main.content .sale-form-outer-card,
+    main.content .insurance-form-outer-card,
+    main.content .ads-form-outer-card,
+    main.content .staff-form-outer-card,
+    main.content .expense-form-outer-card,
+    main.content .customer-form-card,
+    main.content .vehicle-form-card,
+    main.content .sale-form-card,
+    main.content .insurance-form-card,
+    main.content .ads-form-card,
+    main.content .staff-form-card,
+    main.content .expense-form-card,
+    main.content .form-card,
+    main.content .card-panel,
+    main.content .record-hero-card {
+        border-radius: var(--erp-mobile-card-radius) !important;
+        margin-bottom: 0.55rem !important;
+    }
+
+    /* Eliminate double-card left/right waste on all ERP forms */
+    main.content .customer-form-outer-card,
+    main.content .vehicle-form-outer-card,
+    main.content .sale-form-outer-card,
+    main.content .insurance-form-outer-card,
+    main.content .ads-form-outer-card,
+    main.content .staff-form-outer-card,
+    main.content .expense-form-outer-card {
+        padding: 6px !important;
+    }
+
+    main.content .customer-form-card,
+    main.content .vehicle-form-card,
+    main.content .sale-form-card,
+    main.content .insurance-form-card,
+    main.content .ads-form-card,
+    main.content .staff-form-card,
+    main.content .expense-form-card,
+    main.content .form-card,
+    main.content .card-panel,
+    main.content #salePreviewPanel,
+    main.content .record-hero-card,
+    main.content form.p-4,
+    main.content .form-card > .p-4,
+    main.content .card-panel > .card-panel-body {
+        padding: 10px 9px !important;
+    }
+
+    .card-header,
+    .card-body,
+    .card-footer,
+    .sahara-main-card > .card-body {
+        padding: 9px !important;
+    }
+
+    .card-header {
+        min-height: 38px !important;
+        gap: 6px !important;
+    }
+
+    .card-header > .d-flex,
+    .card-header .d-flex.align-items-center {
+        min-width: 0 !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    .card .p-3,
+    .card-body.p-3,
+    .sahara-main-card .p-3 { padding: 8px !important; }
+    .card .p-4,
+    .card-body.p-4,
+    .sahara-main-card .p-4,
+    .card .p-5,
+    .card-body.p-5,
+    .sahara-main-card .p-5 { padding: 9px !important; }
+
+    main.content .sales-header-container,
+    main.content .customer-header-banner,
+    main.content .vehicle-header-banner,
+    main.content .sale-header-banner,
+    main.content .insurance-header-banner,
+    main.content .ads-header-banner,
+    main.content .staff-header-banner,
+    main.content .expense-header-banner,
+    main.content .payroll-header,
+    main.content .ads-header,
+    main.content .insurance-header,
+    main.content .staff-header,
+    main.content .page-header,
+    main.content .dashboard-header {
+        align-items: flex-start !important;
+        gap: 8px !important;
+        padding: 10px !important;
+        margin-bottom: 8px !important;
+        border-radius: var(--erp-mobile-card-radius) !important;
+    }
+
+    .sales-header-container h1,
+    .sales-header-container h2,
+    .sales-header-container h3,
+    .sales-header-container h4,
+    main.content [class*="-header-banner"] h4 {
+        font-size: 16px !important;
+        line-height: 1.25 !important;
+    }
+
+    .sales-header-container p,
+    main.content [class*="-header-banner"] p { font-size: 12px !important; margin-top: 2px !important; line-height: 1.35 !important; }
+    .sales-header-icon-box { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+
+    /* Compact modern input-groups & file inputs so mobile fields aren't squeezed */
+    main.content .modern-input-group {
+        height: var(--erp-mobile-field-height) !important;
+        min-height: var(--erp-mobile-field-height) !important;
+        overflow: hidden !important;
+    }
+
+    main.content .modern-input-group .input-group-text {
+        padding: 0 8px !important;
+        min-width: 30px !important;
+        font-size: 12.5px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    main.content .modern-input-group .form-control {
+        padding-left: 6px !important;
+        padding-right: 8px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    main.content .modern-input-group .form-select {
+        padding-left: 6px !important;
+        padding-right: 28px !important;
+        background-position: right 8px center !important;
+        text-overflow: ellipsis !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    html[dir="rtl"] main.content .modern-input-group .form-select {
+        padding-left: 28px !important;
+        padding-right: 6px !important;
+        background-position: left 8px center !important;
+        text-align: right !important;
+    }
+
+    main.content .form-select-sm[style*="min-width"] {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    main.content .modern-file-input {
+        height: var(--erp-mobile-field-height) !important;
+        padding: 4px 8px !important;
+        font-size: 12.5px !important;
+    }
+
+    main.content .modern-file-input::file-selector-button {
+        padding: 3px 8px !important;
+        margin-right: 8px !important;
+        font-size: 11.5px !important;
+    }
+
+    main.content .form-switch {
+        padding-left: 2.35em !important;
+    }
+
+    main.content .form-switch .form-check-label {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+    }
+
+    .form-label,
+    label:not(.form-check-label) {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 4px !important;
+    }
+
+    .form-control,
+    .form-select,
+    .input-group:not(.input-group-sm) > .form-control,
+    .input-group:not(.input-group-sm) > .form-select,
+    .input-group:not(.input-group-sm) > .input-group-text,
+    .modern-input-group,
+    .modern-input-group > .form-control,
+    .modern-input-group > .form-select,
+    .select2-container .select2-selection--single {
+        min-height: var(--erp-mobile-field-height) !important;
+        height: var(--erp-mobile-field-height) !important;
+        max-height: none !important;
+        font-size: 14px !important;
+        line-height: 1.25 !important;
+    }
+
+    textarea.form-control,
+    textarea.form-control:not(.form-control-sm) {
+        min-height: 74px !important;
+        height: auto !important;
+        font-size: 14px !important;
+        padding: 8px 10px !important;
+    }
+
+    input[type="date"],
+    input[type="time"],
+    input[type="month"],
+    input[type="number"] {
+        font-size: 14px !important;
+    }
+
+    .form-text,
+    .invalid-feedback,
+    .valid-feedback,
+    .form-check-label { font-size: 11.5px !important; line-height: 1.35 !important; }
+
+    .form-check { min-height: 32px !important; margin-bottom: 4px !important; }
+    .form-check-input { width: 18px !important; height: 18px !important; margin-top: 0.12rem !important; }
+
+    .btn,
+    .btn-sm,
+    .btn-lg,
+    .btn-scenario-new-sale,
+    .btn-export-excel-modern,
+    .scenario-btn {
+        min-height: 38px !important;
+        font-size: 12.5px !important;
+        line-height: 1.2 !important;
+        padding: 8px 11px !important;
+        border-radius: 8px !important;
+        white-space: normal !important;
+    }
+
+    .btn-group,
+    .btn-toolbar { flex-wrap: wrap !important; gap: 5px !important; }
+    .btn-group > .btn { flex: 0 1 auto !important; }
+
+    .badge,
+    .rounded-pill.badge { font-size: 10.5px !important; line-height: 1.2 !important; padding: 4px 7px !important; }
+
+    .table-responsive {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overscroll-behavior-x: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-radius: 9px !important;
+    }
+
+    .table-responsive > .table {
+        width: max-content !important;
+        min-width: 100% !important;
+        margin-bottom: 0 !important;
+    }
+
+    .table thead th {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 2 !important;
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+        padding: 8px 9px !important;
+        white-space: nowrap !important;
+    }
+
+    .table tbody td {
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+        padding: 8px 9px !important;
+        vertical-align: middle !important;
+    }
+
+    .table td .btn,
+    .table td .btn-sm,
+    .table td .dropdown-toggle { min-height: 32px !important; padding: 6px 8px !important; }
+    .table td .text-truncate { max-width: 145px !important; }
+
+    .pagination { gap: 3px !important; flex-wrap: wrap !important; margin-bottom: 0 !important; }
+    .pagination .page-link { min-width: 34px !important; min-height: 34px !important; padding: 7px 9px !important; font-size: 12px !important; }
+
+    .sahara-main-card .table-responsive,
+    .card .table-responsive { margin-left: -1px !important; margin-right: -1px !important; }
+
+    .sales-unified-toolbar,
+    .table-toolbar,
+    .filter-toolbar,
+    .table-filters,
+    .sales-table-toolbar {
+        gap: 6px !important;
+        padding: 8px !important;
+        border-radius: 10px !important;
+    }
+
+    .sales-unified-toolbar > *,
+    .table-toolbar > *,
+    .filter-toolbar > *,
+    .table-filters > * { min-width: 0 !important; }
+
+    .sales-search-box,
+    .search-box,
+    .table-search,
+    .filter-toolbar input,
+    .filter-toolbar select,
+    .table-filters input,
+    .table-filters select {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    #accountingTabs,
+    .nav-tabs,
+    .card-header-pills,
+    .tab-pill-btn-group {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+    }
+
+    #accountingTabs::-webkit-scrollbar,
+    .nav-tabs::-webkit-scrollbar,
+    .card-header-pills::-webkit-scrollbar { display: none !important; }
+
+    #accountingTabs .nav-link,
+    .nav-tabs .nav-link,
+    .card-header-pills .nav-link,
+    .tab-pill-btn {
+        flex: 0 0 auto !important;
+        font-size: 12px !important;
+        padding: 8px 10px !important;
+    }
+
+    .modal-dialog { width: calc(100% - 16px) !important; max-width: none !important; margin: 8px auto !important; }
+    .modal-content { max-height: calc(100dvh - 16px) !important; border-radius: 14px !important; overflow: hidden !important; }
+    .modal-header,
+    .modal-footer { padding: 10px 12px !important; gap: 6px !important; }
+    .modal-body { padding: 12px !important; overflow-y: auto !important; }
+    .modal-title { font-size: 16px !important; line-height: 1.25 !important; }
+
+    .dropdown-menu { max-width: calc(100vw - 16px) !important; }
+    .dropdown-item { min-height: 36px !important; display: flex !important; align-items: center !important; font-size: 12.5px !important; }
+
+    .stat-card-accounting,
+    .stat-card-modern,
+    .stat-card-record { min-width: 0 !important; padding: 10px !important; }
+    .stat-card-accounting [id^="dynamic"],
+    .stat-card-accounting [id^="kpi"],
+    .stat-card-modern [id^="stat"],
+    .stat-card-record-val,
+    [id^="kpi"][style*="font-size"],
+    [id^="stat"][style*="font-size"],
+    [id^="repKpiVal"][style*="font-size"] { font-size: 17px !important; }
+
+    .login-card,
+    .auth-card { width: calc(100% - 24px) !important; max-width: 440px !important; margin: 14px auto !important; }
+
+    .sticky-detail-panel { position: static !important; top: auto !important; }
+}
+
+@media (max-width: 479.98px) {
+    :root { --erp-mobile-gutter: 4px; }
+
+    main.content,
+    .content { padding-bottom: 10px !important; }
+
+    main.content .customer-form-outer-card,
+    main.content .vehicle-form-outer-card,
+    main.content .sale-form-outer-card,
+    main.content .insurance-form-outer-card,
+    main.content .ads-form-outer-card,
+    main.content .staff-form-outer-card,
+    main.content .expense-form-outer-card {
+        padding: 4px !important;
+    }
+
+    main.content .customer-form-card,
+    main.content .vehicle-form-card,
+    main.content .sale-form-card,
+    main.content .insurance-form-card,
+    main.content .ads-form-card,
+    main.content .staff-form-card,
+    main.content .expense-form-card,
+    main.content .form-card,
+    main.content .card-panel,
+    main.content #salePreviewPanel,
+    main.content .record-hero-card,
+    main.content form.p-4,
+    main.content .form-card > .p-4 {
+        padding: 8px !important;
+    }
+
+    .sahara-topbar { gap: 4px !important; }
+    .sahara-topbar .search-pill-box input { height: 36px !important; min-height: 36px !important; font-size: 12.5px !important; }
+
+    .sales-header-container { flex-direction: row !important; flex-wrap: wrap !important; }
+    .sales-header-container > div:last-child:not(:first-child) { margin-left: auto !important; }
+
+    .card-header,
+    .card-body,
+    .card-footer,
+    .sahara-main-card > .card-body { padding: 8px !important; }
+
+    main.content [class*="-header-banner"] { padding: 9px !important; }
+
+    .table thead th { font-size: 11px !important; padding: 7px 8px !important; }
+    .table tbody td { font-size: 12px !important; padding: 7px 8px !important; }
+
+    .erp-date-range-pill { gap: 2px !important; padding-left: 5px !important; padding-right: 5px !important; }
+    .erp-date-range-pill input[type="date"],
+    .erp-date-input { font-size: 11px !important; }
+
+    .row > .col-12,
+    .row > .col,
+    .row > [class^="col-"] { min-width: 0 !important; }
+
+    .modal-dialog { width: calc(100% - 12px) !important; margin: 6px auto !important; }
+    .modal-content { max-height: calc(100dvh - 12px) !important; }
+    .modal-body { padding: 10px !important; }
+
+    .swal2-popup { width: calc(100vw - 16px) !important; padding: 12px 10px !important; }
+    .swal2-title { font-size: 17px !important; }
+}
+

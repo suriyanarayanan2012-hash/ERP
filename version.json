@@ -1,0 +1,5 @@
+{
+    "version": "2026.12.25.1",
+    "released_at": "2026-12-25",
+    "notes": "Restored PWA App Install banner and button on non-iOS browsers while keeping iOS and installed apps clean."
+}

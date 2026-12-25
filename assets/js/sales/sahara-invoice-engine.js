@@ -73,31 +73,85 @@ window.getNormalizedPaymentHistory = getNormalizedPaymentHistory;
         return (window.location.pathname.indexOf('/tables/') !== -1 ? '../' : '') + 'assets/img/brand/sahara-motors-logo.png';
     }
 
+    function isInvoiceArabic() {
+        try {
+            if (window.SaharaI18n && typeof window.SaharaI18n.isArabic === 'function') {
+                return window.SaharaI18n.isArabic();
+            }
+            return localStorage.getItem('erp_lang') === 'ar';
+        } catch (e) {
+            return false;
+        }
+    }
+
     // Delivery note print helper
     window.printActiveDeliveryNote = function (saleId) {
+        const isAr = isInvoiceArabic();
         const sale = findSaleRecord(saleId);
         if (!sale) {
-            if (window.Swal) Swal.fire({ icon: 'warning', title: 'Sale Record Not Found', text: 'Could not find the sale entry for delivery note.' });
+            if (window.Swal) Swal.fire({
+                icon: 'warning',
+                title: isAr ? 'لم يتم العثور على سجل البيع' : 'Sale Record Not Found',
+                text: isAr ? 'تعذر العثور على عملية البيع لإصدار مذكرة التسليم.' : 'Could not find the sale entry for delivery note.'
+            });
             return;
         }
         
         const printWin = window.open('', '_blank', 'width=800,height=900');
         if (!printWin) {
-            alert('Please allow popups in your browser to print the delivery note.');
+            alert(isAr ? 'يرجى السماح بالنوافذ المنبثقة لطباعة مذكرة التسليم.' : 'Please allow popups in your browser to print the delivery note.');
             return;
         }
         
-        printWin.document.title = `Delivery Note - ${sale.invoice_number || sale.sale_id}`;
+        printWin.document.title = (isAr ? 'مذكرة تسليم - ' : 'Delivery Note - ') + (sale.invoice_number || sale.sale_id);
+        if (printWin.document.documentElement) {
+            printWin.document.documentElement.lang = isAr ? 'ar' : 'en';
+            printWin.document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+        }
         const container = printWin.document.createElement('div');
-        container.style.cssText = 'font-family: Arial, sans-serif; padding: 30px; color: #1e293b; max-width: 750px; margin: 0 auto;';
-        container.innerHTML = `
+        container.dir = isAr ? 'rtl' : 'ltr';
+        container.style.cssText = 'font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; padding: 30px; color: #1e293b; max-width: 750px; margin: 0 auto;' + (isAr ? ' text-align: right;' : '');
+        const dnNo = 'DN-' + (sale.invoice_number || '000001').replace(/[^0-9]/g, '');
+        const dnDate = sale.delivery_date || sale.sale_date || new Date().toISOString().split('T')[0];
+        container.innerHTML = isAr ? `
+            <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 15px; margin-bottom: 20px;">
+                <img src="${getOriginalLogoUrl()}" alt="سيارات الصحراء ذ.م.م" style="max-height: 52px; max-width: 220px; object-fit: contain; margin-bottom: 8px;">
+                <p style="margin: 4px 0; color: #64748b; font-size: 13px;">مملكة البحرين &bull; السجل التجاري: 139456-3</p>
+                <h3 style="margin: 10px 0 0 0; color: #2563eb; font-weight: 800;">مذكرة تسليم المركبة</h3>
+            </div>
+            <table style="width: 100%; margin-bottom: 20px; font-size: 14px;">
+                <tr><td><strong>رقم المذكرة:</strong> <span dir="ltr">${dnNo}</span></td><td style="text-align: left;"><strong>التاريخ:</strong> <span dir="ltr">${dnDate}</span></td></tr>
+                <tr><td><strong>مرجع الفاتورة:</strong> <span dir="ltr">${sale.invoice_number || '-'}</span></td><td style="text-align: left;"><strong>مسؤول التسليم:</strong> ${sale.delivery_incharge || 'الموظف'}</td></tr>
+            </table>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 style="margin: 0 0 10px 0;">بيانات العميل / المستلم</h4>
+                <p style="margin: 3px 0;"><strong>الاسم:</strong> ${sale.customer_name || '-'}</p>
+                <p style="margin: 3px 0;"><strong>البطاقة الذكية:</strong> <span dir="ltr">${sale.customer_cpr || '-'}</span></p>
+                <p style="margin: 3px 0;"><strong>الهاتف:</strong> <span dir="ltr">${sale.customer_phone || '-'}</span></p>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+                <h4 style="margin: 0 0 10px 0;">بيانات المركبة المسلمة</h4>
+                <p style="margin: 3px 0;"><strong>الموديل:</strong> ${sale.vehicle_details || '-'}</p>
+                <p style="margin: 3px 0;"><strong>رقم اللوحة:</strong> <span dir="ltr">${sale.vehicle_reg_no || '-'}</span></p>
+                <p style="margin: 3px 0;"><strong>رقم المخزون:</strong> <span dir="ltr">${sale.vehicle_stock_no || '-'}</span></p>
+                <p style="margin: 3px 0;"><strong>رقم الشاصي (VIN):</strong> <span dir="ltr">${sale.chassis_no || '-'}</span></p>
+            </div>
+            <div style="margin-top: 50px; display: flex; justify-content: space-between;">
+                <div style="text-align: center; width: 220px; border-top: 1px solid #000; padding-top: 5px;">
+                    توقيع العميل والتاريخ
+                </div>
+                <div style="text-align: center; width: 220px; border-top: 1px solid #000; padding-top: 5px;">
+                    مسؤول التسليم المعتمد - سيارات الصحراء
+                </div>
+            </div>
+        ` : `
             <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 15px; margin-bottom: 20px;">
                 <img src="${getOriginalLogoUrl()}" alt="Sahara Motors W.L.L." style="max-height: 52px; max-width: 220px; object-fit: contain; margin-bottom: 8px;">
                 <p style="margin: 4px 0; color: #64748b; font-size: 13px;">Kingdom of Bahrain &bull; Commercial Registration: 98214-1</p>
                 <h3 style="margin: 10px 0 0 0; text-transform: uppercase; color: #2563eb; font-weight: 800;">Vehicle Delivery Note</h3>
             </div>
             <table style="width: 100%; margin-bottom: 20px; font-size: 14px;">
-                <tr><td><strong>Delivery Note No:</strong> DN-${(sale.invoice_number || '000001').replace(/[^0-9]/g, '')}</td><td style="text-align: right;"><strong>Date:</strong> ${sale.delivery_date || sale.sale_date || new Date().toISOString().split('T')[0]}</td></tr>
+                <tr><td><strong>Delivery Note No:</strong> ${dnNo}</td><td style="text-align: right;"><strong>Date:</strong> ${dnDate}</td></tr>
                 <tr><td><strong>Invoice Ref:</strong> ${sale.invoice_number || '-'}</td><td style="text-align: right;"><strong>Delivery Incharge:</strong> ${sale.delivery_incharge || 'Staff'}</td></tr>
             </table>
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
@@ -196,10 +250,19 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
     }
     if (payMode.includes('BENEFIT')) payMode = 'BENIFIT';
 
+    const isAr = isInvoiceArabic();
+    const arBhdMoney = (n) => {
+        const val = parseFloat(n) || 0;
+        return val.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' د.ب';
+    };
+    const payModeArMap = { 'BENIFIT': 'بنفت باي', 'BENEFIT': 'بنفت باي', 'CASH': 'نقداً', 'BANK TRANSFER': 'تحويل بنكي', 'CHEQUE': 'شيك بنكي', 'CREDIT CARD': 'بطاقة ائتمان', 'LOAN': 'تمويل بنكي' };
+    const payModeDisplay = isAr ? (payModeArMap[payMode] || payMode) : payMode;
+    const receiptDesc = sale.description || (isAr ? `دفعة مقدمة لمركبة ${make} ${model}` : description);
+
     return `
-        <div class="sahara-receipt-doc position-relative" style="max-width: 820px; margin: 0 auto; background: #ffffff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 32px 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); position: relative; overflow: hidden;">
-            <!-- Top-Right Geometric Corner Accent -->
-            <div style="position: absolute; top: 0; right: 0; width: 85px; height: 85px; clip-path: polygon(100% 0, 0 0, 100% 100%); background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); pointer-events: none;"></div>
+        <div class="sahara-receipt-doc position-relative" dir="${isAr ? 'rtl' : 'ltr'}" style="max-width: 820px; margin: 0 auto; background: #ffffff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 32px 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); position: relative; overflow: hidden;">
+            <!-- Geometric Corner Accent -->
+            <div style="position: absolute; top: 0; ${isAr ? 'left: 0; clip-path: polygon(0 0, 100% 0, 0 100%);' : 'right: 0; clip-path: polygon(100% 0, 0 0, 100% 100%);'} width: 85px; height: 85px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); pointer-events: none;"></div>
 
             <!-- Header: Logo | Payment Receipt + Arabic Pill -->
             <div class="d-flex align-items-center mb-4 pb-2" style="border-bottom: 2px solid #f1f5f9;">
@@ -210,12 +273,12 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
                 <div style="width: 1.8px; height: 68px; background-color: #cbd5e1; margin: 0 28px;"></div>
 
                 <div>
-                    <div style="font-size: 32px; font-weight: 800; color: #0b254d; letter-spacing: -0.5px; line-height: 1.15;">
-                        Payment Receipt
+                    <div style="font-size: 30px; font-weight: 800; color: #0b254d; letter-spacing: ${isAr ? '0' : '-0.5px'}; line-height: 1.15;">
+                        ${isAr ? 'إيصال دفع رسمي' : 'Payment Receipt'}
                     </div>
                     <div class="mt-1">
-                        <span style="display: inline-block; background-color: #e0f2fe; color: #0284c7; padding: 3px 20px; border-radius: 20px; font-weight: 800; font-size: 14.5px; font-family: Tahoma, 'Segoe UI', sans-serif;" dir="rtl">
-                            إيصال دفع
+                        <span style="display: inline-block; background-color: #e0f2fe; color: #0284c7; padding: 3px 20px; border-radius: 20px; font-weight: 800; font-size: 14px; font-family: Tahoma, 'Segoe UI', sans-serif;" dir="${isAr ? 'ltr' : 'rtl'}">
+                            ${isAr ? 'PAYMENT RECEIPT' : 'إيصال دفع'}
                         </span>
                     </div>
                 </div>
@@ -225,13 +288,13 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
             <div class="d-flex justify-content-between align-items-center mb-3 px-1">
                 <div class="d-flex align-items-center gap-2">
                     <i class="far fa-file-alt text-primary fs-5"></i>
-                    <span style="color: #0b254d; font-weight: 700; font-size: 15px;">Receipt No.</span>
-                    <span class="font-monospace fw-bold text-dark fs-5 ms-1">${recNo}</span>
+                    <span style="color: #0b254d; font-weight: 700; font-size: 15px;">${isAr ? 'رقم الإيصال:' : 'Receipt No.'}</span>
+                    <span class="font-monospace fw-bold text-dark fs-5 ms-1" dir="ltr">${recNo}</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <i class="far fa-calendar-alt text-primary fs-5"></i>
-                    <span style="color: #0b254d; font-weight: 700; font-size: 15px;">Date:</span>
-                    <span class="font-monospace fw-bold text-dark fs-5 ms-1">${docDate}</span>
+                    <span style="color: #0b254d; font-weight: 700; font-size: 15px;">${isAr ? 'التاريخ:' : 'Date:'}</span>
+                    <span class="font-monospace fw-bold text-dark fs-5 ms-1" dir="ltr">${docDate}</span>
                 </div>
             </div>
 
@@ -241,7 +304,7 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
                     <tbody>
                         <tr>
                             <th style="width: 280px; font-size: 14.5px; font-weight: 700; color: #0b254d; padding: 10px 16px;">
-                                <i class="fas fa-user me-2 text-dark"></i> Buyer Name
+                                <i class="fas fa-user me-2 text-dark"></i> ${isAr ? 'اسم المشتري' : 'Buyer Name'}
                             </th>
                             <td style="font-size: 14.5px; font-weight: 800; color: #0f172a; padding: 10px 16px; text-transform: uppercase;">
                                 ${buyerName}
@@ -249,7 +312,7 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
                         </tr>
                         <tr>
                             <th style="font-size: 14.5px; font-weight: 700; color: #0b254d; padding: 10px 16px;">
-                                <i class="far fa-id-card me-2 text-dark"></i> Buyer CPR Number
+                                <i class="far fa-id-card me-2 text-dark"></i> ${isAr ? 'رقم البطاقة الذكية للمشتري' : 'Buyer CPR Number'}
                             </th>
                             <td class="font-monospace" style="font-size: 14.5px; font-weight: 800; color: #0f172a; padding: 10px 16px;">
                                 ${buyerCpr}
@@ -257,10 +320,10 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
                         </tr>
                         <tr>
                             <th style="font-size: 14.5px; font-weight: 700; color: #0b254d; padding: 10px 16px;">
-                                <i class="far fa-file-alt me-2 text-dark"></i> Description
+                                <i class="far fa-file-alt me-2 text-dark"></i> ${isAr ? 'البيان / الوصف' : 'Description'}
                             </th>
                             <td style="font-size: 14.5px; font-weight: 600; color: #0f172a; padding: 10px 16px;">
-                                ${description}
+                                ${receiptDesc}
                             </td>
                         </tr>
                     </tbody>
@@ -270,33 +333,33 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
             <!-- Payment Details Table -->
             <div class="sahara-box-card mb-3">
                 <div class="d-flex justify-content-between align-items-center px-3 py-2" style="background-color: #0b254d; color: #ffffff;">
-                    <span style="font-size: 16px; font-weight: 800; letter-spacing: 0.3px;">Payment Details</span>
-                    <span style="font-size: 16px; font-weight: 800; font-family: Tahoma, 'Segoe UI', sans-serif;" dir="rtl">تفاصيل الدفع</span>
+                    <span style="font-size: 16px; font-weight: 800; letter-spacing: 0.3px;">${isAr ? 'تفاصيل الدفع' : 'Payment Details'}</span>
+                    <span style="font-size: 15px; font-weight: 800; font-family: Tahoma, 'Segoe UI', sans-serif;">${isAr ? 'PAYMENT DETAILS' : 'تفاصيل الدفع'}</span>
                 </div>
                 <table class="sahara-table-white" style="margin: 0 !important;">
                     <tbody>
                         <tr>
                             <th style="width: 50%; font-size: 15px; font-weight: 700; color: #0b254d; padding: 11px 18px;">
-                                Total Amount
+                                ${isAr ? 'إجمالي المبلغ' : 'Total Amount'}
                             </th>
                             <td class="font-monospace text-end" style="font-size: 15.5px; font-weight: 800; color: #0f172a; padding: 11px 18px;">
-                                ${fmtBhdMoney(totalAmount)}
+                                ${isAr ? arBhdMoney(totalAmount) : fmtBhdMoney(totalAmount)}
                             </td>
                         </tr>
                         <tr>
                             <th style="font-size: 15px; font-weight: 700; color: #0b254d; padding: 11px 18px;">
-                                Advance Payment (Received)
+                                ${isAr ? 'الدفعة المقدمة (المستلمة)' : 'Advance Payment (Received)'}
                             </th>
                             <td class="font-monospace text-end" style="font-size: 15.5px; font-weight: 800; color: #0f172a; padding: 11px 18px;">
-                                ${fmtBhdMoney(advanceAmt)}
+                                ${isAr ? arBhdMoney(advanceAmt) : fmtBhdMoney(advanceAmt)}
                             </td>
                         </tr>
                         <tr class="${isFullyPaidDoc ? 'row-settled-green' : 'row-advance'}">
                             <th style="font-size: 16px; font-weight: 900; padding: 12px 18px;">
-                                ${isFullyPaidDoc ? 'Balance Payment (Settled)' : 'Balance Payment'}
+                                ${isAr ? (isFullyPaidDoc ? 'الرصيد المتبقي (مسدد بالكامل)' : 'الرصيد المتبقي') : (isFullyPaidDoc ? 'Balance Payment (Settled)' : 'Balance Payment')}
                             </th>
                             <td class="font-monospace text-end" style="font-size: 16px; font-weight: 900; padding: 12px 18px;">
-                                ${isFullyPaidDoc ? 'BHD 0.000 (SETTLED)' : fmtBhdMoney(balanceAmt)}
+                                ${isFullyPaidDoc ? (isAr ? '0.000 د.ب (مسدد)' : 'BHD 0.000 (SETTLED)') : (isAr ? arBhdMoney(balanceAmt) : fmtBhdMoney(balanceAmt))}
                             </td>
                         </tr>
                     </tbody>
@@ -308,24 +371,22 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
                 <div class="d-flex align-items-center gap-3">
                     <i class="far fa-credit-card text-primary fs-3"></i>
                     <span style="font-size: 16px; color: #0b254d; font-weight: 700;">
-                        Payment Mode : <strong class="ms-1" style="font-size: 17px; color: #0b254d; letter-spacing: 0.5px;">${payMode}</strong>
+                        ${isAr ? 'طريقة الدفع:' : 'Payment Mode :'} <strong class="ms-1" style="font-size: 17px; color: #0b254d; letter-spacing: 0.5px;">${payModeDisplay}</strong>
                     </span>
                 </div>
                 <div style="width: 1.5px; height: 30px; background-color: #cbd5e1;"></div>
                 <div class="d-flex align-items-center gap-2" style="background-color: #dcfce7; border: 1.5px solid #86efac; color: #15803d; padding: 6px 20px; border-radius: 24px; font-weight: 800; font-size: 14.5px;">
                     <i class="fas fa-check-circle fs-5" style="color: #16a34a;"></i>
-                    <span>Payment Received</span>
+                    <span>${isAr ? 'تم استلام المبلغ' : 'Payment Received'}</span>
                 </div>
             </div>
 
             <!-- Courtesy Message -->
             <div class="text-center my-4" style="line-height: 1.65;">
-                <div style="font-style: italic; color: #1e293b; font-size: 14px; font-weight: 600;">
-                    Received the above-mentioned amount with thanks.
-                </div>
                 <div style="font-style: italic; color: #1e293b; font-size: 14px; font-weight: 700; font-family: Tahoma, 'Segoe UI', sans-serif;" dir="rtl">
                     تم استلام المبلغ المذكور أعلاه مع الشكر.
                 </div>
+                ${isAr ? '' : '<div style="font-style: italic; color: #1e293b; font-size: 14px; font-weight: 600;">Received the above-mentioned amount with thanks.</div>'}
             </div>
 
             <!-- Signatures & Stamp -->
@@ -333,8 +394,8 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
                 <!-- Dealer Signature -->
                 <div class="text-center" style="width: 220px;">
                     <div style="border-bottom: 1.8px solid #0b254d; width: 100%; margin-bottom: 10px;"></div>
-                    <div style="font-weight: 800; font-size: 14px; color: #0b254d;">Dealer Signature</div>
-                    <div style="font-weight: 700; font-size: 13px; color: #0b254d; font-family: Tahoma, 'Segoe UI', sans-serif;" dir="rtl">توقيع الوكيل</div>
+                    <div style="font-weight: 800; font-size: 14px; color: #0b254d;">${isAr ? 'توقيع الوكيل' : 'Dealer Signature'}</div>
+                    ${isAr ? '' : '<div style="font-weight: 700; font-size: 13px; color: #0b254d; font-family: Tahoma, \'Segoe UI\', sans-serif;" dir="rtl">توقيع الوكيل</div>'}
                 </div>
 
                 <!-- Circular Official Stamp -->
@@ -356,21 +417,21 @@ function getSaharaReceiptTemplateHtml(sale, options = {}) {
                 <!-- Buyer Signature -->
                 <div class="text-center" style="width: 220px;">
                     <div style="border-bottom: 1.8px solid #0b254d; width: 100%; margin-bottom: 10px;"></div>
-                    <div style="font-weight: 800; font-size: 14px; color: #0b254d;">Buyer Signature</div>
-                    <div style="font-weight: 700; font-size: 13px; color: #0b254d; font-family: Tahoma, 'Segoe UI', sans-serif;" dir="rtl">توقيع المشتري</div>
+                    <div style="font-weight: 800; font-size: 14px; color: #0b254d;">${isAr ? 'توقيع المشتري' : 'Buyer Signature'}</div>
+                    ${isAr ? '' : '<div style="font-weight: 700; font-size: 13px; color: #0b254d; font-family: Tahoma, \'Segoe UI\', sans-serif;" dir="rtl">توقيع المشتري</div>'}
                 </div>
             </div>
 
             <!-- Footer Bar -->
             <div class="sahara-footer-bar mt-4 text-center" style="background-color: #081a36; color: #ffffff; padding: 11px 16px; border-radius: 4px; font-weight: 700; font-size: 11px; letter-spacing: 0.3px;">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <span><i class="far fa-id-card me-1 text-info"></i> CR: 139456-3</span>
+                    <span><i class="far fa-id-card me-1 text-info"></i> ${isAr ? 'السجل التجاري: 139456-3' : 'CR: 139456-3'}</span>
                     <span class="text-secondary">|</span>
-                    <span><i class="fas fa-phone-alt me-1 text-info"></i> TEL: 17553868</span>
+                    <span><i class="fas fa-phone-alt me-1 text-info"></i> ${isAr ? 'هاتف: 17553868' : 'TEL: 17553868'}</span>
                     <span class="text-secondary">|</span>
-                    <span><i class="fas fa-map-marker-alt me-1 text-info"></i> LOC: SALMANIYA, BAHRAIN</span>
+                    <span><i class="fas fa-map-marker-alt me-1 text-info"></i> ${isAr ? 'الموقع: السلمانية، البحرين' : 'LOC: SALMANIYA, BAHRAIN'}</span>
                     <span class="text-secondary">|</span>
-                    <span><i class="far fa-envelope me-1 text-info"></i> E-MAIL: SAHARAMOTORS.BH@GMAIL.COM</span>
+                    <span><i class="far fa-envelope me-1 text-info"></i> ${isAr ? 'البريد: SAHARAMOTORS.BH@GMAIL.COM' : 'E-MAIL: SAHARAMOTORS.BH@GMAIL.COM'}</span>
                 </div>
             </div>
         </div>
@@ -394,6 +455,9 @@ function getSaharaInvoiceCss() {
            '.terms-ar { direction: rtl; text-align: right; color: #1e293b; font-family: Tahoma, Segoe UI, "Noto Sans Arabic", sans-serif; } ' +
            '.term-badge { width: 20px; height: 20px; min-width: 20px; border-radius: 50%; background-color: #0d47a1; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; margin-top: 1px; flex-shrink: 0; } ' +
            '.sahara-footer-bar { background-color: #081a36; color: #ffffff; padding: 10px 16px; border-radius: 4px; font-weight: 700; font-size: 11px; letter-spacing: 0.3px; } ' +
+           'html[dir="rtl"] body, [dir="rtl"] .sahara-invoice-doc, [dir="rtl"] .sahara-receipt-doc { direction: rtl; text-align: right; font-family: "Cairo", Tahoma, "Segoe UI", sans-serif; } ' +
+           '[dir="rtl"] .sahara-ribbon { padding: 6px 14px 6px 26px; clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%); border-radius: 0 4px 0 0; } ' +
+           '[dir="rtl"] .sahara-table th { border-right: none; border-left: 1.5px solid #93c5fd; text-align: right; } ' +
            '@media print { body { padding: 0 !important; background: #ffffff !important; } .sahara-invoice-doc { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; } .no-print { display: none !important; } }';
 }
 
@@ -421,7 +485,10 @@ function getSaharaTemplateHtml(sale, options = {}) {
     if (!year) year = '2022';
 
     const regNo = (sale.vehicle_reg_no || sale.plate_no || '9092').toString().toUpperCase();
-    const saleMode = isParkAndSale ? 'PARK AND SALE (CUSTOMER CAR)' : 'OWN INVENTORY';
+    const isAr = isInvoiceArabic();
+    const saleMode = isAr
+        ? (isParkAndSale ? 'عرض وبيع (سيارة عميل)' : 'مخزون المعرض')
+        : (isParkAndSale ? 'PARK AND SALE (CUSTOMER CAR)' : 'OWN INVENTORY');
 
     const salePrice = parseFloat(sale.sale_price || sale.sold_price) || 0;
     const taxableAmount = parseFloat(sale.taxable_amount) || 0;
@@ -456,15 +523,15 @@ function getSaharaTemplateHtml(sale, options = {}) {
     let description = sale.description || '';
     if (!description) {
         if (docType === 'RECEIPT') {
-            description = `ADVANCE PAYMENT FOR ${make} ${model}`;
+            description = isAr ? `دفعة مقدمة لمركبة ${make} ${model}` : `ADVANCE PAYMENT FOR ${make} ${model}`;
         } else {
-            description = `TAX INVOICE FOR ${make} ${model} (${year})`;
+            description = isAr ? `فاتورة ضريبية لمركبة ${make} ${model} (${year})` : `TAX INVOICE FOR ${make} ${model} (${year})`;
         }
     }
 
     const fmtBhd = (num) => {
         const val = parseFloat(num) || 0;
-        return (val % 1 === 0 ? val.toFixed(0) : val.toFixed(3)) + '/-BHD';
+        return (val % 1 === 0 ? val.toFixed(0) : val.toFixed(3)) + (isAr ? ' د.ب' : '/-BHD');
     };
 
     let payMode = 'BENIFIT';
@@ -476,6 +543,9 @@ function getSaharaTemplateHtml(sale, options = {}) {
         payMode = sale.payment_mode.toUpperCase();
     }
     if (payMode.includes('BENEFIT')) payMode = 'BENIFIT';
+    const payModeArMap = { 'BENIFIT': 'بنفت باي', 'BENEFIT': 'بنفت باي', 'CASH': 'نقداً', 'BANK TRANSFER': 'تحويل بنكي', 'CHEQUE': 'شيك بنكي', 'CREDIT CARD': 'بطاقة ائتمان', 'LOAN': 'تمويل بنكي' };
+    const payModeDisp = isAr ? (payModeArMap[payMode] || payMode) : payMode;
+    const docBadgeText = isAr ? (docType === 'RECEIPT' ? 'سند قبض' : 'فاتورة ضريبية') : docType;
 
     let advanceAmt = totalPaid;
     let balanceAmt = balanceDue;
@@ -485,7 +555,7 @@ function getSaharaTemplateHtml(sale, options = {}) {
     }
 
     return `
-        <div class="sahara-invoice-doc">
+        <div class="sahara-invoice-doc" dir="${isAr ? 'rtl' : 'ltr'}">
             <div class="sahara-header d-flex justify-content-between align-items-center mb-3">
                 <div class="sahara-header-logo" style="min-width: 200px;">
                     <img src="${getOriginalLogoUrl()}" alt="Sahara Motors W.L.L." style="max-height: 58px; max-width: 220px; object-fit: contain;">
@@ -494,46 +564,46 @@ function getSaharaTemplateHtml(sale, options = {}) {
                 <div class="sahara-badge-wrapper text-center">
                     <div class="d-inline-flex align-items-center justify-content-center">
                         <span style="color: #dc2626; font-size: 26px; font-weight: 900; letter-spacing: -2px; font-style: italic; margin-right: 4px;">//</span>
-                        <div style="background-color: #0b2347; color: #ffffff; padding: 7px 32px; border-radius: 6px; font-weight: 900; font-size: 20px; letter-spacing: 2.5px; text-transform: uppercase; box-shadow: 0 2px 6px rgba(11,35,71,0.25);">
-                            ${docType}
+                        <div style="background-color: #0b2347; color: #ffffff; padding: 7px 32px; border-radius: 6px; font-weight: 900; font-size: 20px; letter-spacing: ${isAr ? '0' : '2.5px'}; text-transform: uppercase; box-shadow: 0 2px 6px rgba(11,35,71,0.25);">
+                            ${docBadgeText}
                         </div>
                         <span style="color: #dc2626; font-size: 26px; font-weight: 900; letter-spacing: -2px; font-style: italic; margin-left: 4px;">\\\\</span>
                     </div>
                 </div>
 
-                <div class="text-end" style="min-width: 200px;">
-                    <div class="fw-bold" style="color: #0b2347; font-size: 13.5px;">SAHARA MOTORS W.L.L.</div>
-                    <div class="text-muted" style="font-size: 11.5px;">Kingdom of Bahrain &bull; CR: 98214-1</div>
+                <div class="${isAr ? 'text-start' : 'text-end'}" style="min-width: 200px;">
+                    <div class="fw-bold" style="color: #0b2347; font-size: 13.5px;">${isAr ? 'شركة سيارات الصحراء ذ.م.م' : 'SAHARA MOTORS W.L.L.'}</div>
+                    <div class="text-muted" style="font-size: 11.5px;">${isAr ? 'مملكة البحرين • سجل تجاري: 139456-3' : 'Kingdom of Bahrain &bull; CR: 98214-1'}</div>
                 </div>
             </div>
 
             <div class="sahara-meta-bar d-flex justify-content-between align-items-center pb-2 mb-3" style="border-bottom: 2px solid #e2e8f0;">
                 <div class="fw-bold" style="color: #0b2347; font-size: 13px;">
-                    <i class="far fa-calendar-alt text-primary me-1"></i> DATE: <span class="font-monospace text-dark">${docDate}</span>
+                    <i class="far fa-calendar-alt text-primary me-1"></i> ${isAr ? 'التاريخ:' : 'DATE:'} <span class="font-monospace text-dark" dir="ltr">${docDate}</span>
                 </div>
-                <div class="sahara-vat-pill text-center" style="background: #ffffff; border: 1.5px solid #0284c7; color: #0b2347; padding: 4px 22px; border-radius: 30px; font-weight: 800; font-size: 12.5px; letter-spacing: 0.5px;">
-                    VAT ACCOUNT NO: 220016566000002
+                <div class="sahara-vat-pill text-center" style="background: #ffffff; border: 1.5px solid #0284c7; color: #0b2347; padding: 4px 22px; border-radius: 30px; font-weight: 800; font-size: 12.5px; letter-spacing: ${isAr ? '0' : '0.5px'};">
+                    ${isAr ? 'الرقم الضريبي: 220016566000002' : 'VAT ACCOUNT NO: 220016566000002'}
                 </div>
-                <div class="fw-bold text-end" style="color: #0b2347; font-size: 13px;">
-                    <i class="far fa-file-alt text-primary me-1"></i> ${docType === 'RECEIPT' ? 'RECEIPT NO' : 'INVOICE NO'}: <span class="font-monospace text-dark">${docNo}</span>
+                <div class="fw-bold ${isAr ? 'text-start' : 'text-end'}" style="color: #0b2347; font-size: 13px;">
+                    <i class="far fa-file-alt text-primary me-1"></i> ${isAr ? (docType === 'RECEIPT' ? 'رقم الإيصال:' : 'رقم الفاتورة:') : (docType === 'RECEIPT' ? 'RECEIPT NO:' : 'INVOICE NO:')} <span class="font-monospace text-dark" dir="ltr">${docNo}</span>
                 </div>
             </div>
 
             <div class="sahara-section mb-3">
                 <div class="sahara-ribbon">
-                    <i class="fas fa-user"></i> BUYER DETAILS
+                    <i class="fas fa-user"></i> ${isAr ? 'بيانات المشتري' : 'BUYER DETAILS'}
                 </div>
                 <table class="sahara-table">
                     <tr>
-                        <th style="width: 250px;">BUYER NAME</th>
+                        <th style="width: 250px;">${isAr ? 'اسم المشتري' : 'BUYER NAME'}</th>
                         <td>${buyerName}</td>
                     </tr>
                     <tr>
-                        <th>BUYER CPR NUMBER</th>
-                        <td class="font-monospace">${buyerCpr}</td>
+                        <th>${isAr ? 'رقم البطاقة الذكية' : 'BUYER CPR NUMBER'}</th>
+                        <td class="font-monospace" dir="ltr">${buyerCpr}</td>
                     </tr>
                     <tr>
-                        <th>DESCRIPTION</th>
+                        <th>${isAr ? 'البيان / الوصف' : 'DESCRIPTION'}</th>
                         <td>${description}</td>
                     </tr>
                 </table>
@@ -541,27 +611,27 @@ function getSaharaTemplateHtml(sale, options = {}) {
 
             <div class="sahara-section mb-3">
                 <div class="sahara-ribbon">
-                    <i class="fas fa-car"></i> VEHICLE DETAILS
+                    <i class="fas fa-car"></i> ${isAr ? 'بيانات المركبة' : 'VEHICLE DETAILS'}
                 </div>
                 <table class="sahara-table">
                     <tr>
-                        <th style="width: 250px;">MAKE</th>
+                        <th style="width: 250px;">${isAr ? 'الشركة المصنعة' : 'MAKE'}</th>
                         <td>${make}</td>
                     </tr>
                     <tr>
-                        <th>MODEL</th>
+                        <th>${isAr ? 'الموديل' : 'MODEL'}</th>
                         <td>${model}</td>
                     </tr>
                     <tr>
-                        <th>YEAR</th>
-                        <td class="font-monospace">${year}</td>
+                        <th>${isAr ? 'سنة الصنع' : 'YEAR'}</th>
+                        <td class="font-monospace" dir="ltr">${year}</td>
                     </tr>
                     <tr>
-                        <th>REG NO</th>
-                        <td class="font-monospace fw-bold">${regNo}</td>
+                        <th>${isAr ? 'رقم اللوحة' : 'REG NO'}</th>
+                        <td class="font-monospace fw-bold" dir="ltr">${regNo}</td>
                     </tr>
                     <tr>
-                        <th>SALE MODE</th>
+                        <th>${isAr ? 'نوع البيع' : 'SALE MODE'}</th>
                         <td class="fw-bold">${saleMode}</td>
                     </tr>
                 </table>
@@ -569,47 +639,47 @@ function getSaharaTemplateHtml(sale, options = {}) {
 
             <div class="sahara-section mb-3">
                 <div class="sahara-ribbon">
-                    <i class="fas fa-coins"></i> PAYMENT DETAILS
+                    <i class="fas fa-coins"></i> ${isAr ? 'تفاصيل الدفع' : 'PAYMENT DETAILS'}
                 </div>
                 <table class="sahara-table">
                     <tr>
-                        <th style="width: 280px;">SOLD AMOUNT</th>
+                        <th style="width: 280px;">${isAr ? 'مبلغ البيع المتفق عليه' : 'SOLD AMOUNT'}</th>
                         <td class="font-monospace">${fmtBhd(salePrice)}</td>
                     </tr>
                     <tr>
-                        <th>TAXABLE AMOUNT</th>
-                        <td class="font-monospace">${fmtBhd(taxableAmount)} (PROFIT MARGIN MECHANISM)</td>
+                        <th>${isAr ? 'المبلغ الخاضع للضريبة' : 'TAXABLE AMOUNT'}</th>
+                        <td class="font-monospace">${fmtBhd(taxableAmount)} ${isAr ? '(آلية هامش الربح)' : '(PROFIT MARGIN MECHANISM)'}</td>
                     </tr>
                     <tr>
-                        <th>VAT @ 10% ON TAXABLE AMOUNT</th>
-                        <td class="font-monospace">${fmtBhd(vatAmount)} (PROFIT MARGIN MECHANISM)</td>
+                        <th>${isAr ? 'ضريبة القيمة المضافة 10% على الهامش' : 'VAT @ 10% ON TAXABLE AMOUNT'}</th>
+                        <td class="font-monospace">${fmtBhd(vatAmount)} ${isAr ? '(آلية هامش الربح)' : '(PROFIT MARGIN MECHANISM)'}</td>
                     </tr>
                     <tr>
-                        <th>OWNERSHIP TRANSFER FEE</th>
+                        <th>${isAr ? 'رسوم نقل الملكية' : 'OWNERSHIP TRANSFER FEE'}</th>
                         <td class="font-monospace">${fmtBhd(transferFee)}</td>
                     </tr>
                     <tr class="row-total-dark">
-                        <th>TOTAL AMOUNT INCLUDE VAT</th>
+                        <th>${isAr ? 'الإجمالي شاملاً الضريبة' : 'TOTAL AMOUNT INCLUDE VAT'}</th>
                         <td class="font-monospace">${fmtBhd(totalAmount)}</td>
                     </tr>
                     <tr class="row-advance">
-                        <th>ADVANCE PAYMENT</th>
+                        <th>${isAr ? 'الدفعة المقدمة' : 'ADVANCE PAYMENT'}</th>
                         <td class="font-monospace">${fmtBhd(advanceAmt)}</td>
                     </tr>
                     <tr class="row-balance">
-                        <th>BALANCE PAYMENT</th>
-                        <td class="font-monospace">${balanceAmt <= 0 ? '0/BHD (SETTLED)' : fmtBhd(balanceAmt)}</td>
+                        <th>${isAr ? 'المتبقي للدفع' : 'BALANCE PAYMENT'}</th>
+                        <td class="font-monospace">${balanceAmt <= 0 ? (isAr ? '0 د.ب (مسدد)' : '0/BHD (SETTLED)') : fmtBhd(balanceAmt)}</td>
                     </tr>
                     <tr>
-                        <th>PAYMENT MODE</th>
-                        <td class="fw-bold">${payMode}</td>
+                        <th>${isAr ? 'طريقة الدفع' : 'PAYMENT MODE'}</th>
+                        <td class="fw-bold">${payModeDisp}</td>
                     </tr>
                 </table>
             </div>
 
             <div class="sahara-section mb-3">
                 <div class="sahara-ribbon">
-                    <i class="fas fa-clipboard-list"></i> TERMS &amp; CONDITIONS
+                    <i class="fas fa-clipboard-list"></i> ${isAr ? 'الشروط والأحكام' : 'TERMS &amp; CONDITIONS'}
                 </div>
                 <table class="terms-table">
                     <thead>
@@ -767,24 +837,24 @@ function getSaharaTemplateHtml(sale, options = {}) {
 
             <div class="d-flex justify-content-between align-items-end mt-4 mb-3 px-3" style="page-break-inside: avoid;">
                 <div class="text-center" style="width: 250px;">
-                    <div style="font-weight: 800; font-size: 13.5px; color: #0b2347; letter-spacing: 1px; margin-bottom: 50px;">DEALER</div>
+                    <div style="font-weight: 800; font-size: 13.5px; color: #0b2347; letter-spacing: ${isAr ? '0' : '1px'}; margin-bottom: 50px;">${isAr ? 'توقيع المعرض / البائع' : 'DEALER'}</div>
                     <div style="border-bottom: 1.8px solid #0b2347; width: 100%;"></div>
                 </div>
                 <div class="text-center" style="width: 250px;">
-                    <div style="font-weight: 800; font-size: 13.5px; color: #0b2347; letter-spacing: 1px; margin-bottom: 50px;">PAYEE</div>
+                    <div style="font-weight: 800; font-size: 13.5px; color: #0b2347; letter-spacing: ${isAr ? '0' : '1px'}; margin-bottom: 50px;">${isAr ? 'توقيع المشتري / المستلم' : 'PAYEE'}</div>
                     <div style="border-bottom: 1.8px solid #0b2347; width: 100%;"></div>
                 </div>
             </div>
 
             <div class="sahara-footer-bar mt-3 text-center" style="background-color: #081a36; color: #ffffff; padding: 10px 16px; border-radius: 4px; font-weight: 700; font-size: 11px; letter-spacing: 0.3px;">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <span><i class="far fa-id-card me-1 text-info"></i> CR: 139456-3</span>
+                    <span><i class="far fa-id-card me-1 text-info"></i> ${isAr ? 'السجل التجاري: 139456-3' : 'CR: 139456-3'}</span>
                     <span class="text-secondary">|</span>
-                    <span><i class="fas fa-phone-alt me-1 text-info"></i> TEL: 17553868</span>
+                    <span><i class="fas fa-phone-alt me-1 text-info"></i> ${isAr ? 'هاتف: 17553868' : 'TEL: 17553868'}</span>
                     <span class="text-secondary">|</span>
-                    <span><i class="fas fa-map-marker-alt me-1 text-info"></i> LOC: SALMABAD, BAHRAIN</span>
+                    <span><i class="fas fa-map-marker-alt me-1 text-info"></i> ${isAr ? 'الموقع: سلماباد، البحرين' : 'LOC: SALMABAD, BAHRAIN'}</span>
                     <span class="text-secondary">|</span>
-                    <span><i class="far fa-envelope me-1 text-info"></i> E-MAIL: SAHARAMOTORS.BH@GMAIL.COM</span>
+                    <span><i class="far fa-envelope me-1 text-info"></i> ${isAr ? 'البريد: SAHARAMOTORS.BH@GMAIL.COM' : 'E-MAIL: SAHARAMOTORS.BH@GMAIL.COM'}</span>
                 </div>
             </div>
         </div>
@@ -793,9 +863,14 @@ function getSaharaTemplateHtml(sale, options = {}) {
 
 
     window.printActiveInvoice = function (saleId) {
+        const isAr = isInvoiceArabic();
         const sale = findSaleRecord(saleId);
         if (!sale) {
-            if (window.Swal) Swal.fire({ icon: 'warning', title: 'Sale Record Not Found', text: 'Could not find the sale entry to print.' });
+            if (window.Swal) Swal.fire({
+                icon: 'warning',
+                title: isAr ? 'لم يتم العثور على سجل البيع' : 'Sale Record Not Found',
+                text: isAr ? 'تعذر العثور على عملية البيع للطباعة.' : 'Could not find the sale entry to print.'
+            });
             return;
         }
 
@@ -804,14 +879,14 @@ function getSaharaTemplateHtml(sale, options = {}) {
 
         const printWin = window.open('', '_blank', 'width=980,height=900');
         if (!printWin) {
-            alert('Please allow popups in your browser to print the invoice.');
+            alert(isAr ? 'يرجى السماح بالنوافذ المنبثقة لطباعة الفاتورة.' : 'Please allow popups in your browser to print the invoice.');
             return;
         }
         printWin.document.write(`<!DOCTYPE html>
-<html lang="en">
+<html lang="${isAr ? 'ar' : 'en'}" dir="${isAr ? 'rtl' : 'ltr'}">
 <head>
     <meta charset="utf-8">
-    <title>Official Tax Invoice - ${sale.invoice_number || 'INV'}</title>
+    <title>${isAr ? 'فاتورة ضريبية رسمية - ' : 'Official Tax Invoice - '}${sale.invoice_number || 'INV'}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -826,11 +901,11 @@ function getSaharaTemplateHtml(sale, options = {}) {
 <body>
     <div class="no-print p-3 bg-light border-bottom d-flex justify-content-between align-items-center mb-3">
         <div>
-            <strong class="text-dark">Official Sahara Motors Tax Invoice</strong> — <span class="font-monospace text-primary fw-bold">#${sale.invoice_number || sale.sale_id}</span>
+            <strong class="text-dark">${isAr ? 'فاتورة ضريبية رسمية - سيارات الصحراء' : 'Official Sahara Motors Tax Invoice'}</strong> — <span class="font-monospace text-primary fw-bold" dir="ltr">#${sale.invoice_number || sale.sale_id}</span>
         </div>
         <div>
-            <button class="btn btn-primary btn-sm px-3 fw-bold" onclick="window.print()"><i class="fas fa-print me-1"></i> Print Invoice</button>
-            <button class="btn btn-outline-secondary btn-sm px-3 ms-2" onclick="window.close()">Close</button>
+            <button class="btn btn-primary btn-sm px-3 fw-bold" onclick="window.print()"><i class="fas fa-print me-1"></i> ${isAr ? 'طباعة الفاتورة' : 'Print Invoice'}</button>
+            <button class="btn btn-outline-secondary btn-sm px-3 ms-2" onclick="window.close()">${isAr ? 'إغلاق' : 'Close'}</button>
         </div>
     </div>
     ${invoiceContent}
@@ -844,9 +919,14 @@ function getSaharaTemplateHtml(sale, options = {}) {
     };
 
     window.printPaymentReceipt = function (saleId, paymentIdx) {
+        const isAr = isInvoiceArabic();
         const sale = findSaleRecord(saleId);
         if (!sale) {
-            if (window.Swal) Swal.fire({ icon: 'warning', title: 'Sale Record Not Found', text: 'Could not find the sale entry to print receipt.' });
+            if (window.Swal) Swal.fire({
+                icon: 'warning',
+                title: isAr ? 'لم يتم العثور على سجل البيع' : 'Sale Record Not Found',
+                text: isAr ? 'تعذر العثور على عملية البيع لطباعة الإيصال.' : 'Could not find the sale entry to print receipt.'
+            });
             return;
         }
 
@@ -854,7 +934,11 @@ function getSaharaTemplateHtml(sale, options = {}) {
         const idx = (typeof paymentIdx === 'number' && paymentIdx >= 0) ? paymentIdx : (paymentHistory.length - 1);
         const rec = paymentHistory[idx] || (paymentHistory.length > 0 ? paymentHistory[0] : null);
         if (!rec) {
-            if (window.Swal) Swal.fire({ icon: 'info', title: 'No Receipt Found', text: 'No payment transaction registered yet for this invoice.' });
+            if (window.Swal) Swal.fire({
+                icon: 'info',
+                title: isAr ? 'لا يوجد إيصال' : 'No Receipt Found',
+                text: isAr ? 'لا توجد معاملة دفع مسجلة لهذه الفاتورة بعد.' : 'No payment transaction registered yet for this invoice.'
+            });
             return;
         }
 
@@ -863,14 +947,14 @@ function getSaharaTemplateHtml(sale, options = {}) {
 
         const printWin = window.open('', '_blank', 'width=900,height=800');
         if (!printWin) {
-            alert('Please allow popups to print the receipt.');
+            alert(isAr ? 'يرجى السماح بالنوافذ المنبثقة لطباعة الإيصال.' : 'Please allow popups to print the receipt.');
             return;
         }
         printWin.document.write(`<!DOCTYPE html>
-<html lang="en">
+<html lang="${isAr ? 'ar' : 'en'}" dir="${isAr ? 'rtl' : 'ltr'}">
 <head>
     <meta charset="utf-8">
-    <title>Official Payment Receipt - ${rec.receipt_no}</title>
+    <title>${isAr ? 'إيصال دفع رسمي - ' : 'Official Payment Receipt - '}${rec.receipt_no}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -885,11 +969,11 @@ function getSaharaTemplateHtml(sale, options = {}) {
 <body>
     <div class="no-print p-3 bg-light border-bottom d-flex justify-content-between align-items-center mb-3">
         <div>
-            <strong class="text-dark">Official Payment Voucher Receipt</strong> — <span class="font-monospace text-success fw-bold">#${rec.receipt_no}</span>
+            <strong class="text-dark">${isAr ? 'سند قبض رسمي - سيارات الصحراء' : 'Official Payment Voucher Receipt'}</strong> — <span class="font-monospace text-success fw-bold" dir="ltr">#${rec.receipt_no}</span>
         </div>
         <div>
-            <button class="btn btn-success btn-sm px-3 fw-bold" onclick="window.print()"><i class="fas fa-print me-1"></i> Print Receipt</button>
-            <button class="btn btn-outline-secondary btn-sm px-3 ms-2" onclick="window.close()">Close</button>
+            <button class="btn btn-success btn-sm px-3 fw-bold" onclick="window.print()"><i class="fas fa-print me-1"></i> ${isAr ? 'طباعة الإيصال' : 'Print Receipt'}</button>
+            <button class="btn btn-outline-secondary btn-sm px-3 ms-2" onclick="window.close()">${isAr ? 'إغلاق' : 'Close'}</button>
         </div>
     </div>
     ${receiptContent}

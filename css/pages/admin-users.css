@@ -1,0 +1,48 @@
+/* Page-specific styles for admin-users.html. */
+
+        .stat-card-modern {
+            height: 94px !important;
+            min-height: 94px !important;
+            max-height: 94px !important;
+            padding: 13px 18px !important;
+        }
+        .stat-info-group {
+            line-height: 1.25 !important;
+            overflow: hidden;
+        }
+
+        .menu-perm-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .menu-perm-card.enabled {
+            border-color: #93c5fd;
+            background: #f8fafc;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+        }
+        .menu-perm-card .form-check-input:checked {
+            background-color: #0066ff;
+            border-color: #0066ff;
+        }
+        .crud-box {
+            display: none;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .menu-perm-card.enabled .crud-box {
+            display: flex;
+        }
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-cancel-red:hover {
+            background-color: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }

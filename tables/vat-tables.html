@@ -14,12 +14,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <meta name="description" content="Sahara Motors ERP Dashboard">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="../assets/img/favicon/site.webmanifest">
-    <link rel="mask-icon" href="../assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<link rel="manifest" href="../assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
     <!-- Sweet Alert -->
     <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
@@ -27,34 +24,19 @@
     <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
     <!-- Volt CSS -->
     <link type="text/css" href="../css/volt.css" rel="stylesheet">
-    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
-    <style>
-        #sidebarMenu,
-        .sidebar,
-        #sidebarMenu .sidebar-inner,
-        .sidebar .sidebar-inner,
-        #sidebarMenu .simplebar-content-wrapper,
-        .sidebar .simplebar-content-wrapper {
-            overflow-x: hidden !important;
-        }
-        #sidebarMenu .simplebar-track.simplebar-horizontal,
-        .sidebar .simplebar-track.simplebar-horizontal {
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            height: 0 !important;
-        }
-        .sidebar .multi-level .nav-link,
-        #sidebarMenu .multi-level .nav-link {
-            white-space: normal !important;
-        }
-    </style>
+    <link type="text/css" href="../css/erp-custom.css?v=20261223_21" rel="stylesheet">
+    <link rel="stylesheet" href="../css/pages/tables/vat-tables.css">
+    <link rel="shortcut icon" href="../assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="../assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
 <body>
         <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="../assets/js/components/erp-shell-loader.js"></script>
+    <script src="../assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content">
         <!-- Overdue Alerts Panel -->
@@ -84,7 +66,7 @@
                         <button type="button" id="dateResetBtn" class="btn btn-sm btn-outline-secondary" title="Clear Date Filter" style="border-radius: 6px;"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
-                
+
                 <!-- Dropdowns Row -->
                 <div class="col-12 col-md-6">
                     <label class="form-label fw-bold text-muted small"><i class="fas fa-calendar-alt me-1"></i> FILING QUARTER</label>
@@ -198,7 +180,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const notyf = new Notyf({ duration: 4000, position: { x: 'right', y: 'top' } });
-            
+
             const SaharaERP = {
                 read: function(key) {
                     try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e) { return []; }

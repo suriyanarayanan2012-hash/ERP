@@ -1,11 +1,4 @@
-/* Sahara Motors - Sale Split View & Invoice Preview Styles */
-#sidebarMenu,
-        #sidebarMenu .sidebar-inner,
-        #sidebarMenu .simplebar-content,
-        #sidebarMenu .simplebar-content-wrapper {
-            overflow-x: hidden !important;
-        }
-
+/* Sahara Motors - Split View, Sales Directory Table, Unified Toolbar & Invoice Preview Styles */
         /* Split-screen interactive styles */
         .sale-row-clickable {
             cursor: pointer;
@@ -781,163 +774,7 @@
                 width: 66% !important;
                 max-width: 66% !important;
             }
-
-            /* =========================================================
-               SIDEBAR AUTO-COLLAPSE ON SPLIT & HOVER-EXPAND SYSTEM
-               - Auto-collapses sidebar to mini 68px when split screen opens
-               - Preserves deep midnight navy #03102d background & styling
-               - Hovering over the sidebar smoothly expands to full 260px overlay
-               - Exiting split mode smoothly restores full 260px sidebar
-               ========================================================= */
-            body.split-sidebar-collapsed #sidebarMenu,
-            body.split-sidebar-collapsed .sidebar {
-                position: fixed !important;
-                top: 0 !important;
-                bottom: 0 !important;
-                left: 0 !important;
-                width: 68px !important;
-                min-width: 68px !important;
-                max-width: 68px !important;
-                height: 100vh !important;
-                background-color: #03102d !important;
-                background-image: radial-gradient(circle at 50% 100%, rgba(0, 102, 255, 0.28) 0%, transparent 75%) !important;
-                border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-                box-shadow: 4px 0 20px rgba(0, 0, 0, 0.45) !important;
-                transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease !important;
-                overflow-x: hidden !important;
-                overflow-y: auto !important;
-                z-index: 1055 !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu .nav-link,
-            body.split-sidebar-collapsed .sidebar .nav-link {
-                color: rgba(255, 255, 255, 0.8) !important;
-            }
-
-            body.split-sidebar-collapsed main.content,
-            body.split-sidebar-collapsed .content {
-                margin-left: 68px !important;
-                width: calc(100% - 68px) !important;
-                max-width: calc(100% - 68px) !important;
-                transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            }
-
-            /* Mini Collapsed State (Not Hovered): Hide text, center icons, scale brand */
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .sidebar-text,
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .link-arrow,
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .brand-text-sahara,
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .multi-level {
-                opacity: 0 !important;
-                display: none !important;
-                visibility: hidden !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .nav-link {
-                justify-content: center !important;
-                padding: 10px 0 !important;
-                text-align: center !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .sidebar-icon,
-            body.split-sidebar-collapsed .sidebar:not(:hover):not(.sidebar-hover-expanded) .sidebar-icon {
-                color: #e2e8f0 !important;
-                font-size: 18px !important;
-                margin-right: 0 !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                width: 38px !important;
-                height: 38px !important;
-                border-radius: 8px !important;
-                transition: background 0.15s ease, color 0.15s ease !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .nav-link:hover .sidebar-icon,
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .nav-item.active .sidebar-icon,
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .nav-link.active .sidebar-icon {
-                color: #ffffff !important;
-                background: rgba(37, 99, 235, 0.35) !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .sidebar-inner {
-                padding-left: 6px !important;
-                padding-right: 6px !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) svg {
-                max-width: 44px !important;
-                height: auto !important;
-                transition: all 0.25s ease !important;
-            }
-
-            /* HOVER EXPAND: Smooth expansion to full 260px overlay above content */
-            body.split-sidebar-collapsed #sidebarMenu:hover,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded,
-            body.split-sidebar-collapsed .sidebar:hover,
-            body.split-sidebar-collapsed .sidebar.sidebar-hover-expanded {
-                width: 260px !important;
-                min-width: 260px !important;
-                max-width: 260px !important;
-                box-shadow: 8px 0 28px rgba(0, 0, 0, 0.55) !important;
-                z-index: 1060 !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:hover .sidebar-text,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .sidebar-text {
-                opacity: 1 !important;
-                display: inline !important;
-                visibility: visible !important;
-                transition: opacity 0.2s ease 0.05s !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:hover .link-arrow,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .link-arrow {
-                opacity: 1 !important;
-                display: inline-block !important;
-                visibility: visible !important;
-                transition: opacity 0.2s ease 0.05s !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:hover .brand-text-sahara,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .brand-text-sahara {
-                opacity: 1 !important;
-                display: block !important;
-                visibility: visible !important;
-                transition: opacity 0.2s ease 0.05s !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:hover .nav-link,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .nav-link {
-                justify-content: flex-start !important;
-                padding: 10px 14px !important;
-                text-align: left !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:hover .sidebar-icon,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .sidebar-icon {
-                margin-right: 14px !important;
-                font-size: 14.5px !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:hover .sidebar-inner,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .sidebar-inner {
-                padding-left: 1rem !important;
-                padding-right: 1rem !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:hover svg,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded svg {
-                max-width: 120px !important;
-                height: 34px !important;
-            }
-
-            body.split-sidebar-collapsed #sidebarMenu:hover .multi-level.collapse.show,
-            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .multi-level.collapse.show {
-                display: block !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-            }
-        }
+}
 
         @media (min-width: 1400px) {
             #salesTableCol.is-split {
@@ -1014,379 +851,51 @@
             line-height: 1.2 !important;
         }
 
-        .btn-action-square {
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            transition: all 0.2s ease;
-            border: 1px solid transparent;
-            cursor: pointer;
-        }
-        .btn-action-view, .btn-action-edit {
-            background-color: #eff6ff;
-            border-color: #dbeafe;
-            color: #2563eb;
-        }
-        .btn-action-view:hover, .btn-action-edit:hover {
-            background-color: #2563eb;
-            color: #ffffff;
-        }
-        .btn-action-delete {
-            background-color: #fef2f2;
-            border-color: #fee2e2;
-            color: #ef4444;
-        }
-        .btn-action-delete:hover {
-            background-color: #ef4444;
-            color: #ffffff;
-        }
-        .btn-action-insurance {
-            background-color: #f0fdfa;
-            border-color: #ccfbf1;
-            color: #0d9488;
-        }
-        .btn-action-insurance:hover {
-            background-color: #0d9488;
-            color: #ffffff;
-        }
-        .btn-action-sell {
-            background-color: #f0fdf4;
-            border-color: #bbf7d0;
-            color: #16a34a;
-        }
-        .btn-action-sell:hover {
-            background-color: #16a34a;
-            color: #ffffff;
+
+        /* Mobile & Tablet Split-View, Invoice & Receipt Adjustments */
+        @media (max-width: 991.98px) {
+            .sticky-detail-panel {
+                position: static !important;
+                max-height: none !important;
+                overflow-y: visible !important;
+            }
+            .sales-header-container h4 {
+                font-size: 18px !important;
+            }
         }
 
-        /* Vehicle Directory Filter Styling */
-        .filter-toolbar-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 16px 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        @media (max-width: 767.98px) {
+            .sahara-invoice-doc,
+            .sahara-receipt-doc {
+                padding: 14px 12px !important;
+                border-radius: 10px !important;
+            }
+            .sahara-table-buyer th,
+            .sahara-table-white th {
+                width: 42% !important;
+                padding: 6px 8px !important;
+                font-size: 10.5px !important;
+                word-break: break-word !important;
+            }
+            .sahara-table-buyer td,
+            .sahara-table-white td {
+                padding: 6px 8px !important;
+                font-size: 12px !important;
+                word-break: break-word !important;
+            }
+            .sales-unified-toolbar {
+                padding: 10px 12px !important;
+            }
+            .sales-search-box {
+                min-width: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .scenario-btn,
+            .btn-export-excel-modern,
+            .btn-scenario-new-sale {
+                font-size: 12px !important;
+                padding: 6px 11px !important;
+            }
         }
 
-        .filter-pill-btn {
-            background-color: #ffffff;
-            color: #1e293b;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 9999px;
-            padding: 5px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            transition: all 0.15s ease;
-            cursor: pointer;
-            outline: none;
-            user-select: none;
-        }
-        .sales-unified-toolbar .filter-pill-btn {
-            padding: 4px 12px !important;
-            font-size: 12px !important;
-            height: 32px !important;
-            display: inline-flex !important;
-            align-items: center !important;
-        }
-        .filter-pill-btn:hover {
-            background-color: #f8fafc;
-            border-color: #cbd5e1;
-            color: #0f172a;
-        }
-        .filter-pill-btn.active {
-            background-color: #0066ff !important;
-            color: #ffffff !important;
-            border-color: #0066ff !important;
-            font-weight: 700;
-            box-shadow: 0 2px 8px rgba(0, 102, 255, 0.25);
-        }
-        .filter-pill-btn.active i,
-        .filter-pill-btn.active span.filter-dot {
-            color: #ffffff !important;
-            background-color: #ffffff !important;
-        }
-
-        .filter-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 6px;
-        }
-
-        /* Dual Accounting Dashboard Styling */
-        .stat-card-accounting {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 16px 20px;
-            position: relative;
-            overflow: hidden;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-        }
-        .stat-card-accounting .stat-card-wave {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 140px;
-            height: 70px;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .stat-badge-pill {
-            font-size: 10.5px;
-            font-weight: 800;
-            border-radius: 20px;
-            padding: 2px 8px;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-        }
-        .tab-pill-btn {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            color: #1e293b;
-            font-size: 13.5px;
-            font-weight: 700;
-            border-radius: 10px;
-            padding: 9px 18px;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        .tab-pill-btn:hover {
-            border-color: #cbd5e1;
-            background-color: #f8fafc;
-            color: #0f172a;
-        }
-        .tab-pill-btn.active {
-            background-color: #0066ff !important;
-            border-color: #0066ff !important;
-            color: #ffffff !important;
-            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
-        }
-        .tab-pill-btn.active i {
-            color: #ffffff !important;
-        }
-        .tab-pill-btn.active .tab-counter-badge {
-            background-color: #ffffff !important;
-            color: #0066ff !important;
-        }
-        .tab-counter-badge {
-            background-color: #f1f5f9;
-            color: #475569;
-            font-size: 11px;
-            font-weight: 800;
-            border-radius: 20px;
-            padding: 2px 7px;
-            margin-left: 6px;
-        }
-
-        /* Business Overview & Dashboard Modern Card Styles */
-        .dashboard-modern-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-            overflow: hidden;
-            transition: all 0.2s ease;
-        }
-        .dashboard-card-header {
-            padding: 16px 20px;
-            border-bottom: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background-color: #ffffff;
-        }
-        .dashboard-card-title {
-            font-size: 16px;
-            font-weight: 750;
-            color: #0f172a;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .dashboard-card-btn-action {
-            background-color: #0066ff !important;
-            border-color: #0066ff !important;
-            color: #ffffff !important;
-            border-radius: 8px;
-            font-size: 12.5px;
-            font-weight: 700;
-            padding: 6px 14px;
-            text-decoration: none !important;
-            box-shadow: 0 2px 6px rgba(0, 102, 255, 0.2);
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            transition: all 0.15s ease;
-        }
-        .dashboard-card-btn-action:hover {
-            background-color: #0052cc !important;
-            color: #ffffff !important;
-            box-shadow: 0 4px 10px rgba(0, 102, 255, 0.3);
-        }
-
-        /* Chartist Sales Graph styling */
-        .ct-chart-sales-value .ct-series-a .ct-line {
-            stroke: #0066ff !important;
-            stroke-width: 3.5px !important;
-        }
-        .ct-chart-sales-value .ct-series-a .ct-point {
-            stroke: #0066ff !important;
-            stroke-width: 8px !important;
-            stroke-linecap: round !important;
-        }
-        .ct-chart-sales-value .ct-series-a .ct-area {
-            fill: #0066ff !important;
-            fill-opacity: 0.14 !important;
-        }
-        .ct-chart-sales-value .ct-grid {
-            stroke: #f1f5f9 !important;
-            stroke-dasharray: 4px;
-        }
-        /* File upload preview pills */
-        .file-preview-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 5px;
-        }
-        .file-preview-pill {
-            background-color: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 3px 8px;
-            font-size: 11px;
-            color: #334155;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            max-width: 100%;
-        }
-        .file-preview-pill i {
-            color: #2563eb;
-        }
-        .file-pill-name {
-            max-width: 140px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            font-weight: 500;
-        }
-        .is-invalid {
-            border-color: #ef4444 !important;
-            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
-        }
-        /* Vehicle Preview Modal Custom Styling */
-        .preview-section-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-            height: 100%;
-        }
-        .preview-label {
-            font-size: 11px;
-            text-transform: uppercase;
-            font-weight: 700;
-            color: #64748b;
-            letter-spacing: 0.5px;
-            margin-bottom: 2px;
-        }
-        .preview-val {
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #1e293b;
-            word-break: break-word;
-        }
-        .preview-badge-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11.5px;
-            font-weight: 600;
-        }
-
-        /* Standard Red Cancel Buttons */
-        .btn-cancel-red,
-        .btn.btn-cancel-red {
-            background-color: #dc2626 !important;
-            background: #dc2626 !important;
-            color: #ffffff !important;
-            border-color: #dc2626 !important;
-        }
-        .btn-cancel-red:hover,
-        .btn.btn-cancel-red:hover,
-        .btn-cancel-red:focus,
-        .btn.btn-cancel-red:focus {
-            background-color: #b91c1c !important;
-            background: #b91c1c !important;
-            border-color: #b91c1c !important;
-            color: #ffffff !important;
-        }
-
-        /* Topbar User Profile Dropdown */
-        .topbar-user-dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 100%;
-            right: 0;
-            margin-top: 8px !important;
-            background: #ffffff;
-            border: 1px solid #e2e8f0 !important;
-            border-radius: 12px !important;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05) !important;
-            padding: 6px 0;
-            min-width: 235px;
-            z-index: 1060;
-        }
-        .topbar-user-dropdown-menu.show {
-            display: block !important;
-        }
-        .topbar-user-dropdown-menu .dropdown-item {
-            padding: 8px 16px;
-            font-size: 13px;
-            font-weight: 500;
-            color: #334155;
-            display: flex;
-            align-items: center;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .topbar-user-dropdown-menu .dropdown-item:hover {
-            background-color: #f1f5f9;
-            color: #0066ff;
-        }
-        .topbar-user-dropdown-menu .dropdown-item.text-danger:hover {
-            background-color: #fef2f2 !important;
-            color: #dc2626 !important;
-        }
-
-        /* Sidebar Logout Button */
-        #sidebarMenu .nav-link.text-danger-hover:hover {
-            background: rgba(239, 68, 68, 0.15) !important;
-        }
-        #sidebarMenu .nav-link.text-danger-hover:hover .sidebar-text {
-            color: #ffffff !important;
-        }
-        #sidebarMenu .nav-link.text-danger-hover:hover .sidebar-icon i {
-            color: #ff6b6b !important;
-        }

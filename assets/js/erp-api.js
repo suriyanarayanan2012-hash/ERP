@@ -44,12 +44,26 @@
         : `${loc.origin}/api`;
     const API_BASE_URL = window.ERP_API_BASE_URL || localStorage.getItem('erp_api_base_url') || defaultApiUrl;
     let isConnected = false;
+    let offlineRecoveryTimer = null;
 
     async function request(endpoint, options = {}) {
         const url = `${API_BASE_URL}${endpoint}`;
+        const method = String(options.method || 'GET').toUpperCase();
+        const isWrite = method === 'POST' || method === 'PUT' || method === 'PATCH' || method === 'DELETE';
+
+        if (isWrite && typeof navigator !== 'undefined' && navigator.onLine === false) {
+            isConnected = false;
+            try { window.dispatchEvent(new CustomEvent('sahara:network-state', { detail: { online: false, reason: 'write-blocked' } })); } catch (e) {}
+            const offlineErr = new Error('No internet connection. Please connect to the internet to save changes.');
+            offlineErr.isOffline = true;
+            throw offlineErr;
+        }
+
+        const token = localStorage.getItem('sahara_auth_token') || localStorage.getItem('auth_token') || '';
         const headers = {
             'Accept': 'application/json',
             'Content-Type': 'application/json',
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
             ...(options.headers || {})
         };
 
@@ -72,6 +86,10 @@
 
             return data;
         } catch (err) {
+            if (!err.status && typeof navigator !== 'undefined' && navigator.onLine === false) {
+                isConnected = false;
+                try { window.dispatchEvent(new CustomEvent('sahara:network-state', { detail: { online: false, reason: isWrite ? 'write-blocked' : 'network-error' } })); } catch (e) {}
+            }
             console.warn(`[ErpApi] Network request failed for ${url}:`, err.message);
             throw err;
         }
@@ -81,12 +99,23 @@
         baseUrl: API_BASE_URL,
 
         async checkHealth() {
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                isConnected = false;
+                try { window.dispatchEvent(new CustomEvent('sahara:network-state', { detail: { online: false, reason: 'browser-offline' } })); } catch (e) {}
+                return false;
+            }
             try {
                 const res = await request('/health', { method: 'GET' });
                 isConnected = (res && res.status === 'ok');
+                if (isConnected && offlineRecoveryTimer) {
+                    clearInterval(offlineRecoveryTimer);
+                    offlineRecoveryTimer = null;
+                }
+                try { window.dispatchEvent(new CustomEvent('sahara:network-state', { detail: { online: isConnected, reason: isConnected ? 'health-ok' : 'health-fail' } })); } catch (e) {}
                 return isConnected;
             } catch (e) {
                 isConnected = false;
+                try { window.dispatchEvent(new CustomEvent('sahara:network-state', { detail: { online: false, reason: 'health-unreachable' } })); } catch (err) {}
                 return false;
             }
         },
@@ -823,6 +852,12 @@
                     commission_type: v.commission_type || '',
                     commission_value: parseFloat(v.commission_value) || 0,
                     passing_date: v.passing_date ? String(v.passing_date).slice(0, 10) : '',
+                    passing_expiry_date: v.passing_expiry_date ? String(v.passing_expiry_date).slice(0, 10) : '',
+                    entry_date: v.entry_date ? String(v.entry_date).slice(0, 10) : '',
+                    condition_grade: v.condition_grade || '',
+                    keys_count: v.keys_count !== undefined && v.keys_count !== null ? parseInt(v.keys_count, 10) : 2,
+                    min_selling_price: v.min_selling_price !== undefined && v.min_selling_price !== null ? parseFloat(v.min_selling_price) : 0,
+                    consignment_terms: v.consignment_terms || '',
                     insurance_expiry_date: v.insurance_expiry_date ? String(v.insurance_expiry_date).slice(0, 10) : '',
                     insurance_provider: v.insurance_provider || '',
                     insurance_status: v.insurance_status || '',
@@ -912,6 +947,19 @@
                         payment_status: s.payment_status || local?.payment_status || 'Full Payment',
                         advance_received: parseFloat(s.advance_received ?? local?.advance_received ?? 0) || 0,
                         balance_due: parseFloat(s.balance_due ?? local?.balance_due ?? 0) || 0,
+                        has_trade_in: Boolean(s.has_trade_in ?? local?.has_trade_in),
+                        trade_in_vehicle_details: s.trade_in_vehicle_details || local?.trade_in_vehicle_details || '',
+                        trade_in_plate: s.trade_in_plate || local?.trade_in_plate || '',
+                        trade_in_vin: s.trade_in_vin || local?.trade_in_vin || '',
+                        trade_in_mileage: s.trade_in_mileage ?? local?.trade_in_mileage ?? null,
+                        trade_in_condition: s.trade_in_condition || local?.trade_in_condition || '',
+                        trade_in_allowance: parseFloat(s.trade_in_allowance ?? local?.trade_in_allowance ?? 0) || 0,
+                        finance_bank: s.finance_bank || local?.finance_bank || '',
+                        finance_status: s.finance_status || local?.finance_status || '',
+                        finance_approval_ref: s.finance_approval_ref || local?.finance_approval_ref || '',
+                        finance_down_payment: parseFloat(s.finance_down_payment ?? local?.finance_down_payment ?? 0) || 0,
+                        finance_tenure_months: s.finance_tenure_months ?? local?.finance_tenure_months ?? null,
+                        finance_monthly_emi: parseFloat(s.finance_monthly_emi ?? local?.finance_monthly_emi ?? 0) || 0,
                         receipt_type: s.receipt_type || local?.receipt_type || 'Standard Tax Invoice',
                         status: s.status || local?.status || 'completed',
                         delivery_status: s.delivery_status || local?.delivery_status || 'Pending',
@@ -994,30 +1042,40 @@
                     const v = s.vehicle || {};
                     const c = s.customer || {};
                     return {
-                        entry_id: item.entry_id,
-                        sale_id: s.sale_id || item.sale_id,
-                        invoice_number: s.invoice_number || item.entry_id,
+                        entry_id: item.entry_id || ('OUR-' + (s.sale_id || item.id || '')),
+                        sale_id: s.sale_id || item.sale_id || item.entry_id || '-',
+                        invoice_number: s.invoice_number || item.entry_id || '-',
                         date: item.transaction_date ? item.transaction_date.split('T')[0] : '',
                         sale_type: s.sale_type || 'own_vehicle_sale',
+                        sale_status: s.status || 'completed',
+                        payment_status: s.payment_status || 'Full Payment',
                         vehicle_details: `${v.make || ''} ${v.model || ''} (${v.year || ''})`.trim() || item.vehicle_ref,
                         vehicle_stock_no: v.stock_no || '',
                         vehicle_reg_no: v.registration_no || '',
+                        vin: v.vin || '',
+                        engine_no: v.engine_no || '',
+                        vehicle_year: v.year || '',
+                        color: v.color || '',
+                        mileage: v.mileage || '',
                         seller_name: v.consignor_name || 'Sahara Motors',
-                        buyer_name: c.full_name || 'Customer',
+                        owner_name: v.consignor_name || '',
+                        owner_cpr: v.consignor_cpr || '',
+                        owner_phone: v.consignor_phone || '',
+                        buyer_name: c.full_name || s.customer_name || '-',
                         buyer_phone: c.phone || '',
                         buyer_cpr: c.cpr || '',
+                        buyer_address: c.address || '',
                         sold_price: parseFloat(item.gross_sold_price) || 0,
-                        for_owner: (s.sale_type === 'park_and_sale') ? parseFloat(item.for_owner_or_cost) : 0,
-                        purchase_price: (s.sale_type !== 'park_and_sale') ? parseFloat(item.for_owner_or_cost) : 0,
+                        for_owner: (s.sale_type === 'park_and_sale') ? (parseFloat(item.for_owner_or_cost) || 0) : 0,
+                        purchase_price: (s.sale_type !== 'park_and_sale') ? (parseFloat(item.for_owner_or_cost) || 0) : 0,
                         expenses: parseFloat(item.expenses) || 0,
                         transfer_fee: parseFloat(item.transfer_fee) || 0,
                         vat_amount: parseFloat(item.vat_amount) || 0,
                         net_profit: parseFloat(item.net_profit) || 0,
                         net_profit_incl_vat: parseFloat(item.net_profit_incl_vat) || 0,
                         payment_mode: s.payment_mode || 'Cash',
-                        advance_received: parseFloat(s.advance_received) || parseFloat(item.gross_sold_price),
+                        advance_received: s.advance_received !== undefined && s.advance_received !== null ? (parseFloat(s.advance_received) || 0) : (parseFloat(item.gross_sold_price) || 0),
                         balance_due: parseFloat(s.balance_due) || 0,
-                        payment_status: s.payment_status || 'Full Payment',
                         created_at: item.created_at
                     };
                 });
@@ -1028,21 +1086,44 @@
                 const mappedGov = rawGov.map(item => {
                     const s = item.sale || {};
                     const v = s.vehicle || {};
+                    const c = s.customer || {};
+                    const taxableMargin = parseFloat(item.taxable_margin) || 0;
+                    const vatAmt = parseFloat(item.vat_amount) || 0;
                     return {
-                        vat_id: item.vat_id,
-                        sale_id: s.sale_id || item.sale_id,
-                        invoice_number: s.invoice_number || item.vat_id,
+                        entry_id: item.vat_id || item.entry_id || ('VAT-' + (s.sale_id || item.id || '')),
+                        vat_id: item.vat_id || '',
+                        sale_id: s.sale_id || item.sale_id || item.vat_id || '-',
+                        invoice_number: s.invoice_number || item.vat_id || '-',
                         date: item.transaction_date ? item.transaction_date.split('T')[0] : '',
                         sale_type: s.sale_type || 'own_vehicle_sale',
-                        vehicle_details: `${v.make || ''} ${v.model || ''}`.trim(),
+                        sale_status: s.status || 'completed',
+                        payment_status: s.payment_status || 'Full Payment',
+                        vehicle_details: `${v.make || ''} ${v.model || ''} (${v.year || ''})`.trim() || item.vehicle_ref || '',
+                        vehicle_stock_no: v.stock_no || '',
+                        vehicle_reg_no: v.registration_no || '',
+                        vin: v.vin || '',
+                        engine_no: v.engine_no || '',
+                        vehicle_year: v.year || '',
+                        color: v.color || '',
+                        mileage: v.mileage || '',
+                        buyer_name: c.full_name || s.customer_name || '-',
+                        buyer_cpr: c.cpr || '',
+                        buyer_phone: c.phone || '',
+                        buyer_address: c.address || '',
+                        owner_name: v.consignor_name || '',
+                        owner_cpr: v.consignor_cpr || '',
+                        owner_phone: v.consignor_phone || '',
                         sold_price: parseFloat(item.sold_price) || 0,
                         for_owner: parseFloat(item.for_owner) || 0,
-                        taxable_margin: parseFloat(item.taxable_margin) || 0,
+                        taxable_margin: taxableMargin,
+                        taxable_amount: taxableMargin,
                         vat_rate: parseFloat(item.vat_rate) || 10,
-                        vat_amount: parseFloat(item.vat_amount) || 0,
+                        vat_amount: vatAmt,
                         transfer_fee: parseFloat(item.transfer_fee) || 0,
                         addition_ex: parseFloat(item.addition_ex) || 0,
                         profit_incl_vat: parseFloat(item.profit_incl_vat) || 0,
+                        net_profit_incl_vat: parseFloat(item.profit_incl_vat) || (taxableMargin + vatAmt),
+                        payment_mode: s.payment_mode || 'Cash',
                         nbr_filing_status: item.nbr_filing_status || 'Pending'
                     };
                 });
@@ -1053,19 +1134,36 @@
                 const mappedSettle = rawSettle.map(item => {
                     const s = item.sale || {};
                     const v = s.vehicle || {};
+                    const agreed = parseFloat(item.agreed_reserve_price) || 0;
+                    const expDed = parseFloat(item.expenses_deducted) || 0;
+                    const netPay = parseFloat(item.net_payable) || Math.max(0, agreed - expDed);
+                    const amtPaid = parseFloat(item.amount_paid) || 0;
+                    const balDue = Math.max(0, item.balance_due !== undefined && item.balance_due !== null ? (parseFloat(item.balance_due) || 0) : (netPay - amtPaid));
+                    const stStatus = item.settlement_status || (balDue <= 0.001 ? 'Settled' : (amtPaid > 0 ? 'Partial' : 'Pending'));
                     return {
+                        id: item.id,
                         settlement_id: item.settlement_id,
-                        sale_id: s.sale_id || item.sale_id,
-                        owner_name: item.consignor_name,
-                        owner_cpr: item.consignor_cpr,
-                        owner_phone: item.consignor_phone,
-                        vehicle_details: `${v.make || ''} ${v.model || ''}`.trim(),
-                        agreed_reserve: parseFloat(item.agreed_reserve_price) || 0,
-                        expenses_deducted: parseFloat(item.expenses_deducted) || 0,
-                        net_payable: parseFloat(item.net_payable) || 0,
-                        amount_paid: parseFloat(item.amount_paid) || 0,
-                        balance_due: parseFloat(item.balance_due) || 0,
-                        status: item.settlement_status || 'Pending',
+                        sale_id: s.sale_id || item.sale_id || '-',
+                        invoice_number: s.invoice_number || '-',
+                        sale_date: s.sale_date ? s.sale_date.split('T')[0] : '',
+                        sale_status: s.status || 'completed',
+                        owner_name: item.consignor_name || v.consignor_name || '-',
+                        owner_cpr: item.consignor_cpr || v.consignor_cpr || '',
+                        owner_phone: item.consignor_phone || v.consignor_phone || '',
+                        vehicle_details: `${v.make || ''} ${v.model || ''}`.trim() || '-',
+                        vehicle_stock_no: v.stock_no || '',
+                        vehicle_reg_no: v.registration_no || '',
+                        agreed_reserve: agreed,
+                        agreed_reserve_price: agreed,
+                        agreed_amount: agreed,
+                        expenses_deducted: expDed,
+                        net_payable: netPay,
+                        net_payable_to_owner: netPay,
+                        amount_paid: amtPaid,
+                        paid_amount: amtPaid,
+                        balance_due: balDue,
+                        status: stStatus,
+                        settlement_status: stStatus,
                         date: item.created_at ? item.created_at.split('T')[0] : ''
                     };
                 });
@@ -1202,6 +1300,7 @@
                             start_date: row.start_date ? String(row.start_date).slice(0, 10) : ((local && local.start_date) || ''),
                             end_date: row.expiry_date ? String(row.expiry_date).slice(0, 10) : ((local && local.end_date) || ''),
                             expiry_date: row.expiry_date ? String(row.expiry_date).slice(0, 10) : ((local && local.end_date) || ''),
+                            passing_expiry_date: row.passing_expiry_date ? String(row.passing_expiry_date).slice(0, 10) : ((local && local.passing_expiry_date) || ''),
                             premium_amount: prem.toFixed(3),
                             commission: comm.toFixed(3),
                             net_amount: netAmt.toFixed(3),
@@ -1596,15 +1695,65 @@
         ErpApi.broadcastMutation = function () {};
     }
 
-    // Multi-User Zero-Delay Engine Setup
+    function hasActiveAuthSession() {
+        try {
+            const p = (window.location && window.location.pathname) ? window.location.pathname.split('/').pop() : '';
+            if (p === 'login.html') return false;
+            if (localStorage.getItem('erp_logged_out') === '1') return false;
+            const raw = localStorage.getItem('erp_active_session');
+            if (!raw) return false;
+            const sess = JSON.parse(raw);
+            if (!sess || !sess.username || !sess.role) return false;
+            if (sess.expires_at && Date.now() > Number(sess.expires_at)) return false;
+            if (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+                const hasCookie = document.cookie.split(';').some(c => c.trim().indexOf('sahara_erp_live=1') === 0);
+                if (!hasCookie) return false;
+            }
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    // Multi-User Zero-Delay Engine & Network Recovery Setup
+    function startOfflineRecoveryPoll() {
+        if (offlineRecoveryTimer) return;
+        offlineRecoveryTimer = setInterval(function () {
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+            ErpApi.checkHealth().then(ok => {
+                if (ok) {
+                    clearInterval(offlineRecoveryTimer);
+                    offlineRecoveryTimer = null;
+                    if (hasActiveAuthSession()) ErpApi.syncCurrentPage(true);
+                }
+            });
+        }, 10000);
+    }
+
+    window.addEventListener('online', function () {
+        ErpApi.checkHealth().then(ok => {
+            if (ok && hasActiveAuthSession()) {
+                ErpApi.syncCurrentPage(true);
+            }
+        });
+    });
+
+    window.addEventListener('offline', function () {
+        isConnected = false;
+        try { window.dispatchEvent(new CustomEvent('sahara:network-state', { detail: { online: false, reason: 'browser-offline' } })); } catch (e) {}
+        startOfflineRecoveryPoll();
+    });
+
     ErpApi.checkHealth().then(connected => {
         if (connected) {
             console.log('%c[Sahara ERP] Zero-Delay Multi-User Engine Active (Instant Sync + Live Heartbeat)', 'color: #10B981; font-weight: bold;');
+            if (!hasActiveAuthSession()) return;
             ErpApi.syncCurrentPage(true);
 
             // Revalidate on tab focus / app switch (throttled & deduplicated)
             let lastFocusSync = Date.now();
             const handleTabWake = () => {
+                if (!hasActiveAuthSession()) return;
                 const now = Date.now();
                 if (now - lastFocusSync < 5000) return;
                 lastFocusSync = now;
@@ -1617,12 +1766,13 @@
 
             // Background Heartbeat: Polls every 60 seconds when tab is visible
             setInterval(function () {
-                if (document.visibilityState === 'visible' && ErpApi.isOnline()) {
+                if (document.visibilityState === 'visible' && ErpApi.isOnline() && hasActiveAuthSession()) {
                     ErpApi.syncCurrentPage(false);
                 }
             }, 60000);
         } else {
-            console.warn('[Sahara ERP] Backend offline. Ensure `php artisan serve` is running.');
+            console.warn('[Sahara ERP] Backend/Internet offline. Entering View-Only Mode until connected.');
+            startOfflineRecoveryPoll();
         }
     });
 
@@ -1631,6 +1781,10 @@
      */
     ErpApi.uploadFile = async function (file, folder = 'general') {
         if (!file) return null;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            try { window.dispatchEvent(new CustomEvent('sahara:network-state', { detail: { online: false, reason: 'write-blocked' } })); } catch (e) {}
+            throw new Error('Internet connection required to upload files.');
+        }
         const fd = new FormData();
         fd.append('file', file);
         fd.append('folder', folder);

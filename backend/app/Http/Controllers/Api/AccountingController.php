@@ -42,7 +42,14 @@ class AccountingController extends Controller
      */
     public function ourAccountLedger(Request $request): JsonResponse
     {
+        $activeFilter = function ($q) {
+            $q->whereRaw("LOWER(COALESCE(status, 'completed')) != 'cancelled'")
+              ->whereRaw("LOWER(COALESCE(payment_status, '')) != 'cancelled'");
+        };
+
+        $baseQuery = OurAccountLedger::whereHas('sale', $activeFilter);
         $query = OurAccountLedger::with(['sale.vehicle', 'sale.customer'])
+            ->whereHas('sale', $activeFilter)
             ->orderBy('transaction_date', 'desc')
             ->orderBy('id', 'desc');
 
@@ -52,8 +59,8 @@ class AccountingController extends Controller
 
         $entries = $query->paginate($request->input('per_page', 25));
 
-        $totalProfit = (float) OurAccountLedger::sum('net_profit');
-        $totalRevenue = (float) OurAccountLedger::sum('gross_sold_price');
+        $totalProfit = (float) (clone $baseQuery)->sum('net_profit');
+        $totalRevenue = (float) (clone $baseQuery)->sum('gross_sold_price');
 
         return response()->json([
             'success' => true,
@@ -77,7 +84,15 @@ class AccountingController extends Controller
      */
     public function govVatLedger(Request $request): JsonResponse
     {
-        $query = GovVatLedger::with('sale.vehicle')->orderBy('transaction_date', 'desc');
+        $activeFilter = function ($q) {
+            $q->whereRaw("LOWER(COALESCE(status, 'completed')) != 'cancelled'")
+              ->whereRaw("LOWER(COALESCE(payment_status, '')) != 'cancelled'");
+        };
+
+        $baseQuery = GovVatLedger::whereHas('sale', $activeFilter);
+        $query = GovVatLedger::with(['sale.vehicle', 'sale.customer'])
+            ->whereHas('sale', $activeFilter)
+            ->orderBy('transaction_date', 'desc');
 
         if ($request->filled('nbr_filing_status')) {
             $query->where('nbr_filing_status', $request->nbr_filing_status);
@@ -85,8 +100,8 @@ class AccountingController extends Controller
 
         $entries = $query->paginate($request->input('per_page', 25));
 
-        $totalTaxableMargin = (float) GovVatLedger::sum('taxable_margin');
-        $totalVatOutput = (float) GovVatLedger::sum('vat_amount');
+        $totalTaxableMargin = (float) (clone $baseQuery)->sum('taxable_margin');
+        $totalVatOutput = (float) (clone $baseQuery)->sum('vat_amount');
 
         return response()->json([
             'success' => true,
@@ -109,7 +124,15 @@ class AccountingController extends Controller
      */
     public function consignorSettlements(Request $request): JsonResponse
     {
-        $query = ConsignorSettlement::with('sale.vehicle')->orderBy('id', 'desc');
+        $activeFilter = function ($q) {
+            $q->whereRaw("LOWER(COALESCE(status, 'completed')) != 'cancelled'")
+              ->whereRaw("LOWER(COALESCE(payment_status, '')) != 'cancelled'");
+        };
+
+        $baseQuery = ConsignorSettlement::whereHas('sale', $activeFilter);
+        $query = ConsignorSettlement::with(['sale.vehicle', 'sale.customer'])
+            ->whereHas('sale', $activeFilter)
+            ->orderBy('id', 'desc');
 
         if ($request->filled('status')) {
             $query->where('settlement_status', $request->status);
@@ -117,8 +140,8 @@ class AccountingController extends Controller
 
         $settlements = $query->paginate($request->input('per_page', 25));
 
-        $pendingAmount = (float) ConsignorSettlement::where('settlement_status', 'Pending')->sum('balance_due');
-        $settledAmount = (float) ConsignorSettlement::where('settlement_status', 'Settled')->sum('amount_paid');
+        $pendingAmount = (float) (clone $baseQuery)->where('settlement_status', 'Pending')->sum('balance_due');
+        $settledAmount = (float) (clone $baseQuery)->where('settlement_status', 'Settled')->sum('amount_paid');
 
         return response()->json([
             'success' => true,

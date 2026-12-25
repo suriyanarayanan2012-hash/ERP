@@ -9,12 +9,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <meta name="description" content="Sahara Motors ERP - Monthly Staff Payroll & Commission Processing">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="assets/img/favicon/site.webmanifest">
-    <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
     <!-- FontAwesome, Bootstrap Icons, SweetAlert, Notyf -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -23,59 +20,22 @@
     <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
     <!-- Volt CSS, Custom ERP, and Sahara Split View Design System -->
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
+    <link rel="stylesheet" href="css/pages/payroll.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
-<style>
-    #sidebarMenu,
-    #sidebarMenu .sidebar-inner,
-    #sidebarMenu .simplebar-content,
-    #sidebarMenu .simplebar-content-wrapper {
-        overflow-x: hidden !important;
-    }
-    .payroll-header-icon-box {
-        width: 48px;
-        height: 48px;
-        min-width: 48px;
-        background-color: #2563eb;
-        border-radius: 13px;
-        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff;
-    }
-    .sahara-records-table thead th {
-        white-space: nowrap !important;
-        font-size: 11.5px !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.5px !important;
-        color: #0f172a !important;
-        background-color: #eef2fa !important;
-        padding: 12px 14px !important;
-    }
-    .btn-cancel-red {
-        background-color: #dc2626 !important;
-        border-color: #dc2626 !important;
-        color: #ffffff !important;
-        font-weight: 600 !important;
-        transition: all 0.2s ease !important;
-    }
-    .btn-cancel-red:hover {
-        background-color: #b91c1c !important;
-        border-color: #b91c1c !important;
-        color: #ffffff !important;
-    }
-    .modal-footer {
-        gap: 14px !important;
-    }
-</style>
+
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <!-- Top Modern Search & User Profile Bar -->
@@ -508,7 +468,7 @@
             var parts = monthStr.split('-');
             var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1);
             var monthName = d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-            
+
             var labelEl = document.getElementById('kpiMonthLabel');
             if (labelEl) labelEl.textContent = monthName;
             var tableTitle = document.getElementById('payrollTableTitle');
@@ -575,9 +535,11 @@
                     ? '<span class="badge bg-success"><i class="fas fa-check me-1"></i>Paid</span>' 
                     : '<span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>Pending</span>';
 
+                var maskedCprList = (window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(p.cpr, true) : (p.cpr || '-');
+                var maskedIbanList = (window.SaharaERP && window.SaharaERP.maskIban) ? window.SaharaERP.maskIban(p.iban_number, true) : (p.iban_number ? p.iban_number.slice(0, 4) + '****' + p.iban_number.slice(-4) : 'No IBAN');
                 var disbursalInfo = p.is_paid 
                     ? `<small class="text-muted d-block">Date: <strong>${p.payment_date || '-'}</strong></small><small class="text-muted d-block">${p.payment_method || 'Bank'}</small>` 
-                    : `<small class="text-danger d-block">Due: <strong>${p.salary_due_date || '-'}</strong></small><small class="text-muted font-monospace">${p.iban_number ? p.iban_number.slice(0, 10) + '...' : 'No IBAN'}</small>`;
+                    : `<small class="text-danger d-block">Due: <strong>${p.salary_due_date || '-'}</strong></small><small class="text-muted font-monospace">${p.iban_number ? maskedIbanList : 'No IBAN'}</small>`;
 
                 var carsCountBadge = `<button class="btn btn-xs btn-outline-primary py-1 px-2.5 fw-bold" onclick="showCarsSoldAudit(${idx})" style="font-size: 13px; border-radius: 6px;">
                     ${p.cars_sold_count || 0} Cars <i class="fas fa-external-link-alt ms-1" style="font-size: 12px;"></i>
@@ -599,7 +561,7 @@
                 tr.innerHTML = `
                     <td class="ps-3.5 py-2.5 text-start">
                         <div class="fw-bold text-dark" style="font-size: 13.5px;">${p.staff_name}</div>
-                        <div class="text-muted font-monospace" style="font-size: 11.5px;">${p.staff_id} &bull; CPR: ${p.cpr || '-'}</div>
+                        <div class="text-muted font-monospace" style="font-size: 11.5px;">${p.staff_id} &bull; CPR: ${maskedCprList}</div>
                     </td>
                     <td class="py-2.5 text-start">
                         <div class="d-flex flex-column align-items-start gap-1">
@@ -698,8 +660,8 @@
             document.getElementById('disburseStaffName').textContent = p.staff_name;
             document.getElementById('disburseStaffIdRole').textContent = `${p.staff_id} &bull; ${p.role}`;
             document.getElementById('disburseAmountDisplay').textContent = `BHD ${Number(p.net_salary || 0).toFixed(3)}`;
-            document.getElementById('disburseStaffCpr').textContent = p.cpr || '-';
-            document.getElementById('disburseStaffIban').textContent = p.iban_number || 'N/A';
+            document.getElementById('disburseStaffCpr').textContent = (window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(p.cpr, false) : (p.cpr || '-');
+            document.getElementById('disburseStaffIban').textContent = (window.SaharaERP && window.SaharaERP.maskIban) ? window.SaharaERP.maskIban(p.iban_number, false) : (p.iban_number || 'N/A');
             document.getElementById('disburseStaffBank').textContent = p.bank_name || 'National Bank of Bahrain';
             document.getElementById('disbursePaymentDate').value = new Date().toISOString().slice(0, 10);
             document.getElementById('disburseReferenceNo').value = `PAY-${Date.now().toString().slice(-6)}`;
@@ -818,9 +780,9 @@
                         <p class="mb-1"><strong>Voucher No:</strong> ${p.reference_no || 'PAY-' + p.salary_id}</p>
                         <p class="mb-1"><strong>Payment Date:</strong> ${p.payment_date || '-'}</p>
                         <p class="mb-1"><strong>Employee:</strong> ${p.staff_name} (${p.staff_id})</p>
-                        <p class="mb-1"><strong>CPR / ID:</strong> ${p.cpr || '-'}</p>
+                        <p class="mb-1"><strong>CPR / ID:</strong> ${(window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(p.cpr, false) : (p.cpr || '-')}</p>
                         <p class="mb-1"><strong>Payment Method:</strong> ${p.payment_method || 'Bank Transfer'}</p>
-                        <p class="mb-1"><strong>Bank / IBAN:</strong> ${p.bank_name || 'NBB'} &bull; ${p.iban_number || '-'}</p>
+                        <p class="mb-1"><strong>Bank / IBAN:</strong> ${p.bank_name || 'NBB'} &bull; ${(window.SaharaERP && window.SaharaERP.maskIban) ? window.SaharaERP.maskIban(p.iban_number, false) : (p.iban_number || '-')}</p>
                         <hr class="my-2">
                         <div class="d-flex justify-content-between fs-6 fw-bold text-dark">
                             <span>TOTAL NET PAID:</span>
@@ -863,11 +825,11 @@
                             <p style="margin:3px 0;"><strong>Staff Name:</strong> ${p.staff_name}</p>
                             <p style="margin:3px 0;"><strong>Staff ID:</strong> <span style="font-family:monospace; color:#2563eb;">${p.staff_id}</span></p>
                             <p style="margin:3px 0;"><strong>Designation:</strong> ${p.role || 'Sales Associate'}</p>
-                            <p style="margin:3px 0;"><strong>CPR / ID:</strong> ${p.cpr || '-'}</p>
+                            <p style="margin:3px 0;"><strong>CPR / ID:</strong> ${(window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(p.cpr, false) : (p.cpr || '-')}</p>
                         </div>
                         <div>
                             <p style="margin:3px 0;"><strong>Bank Name:</strong> ${p.bank_name || 'National Bank of Bahrain'}</p>
-                            <p style="margin:3px 0;"><strong>IBAN:</strong> <span style="font-family:monospace;">${p.iban_number || 'N/A'}</span></p>
+                            <p style="margin:3px 0;"><strong>IBAN:</strong> <span style="font-family:monospace;">${(window.SaharaERP && window.SaharaERP.maskIban) ? window.SaharaERP.maskIban(p.iban_number, false) : (p.iban_number || 'N/A')}</span></p>
                             <p style="margin:3px 0;"><strong>Payment Date:</strong> ${p.payment_date || p.salary_due_date || '-'}</p>
                             <p style="margin:3px 0;"><strong>Cars Sold This Month:</strong> <span class="badge bg-primary">${p.cars_sold_count || 0} Units</span></p>
                         </div>
@@ -972,11 +934,16 @@
                 confirmButtonColor: '#0f172a'
             }).then(function (result) {
                 if (result.isConfirmed) {
+                    var isArPrint = (window.SaharaI18n && window.SaharaI18n.isArabic()) || (localStorage.getItem('erp_lang') === 'ar');
                     var printWin = window.open('', '_blank', 'width=900,height=700');
                     if (!printWin) return;
-                    printWin.document.title = 'Payslip - ' + p.staff_name;
+                    printWin.document.title = (isArPrint ? 'قسيمة الراتب - ' : 'Payslip - ') + p.staff_name;
+                    if (printWin.document.documentElement) {
+                        printWin.document.documentElement.lang = isArPrint ? 'ar' : 'en';
+                        printWin.document.documentElement.dir = isArPrint ? 'rtl' : 'ltr';
+                    }
                     var style = printWin.document.createElement('style');
-                    style.textContent = '@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; padding: 20px; } table { width: 100%; border-collapse: collapse; } }';
+                    style.textContent = '@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; padding: 20px; direction: ' + (isArPrint ? 'rtl' : 'ltr') + '; text-align: ' + (isArPrint ? 'right' : 'left') + '; } table { width: 100%; border-collapse: collapse; } } body { font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; direction: ' + (isArPrint ? 'rtl' : 'ltr') + '; text-align: ' + (isArPrint ? 'right' : 'left') + '; }';
                     printWin.document.head.appendChild(style);
                     printWin.document.body.innerHTML = document.getElementById('printPayrollPayslipDossier').outerHTML;
                     setTimeout(function () {

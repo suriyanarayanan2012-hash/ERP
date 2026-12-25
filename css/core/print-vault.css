@@ -1,0 +1,208 @@
+/* Sahara Motors ERP - Executive Landscape Modal, Print System & Secret Vault Stealth Guard */
+/* ==========================================================================
+   12. Executive Landscape Modal & Print System
+   ========================================================================== */
+
+#saharaLandscapeModal .modal-dialog {
+    max-width: 960px !important;
+    width: 94% !important;
+    margin: 1.5rem auto !important;
+}
+
+#saharaLandscapeModal .modal-content {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.22) !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+}
+
+#saharaLandscapeModal .modal-header {
+    background: #ffffff !important;
+    border-bottom: 1.5px solid #e2e8f0 !important;
+    border-left: 4.5px solid #2563eb !important;
+    padding: 1.15rem 1.5rem !important;
+}
+
+#saharaLandscapeModal .modal-title {
+    color: #0f172a !important;
+    font-size: 1.2rem !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.2px;
+}
+
+#saharaLandscapeModal #saharaLandscapeModalSubtitle {
+    color: #64748b !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+}
+
+#saharaLandscapeModal .btn-close {
+    filter: none !important;
+    opacity: 0.65;
+    transition: opacity 0.15s ease;
+}
+
+#saharaLandscapeModal .btn-close:hover {
+    opacity: 1;
+}
+
+.erp-modal-icon-badge {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1.5px solid #bfdbfe;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#saharaLandscapeModal .modal-body {
+    background-color: #f8fafc !important;
+    padding: 1.25rem 1.5rem !important;
+    overflow-x: hidden !important; /* CRITICAL: Eliminates horizontal scrollbar */
+    overflow-y: auto !important;
+    max-height: calc(85vh - 130px) !important;
+}
+
+#saharaLandscapeModal .modal-body .row {
+    margin-left: -0.5rem !important;
+    margin-right: -0.5rem !important;
+}
+
+#saharaLandscapeModal .modal-body .row > [class*='col-'] {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+}
+
+#saharaLandscapeModal .card {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+}
+
+#saharaLandscapeModal .card-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding: 0.75rem 1rem !important;
+    font-weight: 750 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.4px !important;
+    color: #1e293b !important;
+}
+
+.erp-modal-table {
+    margin-bottom: 0 !important;
+    width: 100% !important;
+    table-layout: fixed !important; /* CRITICAL: Table strictly respects column widths */
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.erp-modal-table tr {
+    border-bottom: 1px solid #f1f5f9 !important;
+    transition: background-color 0.1s ease;
+}
+
+.erp-modal-table tr:last-child {
+    border-bottom: none !important;
+}
+
+.erp-modal-table tr:hover {
+    background-color: #f8fafc !important;
+}
+
+.erp-modal-th,
+.erp-modal-table th {
+    background-color: transparent !important;
+    color: #64748b !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    padding: 0.65rem 0.95rem !important;
+    width: 38% !important;
+    max-width: 38% !important;
+    vertical-align: middle !important;
+    border: none !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.3px !important;
+}
+
+.erp-modal-td,
+.erp-modal-table td {
+    color: #0f172a !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    padding: 0.65rem 0.95rem !important;
+    width: 62% !important;
+    max-width: 62% !important;
+    vertical-align: middle !important;
+    border: none !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+}
+
+.erp-modal-table tr:last-child th,
+.erp-modal-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+#saharaLandscapeModal .modal-footer {
+    background-color: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    padding: 0.85rem 1.5rem !important;
+}
+
+
+/* ==========================================================================
+   21. Sahara Motors Secret Executive Vault Stealth Guard
+   ========================================================================== */
+#saharaBrandLogo, #saharaMobileBrandLogo {
+    cursor: pointer !important;
+    position: relative;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+#saharaBrandLogo:hover, #saharaMobileBrandLogo:hover {
+    opacity: 0.95;
+}
+#saharaBrandLogo:active, #saharaMobileBrandLogo:active {
+    transform: scale(0.98);
+}
+.sahara-official-logo {
+    max-width: 175px !important;
+    height: auto !important;
+    max-height: 48px !important;
+    object-fit: contain !important;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+#saharaBrandLogo:hover .sahara-official-logo {
+    transform: scale(1.02);
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6));
+}
+.sahara-mobile-logo {
+    max-height: 32px !important;
+    max-width: 140px !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+.vault-unlocked .sahara-official-logo {
+    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.6)) !important;
+}
+.vault-unlocked .brand-text-sahara::after {
+    content: " •";
+    color: #10b981;
+    font-size: 14px;
+    font-weight: 900;
+    margin-left: 2px;
+}
+

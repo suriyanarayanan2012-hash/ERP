@@ -192,10 +192,28 @@
         }
 
         function renderAllAccountingLedgers() {
-            const ourAccounts = JSON.parse(localStorage.getItem('our_account_data')) || [];
-            const govVats = JSON.parse(localStorage.getItem('gov_vat_data')) || [];
-            const settlements = JSON.parse(localStorage.getItem('owner_settlement_data')) || [];
+            const allSales = JSON.parse(localStorage.getItem('sale_data')) || [];
+            const cancelledSaleIds = new Set(
+                allSales
+                    .filter(s => String(s.status || '').toLowerCase() === 'cancelled' || String(s.payment_status || '').toLowerCase() === 'cancelled')
+                    .map(s => String(s.sale_id || ''))
+                    .filter(Boolean)
+            );
+            const isNotCancelledEntry = (item) => {
+                if (!item) return false;
+                if (String(item.sale_status || '').toLowerCase() === 'cancelled' || String(item.payment_status || '').toLowerCase() === 'cancelled') return false;
+                if (item.sale_id && cancelledSaleIds.has(String(item.sale_id))) return false;
+                return true;
+            };
+
+            const ourAccounts = (JSON.parse(localStorage.getItem('our_account_data')) || []).filter(isNotCancelledEntry);
+            const govVats = (JSON.parse(localStorage.getItem('gov_vat_data')) || []).filter(isNotCancelledEntry);
+            const settlements = (JSON.parse(localStorage.getItem('owner_settlement_data')) || []).filter(isNotCancelledEntry);
             const pettyCash = JSON.parse(localStorage.getItem('petty_cash_data')) || [];
+
+            const maskCprVal = (val) => (window.SaharaERP && typeof window.SaharaERP.maskCpr === 'function')
+                ? window.SaharaERP.maskCpr(val)
+                : (val ? String(val) : '-');
 
             // 1. Calculate and update KPI Cards
             let totalInternalProfit = 0;
@@ -208,8 +226,10 @@
             let totalGovMargin = 0;
             let totalGovVat = 0;
             govVats.forEach(item => {
-                totalGovMargin += (parseFloat(item.taxable_amount) || 0);
-                totalGovVat += (parseFloat(item.vat_amount) || 0);
+                const margin = parseFloat(item.taxable_amount !== undefined ? item.taxable_amount : item.taxable_margin) || 0;
+                const vat = parseFloat(item.vat_amount) || 0;
+                totalGovMargin += margin;
+                totalGovVat += vat;
             });
             const kpiGovMarginEl = document.getElementById('kpiGovMargin');
             if (kpiGovMarginEl) kpiGovMarginEl.textContent = 'BHD ' + formatBhd(totalGovMargin);
@@ -252,7 +272,7 @@
 
                         return `
                             <tr>
-                                <td class="ps-4 fw-bold font-monospace" style="color: #0f172a; font-size: 13px;">${item.entry_id}</td>
+                                <td class="ps-4 fw-bold font-monospace" style="color: #0f172a; font-size: 13px;">${item.entry_id || item.sale_id || '-'}</td>
                                 <td class="font-monospace text-dark" style="font-size: 13px;">${item.date || '-'}</td>
                                 <td>${badge}</td>
                                 <td>
@@ -261,7 +281,7 @@
                                 </td>
                                 <td>
                                     <div class="fw-bold text-dark" style="font-size: 13px;">${item.buyer_name || '-'}</div>
-                                    <div class="text-muted d-flex align-items-center gap-1" style="font-size: 12px;"><i class="bi bi-telephone text-muted" style="font-size: 11px;"></i> ${item.buyer_phone || item.buyer_cpr || ''}</div>
+                                    <div class="text-muted d-flex align-items-center gap-1" style="font-size: 12px;"><i class="bi bi-telephone text-muted" style="font-size: 11px;"></i> ${item.buyer_phone || maskCprVal(item.buyer_cpr) || ''}</div>
                                 </td>
                                 <td class="text-end">
                                     <span class="badge px-3 py-1.5 font-monospace fw-bold" style="background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; font-size: 13px; border-radius: 6px;">BHD ${formatBhd(item.sold_price)}</span>
@@ -294,9 +314,13 @@
                     govTbody.innerHTML = '<tr><td colspan="13" class="text-center py-4 text-muted">No statutory VAT entries found.</td></tr>';
                 } else {
                     govTbody.innerHTML = govVats.map((item, idx) => {
+                        const refId = item.entry_id || item.vat_id || item.sale_id || '-';
+                        const taxableVal = parseFloat(item.taxable_amount !== undefined ? item.taxable_amount : item.taxable_margin) || 0;
+                        const vatVal = parseFloat(item.vat_amount) || 0;
+                        const profitInclVat = parseFloat(item.net_profit_incl_vat !== undefined ? item.net_profit_incl_vat : item.profit_incl_vat) || (taxableVal + vatVal);
                         return `
                             <tr>
-                                <td class="ps-4 fw-bold font-monospace" style="color: #0f172a; font-size: 13px;">${item.entry_id}</td>
+                                <td class="ps-4 fw-bold font-monospace" style="color: #0f172a; font-size: 13px;">${refId}</td>
                                 <td class="font-monospace text-dark" style="font-size: 13px;">${item.date || '-'}</td>
                                 <td>
                                     <div class="fw-bold text-dark" style="font-size: 13.5px;">${item.vehicle_details || item.vehicle_stock_no || '-'}</div>
@@ -307,11 +331,11 @@
                                 </td>
                                 <td class="text-end font-monospace text-dark fw-bold" style="font-size: 13px;">BHD ${formatBhd(item.sold_price)}</td>
                                 <td class="text-end font-monospace text-muted" style="font-size: 13px;">BHD ${formatBhd(item.for_owner)}</td>
-                                <td class="text-end font-monospace fw-bold text-primary" style="font-size: 13px;">BHD ${formatBhd(item.taxable_amount)}</td>
-                                <td class="text-end font-monospace fw-bold text-danger" style="font-size: 13px;">BHD ${formatBhd(item.vat_amount)}</td>
+                                <td class="text-end font-monospace fw-bold text-primary" style="font-size: 13px;">BHD ${formatBhd(taxableVal)}</td>
+                                <td class="text-end font-monospace fw-bold text-danger" style="font-size: 13px;">BHD ${formatBhd(vatVal)}</td>
                                 <td class="text-end font-monospace text-muted" style="font-size: 13px;">BHD ${formatBhd(item.transfer_fee)}</td>
                                 <td class="text-end font-monospace text-secondary fw-semibold" style="font-size: 13px;">BHD ${formatBhd(item.addition_ex)}</td>
-                                <td class="text-end font-monospace fw-bold text-dark" style="font-size: 13px;">BHD ${formatBhd(item.net_profit_incl_vat || (item.taxable_amount + item.vat_amount))}</td>
+                                <td class="text-end font-monospace fw-bold text-dark" style="font-size: 13px;">BHD ${formatBhd(profitInclVat)}</td>
                                 <td class="text-center">
                                     <span class="badge px-2.5 py-1.5" style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-weight: 600;"><i class="bi bi-patch-check-fill me-1"></i> NBR Compliant</span>
                                 </td>
@@ -338,7 +362,7 @@
                     settleTbody.innerHTML = '<tr><td colspan="12" class="text-center py-4 text-muted">No consignment owner settlements pending.</td></tr>';
                 } else {
                     settleTbody.innerHTML = settlements.map((item, idx) => {
-                        const st = (item.settlement_status || 'pending').toLowerCase();
+                        const st = (item.settlement_status || item.status || 'pending').toLowerCase();
                         let badge = '<span class="badge px-2.5 py-1.5" style="background: #fffbeb; color: #d97706; border: 1px solid #fde68a; font-weight: 700;">PENDING</span>';
                         if (st === 'settled' || st === 'paid') badge = '<span class="badge px-2.5 py-1.5" style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-weight: 700;">PAID IN FULL</span>';
                         else if (st === 'partial') badge = '<span class="badge px-2.5 py-1.5" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-weight: 700;">PARTIAL</span>';
@@ -348,7 +372,7 @@
                                 <td class="ps-4 fw-bold font-monospace" style="color: #0f172a; font-size: 13px;">${item.settlement_id}</td>
                                 <td><div class="fw-bold text-dark" style="font-size: 13px;">${item.owner_name || '-'}</div></td>
                                 <td>
-                                    <div class="font-monospace text-dark" style="font-size: 12px;">${item.owner_cpr || '-'}</div>
+                                    <div class="font-monospace text-dark" style="font-size: 12px;">${maskCprVal(item.owner_cpr)}</div>
                                     <small class="text-muted">${item.owner_phone || ''}</small>
                                 </td>
                                 <td>
@@ -614,15 +638,15 @@
             const matchedVeh = vehicles.find(v => (v.registration_no && v.registration_no === item.vehicle_reg_no) || (v.make && item.vehicle_details && item.vehicle_details.includes(v.make)));
             const matchedCust = customers.find(c => c.name && c.name.toLowerCase() === (item.buyer_name || '').toLowerCase());
 
-            const vinNumber = item.vin || (matchedVeh && (matchedVeh.chassis_no || matchedVeh.vin)) || 'KMHEC41ABP0892182';
-            const engineNumber = item.engine_no || (matchedVeh && matchedVeh.engine_no) || 'V6-3.0L-TURBO-7741';
-            const modelYear = item.vehicle_year || (matchedVeh && matchedVeh.year) || '2023';
-            const vehicleColor = item.color || (matchedVeh && matchedVeh.color) || 'Pearl Metallic White';
-            const vehicleMileage = item.mileage ? (item.mileage + ' km') : ((matchedVeh && matchedVeh.mileage) ? (matchedVeh.mileage + ' km') : '18,500 km');
+            const vinNumber = item.vin || (matchedVeh && (matchedVeh.chassis_no || matchedVeh.vin)) || '-';
+            const engineNumber = item.engine_no || (matchedVeh && matchedVeh.engine_no) || '-';
+            const modelYear = item.vehicle_year || (matchedVeh && matchedVeh.year) || '-';
+            const vehicleColor = item.color || (matchedVeh && matchedVeh.color) || '-';
+            const vehicleMileage = item.mileage ? (item.mileage + ' km') : ((matchedVeh && matchedVeh.mileage) ? (matchedVeh.mileage + ' km') : '-');
 
-            const buyerCpr = item.buyer_cpr || (matchedCust && matchedCust.cpr) || '880419201';
-            const buyerPhone = item.buyer_phone || (matchedCust && matchedCust.phone) || '+973 3948 1120';
-            const buyerAddress = item.buyer_address || (matchedCust && matchedCust.address) || 'Villa 14, Road 2804, Block 328, Manama';
+            const buyerCpr = item.buyer_cpr || (matchedCust && matchedCust.cpr) || '-';
+            const buyerPhone = item.buyer_phone || (matchedCust && matchedCust.phone) || '-';
+            const buyerAddress = item.buyer_address || (matchedCust && matchedCust.address) || '-';
 
             if (type === 'gov') {
                 const config = {
@@ -673,9 +697,9 @@
                                 ['Buyer CPR / ID No', buyerCpr],
                                 ['Buyer Phone Contact', buyerPhone],
                                 ['Buyer Address', buyerAddress],
-                                ['Consignor / Owner Name', item.owner_name || 'Consignment Client'],
-                                ['Consignor CPR / ID', item.owner_cpr || '760319402'],
-                                ['Consignor Contact Phone', item.owner_phone || '+973 3320 9918']
+                                ['Consignor / Owner Name', item.owner_name || '-'],
+                                ['Consignor CPR / ID', item.owner_cpr || '-'],
+                                ['Consignor Contact Phone', item.owner_phone || '-']
                             ]
                         },
                         {

@@ -54,7 +54,7 @@ class CustomerController extends Controller
         $validated = $request->validate([
             'customer_code' => 'required|string|unique:customers,customer_code',
             'full_name' => 'required|string|max:120',
-            'cpr' => 'required|string|max:30|unique:customers,cpr',
+            'cpr' => 'nullable|string|max:30|unique:customers,cpr',
             'phone' => 'required|string|max:30',
             'secondary_phone' => 'nullable|string|max:30',
             'email' => 'nullable|email|max:100',
@@ -62,7 +62,7 @@ class CustomerController extends Controller
             'customer_type' => 'nullable|string|max:30',
             'vat_registration_status' => 'nullable|string|max:40',
             'vat_number' => 'nullable|string|max:60',
-            'address' => 'required|string|min:3',
+            'address' => 'nullable|string|max:500',
             'address_type' => 'nullable|string|max:30',
             'building_number' => 'nullable|string|max:40',
             'road_number' => 'nullable|string|max:40',

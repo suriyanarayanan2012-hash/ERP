@@ -19,6 +19,11 @@ class CommissionService
     {
         $query = Sale::where('salesperson_id', $staff->id)
             ->where(function ($q) {
+                $q->whereNull('status')
+                  ->orWhereRaw("LOWER(status) != 'cancelled'");
+            })
+            ->whereRaw("LOWER(COALESCE(payment_status, '')) != 'cancelled'")
+            ->where(function ($q) {
                 $q->where('payment_status', 'Full Payment')
                   ->orWhere('payment_status', 'Paid');
             });

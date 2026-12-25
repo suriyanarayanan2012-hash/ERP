@@ -1,0 +1,56 @@
+/* Page-specific styles for admin-review.html. */
+
+        body { background-color: #f1f6fd !important; }main.content, .content {
+    background-color: #f1f6fd !important;
+}
+
+        .detail-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .card-header-custom {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 20px 28px;
+            color: #fff;
+        }
+        .meta-label { font-size: 11.5px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+        .meta-value { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+        .diff-json-box {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            padding: 18px;
+            border-radius: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .btn-cancel-red {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-cancel-red:hover { background-color: #b91c1c !important; }
+        .status-banner {
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 14.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status-banner.pending  { background: #fff7ed; border: 1.5px solid #fed7aa; color: #c2410c; }
+        .status-banner.approved { background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #15803d; }
+        .status-banner.rejected { background: #fef2f2; border: 1.5px solid #fecaca; color: #b91c1c; }
+        .action-footer {
+            background: #fff;
+            border-top: 1px solid #e2e8f0;
+            padding: 18px 28px;
+            border-radius: 0 0 16px 16px;
+        }

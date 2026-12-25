@@ -10,6 +10,8 @@ use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
@@ -24,26 +26,71 @@ class AdminController extends Controller
             'password' => 'required|string',
         ]);
 
-        $user = User::where('username', $validated['username'])
-                    ->orWhere('email', $validated['username'])
+        $loginKey = strtolower(trim($validated['username']));
+        $throttleKey = 'erp-login:' . $loginKey . '|' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            $minutes = max(1, (int) ceil($seconds / 60));
+
+            AuditLog::create([
+                'event_id' => 'EVT-' . time() . '-' . rand(100, 999),
+                'user_id' => null,
+                'username' => $loginKey,
+                'user_role' => 'guest',
+                'module' => 'auth',
+                'action' => 'login_locked',
+                'record_ref' => 'AUTH-' . $loginKey,
+                'details' => ['retry_after_seconds' => $seconds],
+                'ip_address' => $request->ip(),
+                'status' => 'LOCKED',
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => "Too many failed login attempts. Account locked for {$minutes} minute(s).",
+                'retry_after_seconds' => $seconds,
+            ], 429);
+        }
+
+        $user = User::where('username', $loginKey)
+                    ->orWhere('email', $loginKey)
                     ->first();
 
         if (!$user || !Hash::check($validated['password'], $user->password)) {
-            // Also fallback for demo password
-            if (!($user && ($validated['password'] === 'admin123' || $validated['password'] === 'secret123'))) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Invalid username or password.'
-                ], 401);
-            }
+            RateLimiter::hit($throttleKey, 900);
+            $remaining = RateLimiter::remaining($throttleKey, 5);
+
+            AuditLog::create([
+                'event_id' => 'EVT-' . time() . '-' . rand(100, 999),
+                'user_id' => $user ? $user->id : null,
+                'username' => $loginKey,
+                'user_role' => $user ? ($user->role ?? 'user') : 'unknown',
+                'module' => 'auth',
+                'action' => 'login_failed',
+                'record_ref' => $user ? ('USER-' . $user->id) : ('AUTH-' . $loginKey),
+                'details' => ['attempts_remaining' => $remaining],
+                'ip_address' => $request->ip(),
+                'status' => 'DENIED',
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => $remaining > 0
+                    ? "Invalid username or password. {$remaining} attempt(s) remaining before lockout."
+                    : 'Too many failed login attempts. Account locked for 15 minutes.',
+            ], 401);
         }
 
-        if ($user->status !== 'active') {
+        if (strtolower((string) ($user->status ?? 'active')) !== 'active') {
             return response()->json([
                 'success' => false,
                 'message' => 'This account has been suspended or deactivated. Contact Super Admin.'
             ], 403);
         }
+
+        RateLimiter::clear($throttleKey);
+        $user->update(['last_login_at' => now()]);
 
         // Record audit log
         AuditLog::create([
@@ -62,6 +109,7 @@ class AdminController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Authentication successful.',
+            'token' => hash_hmac('sha256', $user->id . '|' . ($user->username ?? 'user') . '|' . now()->timestamp, config('app.key', 'sahara-erp')),
             'user' => [
                 'id' => $user->id,
                 'username' => $user->username ?? 'admin',
@@ -117,7 +165,7 @@ class AdminController extends Controller
             'username' => 'required|string|max:60|unique:users,username',
             'staff_id' => 'nullable|string|max:60',
             'email' => 'required|email|max:120|unique:users,email',
-            'password' => 'required|string|min:4',
+            'password' => 'required|string|min:8',
             'role' => 'required|string|max:40',
             'phone' => 'nullable|string|max:30',
             'status' => 'nullable|string|in:active,suspended',
@@ -171,7 +219,7 @@ class AdminController extends Controller
             'username' => 'sometimes|string|max:60|unique:users,username,' . $user->id,
             'staff_id' => 'nullable|string|max:60',
             'email' => 'sometimes|email|max:120|unique:users,email,' . $user->id,
-            'password' => 'nullable|string|min:4',
+            'password' => 'nullable|string|min:8',
             'role' => 'sometimes|string|max:40',
             'phone' => 'nullable|string|max:30',
             'status' => 'sometimes|string|in:active,suspended',

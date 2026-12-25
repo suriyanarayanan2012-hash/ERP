@@ -10,12 +10,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     <meta name="description" content="Sahara Motors ERP Dashboard - Ads Register">
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
-    <link rel="manifest" href="../assets/img/favicon/site.webmanifest">
-    <link rel="mask-icon" href="../assets/img/favicon/safari-pinned-tab.svg" color="#ffffff">
-    <meta name="msapplication-TileColor" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<link rel="manifest" href="../assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
     <!-- Sweet Alert -->
     <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
@@ -23,105 +20,23 @@
     <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
     <!-- Volt CSS -->
     <link type="text/css" href="../css/volt.css" rel="stylesheet">
-    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
+    <link rel="stylesheet" href="../css/pages/tables/advertisement-tables.css">
+    <link rel="shortcut icon" href="../assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="../assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
-<style>
-    #sidebarMenu,
-    #sidebarMenu .sidebar-inner,
-    #sidebarMenu .simplebar-content,
-    #sidebarMenu .simplebar-content-wrapper {
-        overflow-x: hidden !important;
-    }
 
-    .expired-row {
-        background-color: rgba(239, 68, 68, 0.05) !important;
-        border-left: 4px solid #ef4444 !important;
-    }
-
-    .repost-row {
-        background-color: rgba(245, 158, 11, 0.04) !important;
-        border-left: 4px solid #f59e0b !important;
-    }
-
-    .platform-badge {
-        font-size: 10.5px;
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-weight: 600;
-        display: inline-block;
-        margin: 1px;
-        background-color: #f1f5f9;
-        color: #334155;
-        border: 1px solid #cbd5e1;
-        white-space: nowrap;
-    }
-
-    .platform-icon-pill {
-        width: 32px;
-        height: 32px;
-        border-radius: 7px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 16px;
-        border: 1px solid #e2e8f0;
-        background-color: #f8fafc;
-        transition: transform 0.15s ease;
-    }
-
-    .platform-icon-pill:hover {
-        transform: translateY(-1px);
-    }
-
-    #adTable th,
-    #adTable td {
-        padding: 8px 10px !important;
-        font-size: 12.5px;
-        vertical-align: middle;
-        white-space: nowrap;
-    }
-
-    #adTable .btn-action-square {
-        width: 34px;
-        height: 34px;
-        font-size: 15px;
-    }
-
-    .platform-label-edit {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 8px 12px;
-        border: 2px solid #e2e8f0;
-        border-radius: 6px;
-        cursor: pointer;
-        font-weight: bold;
-        font-size: 0.8rem;
-        transition: all 0.2s ease;
-        background-color: #fff;
-        color: #4a5568;
-        text-align: center;
-        height: 100%;
-    }
-
-    .platform-checkbox-edit {
-        display: none;
-    }
-
-    .platform-checkbox-edit:checked + .platform-label-edit {
-        border-color: #2563eb;
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1.5px solid #1e40af;
-        color: #fff;
-    }
-</style>
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="../assets/js/components/erp-shell-loader.js"></script>
+    <script src="../assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <!-- Top Modern Search & User Profile Bar -->
@@ -247,6 +162,7 @@
                             <th>PLATFORMS <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
                             <th>ASSIGNED STAFF <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
                             <th class="text-end">BUDGET (BHD) <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
+                            <th class="text-end">LEADS / CPL / ROI</th>
                             <th class="text-center">STATUS <span class="text-muted ms-1" style="font-size: 11px;">⇅</span></th>
                             <th class="text-center pe-4">ACTION</th>
                         </tr>
@@ -300,7 +216,7 @@
                 <form id="editForm">
                     <div class="modal-body p-4">
                         <input type="hidden" name="ad_id" id="editAdId">
-                        
+
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <label class="form-label fw-bold">Ad Display Name</label>
@@ -500,7 +416,7 @@
                 if (curEdit && editStaff) editStaff.value = curEdit;
             }
             populateStaffDropdowns();
-            
+
             // Expiry helper
             function daysDiff(a, b) {
                 const x = new Date(a); const y = new Date(b);
@@ -530,7 +446,7 @@
                 const dynamicVehicles = JSON.parse(localStorage.getItem('vehicle_data')) || [];
                 const merged = [...staticVehicles];
                 const staticIds = new Set(staticVehicles.map(v => v.stock_no));
-                
+
                 dynamicVehicles.forEach(v => {
                     const id = v.stock_no || v.vehicle_id;
                     if (id && !staticIds.has(id)) {
@@ -555,7 +471,7 @@
                 }
                 const now = new Date();
                 now.setHours(0,0,0,0);
-                
+
                 if (ad.end_date) {
                     const expiry = new Date(ad.end_date);
                     expiry.setHours(0,0,0,0);
@@ -575,7 +491,7 @@
 
             function renderTable() {
                 let list = getAdsData();
-                
+
                 // Expiry and Repost state dynamic sync check
                 list = list.map(ad => {
                     const nextStatus = processExpiryStatus(ad);
@@ -665,9 +581,12 @@
                     paginationInfo.textContent = `Showing 1 to ${filtered.length} of ${filtered.length} entries (Total: ${list.length})`;
                 }
 
+                const allLeadsForRoi = JSON.parse(localStorage.getItem('lead_data') || '[]') || [];
+                const allSalesForRoi = JSON.parse(localStorage.getItem('sale_data') || '[]') || [];
+
                 filtered.forEach(ad => {
                     const tr = document.createElement('tr');
-                    
+
                     // Expiry alert row warning decoration
                     if (ad.status === 'Expired') {
                         tr.classList.add('expired-row');
@@ -737,6 +656,18 @@
                     const endDateFmt = ad.end_date ? String(ad.end_date).slice(0, 10) : '-';
                     const reAdDateFmt = ad.re_ad_date ? String(ad.re_ad_date).slice(0, 10) : 'N/A';
 
+                    const budgetNum = parseFloat(ad.budget) || 0;
+                    const linkedLeads = allLeadsForRoi.filter(l => l.linked_ad_id && l.linked_ad_id === ad.ad_id);
+                    const totalLeads = Math.max(parseInt(ad.leads_generated, 10) || 0, linkedLeads.length);
+                    const cpl = totalLeads > 0 ? (budgetNum / totalLeads) : 0;
+                    const wonLeadCustIds = new Set(linkedLeads.filter(l => String(l.status || '').toLowerCase() === 'converted').map(l => String(l.customer_id || '')).filter(Boolean));
+                    const attributedSales = allSalesForRoi.filter(s => {
+                        if (String(s.status || '').toLowerCase() === 'cancelled') return false;
+                        return (s.vehicle_stock_no && ad.vehicle_stock_no && s.vehicle_stock_no === ad.vehicle_stock_no) || (s.customer_id && wonLeadCustIds.has(String(s.customer_id)));
+                    });
+                    const attributedProfit = attributedSales.reduce((acc, s) => acc + (parseFloat(s.net_profit || s.profit || 0) || 0), 0);
+                    const roiPct = budgetNum > 0 && attributedProfit > 0 ? (((attributedProfit - budgetNum) / budgetNum) * 100).toFixed(0) : null;
+
                     tr.innerHTML = `
                         <td class="ps-3 fw-bold text-primary">${ad.ad_id}</td>
                         <td><span class="badge bg-light text-dark border fw-bold" style="font-size: 11px; padding: 3px 6px;">${ad.vehicle_stock_no || '-'}</span></td>
@@ -753,7 +684,11 @@
                                 <i class="bi bi-person me-1 text-primary"></i> ${ad.responsible_person || 'N/A'}
                             </span>
                         </td>
-                        <td class="fw-bold text-end text-dark">${(parseFloat(ad.budget) || 0).toFixed(3)} BHD</td>
+                        <td class="fw-bold text-end text-dark">${budgetNum.toFixed(3)} BHD</td>
+                        <td class="text-end">
+                            <div class="fw-bold text-dark" style="font-size: 12px;">${totalLeads} Lead(s) &bull; CPL ${cpl.toFixed(2)}</div>
+                            <small class="${roiPct !== null ? 'text-success fw-bold' : 'text-muted'}" style="font-size: 11px;">${attributedSales.length} Deal(s)${roiPct !== null ? ' • ROI ' + roiPct + '%' : ''}</small>
+                        </td>
                         <td class="text-center">${getStatusBadge(ad.status)}</td>
                         <td class="text-center pe-3">
                             <div class="d-flex align-items-center justify-content-center gap-1.5">
@@ -827,27 +762,27 @@
                             <h4 class="fw-bold mb-3">${ad.display_name || 'N/A'}</h4>
 
                             <div class="row g-2 mb-3">
-                                <div class="col-6">
+                                <div class="col-12 col-sm-6">
                                     <small class="text-muted d-block">Vehicle Stock No</small>
                                     <strong class="text-dark">${ad.vehicle_stock_no}</strong>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-12 col-sm-6">
                                     <small class="text-muted d-block">Ad Status</small>
                                     ${getStatusBadge(ad.status)}
                                 </div>
-                                <div class="col-6 mt-2">
+                                <div class="col-12 col-sm-6 mt-2">
                                     <small class="text-muted d-block">Start Date</small>
                                     <strong class="text-dark">${ad.ad_start_date}</strong>
                                 </div>
-                                <div class="col-6 mt-2">
+                                <div class="col-12 col-sm-6 mt-2">
                                     <small class="text-muted d-block">Expiry Date</small>
                                     <strong class="text-dark">${ad.end_date}</strong>
                                 </div>
-                                <div class="col-6 mt-2">
+                                <div class="col-12 col-sm-6 mt-2">
                                     <small class="text-muted d-block">Next Repost Date</small>
                                     <strong class="text-warning">${ad.re_ad_date}</strong>
                                 </div>
-                                <div class="col-6 mt-2">
+                                <div class="col-12 col-sm-6 mt-2">
                                     <small class="text-muted d-block">Campaign Budget</small>
                                     <strong class="text-dark">${(ad.budget || 0).toFixed(3)} BHD</strong>
                                 </div>
@@ -857,32 +792,32 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <h5 class="fw-bold mb-3 border-bottom pb-1">Performance & Analytics</h5>
-                            
+
                             <div class="row g-2 mb-4 text-center">
-                                <div class="col-4 bg-light p-2 rounded">
+                                <div class="col-6 col-sm-4 bg-light p-2 rounded">
                                     <small class="text-muted d-block">VIEWS</small>
                                     <h4 class="mb-0 fw-bold">${ad.views || 0}</h4>
                                 </div>
-                                <div class="col-4 bg-light p-2 rounded">
+                                <div class="col-6 col-sm-4 bg-light p-2 rounded">
                                     <small class="text-muted d-block">INQUIRIES</small>
                                     <h4 class="mb-0 fw-bold">${ad.inquiries || 0}</h4>
                                 </div>
-                                <div class="col-4 bg-light p-2 rounded">
+                                <div class="col-6 col-sm-4 bg-light p-2 rounded">
                                     <small class="text-muted d-block">CALLS</small>
                                     <h4 class="mb-0 fw-bold">${ad.calls || 0}</h4>
                                 </div>
-                                <div class="col-4 bg-light p-2 rounded mt-2">
+                                <div class="col-6 col-sm-4 bg-light p-2 rounded mt-2">
                                     <small class="text-muted d-block">WA CLICKS</small>
                                     <h4 class="mb-0 fw-bold text-success">${ad.whatsapp_clicks || 0}</h4>
                                 </div>
-                                <div class="col-4 bg-light p-2 rounded mt-2">
+                                <div class="col-6 col-sm-4 bg-light p-2 rounded mt-2">
                                     <small class="text-muted d-block">LEADS</small>
                                     <h4 class="mb-0 fw-bold text-primary">${ad.leads_generated || 0}</h4>
                                 </div>
-                                <div class="col-4 bg-light p-2 rounded mt-2">
+                                <div class="col-6 col-sm-4 bg-light p-2 rounded mt-2">
                                     <small class="text-muted d-block">CONVERSION</small>
                                     <strong class="text-success small">${ad.sold_conversion || 'Active'}</strong>
                                 </div>
@@ -937,13 +872,13 @@
                 document.getElementById('editRepostDate').value = ad.re_ad_date || '';
                 document.getElementById('editStaff').value = ad.responsible_person || '';
                 document.getElementById('editBudget').value = ad.budget || 0.0;
-                
+
                 // Metrics
                 document.getElementById('editViews').value = ad.views || 0;
                 document.getElementById('editInquiries').value = ad.inquiries || 0;
                 document.getElementById('editWa').value = ad.whatsapp_clicks || 0;
                 document.getElementById('editLeads').value = ad.leads_generated || 0;
-                
+
                 // Remarks
                 document.getElementById('editRemarks').value = ad.remarks || '';
 

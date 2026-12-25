@@ -6,128 +6,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sahara Motors ERP - Sign In</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Sahara ERP">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0066ff">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/volt.css">
-    <link rel="stylesheet" href="css/erp-custom.css">
-    <style>
-        body {
-            min-height: 100vh;
-            background:
-                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
-                #f1f5f9 !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-        .login-card {
-            width: 100%;
-            max-width: 410px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07);
-            padding: 36px 32px 28px;
-        }
-        .login-brand-header {
-            text-align: center;
-            padding-bottom: 22px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .login-brand-header img {
-            max-width: 195px;
-            height: auto;
-            max-height: 58px;
-            object-fit: contain;
-            margin-bottom: 8px;
-        }
-        .login-subtitle {
-            font-size: 12.5px;
-            color: #64748b;
-            font-weight: 500;
-            letter-spacing: 0.2px;
-        }
-        .login-field {
-            display: flex;
-            align-items: center;
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 10px;
-            height: 46px;
-            padding: 0 12px;
-            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-        }
-        .login-field:focus-within {
-            background: #ffffff;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-        }
-        .login-field .field-icon {
-            color: #94a3b8;
-            font-size: 14px;
-            margin-right: 10px;
-            flex-shrink: 0;
-        }
-        .login-field input {
-            border: none !important;
-            background: transparent !important;
-            box-shadow: none !important;
-            outline: none !important;
-            width: 100%;
-            font-size: 14px;
-            color: #0f172a;
-            padding: 0;
-            height: 100%;
-        }
-        .login-field input::placeholder {
-            color: #94a3b8;
-            font-size: 13.5px;
-        }
-        .login-eye-btn {
-            border: none;
-            background: transparent;
-            color: #94a3b8;
-            padding: 4px 6px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: color 0.15s ease;
-        }
-        .login-eye-btn:hover {
-            color: #334155;
-        }
-        .login-submit-btn {
-            height: 46px;
-            border-radius: 10px !important;
-            font-size: 14.5px !important;
-            letter-spacing: 0.2px;
-        }
-        .login-footer-bar {
-            margin-top: 22px;
-            padding-top: 16px;
-            border-top: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-            color: #64748b;
-        }
-    </style>
+    <link rel="stylesheet" href="css/erp-custom.css?v=20261223_21">
+    <script>
+        (function () {
+            try {
+                var l = localStorage.getItem('erp_lang') === 'ar' ? 'ar' : 'en';
+                document.documentElement.lang = l;
+                document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+            } catch (e) {}
+            window.__saharaDeferredPrompt = null;
+            window.addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                window.__saharaDeferredPrompt = e;
+            });
+        })();
+    </script>
+    <link rel="stylesheet" href="css/pages/login.css?v=20261223_20">
 </head>
 <body>
     <div class="login-card">
+        <div class="login-lang-row">
+            <button type="button" id="loginLangToggle" class="btn btn-sm btn-outline-secondary fw-bold" style="border-radius: 7px; font-size: 11.5px; padding: 3px 9px; min-height: 26px; line-height: 1.2;" onclick="if(window.SaharaI18n){SaharaI18n.toggleLanguage();}" title="Switch English / Arabic UI">عربي</button>
+        </div>
         <div class="login-brand-header">
             <img src="assets/img/brand/sahara-motors-logo.png" alt="Sahara Motors W.L.L.">
             <div class="login-subtitle">Enterprise Resource Planning &bull; Kingdom of Bahrain</div>
         </div>
 
-        <h5 class="fw-bold text-dark mb-1" style="font-size: 18px;">Sign In</h5>
-        <p class="text-muted mb-4" style="font-size: 13px;">Enter your username and password to continue.</p>
+        <h5 class="fw-bold text-dark mb-1 login-heading" style="font-size: 18px;">Sign In</h5>
+        <p class="text-muted mb-3 login-lead" style="font-size: 13px;">Enter your username and password to continue.</p>
 
         <div id="loginErrorBox" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert" style="border-radius: 10px;"></div>
+        <div id="loginOfflineBar" class="alert alert-warning py-2 px-3 small mb-3 align-items-center justify-content-between gap-2" role="alert" style="display: none; border-radius: 10px;">
+            <span><i class="fas fa-wifi me-1"></i> <span id="loginOfflineBarText">No internet connection — connect for live access, or sign in for cached View Mode.</span></span>
+            <button type="button" class="btn btn-sm btn-warning fw-bold px-2 py-1" style="font-size: 11px; white-space: nowrap;" onclick="checkLoginConnectivity(true)">Retry</button>
+        </div>
 
         <form id="erpLoginForm">
             <div class="mb-3">
@@ -153,17 +78,203 @@
         </form>
 
         <div class="login-footer-bar">
-            <span>Demo: <strong class="text-dark">admin</strong> / <strong class="text-dark">admin123</strong></span>
-            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2.5" style="min-height: 28px; font-size: 11.5px !important; border-radius: 7px !important;" onclick="fillDefaultAdmin()">Quick Fill</button>
+            <span class="text-muted">Authorized showroom personnel only</span>
+            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" style="font-size: 12px !important; min-height: auto;" onclick="showForgotPasswordHelp()">Forgot password?</button>
+        </div>
+
+        <div id="loginPwaInstallWrap" class="mt-3 text-center" style="display: none;">
+            <button type="button" id="loginPwaInstallBtn" class="btn btn-sm btn-outline-primary w-100 fw-semibold" style="border-radius: 9px; font-size: 12.5px;" onclick="handleLoginPwaInstall()">
+                <i class="fas fa-mobile-alt me-1"></i> Install Mobile / Desktop App
+            </button>
+            <div id="loginPwaGuideBox" class="alert alert-info text-start small mt-2 mb-0 d-none" style="border-radius: 10px; font-size: 12px; line-height: 1.5;"></div>
+        </div>
+
+        <div class="login-powered-by mt-3 pt-2 border-top text-center" style="border-color: #f1f5f9 !important;">
+            <a href="https://dhanam-technologies.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none d-inline-flex flex-column align-items-center gap-1" title="Dhanam Technologies">
+                <span class="text-muted" style="font-size: 10px; letter-spacing: 0.3px;">Powered by &bull; <strong id="loginAppVersion">v2026.12.25.1</strong></span>
+                <img src="assets/img/brand/dhanam-technologies-logo.png" alt="Dhanam Technologies" style="height: 19px; width: auto; max-width: 150px; object-fit: contain;">
+            </a>
         </div>
     </div>
 
-    <script src="assets/js/erp-api.js"></script>
-    <script src="assets/js/erp-auth.js?v=20261125"></script>
+    <script src="assets/js/erp-i18n.js?v=20261223"></script>
+    <script src="assets/js/erp-api.js?v=20261223_2"></script>
+    <script src="assets/js/erp-auth.js?v=20261223_2"></script>
     <script>
-        function fillDefaultAdmin() {
-            document.getElementById('loginUsername').value = 'admin';
-            document.getElementById('loginPassword').value = 'admin123';
+        let _deferredLoginPwaPrompt = window.__saharaDeferredPrompt || null;
+        let _loginRelatedAppInstalled = false;
+        function isLoginIosDevice() {
+            const ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+            return ((/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.MSStream);
+        }
+        function isLoginPwaStandalone() {
+            return (window.matchMedia && (
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.matchMedia('(display-mode: minimal-ui)').matches ||
+                window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+                window.matchMedia('(display-mode: fullscreen)').matches
+            )) || window.navigator.standalone === true ||
+                (typeof window.locationbar !== 'undefined' && window.locationbar && window.locationbar.visible === false) ||
+                /[?&](app|desktop)=1\b/i.test(window.location.search || '');
+        }
+        function shouldHideLoginInstall() {
+            if (isLoginIosDevice() || isLoginPwaStandalone() || _loginRelatedAppInstalled) return true;
+            if (_deferredLoginPwaPrompt) return false;
+            try { if (localStorage.getItem('sahara_pwa_installed') === '1') return true; } catch (e) {}
+            return !isLoginMobileEnv();
+        }
+        function isLoginMobileEnv() {
+            const ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+            return /Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth < 992;
+        }
+        function dismissLoginPwaPopup() {
+            try { sessionStorage.setItem('sahara_pwa_banner_dismissed', '1'); } catch (e) {}
+            const el = document.getElementById('loginPwaFloatingBanner');
+            if (el) el.remove();
+        }
+        function showLoginPwaPopup(force) {
+            if (shouldHideLoginInstall()) return;
+            if (!force) {
+                try { if (sessionStorage.getItem('sahara_pwa_banner_dismissed') === '1') return; } catch (e) {}
+                if (!isLoginMobileEnv() && !_deferredLoginPwaPrompt) return;
+            }
+            const existing = document.getElementById('loginPwaFloatingBanner');
+            if (existing) {
+                const btn = existing.querySelector('#loginPwaBannerAction');
+                const descEl = existing.querySelector('#loginPwaBannerDesc');
+                const isArBtn = (window.SaharaI18n && window.SaharaI18n.isArabic()) || document.documentElement.lang === 'ar';
+                if (btn) btn.textContent = isArBtn ? (_deferredLoginPwaPrompt ? 'تثبيت الآن' : 'كيفية التثبيت') : (_deferredLoginPwaPrompt ? 'Install Now' : 'Install App');
+                if (descEl) descEl.textContent = isArBtn
+                    ? (_deferredLoginPwaPrompt ? 'تثبيت سريع كتطبيق على الهاتف' : 'من قائمة المتصفح اختر تثبيت التطبيق')
+                    : (_deferredLoginPwaPrompt ? 'Quick install on your home screen' : 'Tap to install on your home screen');
+                return;
+            }
+            const isAr = (window.SaharaI18n && window.SaharaI18n.isArabic()) || document.documentElement.lang === 'ar';
+            const el = document.createElement('div');
+            el.id = 'loginPwaFloatingBanner';
+            el.dir = isAr ? 'rtl' : 'ltr';
+            el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:14px;max-width:440px;margin:0 auto;background:#0f172a;color:#ffffff;border-radius:14px;padding:12px 14px;box-shadow:0 16px 40px rgba(2,6,23,0.45);z-index:10050;border:1px solid rgba(255,255,255,0.12);';
+            const desc = isAr
+                ? (_deferredLoginPwaPrompt ? 'تثبيت سريع كتطبيق على الهاتف' : 'افتح قائمة المتصفح واختر تثبيت التطبيق')
+                : (_deferredLoginPwaPrompt ? 'Quick install on your home screen' : 'Tap to add app to your home screen');
+            const btnTxt = isAr
+                ? (_deferredLoginPwaPrompt ? 'تثبيت الآن' : 'تثبيت')
+                : (_deferredLoginPwaPrompt ? 'Install Now' : 'Install App');
+            el.innerHTML =
+                '<div style="display:flex;align-items:center;gap:10px;">' +
+                    '<img src="assets/img/favicon/android-chrome-192x192.png?v=20261225_1" alt="Sahara ERP" style="width:40px;height:40px;border-radius:10px;background:#fff;padding:2px;flex-shrink:0;">' +
+                    '<div style="flex:1;min-width:0;">' +
+                        '<div style="font-weight:700;font-size:13.5px;line-height:1.25;">' + (isAr ? 'تثبيت تطبيق سيارات الصحراء ERP' : 'Install Sahara Motors ERP App') + '</div>' +
+                        '<div id="loginPwaBannerDesc" style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">' + desc + '</div>' +
+                    '</div>' +
+                    '<button type="button" id="loginPwaBannerAction" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">' + btnTxt + '</button>' +
+                    '<button type="button" id="loginPwaBannerClose" aria-label="Close" style="background:transparent;color:#94a3b8;border:none;font-size:18px;line-height:1;padding:4px 6px;cursor:pointer;">&times;</button>' +
+                '</div>';
+            document.body.appendChild(el);
+            document.getElementById('loginPwaBannerAction').addEventListener('click', function () {
+                dismissLoginPwaPopup();
+                handleLoginPwaInstall();
+            });
+            document.getElementById('loginPwaBannerClose').addEventListener('click', dismissLoginPwaPopup);
+        }
+
+        function syncLoginInstallVisibility() {
+            const wrap = document.getElementById('loginPwaInstallWrap');
+            if (wrap) wrap.style.display = shouldHideLoginInstall() ? 'none' : '';
+            if (isLoginIosDevice() || isLoginPwaStandalone() || _loginRelatedAppInstalled) {
+                dismissLoginPwaPopup();
+            }
+        }
+
+        (function initLoginPwa() {
+            if (_deferredLoginPwaPrompt) {
+                _loginRelatedAppInstalled = false;
+                try { localStorage.removeItem('sahara_pwa_installed'); } catch (e) {}
+            }
+            syncLoginInstallVisibility();
+            if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            }
+            if (typeof navigator !== 'undefined' && typeof navigator.getInstalledRelatedApps === 'function') {
+                navigator.getInstalledRelatedApps().then(function (apps) {
+                    if (Array.isArray(apps) && apps.length > 0) {
+                        _loginRelatedAppInstalled = true;
+                        try { localStorage.setItem('sahara_pwa_installed', '1'); } catch (e) {}
+                    } else if (!isLoginPwaStandalone()) {
+                        _loginRelatedAppInstalled = false;
+                        try { localStorage.removeItem('sahara_pwa_installed'); } catch (e) {}
+                    }
+                    syncLoginInstallVisibility();
+                    if (!shouldHideLoginInstall() && isLoginMobileEnv()) {
+                        showLoginPwaPopup(false);
+                    }
+                }).catch(function () {});
+            }
+            window.addEventListener('beforeinstallprompt', function (e) {
+                if (isLoginIosDevice() || isLoginPwaStandalone()) return;
+                e.preventDefault();
+                _deferredLoginPwaPrompt = e;
+                window.__saharaDeferredPrompt = e;
+                _loginRelatedAppInstalled = false;
+                try { localStorage.removeItem('sahara_pwa_installed'); } catch (err) {}
+                syncLoginInstallVisibility();
+                showLoginPwaPopup(false);
+            });
+            window.addEventListener('appinstalled', function () {
+                _deferredLoginPwaPrompt = null;
+                window.__saharaDeferredPrompt = null;
+                _loginRelatedAppInstalled = true;
+                try { localStorage.setItem('sahara_pwa_installed', '1'); } catch (e) {}
+                syncLoginInstallVisibility();
+            });
+            setTimeout(function () {
+                if (!shouldHideLoginInstall() && (isLoginMobileEnv() || _deferredLoginPwaPrompt)) {
+                    showLoginPwaPopup(false);
+                }
+            }, 900);
+        })();
+
+        async function handleLoginPwaInstall() {
+            if (isLoginIosDevice() || isLoginPwaStandalone()) {
+                syncLoginInstallVisibility();
+                return;
+            }
+            const promptEvt = _deferredLoginPwaPrompt || window.__saharaDeferredPrompt;
+            if (promptEvt) {
+                promptEvt.prompt();
+                const choice = await promptEvt.userChoice.catch(function () {});
+                if (choice && choice.outcome === 'accepted') {
+                    _loginRelatedAppInstalled = true;
+                    try { localStorage.setItem('sahara_pwa_installed', '1'); } catch (e) {}
+                }
+                _deferredLoginPwaPrompt = null;
+                window.__saharaDeferredPrompt = null;
+                syncLoginInstallVisibility();
+                return;
+            }
+            const guide = document.getElementById('loginPwaGuideBox');
+            if (guide) {
+                const isAr = (window.SaharaI18n && window.SaharaI18n.isArabic()) || document.documentElement.lang === 'ar';
+                guide.innerHTML = isAr
+                    ? '<b>لتثبيت التطبيق:</b> افتح قائمة المتصفح (<b>&vellip;</b>) واضغط <b>تثبيت التطبيق</b> أو <b>الإضافة إلى الشاشة الرئيسية</b>.'
+                    : '<b>Install on Android / Chrome / Edge:</b> Open browser menu (<b>&vellip;</b>) and tap <b>Install app</b> or <b>Add to Home screen</b>.';
+                guide.classList.remove('d-none');
+            }
+            syncLoginInstallVisibility();
+        }
+        function _trLogin(txt) {
+            return (window.SaharaI18n && typeof window.SaharaI18n.t === 'function') ? window.SaharaI18n.t(txt) : txt;
+        }
+        function showForgotPasswordHelp() {
+            const box = document.getElementById('loginErrorBox');
+            if (box) {
+                box.textContent = _trLogin('Self-service reset is disabled for security. Contact your Super Admin (Admin -> Users) to reset your password.');
+                box.style.background = '#eff6ff';
+                box.style.borderColor = '#bfdbfe';
+                box.style.color = '#1e40af';
+                box.classList.remove('d-none');
+                box.style.display = 'block';
+            }
         }
         function toggleLoginPassword() {
             const inp = document.getElementById('loginPassword');
@@ -177,6 +288,120 @@
                 icon.classList.replace('fa-eye-slash', 'fa-eye');
             }
         }
+        function checkLoginConnectivity(showRetryFeedback) {
+            const bar = document.getElementById('loginOfflineBar');
+            const barTxt = document.getElementById('loginOfflineBarText');
+            const isAr = (window.SaharaI18n && window.SaharaI18n.isArabic()) || document.documentElement.lang === 'ar';
+            const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+            if (!bar) return;
+            if (offline) {
+                bar.style.display = 'flex';
+                if (barTxt) {
+                    barTxt.textContent = showRetryFeedback
+                        ? (isAr ? 'لا يزال الاتصال غير متوفر — وضع العرض فقط متاح للحسابات المحفوظة.' : 'Still offline — View-Only Mode available for previously signed-in users.')
+                        : (isAr ? 'لا يوجد اتصال بالإنترنت — اتصل بالإنترنت للوصول الكامل أو سجل الدخول لوضع العرض فقط.' : 'No internet connection — connect for full access, or sign in for cached View Mode.');
+                }
+            } else {
+                bar.style.display = 'none';
+            }
+        }
+        window.addEventListener('offline', function () { checkLoginConnectivity(false); });
+        window.addEventListener('online', function () { checkLoginConnectivity(false); });
+        checkLoginConnectivity(false);
+
+        (function initLoginUpdateChecker() {
+            if (!window.location || (window.location.protocol !== 'http:' && window.location.protocol !== 'https:')) return;
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+            const CLIENT_VER = '2026.12.25.1';
+            const VER_KEY = 'sahara_portal_version';
+            const DISMISS_KEY = 'sahara_update_dismissed_ver';
+
+            function isInstalledAppWindow() {
+                try {
+                    if (window.matchMedia && (
+                        window.matchMedia('(display-mode: standalone)').matches ||
+                        window.matchMedia('(display-mode: minimal-ui)').matches ||
+                        window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+                        window.matchMedia('(display-mode: fullscreen)').matches
+                    )) return true;
+                    if (window.navigator && window.navigator.standalone === true) return true;
+                    if (typeof window.locationbar !== 'undefined' && window.locationbar && window.locationbar.visible === false) return true;
+                    if (/[?&](app|desktop)=1\b/i.test(window.location.search || '')) return true;
+                } catch (e) {}
+                return false;
+            }
+
+            fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+                .then(function (r) { return r && r.ok ? r.json() : null; })
+                .then(function (info) {
+                    if (!info || !info.version) return;
+                    const serverVer = String(info.version).trim();
+                    let storedVer = null;
+                    try { storedVer = localStorage.getItem(VER_KEY); } catch (e) {}
+                    if (!storedVer) {
+                        try { localStorage.setItem(VER_KEY, CLIENT_VER); } catch (e) {}
+                        storedVer = CLIENT_VER;
+                    }
+                    // Normal browser tab users always receive live server files directly — never show App Update modal
+                    if (!isInstalledAppWindow()) {
+                        if (serverVer === CLIENT_VER && storedVer !== serverVer) {
+                            try { localStorage.setItem(VER_KEY, serverVer); } catch (e) {}
+                        }
+                        return;
+                    }
+                    if (!serverVer || serverVer === storedVer || serverVer === CLIENT_VER) {
+                        if (serverVer && storedVer !== serverVer) {
+                            try { localStorage.setItem(VER_KEY, serverVer); } catch (e) {}
+                        }
+                        return;
+                    }
+                    try { if (sessionStorage.getItem(DISMISS_KEY) === serverVer) return; } catch (e) {}
+                    if (document.getElementById('saharaLoginUpdateOverlay')) return;
+
+                    const isAr = (window.SaharaI18n && window.SaharaI18n.isArabic()) || document.documentElement.lang === 'ar';
+                    const ov = document.createElement('div');
+                    ov.id = 'saharaLoginUpdateOverlay';
+                    ov.dir = isAr ? 'rtl' : 'ltr';
+                    ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.62);backdrop-filter:blur(3px);z-index:10095;display:flex;align-items:center;justify-content:center;padding:16px;';
+                    const safeVer = serverVer.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    const safeNotes = String(info.notes || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    ov.innerHTML =
+                        '<div style="width:100%;max-width:420px;background:#ffffff;border-radius:16px;padding:24px 22px;box-shadow:0 24px 60px rgba(2,6,23,0.35);border:1px solid #dbeafe;text-align:center;">' +
+                            '<div style="width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:22px;"><i class="fas fa-cloud-download-alt"></i></div>' +
+                            '<h5 class="fw-bold text-dark mb-1">' + (isAr ? 'يتوفر تحديث جديد للنظام' : 'New Update Available') + '</h5>' +
+                            '<div class="badge bg-primary bg-opacity-10 text-primary fw-bold mb-2 px-3 py-1" style="font-size:12px;">' + (isAr ? 'الإصدار ' : 'Version ') + safeVer + '</div>' +
+                            '<p class="text-muted small mb-2">' + (isAr ? 'يتوفر إصدار أحدث على الخادم. اضغط «تحديث الآن» لتطبيق التحديث بدون التأثير على البيانات.' : 'A newer version is ready on the server. Tap Update Now to load the latest features safely.') + '</p>' +
+                            (safeNotes ? '<div class="small bg-light border rounded-3 p-2 mb-3 text-dark" style="font-size:12px;">' + safeNotes + '</div>' : '<div class="mb-3"></div>') +
+                            '<div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">' +
+                                '<button type="button" id="loginUpdateNowBtn" class="btn btn-primary fw-bold px-4 py-2" style="border-radius:9px;font-size:13.5px;"><i class="fas fa-sync-alt me-1"></i> ' + (isAr ? 'تحديث الآن' : 'Update Now') + '</button>' +
+                                '<button type="button" id="loginUpdateLaterBtn" class="btn btn-outline-secondary fw-semibold px-4 py-2" style="border-radius:9px;font-size:13.5px;">' + (isAr ? 'لاحقاً' : 'Later') + '</button>' +
+                            '</div>' +
+                        '</div>';
+                    document.body.appendChild(ov);
+                    document.getElementById('loginUpdateNowBtn').addEventListener('click', function () {
+                        this.disabled = true;
+                        this.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> ' + (isAr ? 'جاري التحديث...' : 'Updating...');
+                        try { localStorage.setItem(VER_KEY, serverVer); sessionStorage.removeItem(DISMISS_KEY); } catch (e) {}
+                        const p1 = (typeof caches !== 'undefined' && caches.keys) ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).catch(() => {}) : Promise.resolve();
+                        const p2 = (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) ? navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(x => x.update().catch(() => {})))).catch(() => {}) : Promise.resolve();
+                        Promise.all([p1, p2]).finally(function () {
+                            try {
+                                const u = new URL(window.location.href);
+                                u.searchParams.set('_u', String(Date.now()));
+                                window.location.replace(u.toString());
+                            } catch (e) {
+                                window.location.reload();
+                            }
+                        });
+                    });
+                    document.getElementById('loginUpdateLaterBtn').addEventListener('click', function () {
+                        try { sessionStorage.setItem(DISMISS_KEY, serverVer); } catch (e) {}
+                        ov.remove();
+                    });
+                })
+                .catch(function () {});
+        })();
+
         document.getElementById('erpLoginForm').addEventListener('submit', async function (e) {
             e.preventDefault();
             const errBox = document.getElementById('loginErrorBox');
@@ -184,17 +409,18 @@
             errBox.classList.add('d-none');
             if (btn) {
                 btn.disabled = true;
-                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing In...';
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>' + _trLogin('Signing In...');
             }
             const u = document.getElementById('loginUsername').value;
             const p = document.getElementById('loginPassword').value;
             const res = await window.ErpAuth.login(u, p);
             if (!res.ok) {
-                errBox.textContent = res.error || 'Login failed.';
+                errBox.textContent = _trLogin(res.error || 'Login failed.');
                 errBox.classList.remove('d-none');
+                errBox.style.display = 'block';
                 if (btn) {
                     btn.disabled = false;
-                    btn.innerHTML = 'Sign In <i class="fas fa-arrow-right ms-1" style="font-size: 12px;"></i>';
+                    btn.innerHTML = _trLogin('Sign In') + ' <i class="fas fa-arrow-right ms-1" style="font-size: 12px;"></i>';
                 }
                 return;
             }

@@ -72,6 +72,13 @@
                 z-index: 2 !important;
                 display: inline-block !important;
             }
+            .omni-badge {
+                font-size: 10.5px;
+                font-weight: 600;
+                padding: 2px 7px;
+                border-radius: 6px;
+                flex-shrink: 0;
+            }
             .global-search-dropdown {
                 position: absolute;
                 top: calc(100% + 8px);
@@ -89,8 +96,8 @@
                 animation: omnisearchFadeIn 0.15s ease-out;
             }
             @keyframes omnisearchFadeIn {
-                from { opacity: 0; transform: translateY(-4px); }
-                to { opacity: 1; transform: translateY(0); }
+                from { opacity: 0; }
+                to { opacity: 1; }
             }
             .omni-results-body {
                 max-height: 420px;
@@ -177,6 +184,82 @@
                 font-weight: bold;
                 border-radius: 2px;
                 padding: 0 1px;
+            }
+            html[dir="rtl"] .search-pill-box input.form-control {
+                padding-left: 68px !important;
+                padding-right: 38px !important;
+                text-align: right;
+            }
+            html[dir="rtl"] .search-pill-box .search-icon {
+                left: auto !important;
+                right: 14px !important;
+            }
+            html[dir="rtl"] .search-pill-box .search-shortcut-badge {
+                right: auto !important;
+                left: 10px !important;
+            }
+            html[dir="rtl"] .global-search-dropdown {
+                left: auto !important;
+                right: 0 !important;
+                text-align: right;
+            }
+            html[dir="rtl"] .omni-icon-box {
+                margin-right: 0 !important;
+                margin-left: 10px !important;
+            }
+            html[dir="rtl"] .omni-item.active {
+                border-left: none !important;
+                border-right: 3px solid #2563eb !important;
+            }
+            @media (max-width: 991.98px) {
+                .search-pill-box {
+                    min-width: 0 !important;
+                    max-width: 100% !important;
+                    width: 100% !important;
+                    flex: 1 1 0% !important;
+                }
+                .search-pill-box input.form-control,
+                html[dir="rtl"] .search-pill-box input.form-control {
+                    min-width: 0 !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    box-sizing: border-box !important;
+                    height: 34px !important;
+                    padding-left: 32px !important;
+                    padding-right: 10px !important;
+                    font-size: 13px !important;
+                }
+                html[dir="rtl"] .search-pill-box input.form-control {
+                    padding-left: 10px !important;
+                    padding-right: 32px !important;
+                }
+                .search-pill-box .search-icon {
+                    left: 10px !important;
+                    font-size: 12.5px !important;
+                }
+                html[dir="rtl"] .search-pill-box .search-icon {
+                    left: auto !important;
+                    right: 10px !important;
+                }
+                .search-pill-box .search-shortcut-badge {
+                    display: none !important;
+                }
+                .global-search-dropdown,
+                html[dir="rtl"] .global-search-dropdown {
+                    position: fixed !important;
+                    left: 6px !important;
+                    right: 6px !important;
+                    width: auto !important;
+                    min-width: 0 !important;
+                    max-width: calc(100vw - 12px) !important;
+                }
+                .omni-results-body {
+                    max-height: calc(100vh - 120px) !important;
+                    padding: 6px !important;
+                }
+                .omni-footer-hints {
+                    display: none !important;
+                }
             }
         `;
         document.head.appendChild(style);
@@ -436,6 +519,50 @@
         return results.slice(0, 16); // Top 16 items for clean scrolling
     }
 
+    function _trOmni(txt) {
+        return (window.SaharaI18n && typeof window.SaharaI18n.t === 'function') ? window.SaharaI18n.t(txt) : txt;
+    }
+
+    function positionMobileDropdown(overlay) {
+        if (!overlay) return;
+        const inp = document.getElementById('topbarGlobalSearchInput');
+        if (window.innerWidth < 992) {
+            if (document.body && overlay.parentNode !== document.body) {
+                document.body.appendChild(overlay);
+            }
+            overlay.style.setProperty('position', 'fixed', 'important');
+            overlay.style.setProperty('left', '6px', 'important');
+            overlay.style.setProperty('right', '6px', 'important');
+            overlay.style.setProperty('width', 'auto', 'important');
+            overlay.style.setProperty('max-width', 'calc(100vw - 12px)', 'important');
+            overlay.style.setProperty('margin', '0', 'important');
+            overlay.style.setProperty('transform', 'none', 'important');
+            overlay.style.setProperty('z-index', '1075', 'important');
+            if (inp && typeof inp.getBoundingClientRect === 'function') {
+                const rect = inp.getBoundingClientRect();
+                const box = typeof inp.closest === 'function' ? inp.closest('.search-pill-box') : null;
+                const boxRect = box && typeof box.getBoundingClientRect === 'function' ? box.getBoundingClientRect() : null;
+                const anchorBottom = Math.max(rect.bottom || 0, boxRect ? (boxRect.bottom || 0) : 0);
+                const targetTop = Math.max(46, Math.round(anchorBottom + 4));
+                overlay.style.setProperty('top', targetTop + 'px', 'important');
+                const bodyEl = typeof overlay.querySelector === 'function' ? overlay.querySelector('.omni-results-body') : null;
+                if (bodyEl && typeof window.innerHeight === 'number') {
+                    bodyEl.style.setProperty('max-height', Math.max(180, window.innerHeight - targetTop - 16) + 'px', 'important');
+                }
+            }
+        } else {
+            const box = inp && typeof inp.closest === 'function' ? inp.closest('.search-pill-box') : null;
+            if (box && overlay.parentNode !== box) {
+                box.appendChild(overlay);
+            }
+            ['position', 'left', 'right', 'width', 'max-width', 'margin', 'transform', 'top', 'z-index'].forEach(p => {
+                overlay.style.removeProperty(p);
+            });
+            const bodyEl = typeof overlay.querySelector === 'function' ? overlay.querySelector('.omni-results-body') : null;
+            if (bodyEl) bodyEl.style.removeProperty('max-height');
+        }
+    }
+
     function renderDropdown(items, query) {
         const overlay = document.getElementById('globalSearchResultsOverlay');
         if (!overlay) return;
@@ -447,11 +574,12 @@
             overlay.innerHTML = `
                 <div class="p-4 text-center">
                     <i class="fas fa-search text-muted mb-2" style="font-size: 24px;"></i>
-                    <div class="fw-semibold text-dark" style="font-size: 13.5px;">No matches found for "${escapeHtml(query)}"</div>
-                    <div class="small text-muted mt-1">Try searching by Vehicle VIN, Stock #, Customer CPR, Phone, or Report Name.</div>
+                    <div class="fw-semibold text-dark" style="font-size: 13.5px;">${escapeHtml(_trOmni('No matches found for "' + query + '"'))}</div>
+                    <div class="small text-muted mt-1">${escapeHtml(_trOmni('Try searching by Vehicle VIN, Stock #, Customer CPR, Phone, or Report Name.'))}</div>
                 </div>
             `;
             overlay.classList.remove('d-none');
+            positionMobileDropdown(overlay);
             return;
         }
 
@@ -464,21 +592,21 @@
 
         let html = '<div class="omni-results-body">';
         Object.keys(groups).forEach(cat => {
-            html += `<div class="omni-section-title">${escapeHtml(cat)} (${groups[cat].length})</div>`;
+            html += `<div class="omni-section-title">${escapeHtml(_trOmni(cat))} (${groups[cat].length})</div>`;
             groups[cat].forEach(({ item, idx }) => {
                 const isActive = (idx === selectedIndex) ? 'active' : '';
                 html += `
                     <div class="omni-item ${isActive}" data-omni-index="${idx}" onclick="window.ErpOmnisearch.navigateTo(${idx})">
-                        <div class="d-flex align-items-center overflow-hidden">
+                        <div class="d-flex align-items-center overflow-hidden flex-grow-1" style="min-width: 0; gap: 0;">
                             <div class="omni-icon-box ${item.bg}">
                                 <i class="${item.icon}"></i>
                             </div>
-                            <div class="text-truncate">
-                                <div class="omni-meta-primary text-truncate">${highlightText(item.title, query)}</div>
-                                <div class="omni-meta-secondary text-truncate">${highlightText(item.sub, query)}</div>
+                            <div class="text-truncate flex-grow-1" style="min-width: 0;">
+                                <div class="omni-meta-primary text-truncate">${highlightText(_trOmni(item.title), query)}</div>
+                                <div class="omni-meta-secondary text-truncate">${highlightText(_trOmni(item.sub), query)}</div>
                             </div>
                         </div>
-                        <span class="omni-badge ${item.badgeBg}">${escapeHtml(item.badge)}</span>
+                        <span class="omni-badge ms-2 ${item.badgeBg}">${escapeHtml(_trOmni(item.badge))}</span>
                     </div>
                 `;
             });
@@ -489,16 +617,17 @@
         html += `
             <div class="omni-footer-hints">
                 <div>
-                    <span class="omni-kbd">↑</span> <span class="omni-kbd">↓</span> Navigate
-                    <span class="ms-2"><span class="omni-kbd">↵</span> Select</span>
-                    <span class="ms-2"><span class="omni-kbd">ESC</span> Close</span>
+                    <span class="omni-kbd">↑</span> <span class="omni-kbd">↓</span> ${escapeHtml(_trOmni('Navigate'))}
+                    <span class="ms-2"><span class="omni-kbd">↵</span> ${escapeHtml(_trOmni('Select'))}</span>
+                    <span class="ms-2"><span class="omni-kbd">ESC</span> ${escapeHtml(_trOmni('Close'))}</span>
                 </div>
-                <div class="fw-semibold text-primary">Sahara Motors Omnisearch</div>
+                <div class="fw-semibold text-primary">${escapeHtml(_trOmni('Sahara Motors Omnisearch'))}</div>
             </div>
         `;
 
         overlay.innerHTML = html;
         overlay.classList.remove('d-none');
+        positionMobileDropdown(overlay);
     }
 
     function closeDropdown() {
@@ -552,8 +681,13 @@
             }, 120);
         });
 
-        // Focus listener: show quick actions / recent
+        // Focus listener: show quick actions / recent (and close notification bell dropdown)
         input.addEventListener('focus', function () {
+            const bellMenu = document.getElementById('topbarBellMenu');
+            if (bellMenu) {
+                bellMenu.style.display = 'none';
+                bellMenu.classList.remove('show');
+            }
             const results = searchAll(this.value);
             renderDropdown(results, this.value);
         });
@@ -604,10 +738,21 @@
         // Dismiss on outside click
         document.addEventListener('click', function (e) {
             const container = input.closest('.search-pill-box');
-            if (container && !container.contains(e.target)) {
+            const overlay = document.getElementById('globalSearchResultsOverlay');
+            if (container && !container.contains(e.target) && (!overlay || !overlay.contains(e.target))) {
                 closeDropdown();
             }
         });
+
+        // Keep mobile dropdown anchored directly below search bar on scroll/resize
+        const syncOpenDropdownPosition = function () {
+            const overlay = document.getElementById('globalSearchResultsOverlay');
+            if (overlay && !overlay.classList.contains('d-none')) {
+                positionMobileDropdown(overlay);
+            }
+        };
+        window.addEventListener('resize', syncOpenDropdownPosition, { passive: true });
+        window.addEventListener('scroll', syncOpenDropdownPosition, { passive: true });
     }
 
     // Auto-init on DOM readiness or export

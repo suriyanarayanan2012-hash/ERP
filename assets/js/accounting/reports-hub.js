@@ -114,10 +114,23 @@
 
         const vehicles = safeArr('vehicle_data');
         const sales = safeArr('sale_data');
+        const cancelledSaleIds = new Set(
+            sales
+                .filter(s => ['cancelled'].includes(String(s.status || '').toLowerCase()) || ['cancelled'].includes(String(s.payment_status || '').toLowerCase()))
+                .map(s => String(s.sale_id || ''))
+                .filter(Boolean)
+        );
+        const notCancelled = (item) => {
+            if (!item) return false;
+            if (String(item.sale_status || '').toLowerCase() === 'cancelled' || String(item.payment_status || '').toLowerCase() === 'cancelled') return false;
+            if (item.sale_id && cancelledSaleIds.has(String(item.sale_id))) return false;
+            return true;
+        };
+
         const expenses = safeArr('expense_data');
-        const ourAccounts = safeArr('our_account_data');
-        const govVats = safeArr('gov_vat_data');
-        const settlements = safeArr('owner_settlement_data');
+        const ourAccounts = safeArr('our_account_data').filter(notCancelled);
+        const govVats = safeArr('gov_vat_data').filter(notCancelled);
+        const settlements = safeArr('owner_settlement_data').filter(notCancelled);
         const salaries = safeArr('salary_data');
         const staff = safeArr('staff_data');
         const pettyCash = safeArr('petty_cash_data');
@@ -171,14 +184,33 @@
         return _snapshot;
     }
 
+    function isVehiclePurchaseExpense(e) {
+        if (!e) return false;
+        const cat = String(e.category || '').trim().toLowerCase();
+        const id = String(e.expense_id || '').trim().toUpperCase();
+        return cat === 'vehicle purchase' || id.startsWith('EXP-VEH-BUY-');
+    }
+
     function computeCoreAccountingTotals(snap, dateFrom, dateTo) {
         let totalCashAndBank = 0;
-        Object.values(snap.bankBalances).forEach(b => { totalCashAndBank += b.closing; });
+        if (dateTo && Array.isArray(snap.treasuryEntries) && snap.treasuryEntries.length > 0) {
+            const balByAcc = {};
+            Object.values(snap.bankBalances).forEach(b => { balByAcc[b.id] = b.opening; });
+            snap.treasuryEntries.forEach(e => {
+                if (e.date && e.date > dateTo) return;
+                if (balByAcc[e.accountId] !== undefined) {
+                    balByAcc[e.accountId] += (e.inflow - e.outflow);
+                }
+            });
+            Object.values(balByAcc).forEach(v => { totalCashAndBank += v; });
+        } else {
+            Object.values(snap.bankBalances).forEach(b => { totalCashAndBank += b.closing; });
+        }
 
-        // Inventory valuation (Own available stock)
+        // Inventory valuation (Own available stock — exclude purchase bills from prep map to prevent 2x count)
         const vehExpenseMap = {};
         snap.expenses.forEach(e => {
-            if (e.type === 'vehicle' && e.vehicle_id) {
+            if (e.type === 'vehicle' && e.vehicle_id && !isVehiclePurchaseExpense(e)) {
                 vehExpenseMap[e.vehicle_id] = (vehExpenseMap[e.vehicle_id] || 0) + (parseFloat(e.net_amount || e.total_amount) || 0);
             }
         });
@@ -197,7 +229,7 @@
         // Customer Receivables & Vendor/Owner Payables
         let customerReceivables = 0;
         snap.sales.forEach(s => {
-            if ((s.status || '').toLowerCase() === 'cancelled') return;
+            if ((s.status || '').toLowerCase() === 'cancelled' || (s.payment_status || '').toLowerCase() === 'cancelled') return;
             customerReceivables += (parseFloat(s.balance_due) || 0);
         });
 
@@ -212,6 +244,7 @@
             if (e.vat_treatment === 'standard_10') {
                 inputVatClaimable += (parseFloat(e.vat_amount) || 0);
             }
+            if (isVehiclePurchaseExpense(e)) return;
             const netAmt = parseFloat(e.net_amount || e.total_amount || e.amount) || 0;
             if (e.type === 'vehicle') refurbishmentCost += netAmt;
             else operatingOverheads += netAmt;
@@ -648,9 +681,10 @@
             const total = parseFloat(s.total_amount) || (sold + vat);
             totInv += total; totVat += vat; totPaid += paid; totDue += due;
 
+            const maskedBuyerCpr = (window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(s.customer_cpr, true) : (s.customer_cpr || '-');
             rows.push([
                 s.invoice_number || s.sale_id || '-', s.sale_date || '-', s.vehicle_stock_no || '-',
-                s.vehicle_details || '-', `${s.customer_name || '-'} (${s.customer_cpr || '-'})`,
+                s.vehicle_details || '-', `${s.customer_name || '-'} (${maskedBuyerCpr})`,
                 s.salesperson_name || s.salesperson_id || '-', fmtBhd(sold), fmtBhd(vat),
                 fmtBhd(total), fmtBhd(paid), fmtBhd(due), pSt.toUpperCase()
             ]);
@@ -684,7 +718,7 @@
             rows.push([
                 v.stock_no || '-', `${v.make || ''} ${v.model || ''} (${v.year || ''})`.trim(),
                 v.plate_no || v.registration_no || '-', v.consignor_name || '-',
-                v.consignor_cpr || '-', v.consignor_phone || '-', v.purchase_date || '-',
+                (window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(v.consignor_cpr, true) : (v.consignor_cpr || '-'), v.consignor_phone || '-', v.purchase_date || '-',
                 fmtBhd(res), fmtBhd(v.total_expenses || 0), st.toUpperCase()
             ]);
         });
@@ -717,7 +751,7 @@
             const due = parseFloat(stl.balance_due) || 0;
             totNet += net; totPaid += paid; totDue += due;
             rows.push([
-                stl.settlement_id || '-', stl.owner_name || '-', stl.owner_cpr || '-',
+                stl.settlement_id || '-', stl.owner_name || '-', (window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(stl.owner_cpr, true) : (stl.owner_cpr || '-'),
                 stl.vehicle_details || '-', stl.invoice_number || '-',
                 fmtBhd(res), fmtBhd(ded), fmtBhd(net), fmtBhd(paid), fmtBhd(due), st.toUpperCase()
             ]);
@@ -786,7 +820,7 @@
             if (!inDateRange(s.sale_date, f.dateFrom, f.dateTo)) return;
             totAr += due;
             rows.push([
-                'Customer Receivable (AR)', s.customer_name || '-', s.customer_cpr || s.customer_phone || '-',
+                'Customer Receivable (AR)', s.customer_name || '-', s.customer_phone || ((window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(s.customer_cpr, true) : '-'),
                 s.invoice_number || s.sale_id, s.sale_date || '-', daysBetween(s.sale_date || today, today) + ' d',
                 fmtBhd(s.total_amount), fmtBhd(s.advance_received), fmtBhd(due)
             ]);
@@ -798,7 +832,7 @@
             if (!inDateRange(e.date, f.dateFrom, f.dateTo)) return;
             totAp += due;
             rows.push([
-                'Vendor Payable (AP)', e.payee_name || '-', e.payee_cpr_cr || e.payee_phone || '-',
+                'Vendor Payable (AP)', e.payee_name || '-', e.payee_phone || ((window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(e.payee_cpr_cr, true) : '-'),
                 e.expense_id, e.date || '-', daysBetween(e.date || today, today) + ' d',
                 fmtBhd(e.total_amount), fmtBhd(e.paid_amount), fmtBhd(due)
             ]);
@@ -810,7 +844,7 @@
             if (!inDateRange(stl.sale_date || stl.date, f.dateFrom, f.dateTo)) return;
             totAp += due;
             rows.push([
-                'Consignor Payable (AP)', stl.owner_name || '-', stl.owner_cpr || stl.owner_phone || '-',
+                'Consignor Payable (AP)', stl.owner_name || '-', stl.owner_phone || ((window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(stl.owner_cpr, true) : '-'),
                 stl.settlement_id, stl.sale_date || '-', daysBetween(stl.sale_date || today, today) + ' d',
                 fmtBhd(stl.net_payable_to_owner || stl.net_payable), fmtBhd(stl.paid_amount || stl.amount_paid), fmtBhd(due)
             ]);
@@ -924,7 +958,7 @@
             totBasic += basic; totComm += comm; totNet += net; totCoSio += sio;
             rows.push([
                 s.month_str || `${s.year}-${String(s.month).padStart(2, '0')}`, s.staff_id || '-',
-                s.staff_name || '-', s.cpr || '-', fmtBhd(basic), fmtBhd(comm), fmtBhd(allow),
+                s.staff_name || '-', (window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(s.cpr, true) : (s.cpr || '-'), fmtBhd(basic), fmtBhd(comm), fmtBhd(allow),
                 fmtBhd(ded), fmtBhd(net), fmtBhd(sio), s.is_paid ? 'PAID' : 'PENDING'
             ]);
         });

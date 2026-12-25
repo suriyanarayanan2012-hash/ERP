@@ -20,8 +20,13 @@ class AccountingService
      */
     public function getDashboardKpis(?string $startDate = null, ?string $endDate = null): array
     {
-        $ourAccountQuery = OurAccountLedger::query();
-        $govVatQuery = GovVatLedger::query();
+        $activeFilter = function ($q) {
+            $q->whereRaw("LOWER(COALESCE(status, 'completed')) != 'cancelled'")
+              ->whereRaw("LOWER(COALESCE(payment_status, '')) != 'cancelled'");
+        };
+
+        $ourAccountQuery = OurAccountLedger::whereHas('sale', $activeFilter);
+        $govVatQuery = GovVatLedger::whereHas('sale', $activeFilter);
 
         if ($startDate && $endDate) {
             $ourAccountQuery->whereBetween('transaction_date', [$startDate, $endDate]);
@@ -31,7 +36,8 @@ class AccountingService
         $realizedProfit = (float) $ourAccountQuery->sum('net_profit');
         $vatOutput = (float) $govVatQuery->sum('vat_amount');
         
-        $pendingConsignorLiabilities = (float) ConsignorSettlement::where('settlement_status', 'Pending')
+        $pendingConsignorLiabilities = (float) ConsignorSettlement::whereHas('sale', $activeFilter)
+            ->where('settlement_status', 'Pending')
             ->sum('balance_due');
 
         $latestPettyCash = PettyCashEntry::orderBy('id', 'desc')->first();
@@ -44,10 +50,10 @@ class AccountingService
             'petty_cash_balance' => round($pettyCashBalance, 3),
             'currency' => 'BHD',
             'counts' => [
-                'our_account_entries' => OurAccountLedger::count(),
-                'vat_filing_entries' => GovVatLedger::count(),
-                'consignor_pending' => ConsignorSettlement::where('settlement_status', 'Pending')->count(),
-                'consignor_total' => ConsignorSettlement::count(),
+                'our_account_entries' => OurAccountLedger::whereHas('sale', $activeFilter)->count(),
+                'vat_filing_entries' => GovVatLedger::whereHas('sale', $activeFilter)->count(),
+                'consignor_pending' => ConsignorSettlement::whereHas('sale', $activeFilter)->where('settlement_status', 'Pending')->count(),
+                'consignor_total' => ConsignorSettlement::whereHas('sale', $activeFilter)->count(),
                 'petty_cash_entries' => PettyCashEntry::count(),
             ]
         ];

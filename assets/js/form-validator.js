@@ -45,7 +45,9 @@
         const fb = document.createElement('div');
         fb.className = 'invalid-feedback d-block sahara-invalid-feedback';
         fb.style.fontSize = '12px';
-        fb.textContent = message;
+        fb.textContent = (window.SaharaI18n && typeof window.SaharaI18n.t === 'function')
+            ? window.SaharaI18n.t(message)
+            : message;
 
         const inputGroup = el.closest('.input-group');
         if (inputGroup && inputGroup.parentElement) {

@@ -7,195 +7,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sahara Motors ERP - Record Master Details</title>
-    <link rel="apple-touch-icon" sizes="120x120" href="assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
     <link type="text/css" href="vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
     <link type="text/css" href="vendor/notyf/notyf.min.css" rel="stylesheet">
     <link type="text/css" href="css/volt.css" rel="stylesheet">
-    <link type="text/css" href="css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="css/erp-custom.css?v=20261223_21" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/modules/sale-split-view.css">
-
-    <style>
-        #sidebarMenu, #sidebarMenu .sidebar-inner, #sidebarMenu .simplebar-content, #sidebarMenu .simplebar-content-wrapper {
-            overflow-x: hidden !important;
-        }
-        body { background-color: #f1f6fd !important; }
-        main.content, .content {
-            background-color: #f1f6fd !important;
-            padding-left: 18px !important;
-            padding-right: 18px !important;
-            padding-top: 0 !important;
-            padding-bottom: 40px !important;
-        }
-        #erp-navbar-container { position: sticky !important; top: 0 !important; z-index: 1020 !important; }
-
-        .record-hero-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 24px 28px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-            margin-bottom: 22px;
-        }
-        .record-avatar-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, #0066ff 0%, #004ecc 100%);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            box-shadow: 0 4px 14px rgba(0, 102, 255, 0.28);
-            flex-shrink: 0;
-        }
-        .meta-tag-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12.5px;
-            font-weight: 600;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            color: #475569;
-        }
-        .record-detail-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            overflow: hidden;
-            height: calc(100% - 20px);
-        }
-        .record-detail-card-header {
-            padding: 14px 20px;
-            background: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .record-detail-card-title {
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #1e293b;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0;
-        }
-        .record-table-view {
-            width: 100%;
-            margin-bottom: 0;
-        }
-        .record-table-view th {
-            width: 42%;
-            background-color: #fcfdfe;
-            color: #64748b;
-            font-weight: 600;
-            font-size: 12.5px;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-            padding: 10px 18px;
-            border-bottom: 1px solid #f1f5f9;
-            vertical-align: middle;
-        }
-        .record-table-view td {
-            color: #0f172a;
-            font-weight: 600;
-            font-size: 13.5px;
-            padding: 10px 18px;
-            border-bottom: 1px solid #f1f5f9;
-            vertical-align: middle;
-        }
-        .record-table-view tr:last-child th,
-        .record-table-view tr:last-child td {
-            border-bottom: none;
-        }
-        .btn-back-nav {
-            background: #ffffff;
-            color: #1e293b;
-            border: 1px solid #cbd5e1;
-            border-radius: 9px;
-            padding: 7px 16px;
-            font-weight: 600;
-            font-size: 13.5px;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            transition: all 0.2s ease;
-            text-decoration: none;
-        }
-        .btn-back-nav:hover {
-            background: #f8fafc;
-            border-color: #94a3b8;
-            color: #0066ff;
-            transform: translateX(-2px);
-        }
-        .stat-card-record {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 16px 20px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-            position: relative;
-            overflow: hidden;
-            height: 100%;
-        }
-        .stat-card-record-val {
-            font-size: 22px;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.3px;
-            line-height: 1.2;
-            margin-top: 4px;
-            margin-bottom: 2px;
-        }
-        .stat-card-record-sub {
-            font-size: 11.5px;
-            font-weight: 500;
-            color: #64748b;
-        }
-
-        /* Printable Official Voucher Sheet (Hidden on Screen, Shown on Print) */
-        @media print {
-            body { background: #ffffff !important; }
-            #sidebarMenu, #erp-navbar-container, .btn-back-nav, .no-print {
-                display: none !important;
-            }
-            main.content { padding: 0 !important; margin: 0 !important; }
-            .record-hero-card { border: none !important; box-shadow: none !important; padding: 0 !important; margin-bottom: 20px !important; }
-            .record-detail-card { border: 1px solid #000000 !important; box-shadow: none !important; break-inside: avoid; }
-            .print-signature-section { display: flex !important; }
-        }
-        .print-signature-section {
-            display: none;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 2px dashed #94a3b8;
-            justify-content: space-between;
-        }
-        .sig-block {
-            text-align: center;
-            width: 28%;
-            border-top: 1px solid #000;
-            padding-top: 6px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-    </style>
+    <link rel="stylesheet" href="css/pages/record-detail.css">
+    <link rel="shortcut icon" href="assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="assets/js/components/erp-shell-loader.js"></script>
+    <script src="assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content">
         <!-- Top Modern Search & User Profile Bar -->
@@ -216,7 +47,7 @@
                 </nav>
             </div>
 
-            <div class="d-flex align-items-center gap-2 no-print">
+            <div class="d-flex align-items-center flex-wrap gap-2 no-print">
                 <button type="button" class="btn btn-sm btn-white border fw-semibold d-inline-flex align-items-center gap-1.5 shadow-xs" onclick="window.print()" style="border-radius: 8px; padding: 7px 15px; font-size: 13px;">
                     <i class="fas fa-print text-primary"></i> Print Voucher
                 </button>
@@ -622,7 +453,7 @@
                                 ["Consignor CPR / National ID", item.owner_cpr || '-'],
                                 ["Contact Mobile", item.owner_phone || '-'],
                                 ["Settlement Date", item.sale_date || '-'],
-                                ["Consignor Bank Account / IBAN", item.bank_iban || 'BH29BMOB00001234567890']
+                                ["Consignor Bank Account / IBAN", item.bank_iban || '-']
                             ]
                         },
                         {
@@ -631,10 +462,10 @@
                             fields: [
                                 ["Vehicle Model", item.vehicle_details || '-'],
                                 ["Plate Number", item.vehicle_reg_no || '-'],
-                                ["Chassis / VIN", item.vin || 'WBA33AY05LFP98210'],
-                                ["Consignment Inward Date", item.inward_date || '2026-10-15'],
-                                ["Inspection Clearance", "Directorate Traffic Approved"],
-                                ["Key Handover", "2 Original Remote Keys Handed"]
+                                ["Chassis / VIN", item.vin || '-'],
+                                ["Consignment Inward Date", item.inward_date || '-'],
+                                ["Inspection Clearance", item.inspection_clearance || '-'],
+                                ["Key Handover", item.keys_count ? (item.keys_count + ' Keys') : '-']
                             ]
                         },
                         {
@@ -642,8 +473,8 @@
                             icon: "fas fa-receipt",
                             fields: [
                                 ["Gross Agreed Reserve Price", "BHD " + formatBhd(item.agreed_reserve_price || item.agreed_amount)],
-                                ["Traffic Ownership Transfer Fee", "BHD " + formatBhd(item.transfer_fee || 15.000)],
-                                ["Showroom Detailing & Prep Cost", "BHD " + formatBhd(item.detailing_cost || 35.000)],
+                                ["Traffic Ownership Transfer Fee", "BHD " + formatBhd(item.transfer_fee || 0)],
+                                ["Showroom Detailing & Prep Cost", "BHD " + formatBhd(item.detailing_cost || 0)],
                                 ["Total Deductions", "BHD " + formatBhd(item.expenses_deducted)],
                                 ["Net Disbursable Amount", "BHD " + formatBhd(item.net_payable_to_owner || item.net_payable)],
                                 ["Disbursed / Paid Amount", "BHD " + formatBhd(item.paid_amount || 0)],

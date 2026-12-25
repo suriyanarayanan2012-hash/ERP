@@ -62,11 +62,9 @@ class VehicleSaleService
             $totalExpenses = (float) VehicleExpense::where('vehicle_id', $vehicle->id)->sum('amount');
 
             $soldPrice = (float) ($data['sold_price'] ?? $vehicle->target_selling_price);
-            $transferFee = (float) ($data['ownership_transfer_fee'] ?? 15.000);
-            $advanceReceived = (float) ($data['advance_received'] ?? ($soldPrice + $transferFee));
-            $totalAmount = $soldPrice + $transferFee;
-            $balanceDue = max(0.000, $totalAmount - $advanceReceived);
-            $paymentStatus = $balanceDue <= 0.000 ? 'Full Payment' : ($advanceReceived > 0 ? 'Partially Paid' : 'Pending');
+            $transferFee = (float) ($data['ownership_transfer_fee'] ?? 0.000);
+            $hasTradeIn = !empty($data['has_trade_in']) && ((float) ($data['trade_in_allowance'] ?? 0) > 0);
+            $tradeInAllowance = $hasTradeIn ? (float) $data['trade_in_allowance'] : 0.000;
 
             $isConsignment = ($vehicle->ownership_type === 'park_and_sale');
             $purchaseCost = (float) ($vehicle->purchase_price ?? 0.000);
@@ -79,14 +77,33 @@ class VehicleSaleService
             $vatAmount = 0.000;
             $vatRate = 10.00;
 
-            if ($grossProfitMargin > 0) {
+            if (isset($data['taxable_amount']) && is_numeric($data['taxable_amount'])) {
+                $taxableMargin = round(max(0.000, (float) $data['taxable_amount']), 3);
+                $vatAmount = round($taxableMargin * 0.10, 3);
+            } elseif ($grossProfitMargin > 0) {
                 $taxableMargin = round($grossProfitMargin / 1.10, 3);
                 $vatAmount = round($taxableMargin * 0.10, 3);
             }
 
-            $uniqueIdSuffix = str_pad((Sale::max('id') ?? 0) + 1, 5, '0', STR_PAD_LEFT);
-            $saleId = 'SALE-2026-' . $uniqueIdSuffix;
-            $invoiceNumber = 'INV-' . rand(100000, 999999);
+            $totalAmount = round($soldPrice + $vatAmount + $transferFee, 3);
+            $netCashPayable = max(0.000, round($totalAmount - $tradeInAllowance, 3));
+            $advanceReceived = array_key_exists('advance_received', $data) && $data['advance_received'] !== null
+                ? (float) $data['advance_received']
+                : $netCashPayable;
+            $balanceDue = max(0.000, round($netCashPayable - $advanceReceived, 3));
+            $paymentStatus = $balanceDue <= 0.001 ? 'Full Payment' : (($advanceReceived > 0 || $tradeInAllowance > 0) ? 'Partially Paid' : 'Pending');
+
+            $yearStr = date('Y');
+            $nextSeq = (int) (Sale::max('id') ?? 0) + 1;
+            do {
+                $padded = str_pad((string) $nextSeq, 5, '0', STR_PAD_LEFT);
+                $saleId = "SALE-{$yearStr}-{$padded}";
+                $invoiceNumber = "INV-{$yearStr}-{$padded}";
+                $exists = Sale::where('sale_id', $saleId)
+                    ->orWhere('invoice_number', $invoiceNumber)
+                    ->exists();
+                $nextSeq++;
+            } while ($exists);
 
             // 1. Create Sale Record
             $sale = Sale::create([
@@ -110,8 +127,51 @@ class VehicleSaleService
                 'balance_due' => $balanceDue,
                 'payment_status' => $paymentStatus,
                 'payment_mode' => $data['payment_method'] ?? 'Bank Transfer',
+                'has_trade_in' => $hasTradeIn,
+                'trade_in_vehicle_details' => $hasTradeIn ? ($data['trade_in_vehicle_details'] ?? null) : null,
+                'trade_in_vin' => $hasTradeIn ? ($data['trade_in_vin'] ?? null) : null,
+                'trade_in_plate' => $hasTradeIn ? ($data['trade_in_plate'] ?? null) : null,
+                'trade_in_mileage' => $hasTradeIn ? ($data['trade_in_mileage'] ?? null) : null,
+                'trade_in_condition' => $hasTradeIn ? ($data['trade_in_condition'] ?? null) : null,
+                'trade_in_allowance' => $tradeInAllowance,
+                'finance_bank' => $data['finance_bank'] ?? null,
+                'finance_down_payment' => (float) ($data['finance_down_payment'] ?? 0),
+                'finance_tenure_months' => $data['finance_tenure_months'] ?? null,
+                'finance_monthly_emi' => (float) ($data['finance_monthly_emi'] ?? 0),
+                'finance_approval_ref' => $data['finance_approval_ref'] ?? null,
+                'finance_status' => $data['finance_status'] ?? null,
                 'remarks' => $data['notes'] ?? null,
             ]);
+
+            // Optional Trade-In Stock Intake into Vehicles Inventory
+            if ($hasTradeIn && !empty($data['trade_in_add_to_stock']) && !empty($data['trade_in_vehicle_details'])) {
+                $tradeParts = preg_split('/\s+/', trim((string) $data['trade_in_vehicle_details']), 3);
+                $tMake = $tradeParts[0] ?? 'Trade-In';
+                $tModel = $tradeParts[1] ?? 'Vehicle';
+                $tVehId = Vehicle::generateNextVehicleId($sale->sale_date);
+                $tradeVeh = Vehicle::create([
+                    'vehicle_id' => $tVehId,
+                    'stock_no' => 'STK-' . $tVehId,
+                    'vin' => !empty($data['trade_in_vin']) ? strtoupper(trim($data['trade_in_vin'])) : null,
+                    'registration_no' => $data['trade_in_plate'] ?? null,
+                    'make' => $tMake,
+                    'model' => $tModel,
+                    'year' => preg_match('/\b(19|20)\d{2}\b/', (string) $data['trade_in_vehicle_details'], $ym) ? (int) $ym[0] : (int) date('Y'),
+                    'mileage' => $data['trade_in_mileage'] ?? null,
+                    'condition_grade' => $data['trade_in_condition'] ?? 'Good',
+                    'ownership_type' => 'own_inventory',
+                    'status' => 'available',
+                    'entry_date' => $sale->sale_date,
+                    'purchase_date' => $sale->sale_date,
+                    'purchase_price' => $tradeInAllowance,
+                    'target_selling_price' => round($tradeInAllowance * 1.12, 3),
+                    'supplier_name' => $customer->full_name,
+                    'supplier_cr' => $customer->cpr,
+                    'supplier_phone' => $customer->phone,
+                    'notes' => "Taken in Part-Exchange on Sale {$saleId} ({$invoiceNumber})",
+                ]);
+                $sale->update(['trade_in_vehicle_id' => $tradeVeh->id]);
+            }
 
             // 2. Mark Vehicle Sold
             $vehicle->update(['status' => 'sold']);

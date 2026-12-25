@@ -83,9 +83,10 @@ const server = http.createServer((req, res) => {
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
         const etag = `"${stats.size}-${Math.floor(stats.mtimeMs)}"`;
 
-        // Use ETag + no-cache (without no-store) so Speculation Rules prerender & View Transitions work instantaneously
-        // while always serving fresh updates whenever a file changes
-        if (['.html', '.js', '.css'].includes(ext)) {
+        // Always serve version.json and sw.js fresh with zero cache so app updates trigger immediately
+        if (path.basename(filePath) === 'version.json' || path.basename(filePath) === 'sw.js') {
+            res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+        } else if (['.html', '.js', '.css'].includes(ext)) {
             res.setHeader('ETag', etag);
             res.setHeader('Cache-Control', 'no-cache, must-revalidate');
             if (req.headers['if-none-match'] === etag) {

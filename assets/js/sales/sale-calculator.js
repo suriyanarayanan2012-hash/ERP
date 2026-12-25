@@ -7,7 +7,7 @@
 
         function isParkScenarioSelected() {
             const el = document.getElementById('typeParkAndSale');
-            return el ? el.checked : true;
+            return el ? el.checked : false;
         }
 
         function updateScenarioUI() {
@@ -347,28 +347,76 @@
 
             // Auto-calculate total amount and profit with live Dual-Accounting Preview
 
-            function calculateTotals() {
+            function syncFinanceAndTradeInUI(totalAmount) {
+                const hasTradeInEl = document.getElementById('hasTradeIn');
+                const tradeBox = document.getElementById('tradeInDetailsBox');
+                const isTradeIn = Boolean(hasTradeInEl && hasTradeInEl.checked);
+                if (tradeBox) tradeBox.style.display = isTradeIn ? '' : 'none';
+                const tradeAllowance = isTradeIn ? (parseFloat(document.getElementById('tradeInAllowance')?.value) || 0) : 0;
+                const netPayable = Math.max(0, +(totalAmount - tradeAllowance).toFixed(3));
+                const netPayDisplay = document.getElementById('netPayableAfterTradeIn');
+                if (netPayDisplay) netPayDisplay.value = netPayable.toFixed(3) + ' BHD';
+                const badgeEl = document.getElementById('tradeInSummaryBadge');
+                if (badgeEl) {
+                    badgeEl.textContent = isTradeIn
+                        ? `Trade-In Applied: -BHD ${tradeAllowance.toFixed(3)} • Net Payable: BHD ${netPayable.toFixed(3)}`
+                        : 'Enable if buyer is trading in an existing car toward this purchase';
+                }
+
+                // Auto Finance / EMI Panel visibility & calculation
+                const payMode = document.getElementById('paymentMode')?.value || '';
+                const finPanel = document.getElementById('autoFinancePanel');
+                const isLoan = payMode.toLowerCase() === 'loan';
+                if (finPanel) finPanel.style.display = isLoan ? '' : 'none';
+                if (isLoan) {
+                    const downPay = parseFloat(document.getElementById('financeDownPayment')?.value) || 0;
+                    const tenure = Math.max(1, parseInt(document.getElementById('financeTenureMonths')?.value || '60', 10));
+                    const ratePa = Math.max(0, parseFloat(document.getElementById('financeRatePercent')?.value) || 0);
+                    const principal = Math.max(0, +(netPayable - downPay).toFixed(3));
+                    const totalInterest = principal * (ratePa / 100) * (tenure / 12);
+                    const emi = tenure > 0 ? +((principal + totalInterest) / tenure).toFixed(3) : 0;
+                    const prinEl = document.getElementById('financePrincipalDisplay');
+                    const emiEl = document.getElementById('financeMonthlyEmi');
+                    if (prinEl) prinEl.value = principal.toFixed(3) + ' BHD';
+                    if (emiEl) emiEl.value = emi.toFixed(3);
+                }
+                return { isTradeIn, tradeAllowance, netPayable };
+            }
+
+            function calculateTotals(manualTaxableEdit) {
                 const isParkAndSale = isParkScenarioSelected();
-                const soldPrice = parseFloat(document.getElementById('salePrice').value) || 0;
-                const taxableAmount = parseFloat(document.getElementById('taxableAmount')?.value) || 0;
-                const transferFee = parseFloat(document.getElementById('ownershipTransferFee').value) || 0;
-                const expenses = parseFloat(document.getElementById('vehicleExpenses').value) || 0;
-                const agreedOwner = parseFloat(document.getElementById('agreedOwnerAmount').value) || 0;
-                const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
-                const advance = parseFloat(document.getElementById('advanceReceived').value) || 0;
+                const soldPriceEl = document.getElementById('salePrice');
+                const taxableEl = document.getElementById('taxableAmount');
+                const soldPrice = parseFloat(soldPriceEl?.value) || 0;
+                const transferFee = parseFloat(document.getElementById('ownershipTransferFee')?.value) || 0;
+                const expenses = parseFloat(document.getElementById('vehicleExpenses')?.value) || 0;
+                const agreedOwner = parseFloat(document.getElementById('agreedOwnerAmount')?.value) || 0;
+                const purchasePrice = parseFloat(document.getElementById('purchasePrice')?.value) || 0;
+                const advance = parseFloat(document.getElementById('advanceReceived')?.value) || 0;
 
                 const ourCost = isParkAndSale ? agreedOwner : purchasePrice;
+
+                if (manualTaxableEdit === true && taxableEl) {
+                    taxableEl.dataset.manualOverride = '1';
+                } else if (taxableEl && !taxableEl.dataset.manualOverride) {
+                    const grossMargin = soldPrice > 0 ? Math.max(0, soldPrice - ourCost) : 0;
+                    const autoTaxable = grossMargin > 0 ? +(grossMargin / 1.10).toFixed(3) : 0;
+                    taxableEl.value = autoTaxable.toFixed(3);
+                }
+
+                const taxableAmount = soldPrice > 0 ? (parseFloat(taxableEl?.value) || 0) : 0;
                 const vatAmount = +(taxableAmount * 0.10).toFixed(3); // 10% on taxable margin
                 // Matches 56247-13 (1).docx: Total Amount Include VAT = Sold Amount + VAT + Transfer Fee
-                const totalAmount = +(soldPrice + vatAmount + transferFee).toFixed(3);
-                const balanceDue = Math.max(0, +(totalAmount - advance).toFixed(3));
+                const totalAmount = soldPrice > 0 ? +(soldPrice + vatAmount + transferFee).toFixed(3) : 0;
+                const { tradeAllowance, netPayable } = syncFinanceAndTradeInUI(totalAmount);
+                const balanceDue = Math.max(0, +(netPayable - advance).toFixed(3));
 
                 document.getElementById('vatAmount').value = vatAmount.toFixed(3);
                 document.getElementById('totalAmount').value = totalAmount.toFixed(3);
                 document.getElementById('balanceDue').value = balanceDue.toFixed(3);
 
                 // Live Sync: Advance Payment Received <-> Receipt Type <-> Sale Status
-                syncPaymentReceiptAndStatus(totalAmount, advance, balanceDue);
+                syncPaymentReceiptAndStatus(netPayable, advance, balanceDue);
 
                 // Our Account Preview
                 const transferMargin = transferFee - expenses;
@@ -400,17 +448,21 @@
                 document.getElementById('previewGovAdditionEx').textContent = additionEx.toFixed(3) + ' BHD';
                 document.getElementById('previewGovMargin').textContent = taxableAmount.toFixed(3) + ' BHD';
 
-                return { soldPrice, taxableAmount, vatAmount, transferFee, totalAmount, advance, balanceDue, ourNetProfit, additionEx };
+                return { soldPrice, taxableAmount, vatAmount, transferFee, totalAmount, tradeAllowance, netPayable, advance, balanceDue, ourNetProfit, additionEx };
             }
 
             // Add event listeners for auto-calculation
-            ['salePrice', 'ownershipTransferFee', 'vehicleExpenses', 'agreedOwnerAmount', 'agreedOwnerSec4', 'purchasePrice', 'advanceReceived'].forEach(id => {
+            ['salePrice', 'ownershipTransferFee', 'vehicleExpenses', 'agreedOwnerAmount', 'agreedOwnerSec4', 'purchasePrice', 'advanceReceived', 'tradeInAllowance', 'financeDownPayment', 'financeTenureMonths', 'financeRatePercent', 'paymentMode'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
                     el.addEventListener('input', () => calculateTotals(false));
                     el.addEventListener('change', () => calculateTotals(false));
                 }
             });
+            const hasTradeEl = document.getElementById('hasTradeIn');
+            if (hasTradeEl) {
+                hasTradeEl.addEventListener('change', () => calculateTotals(false));
+            }
             const taxableInputEl = document.getElementById('taxableAmount');
             if (taxableInputEl) {
                 taxableInputEl.addEventListener('input', () => calculateTotals(true));
@@ -422,11 +474,14 @@
             if (btnPayFull) {
                 btnPayFull.addEventListener('click', function() {
                     const totalAmount = parseFloat(document.getElementById('totalAmount').value) || 0;
+                    const hasTrade = document.getElementById('hasTradeIn')?.checked;
+                    const tradeVal = hasTrade ? (parseFloat(document.getElementById('tradeInAllowance')?.value) || 0) : 0;
+                    const netDue = Math.max(0, +(totalAmount - tradeVal).toFixed(3));
                     const advanceEl = document.getElementById('advanceReceived');
                     if (totalAmount > 0) {
-                        if (advanceEl) advanceEl.value = totalAmount.toFixed(3);
+                        if (advanceEl) advanceEl.value = netDue.toFixed(3);
                         calculateTotals();
-                        if (window.notyf) window.notyf.success('Full payment auto-settled: ' + totalAmount.toFixed(3) + ' BHD');
+                        if (window.notyf) window.notyf.success('Full payment auto-settled: ' + netDue.toFixed(3) + ' BHD');
                     } else {
                         if (window.notyf) window.notyf.warning('Please enter vehicle selling price first.');
                     }

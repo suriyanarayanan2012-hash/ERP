@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ConsignorSettlement;
+use App\Models\GovVatLedger;
+use App\Models\OurAccountLedger;
 use App\Models\Sale;
 use App\Services\VehicleSaleService;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SaleController extends Controller
 {
@@ -81,6 +85,20 @@ class SaleController extends Controller
             'payment_method' => 'required|string',
             'advance_received' => 'nullable|numeric|min:0',
             'ownership_transfer_fee' => 'nullable|numeric|min:0',
+            'has_trade_in' => 'nullable|boolean',
+            'trade_in_vehicle_details' => 'nullable|string|max:255',
+            'trade_in_vin' => 'nullable|string|max:50',
+            'trade_in_plate' => 'nullable|string|max:30',
+            'trade_in_mileage' => 'nullable|integer|min:0',
+            'trade_in_condition' => 'nullable|string|max:40',
+            'trade_in_allowance' => 'nullable|numeric|min:0',
+            'trade_in_add_to_stock' => 'nullable|boolean',
+            'finance_bank' => 'nullable|string|max:120',
+            'finance_down_payment' => 'nullable|numeric|min:0',
+            'finance_tenure_months' => 'nullable|integer|min:1|max:120',
+            'finance_monthly_emi' => 'nullable|numeric|min:0',
+            'finance_approval_ref' => 'nullable|string|max:80',
+            'finance_status' => 'nullable|string|max:40',
             'notes' => 'nullable|string',
             'remarks' => 'nullable|string',
             'receipt_type' => 'nullable|string|max:40',
@@ -104,6 +122,10 @@ class SaleController extends Controller
             $extra = array_intersect_key($validated, array_flip([
                 'receipt_type', 'status', 'delivery_status', 'delivery_date', 'delivery_incharge',
                 'insurance_company', 'policy_number', 'policy_expiry_date', 'checklist', 'payment_history',
+                'has_trade_in', 'trade_in_vehicle_details', 'trade_in_vin', 'trade_in_plate',
+                'trade_in_mileage', 'trade_in_condition', 'trade_in_allowance',
+                'finance_bank', 'finance_down_payment', 'finance_tenure_months',
+                'finance_monthly_emi', 'finance_approval_ref', 'finance_status',
             ]));
             if (!empty($extra)) {
                 $sale->update($extra);
@@ -162,6 +184,19 @@ class SaleController extends Controller
             'balance_due' => 'nullable|numeric|min:0',
             'payment_method' => 'sometimes|string|max:50',
             'payment_status' => 'sometimes|string|max:40',
+            'has_trade_in' => 'nullable|boolean',
+            'trade_in_vehicle_details' => 'nullable|string|max:255',
+            'trade_in_vin' => 'nullable|string|max:50',
+            'trade_in_plate' => 'nullable|string|max:30',
+            'trade_in_mileage' => 'nullable|integer|min:0',
+            'trade_in_condition' => 'nullable|string|max:40',
+            'trade_in_allowance' => 'nullable|numeric|min:0',
+            'finance_bank' => 'nullable|string|max:120',
+            'finance_down_payment' => 'nullable|numeric|min:0',
+            'finance_tenure_months' => 'nullable|integer|min:1|max:120',
+            'finance_monthly_emi' => 'nullable|numeric|min:0',
+            'finance_approval_ref' => 'nullable|string|max:80',
+            'finance_status' => 'nullable|string|max:40',
             'receipt_type' => 'nullable|string|max:40',
             'status' => 'nullable|string|max:30',
             'delivery_status' => 'nullable|string|max:40',
@@ -177,9 +212,25 @@ class SaleController extends Controller
 
         $sale->update($validated);
 
+        $isCancelled = strtolower((string) ($sale->status ?? '')) === 'cancelled'
+            || strtolower((string) ($sale->payment_status ?? '')) === 'cancelled';
+
+        if ($isCancelled) {
+            DB::transaction(function () use ($sale) {
+                OurAccountLedger::where('sale_id', $sale->id)->delete();
+                GovVatLedger::where('sale_id', $sale->id)->delete();
+                ConsignorSettlement::where('sale_id', $sale->id)->delete();
+                if ($sale->vehicle) {
+                    $sale->vehicle->update(['status' => 'available']);
+                }
+            });
+        }
+
         return response()->json([
             'success' => true,
-            'message' => "Sale #{$sale->invoice_number} updated successfully.",
+            'message' => $isCancelled
+                ? "Sale #{$sale->invoice_number} cancelled and reversed across ledgers."
+                : "Sale #{$sale->invoice_number} updated successfully.",
             'data' => $sale
         ]);
     }
@@ -187,10 +238,15 @@ class SaleController extends Controller
     public function destroy(int $id): JsonResponse
     {
         $sale = Sale::with('vehicle')->findOrFail($id);
-        if ($sale->vehicle) {
-            $sale->vehicle->update(['status' => 'available']);
-        }
-        $sale->delete();
+        DB::transaction(function () use ($sale) {
+            OurAccountLedger::where('sale_id', $sale->id)->delete();
+            GovVatLedger::where('sale_id', $sale->id)->delete();
+            ConsignorSettlement::where('sale_id', $sale->id)->delete();
+            if ($sale->vehicle) {
+                $sale->vehicle->update(['status' => 'available']);
+            }
+            $sale->delete();
+        });
 
         return response()->json([
             'success' => true,

@@ -1,0 +1,82 @@
+/* Page-specific styles for advertisement-tables.html. */
+
+    .expired-row {
+        background-color: rgba(239, 68, 68, 0.05) !important;
+        border-left: 4px solid #ef4444 !important;
+    }
+
+    .repost-row {
+        background-color: rgba(245, 158, 11, 0.04) !important;
+        border-left: 4px solid #f59e0b !important;
+    }
+
+    .platform-badge {
+        font-size: 10.5px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: 600;
+        display: inline-block;
+        margin: 1px;
+        background-color: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        white-space: nowrap;
+    }
+
+    .platform-icon-pill {
+        width: 32px;
+        height: 32px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        border: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+        transition: transform 0.15s ease;
+    }
+
+    .platform-icon-pill:hover {
+        transform: translateY(-1px);
+    }
+
+    #adTable th,
+    #adTable td {
+        padding: 8px 10px !important;
+        font-size: 12.5px;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    #adTable .btn-action-square {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .platform-label-edit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border: 2px solid #e2e8f0;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 0.8rem;
+        transition: all 0.2s ease;
+        background-color: #fff;
+        color: #4a5568;
+        text-align: center;
+        height: 100%;
+    }
+
+    .platform-checkbox-edit {
+        display: none;
+    }
+
+    .platform-checkbox-edit:checked + .platform-label-edit {
+        border-color: #2563eb;
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1.5px solid #1e40af;
+        color: #fff;
+    }

@@ -1,0 +1,1659 @@
+/* Sahara Motors ERP - Core Shell: Topbar, Sidebar, Light Theme, Transitions, Bell & Shared Components */
+/* ==========================================================================
+   9. Top Navigation Bar & Notification Bell
+   ========================================================================== */
+#erpBellBtn {
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: #ffffff !important;
+    border: 1.5px solid var(--erp-border) !important;
+    color: #334155 !important;
+}
+
+#erpBellBtn:hover {
+    background-color: #f8fafc !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}
+
+#erpBellBadge {
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+/* Topbar search box */
+.content .border-bottom input[placeholder*="Search"] {
+    border-radius: 20px;
+    border: 1.5px solid var(--erp-border);
+    padding-left: 1rem;
+    padding-right: 1rem;
+    transition: all 0.2s ease;
+}
+
+.content .border-bottom input[placeholder*="Search"]:focus {
+    border-color: var(--erp-primary);
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    min-width: 260px !important;
+}
+
+/* ==========================================================================
+   10. Responsiveness & Adaptive Grid System
+   ========================================================================== */
+/* Small Tablets & Mobile Devices (< 992px) */
+@media (max-width: 991.98px) {
+    .content {
+        margin-left: 0 !important;
+        padding: 0.75rem !important;
+        padding-top: 0 !important;
+    }
+
+    .card {
+        margin-bottom: 1rem !important;
+    }
+
+    /* Table Toolbar responsiveness: wrap cleanly without horizontal clipping */
+    .card .row.g-3.align-items-center > div {
+        width: 100% !important;
+    }
+
+    .card .row.g-3.align-items-center .d-flex {
+        justify-content: flex-start !important;
+        flex-wrap: wrap !important;
+        gap: 0.5rem;
+    }
+
+    /* Legacy sub-header bar adjustment on mobile (exclude unified .sahara-topbar) */
+    .content > .d-flex.border-bottom:not(.sahara-topbar) {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.75rem;
+    }
+
+    .content > .d-flex.border-bottom:not(.sahara-topbar) .d-flex.align-items-center {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .content > .d-flex.border-bottom:not(.sahara-topbar) input[placeholder*="Search"] {
+        width: 100% !important;
+        min-width: unset !important;
+    }
+}
+
+/* Phones & Small Screens (< 768px) */
+@media (max-width: 767.98px) {
+    /* Forms stack into clean single columns for effortless touch usage */
+    form .row > [class*="col-md-"],
+    form .row > [class*="col-sm-"] {
+        width: 100% !important;
+        flex: 0 0 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-body {
+        padding: 1rem !important;
+    }
+
+    /* Buttons stack nicely or take full width in form submission */
+    form .mt-4 > button,
+    form .mt-4 > .btn {
+        width: 100% !important;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Extra Small Phones (< 576px) */
+@media (max-width: 575.98px) {
+    body {
+        font-size: 0.875rem;
+    }
+
+    h2.h4 {
+        font-size: 1.2rem !important;
+    }
+
+    h4 {
+        font-size: 1.1rem !important;
+    }
+
+    .btn {
+        padding: 0.45rem 0.85rem !important;
+        font-size: 0.825rem !important;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 0.65rem 0.75rem !important;
+    }
+}
+
+/* ==========================================================================
+   11. Sahara Motors Modern Deep Navy Sidebar & SaaS Layout System (Exact Match)
+   ========================================================================== */
+
+body {
+    background-color: #f4f6fa !important;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+}
+
+/* 1. Deep Midnight Navy Sidebar (media_1795269679075_ce82c278.png) */
+#sidebarMenu,
+.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 260px;
+    min-width: 260px;
+    max-width: 260px;
+    height: 100vh !important;
+    background-color: #03102d !important;
+    background-image: radial-gradient(circle at 50% 100%, rgba(0, 102, 255, 0.28) 0%, transparent 75%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    z-index: 1045 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.35) !important;
+    transition: none;
+}
+
+body:not(.split-sidebar-collapsed) #sidebarMenu,
+body:not(.split-sidebar-collapsed) .sidebar {
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+}
+
+#sidebarMenu .sidebar-inner,
+.sidebar .sidebar-inner,
+#sidebarMenu .simplebar-content,
+#sidebarMenu .simplebar-content-wrapper,
+.sidebar .simplebar-content,
+.sidebar .simplebar-content-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    overflow-x: hidden !important;
+}
+
+/* Brand Text: Sahara Motors */
+.brand-text-sahara {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    font-style: italic !important;
+    color: #ffffff !important;
+    letter-spacing: 0.6px !important;
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+#sidebarMenu::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+#sidebarMenu::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+#sidebarMenu::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+}
+#sidebarMenu::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.sidebar-brand-wrapper {
+    padding: 6px 6px 14px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#saharaBrandLogo {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 8px 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+#saharaBrandLogo:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+#saharaBrandLogo .sahara-official-logo {
+    max-height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Navigation Links */
+#sidebarMenu .nav-link,
+.sidebar .nav-link {
+    color: rgba(241, 245, 249, 0.88) !important;
+    border-radius: 10px !important;
+    padding: 9.5px 14px !important;
+    margin: 2px 4px !important;
+    font-weight: 500 !important;
+    font-size: 13.75px !important;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    cursor: pointer !important;
+    border: 1px solid transparent !important;
+}
+
+#sidebarMenu .nav-link:hover,
+.sidebar .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Active Top-Level Link */
+#sidebarMenu > .sidebar-inner > .nav > .nav-item.active > a.nav-link,
+#sidebarMenu > .sidebar-inner > .nav > .nav-item > a.nav-link.active,
+.sidebar > .sidebar-inner > .nav > .nav-item.active > a.nav-link,
+.sidebar > .sidebar-inner > .nav > .nav-item > a.nav-link.active {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+}
+
+/* Category header collapse toggles */
+#sidebarMenu .nav-link[data-bs-toggle="collapse"],
+.sidebar .nav-link[data-bs-toggle="collapse"],
+#sidebarMenu .nav-item.active > .nav-link[data-bs-toggle="collapse"],
+.sidebar .nav-item.active > .nav-link[data-bs-toggle="collapse"],
+#sidebarMenu .nav-link[data-bs-toggle="collapse"].active,
+.sidebar .nav-link[data-bs-toggle="collapse"].active {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: rgba(241, 245, 249, 0.92) !important;
+}
+
+#sidebarMenu .nav-link[data-bs-toggle="collapse"][aria-expanded="true"],
+.sidebar .nav-link[data-bs-toggle="collapse"][aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+#sidebarMenu .nav-link[data-bs-toggle="collapse"]:hover,
+.sidebar .nav-link[data-bs-toggle="collapse"]:hover {
+    background-color: rgba(255, 255, 255, 0.09) !important;
+    color: #ffffff !important;
+}
+
+#sidebarMenu .nav-link .sidebar-icon,
+.sidebar .nav-link .sidebar-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    margin-right: 12px !important;
+    font-size: 15px !important;
+    color: rgba(203, 213, 225, 0.9) !important;
+    transition: color 0.16s ease !important;
+}
+
+#sidebarMenu .nav-link:hover .sidebar-icon,
+#sidebarMenu .nav-link.active .sidebar-icon,
+#sidebarMenu .nav-link[aria-expanded="true"] .sidebar-icon {
+    color: #ffffff !important;
+}
+
+#sidebarMenu .nav-link .sidebar-text,
+.sidebar .nav-link .sidebar-text {
+    color: inherit !important;
+    white-space: nowrap !important;
+}
+
+#sidebarMenu .nav-link .link-arrow,
+.sidebar .nav-link .link-arrow {
+    margin-left: auto !important;
+    color: rgba(148, 163, 184, 0.85) !important;
+    font-size: 11px !important;
+    transition: transform 0.2s ease, color 0.16s ease !important;
+}
+
+#sidebarMenu .nav-link:not(.collapsed) .link-arrow,
+.sidebar .nav-link:not(.collapsed) .link-arrow {
+    transform: rotate(90deg) !important;
+    color: #ffffff !important;
+}
+
+/* Submenu Items with clean tree guide line */
+#sidebarMenu .multi-level,
+.sidebar .multi-level {
+    background: transparent !important;
+    padding: 2px 0 4px 8px !important;
+    margin-left: 24px !important;
+    border-left: 1.5px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+#sidebarMenu .multi-level .nav-link,
+.sidebar .multi-level .nav-link {
+    padding: 7.5px 12px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+    margin: 2px 4px !important;
+    color: #cbd5e1 !important;
+    font-weight: 450 !important;
+}
+
+#sidebarMenu .multi-level .nav-link:hover,
+.sidebar .multi-level .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+#sidebarMenu .multi-level .nav-item.active > .nav-link,
+#sidebarMenu .multi-level .nav-link.active,
+.sidebar .multi-level .nav-item.active > .nav-link,
+.sidebar .multi-level .nav-link.active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35) !important;
+}
+
+.bullet-dot {
+    font-size: 5px !important;
+    opacity: 0.7 !important;
+}
+
+/* Sidebar bottom padding & wave removal for clean collapse/expand */
+#sidebarMenu .sidebar-inner,
+.sidebar .sidebar-inner {
+    padding-bottom: 24px !important;
+    min-height: 100% !important;
+    position: relative !important;
+}
+
+#sidebarMenu .simplebar-content,
+.sidebar .simplebar-content {
+    min-height: 100% !important;
+}
+
+#sidebarMenu .sidebar-wave-bottom,
+.sidebar .sidebar-wave-bottom,
+.sidebar-wave-bottom {
+    display: none !important;
+}
+
+/* Main Content Layout - Strict 260px fixed sidebar, no auto-collapse displacement */
+@media (min-width: 992px) {
+    body:not(.split-sidebar-collapsed) main.content,
+    body:not(.split-sidebar-collapsed) .content {
+        margin-left: 260px !important;
+        min-height: 100vh !important;
+        background-color: #f4f6fa !important;
+        transition: none !important;
+    }
+}
+
+/* 2. Top Modern Navbar - Sticky Full-Width Flush against Sidebar */
+#erp-navbar-container {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1020 !important;
+}
+
+.sahara-topbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1020 !important;
+    width: calc(100% + 28px) !important;
+    max-width: calc(100% + 28px) !important;
+    margin-left: -14px !important;
+    margin-right: -14px !important;
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+    border-radius: 0 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #edf2f7 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+    padding: 10px 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.search-pill-box {
+    position: relative;
+    min-width: 290px;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+}
+
+.search-pill-box input {
+    width: 100%;
+    border-radius: 50px !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    padding-left: 38px !important;
+    padding-right: 68px !important;
+    font-size: 13.5px !important;
+    height: 38px !important;
+    color: #1e293b !important;
+    transition: all 0.2s ease;
+}
+
+.search-pill-box input:focus {
+    background-color: #ffffff !important;
+    border-color: #1d68f5 !important;
+    box-shadow: 0 0 0 3px rgba(29, 104, 245, 0.1) !important;
+}
+
+.search-pill-box .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 13.5px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.search-pill-box .search-shortcut-badge {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10.5px !important;
+    line-height: 1 !important;
+    background: #e2e8f0;
+    color: #475569;
+    border-radius: 5px;
+    padding: 3px 6px;
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    pointer-events: none;
+    white-space: nowrap !important;
+    border: 1px solid #cbd5e1;
+    z-index: 2;
+}
+
+.avatar-circle-s {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    background-color: #1d68f5 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 6px rgba(29, 104, 245, 0.25) !important;
+}
+
+/* 3. Main Content Area Placement (Desktop & Mobile) */
+@media (min-width: 992px) {
+    body:not(.split-sidebar-collapsed) .content {
+        margin-left: 260px !important;
+        width: calc(100% - 260px) !important;
+        max-width: calc(100% - 260px) !important;
+        min-height: 100vh !important;
+        background-color: #f4f6fa !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        padding-top: 0 !important;
+        padding-bottom: 2.5rem !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        padding-top: 0 !important;
+        padding-bottom: 2rem !important;
+    }
+}
+
+
+/* ==========================================================================
+   13. Enterprise Light Theme Engine & Dark Box Elimination
+   Replaces dark/black boxes, modal headers, cards & buttons with light corporate styling
+   ========================================================================== */
+
+/* Universal Dark Background Replacement */
+.bg-dark,
+.card-header.bg-dark,
+.modal-header.bg-dark,
+thead.bg-dark,
+thead-dark,
+.table-dark {
+    background-color: #f8fafc !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+}
+
+.bg-dark *,
+.card-header.bg-dark *,
+.modal-header.bg-dark *,
+thead.bg-dark * {
+    color: #0f172a !important;
+}
+
+/* Card Headers: Clean Executive Light Slate */
+.card-header,
+.card-header.bg-dark,
+.card-header.text-white,
+.card-header.text-black {
+    background-color: #f8fafc !important;
+    background: #f8fafc !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    font-size: 1.2rem !important;
+    font-weight: 750 !important;
+}
+
+.card-header h4,
+.card-header h5,
+.card-header h6,
+.card-header strong,
+.card-header span {
+    color: #0f172a !important;
+}
+
+/* Form Top Hero Banners (Previously Dark Navy/Black Gradient) */
+div[style*="linear-gradient(135deg, #1e293b"],
+div[style*="linear-gradient(135deg,#1e293b"],
+div[style*="background: linear-gradient(135deg, #1e293b"],
+div[style*="background:linear-gradient(135deg, #1e293b"] {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%) !important;
+    color: #0f172a !important;
+    border-bottom: 2px solid #dbeafe !important;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.06) !important;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+div[style*="linear-gradient(135deg, #1e293b"] *,
+div[style*="background: linear-gradient(135deg, #1e293b"] * {
+    color: #0f172a !important;
+}
+
+div[style*="linear-gradient(135deg, #1e293b"] p,
+div[style*="background: linear-gradient(135deg, #1e293b"] p,
+div[style*="linear-gradient(135deg, #1e293b"] small,
+div[style*="background: linear-gradient(135deg, #1e293b"] small {
+    color: #475569 !important;
+    font-weight: 550 !important;
+}
+
+div[style*="linear-gradient(135deg, #1e293b"] i,
+div[style*="background: linear-gradient(135deg, #1e293b"] i {
+    color: #2563eb !important;
+}
+
+/* Modal Headers: Light Executive Surface */
+.modal-header,
+.modal-header.bg-dark,
+.modal-header.text-white {
+    background-color: #f8fafc !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.modal-header .modal-title,
+.modal-title {
+    color: #0f172a !important;
+    font-size: 1.25rem !important;
+    font-weight: 750 !important;
+}
+
+.modal-header .btn-close,
+.modal-header .btn-close-white,
+.btn-close-white {
+    filter: none !important;
+    opacity: 0.75 !important;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1 !important;
+}
+
+/* Filter Buttons & Slabs */
+.vehicle-filter-group .filter-btn,
+.filter-btn {
+    background-color: #ffffff !important;
+    color: #334155 !important;
+    border: 1.5px solid #cbd5e1 !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    padding: 0.4rem 0.95rem !important;
+    border-radius: 8px !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+.vehicle-filter-group .filter-btn:hover,
+.filter-btn:hover {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+}
+
+/* Active Filter Buttons - Professional Light Blue Pill (Replaces Harsh #1f2937 Black) */
+.vehicle-filter-group .filter-btn[data-status=""].active,
+.vehicle-filter-group .filter-btn[data-priority=""].active,
+.vehicle-filter-group .filter-btn.active,
+.filter-btn.active {
+    background-color: #eff6ff !important;
+    color: #1d4ed8 !important;
+    border: 2px solid #3b82f6 !important;
+    font-weight: 750 !important;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Runaway Status Badge: Soft Rose instead of Black */
+.badge.bg-dark,
+span.badge:contains("Runaway") {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1.5px solid #cbd5e1 !important;
+}
+
+/* Payslip Header Rows (Replaces Dark #0f172a with Crisp Light Slate) */
+tr[style*="background:#0f172a"],
+tr[style*="background: #0f172a"],
+tr[style*="background: black"] {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-bottom: 2px solid #cbd5e1 !important;
+}
+
+tr[style*="background:#0f172a"] th,
+tr[style*="background: #0f172a"] th,
+tr[style*="background:#0f172a"] td,
+tr[style*="background: #0f172a"] td {
+    color: #0f172a !important;
+    font-weight: 750 !important;
+}
+
+/* SweetAlert2 Modal Styling */
+.swal2-popup {
+    border-radius: 14px !important;
+    font-size: 1rem !important;
+}
+
+.swal2-title {
+    color: #0f172a !important;
+    font-weight: 750 !important;
+}
+
+.swal2-confirm {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border: 1.5px solid #1e40af !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+}
+
+/* ==========================================================================
+   Navigation Pill Tabs & Accounting Tabs (#accountingTabs) Active State
+   ========================================================================== */
+
+#accountingTabs.nav-pills,
+.nav-pills.card-header-pills,
+.nav-pills {
+    border: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.65rem !important;
+    padding: 0.25rem 0 !important;
+}
+
+#accountingTabs .nav-item,
+.card-header-pills .nav-item,
+.nav-pills .nav-item {
+    margin: 0 !important;
+}
+
+/* Default / Inactive Pill Button */
+#accountingTabs .nav-link,
+.card-header-pills .nav-link,
+.nav-pills .nav-link {
+    background-color: #f8fafc !important; /* Soft Calm Slate 50 */
+    color: #334155 !important;            /* High-contrast Slate 700 */
+    border: 1.5px solid #cbd5e1 !important;/* Crisp Slate 300 border */
+    border-radius: 8px !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    padding: 0.65rem 1.15rem !important;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+/* Hover State */
+#accountingTabs .nav-link:hover:not(.active),
+.card-header-pills .nav-link:hover:not(.active),
+.nav-pills .nav-link:hover:not(.active) {
+    background-color: #eff6ff !important; /* Soft Sky Blue */
+    border-color: #93c5fd !important;
+    color: #1d4ed8 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* ACTIVE / SELECTED TAB - BOLD, VIBRANT, CRYSTAL CLEAR */
+#accountingTabs .nav-link.active,
+.card-header-pills .nav-link.active,
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important; /* Enterprise Royal Blue */
+    color: #ffffff !important;
+    border-color: #1d4ed8 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+    transform: translateY(-1px);
+}
+
+/* Ensure all text and icons inside active tab are bright white */
+#accountingTabs .nav-link.active *,
+.card-header-pills .nav-link.active *,
+.nav-pills .nav-link.active * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Badge inside active tab */
+#accountingTabs .nav-link.active .badge,
+.card-header-pills .nav-link.active .badge,
+.nav-pills .nav-link.active .badge {
+    background-color: #ffffff !important;
+    color: #1d4ed8 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Print Overrides & Styles */
+@media print {
+    @page {
+        size: landscape;
+        margin: 10mm 14mm;
+    }
+}
+
+/* ========================================================
+   SAHARA MOTORS CAR WHEEL LOADING SYMBOL & SMOOTH REVEAL
+   ======================================================== */
+@keyframes saharaWheelSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes saharaFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes saharaPulseDot {
+    0%, 100% {
+        transform: scale(0.85);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.35);
+        opacity: 1;
+    }
+}
+
+.sahara-car-wheel-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 1.5rem;
+    min-height: 220px;
+    width: 100%;
+}
+
+.sahara-car-wheel-svg {
+    filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.22));
+    transition: transform 0.2s ease;
+}
+
+.sahara-wheel-rim-spin {
+    transform-origin: 50px 50px;
+    animation: saharaWheelSpin 0.72s linear infinite;
+    will-change: transform;
+}
+
+.sahara-wheel-caption {
+    margin-top: 1.15rem;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sahara-wheel-caption .pulse-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #2563eb;
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.6);
+    animation: saharaPulseDot 1.2s infinite ease-in-out;
+}
+
+/* Smooth Table Row Reveal to eliminate rerender glitches */
+.table-smooth-reveal {
+    animation: saharaFadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+/* ==========================================================================
+   22. Ultra-Smooth Page Transitions & Navigation Feel
+   ========================================================================== */
+/* Cross-document @view-transition disabled; using CSS main.content entrance animation below */
+
+#saharaTopNavProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #2563eb, #1d4ed8);
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
+    z-index: 99999;
+    pointer-events: none;
+    transition: width 0.24s cubic-bezier(0.1, 0.8, 0.2, 1), opacity 0.2s ease;
+}
+
+main.content {
+    animation: saharaPageSmoothEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes saharaPageSmoothEnter {
+    from {
+        opacity: 0.88;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Smooth Accordion Sliding */
+.sidebar .multi-level.collapse {
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar .nav-link {
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease !important;
+}
+.sidebar .nav-link:active {
+    transform: scale(0.985);
+}
+
+/* ==========================================================================
+   Topbar Notification Bell & Approval Badge
+   ========================================================================== */
+#topbarBellToggle,
+#topbarBellLink {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+    color: #64748b !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+    text-decoration: none !important;
+}
+
+#topbarBellToggle:hover,
+#topbarBellLink:hover {
+    background-color: #f1f5f9 !important;
+    color: #1e293b !important;
+}
+
+#topbarApprovalBadge,
+.topbar-bell-badge {
+    position: absolute !important;
+    top: 2px !important;
+    right: 2px !important;
+    transform: translate(25%, -25%) !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    padding: 0 4px !important;
+    border-radius: 999px !important;
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 14px !important;
+    letter-spacing: normal !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.35) !important;
+    z-index: 10 !important;
+    pointer-events: none !important;
+}
+
+#topbarApprovalBadge[data-count="0"],
+#topbarApprovalBadge.d-none,
+#topbarApprovalBadge:empty {
+    display: none !important;
+}
+
+/* Modern Notification Dropdown Menu */
+#topbarBellMenu,
+.topbar-notification-menu {
+    min-width: 360px !important;
+    width: 360px !important;
+    max-width: 92vw !important;
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    z-index: 1060 !important;
+    right: 0 !important;
+    left: auto !important;
+}
+
+/* Neutralize volt.css .dropdown-menu span { width: 30px } bug completely */
+.dropdown-menu span,
+.topbar-notification-menu span,
+#topbarBellMenu span,
+#topbarUserDropdownMenu span {
+    width: auto !important;
+}
+
+.topbar-notification-header {
+    padding: 12px 16px !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    white-space: nowrap !important;
+}
+
+.topbar-notification-header-title {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    white-space: nowrap !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.topbar-notification-list {
+    max-height: 360px !important;
+    overflow-y: auto !important;
+}
+
+.topbar-notification-item {
+    padding: 10px 14px !important;
+    border-bottom: 1px solid #f8fafc !important;
+    transition: background-color 0.15s ease !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    width: 100% !important;
+}
+
+.topbar-notification-item:hover {
+    background-color: #f8fafc !important;
+}
+
+.topbar-notification-item.unread {
+    background-color: #f8fafc !important;
+}
+
+.topbar-notification-item-title {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    width: auto !important;
+    max-width: 210px !important;
+    display: block !important;
+}
+
+.topbar-notification-item-msg {
+    font-size: 11.5px !important;
+    color: #64748b !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 250px !important;
+    display: block !important;
+}
+
+.topbar-notification-footer {
+    padding: 10px 16px !important;
+    background: #f8fafc !important;
+    border-top: 1px solid #f1f5f9 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+}
+
+/* Prevent wide ERP directory tables from clipping action columns */
+.sahara-main-card,
+.sahara-main-card .card-body {
+    overflow: visible;
+}
+
+.sahara-main-card .table-responsive,
+.card .table-responsive {
+    width: 100%;
+    overflow-x: auto !important;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sahara-records-table th:last-child,
+.sahara-records-table td:last-child {
+    white-space: nowrap;
+}
+
+
+/* Shared Mini-Collapsed Sidebar & Hover-Expand System (consolidated from sale-split-view.css) */
+#sidebarMenu .simplebar-track.simplebar-horizontal,
+.sidebar .simplebar-track.simplebar-horizontal {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+}
+
+@media (min-width: 992px) {
+            /* =========================================================
+               SIDEBAR AUTO-COLLAPSE ON SPLIT & HOVER-EXPAND SYSTEM
+               - Auto-collapses sidebar to mini 68px when split screen opens
+               - Preserves deep midnight navy #03102d background & styling
+               - Hovering over the sidebar smoothly expands to full 260px overlay
+               - Exiting split mode smoothly restores full 260px sidebar
+               ========================================================= */
+            body.split-sidebar-collapsed #sidebarMenu,
+            body.split-sidebar-collapsed .sidebar {
+                position: fixed !important;
+                top: 0 !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                width: 68px !important;
+                min-width: 68px !important;
+                max-width: 68px !important;
+                height: 100vh !important;
+                background-color: #03102d !important;
+                background-image: radial-gradient(circle at 50% 100%, rgba(0, 102, 255, 0.28) 0%, transparent 75%) !important;
+                border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+                box-shadow: 4px 0 20px rgba(0, 0, 0, 0.45) !important;
+                transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                z-index: 1055 !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu .nav-link,
+            body.split-sidebar-collapsed .sidebar .nav-link {
+                color: rgba(255, 255, 255, 0.8) !important;
+            }
+
+            body.split-sidebar-collapsed main.content,
+            body.split-sidebar-collapsed .content {
+                margin-left: 68px !important;
+                width: calc(100% - 68px) !important;
+                max-width: calc(100% - 68px) !important;
+                transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            }
+
+            /* Mini Collapsed State (Not Hovered): Hide text, center icons, scale brand */
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .sidebar-text,
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .link-arrow,
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .brand-text-sahara,
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .multi-level {
+                opacity: 0 !important;
+                display: none !important;
+                visibility: hidden !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .nav-link {
+                justify-content: center !important;
+                padding: 10px 0 !important;
+                text-align: center !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .sidebar-icon,
+            body.split-sidebar-collapsed .sidebar:not(:hover):not(.sidebar-hover-expanded) .sidebar-icon {
+                color: #e2e8f0 !important;
+                font-size: 18px !important;
+                margin-right: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 38px !important;
+                height: 38px !important;
+                border-radius: 8px !important;
+                transition: background 0.15s ease, color 0.15s ease !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .nav-link:hover .sidebar-icon,
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .nav-item.active .sidebar-icon,
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .nav-link.active .sidebar-icon {
+                color: #ffffff !important;
+                background: rgba(37, 99, 235, 0.35) !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) .sidebar-inner {
+                padding-left: 6px !important;
+                padding-right: 6px !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:not(:hover):not(.sidebar-hover-expanded) svg {
+                max-width: 44px !important;
+                height: auto !important;
+                transition: all 0.25s ease !important;
+            }
+
+            /* HOVER EXPAND: Smooth expansion to full 260px overlay above content */
+            body.split-sidebar-collapsed #sidebarMenu:hover,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded,
+            body.split-sidebar-collapsed .sidebar:hover,
+            body.split-sidebar-collapsed .sidebar.sidebar-hover-expanded {
+                width: 260px !important;
+                min-width: 260px !important;
+                max-width: 260px !important;
+                box-shadow: 8px 0 28px rgba(0, 0, 0, 0.55) !important;
+                z-index: 1060 !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:hover .sidebar-text,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .sidebar-text {
+                opacity: 1 !important;
+                display: inline !important;
+                visibility: visible !important;
+                transition: opacity 0.2s ease 0.05s !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:hover .link-arrow,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .link-arrow {
+                opacity: 1 !important;
+                display: inline-block !important;
+                visibility: visible !important;
+                transition: opacity 0.2s ease 0.05s !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:hover .brand-text-sahara,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .brand-text-sahara {
+                opacity: 1 !important;
+                display: block !important;
+                visibility: visible !important;
+                transition: opacity 0.2s ease 0.05s !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:hover .nav-link,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .nav-link {
+                justify-content: flex-start !important;
+                padding: 10px 14px !important;
+                text-align: left !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:hover .sidebar-icon,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .sidebar-icon {
+                margin-right: 14px !important;
+                font-size: 14.5px !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:hover .sidebar-inner,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .sidebar-inner {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:hover svg,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded svg {
+                max-width: 120px !important;
+                height: 34px !important;
+            }
+
+            body.split-sidebar-collapsed #sidebarMenu:hover .multi-level.collapse.show,
+            body.split-sidebar-collapsed #sidebarMenu.sidebar-hover-expanded .multi-level.collapse.show {
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+            }
+        }
+
+
+/* Shared Action Buttons & Filter Toolbars (consolidated from sale-split-view.css) */
+        .btn-action-square {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+        .btn-action-view, .btn-action-edit {
+            background-color: #eff6ff;
+            border-color: #dbeafe;
+            color: #2563eb;
+        }
+        .btn-action-view:hover, .btn-action-edit:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .btn-action-delete {
+            background-color: #fef2f2;
+            border-color: #fee2e2;
+            color: #ef4444;
+        }
+        .btn-action-delete:hover {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+        .btn-action-insurance {
+            background-color: #f0fdfa;
+            border-color: #ccfbf1;
+            color: #0d9488;
+        }
+        .btn-action-insurance:hover {
+            background-color: #0d9488;
+            color: #ffffff;
+        }
+        .btn-action-sell {
+            background-color: #f0fdf4;
+            border-color: #bbf7d0;
+            color: #16a34a;
+        }
+        .btn-action-sell:hover {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+
+        /* Vehicle Directory Filter Styling */
+        .filter-toolbar-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .filter-pill-btn {
+            background-color: #ffffff;
+            color: #1e293b;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 9999px;
+            padding: 5px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            outline: none;
+            user-select: none;
+        }
+        .sales-unified-toolbar .filter-pill-btn {
+            padding: 4px 12px !important;
+            font-size: 12px !important;
+            height: 32px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        .filter-pill-btn:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+        .filter-pill-btn.active {
+            background-color: #0066ff !important;
+            color: #ffffff !important;
+            border-color: #0066ff !important;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 102, 255, 0.25);
+        }
+        .filter-pill-btn.active i,
+        .filter-pill-btn.active span.filter-dot {
+            color: #ffffff !important;
+            background-color: #ffffff !important;
+        }
+
+        .filter-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+
+/* Dual Accounting KPI & Tab Pills (unified single source) */
+        /* Dual Accounting Dashboard Styling */
+        .stat-card-accounting {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px 20px;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .stat-card-accounting .stat-card-wave {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 140px;
+            height: 70px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .stat-badge-pill {
+            font-size: 10.5px;
+            font-weight: 800;
+            border-radius: 20px;
+            padding: 2px 8px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .tab-pill-btn {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            font-size: 13.5px;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: 9px 18px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .tab-pill-btn:hover {
+            border-color: #cbd5e1;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .tab-pill-btn.active {
+            background-color: #0066ff !important;
+            border-color: #0066ff !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+        }
+        .tab-pill-btn.active i {
+            color: #ffffff !important;
+        }
+        .tab-pill-btn.active .tab-counter-badge {
+            background-color: #ffffff !important;
+            color: #0066ff !important;
+        }
+        .tab-counter-badge {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 800;
+            border-radius: 20px;
+            padding: 2px 7px;
+            margin-left: 6px;
+        }
+
+.stat-card-accounting {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card-accounting:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Shared Dashboard Cards, Chartist, Upload Pills, Preview Modal, Cancel Red & Topbar/Sidebar Controls (consolidated from sale-split-view.css) */
+        /* Business Overview & Dashboard Modern Card Styles */
+        .dashboard-modern-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+        .dashboard-card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #ffffff;
+        }
+        .dashboard-card-title {
+            font-size: 16px;
+            font-weight: 750;
+            color: #0f172a;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dashboard-card-btn-action {
+            background-color: #0066ff !important;
+            border-color: #0066ff !important;
+            color: #ffffff !important;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 6px 14px;
+            text-decoration: none !important;
+            box-shadow: 0 2px 6px rgba(0, 102, 255, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.15s ease;
+        }
+        .dashboard-card-btn-action:hover {
+            background-color: #0052cc !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(0, 102, 255, 0.3);
+        }
+
+        /* Chartist Sales Graph styling */
+        .ct-chart-sales-value .ct-series-a .ct-line {
+            stroke: #0066ff !important;
+            stroke-width: 3.5px !important;
+        }
+        .ct-chart-sales-value .ct-series-a .ct-point {
+            stroke: #0066ff !important;
+            stroke-width: 8px !important;
+            stroke-linecap: round !important;
+        }
+        .ct-chart-sales-value .ct-series-a .ct-area {
+            fill: #0066ff !important;
+            fill-opacity: 0.14 !important;
+        }
+        .ct-chart-sales-value .ct-grid {
+            stroke: #f1f5f9 !important;
+            stroke-dasharray: 4px;
+        }
+        /* File upload preview pills */
+        .file-preview-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 5px;
+        }
+        .file-preview-pill {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 11px;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            max-width: 100%;
+        }
+        .file-preview-pill i {
+            color: #2563eb;
+        }
+        .file-pill-name {
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .is-invalid {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+        }
+        /* Vehicle Preview Modal Custom Styling */
+        .preview-section-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            height: 100%;
+        }
+        .preview-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .preview-val {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #1e293b;
+            word-break: break-word;
+        }
+        .preview-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        /* Standard Red Cancel Buttons */
+        .btn-cancel-red,
+        .btn.btn-cancel-red {
+            background-color: #dc2626 !important;
+            background: #dc2626 !important;
+            color: #ffffff !important;
+            border-color: #dc2626 !important;
+        }
+        .btn-cancel-red:hover,
+        .btn.btn-cancel-red:hover,
+        .btn-cancel-red:focus,
+        .btn.btn-cancel-red:focus {
+            background-color: #b91c1c !important;
+            background: #b91c1c !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+
+        /* Topbar User Profile Dropdown */
+        .topbar-user-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px !important;
+            background: #ffffff;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+            padding: 6px 0;
+            min-width: 235px;
+            z-index: 1060;
+        }
+        .topbar-user-dropdown-menu.show {
+            display: block !important;
+        }
+        .topbar-user-dropdown-menu .dropdown-item {
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .topbar-user-dropdown-menu .dropdown-item:hover {
+            background-color: #f1f5f9;
+            color: #0066ff;
+        }
+        .topbar-user-dropdown-menu .dropdown-item.text-danger:hover {
+            background-color: #fef2f2 !important;
+            color: #dc2626 !important;
+        }
+
+        /* Sidebar Logout Button */
+        #sidebarMenu .nav-link.text-danger-hover:hover {
+            background: rgba(239, 68, 68, 0.15) !important;
+        }
+        #sidebarMenu .nav-link.text-danger-hover:hover .sidebar-text {
+            color: #ffffff !important;
+        }
+        #sidebarMenu .nav-link.text-danger-hover:hover .sidebar-icon i {
+            color: #ff6b6b !important;
+        }
+

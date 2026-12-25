@@ -22,18 +22,26 @@
                 return `SALE-${year}-${String(newNum).padStart(4, '0')}`;
             }
 
-            // Generate Invoice Number
+            // Generate sequential Invoice Number (INV-YYYY-NNNNN)
             function generateInvoiceNumber() {
                 let saleList = JSON.parse(localStorage.getItem('sale_data')) || [];
+                const year = new Date().getFullYear();
                 let maxNum = 0;
                 saleList.forEach(s => {
-                    if (s.invoice_number && s.invoice_number.startsWith('INV')) {
-                        let num = parseInt(s.invoice_number.split('-')[1]);
+                    const inv = String(s.invoice_number || '');
+                    const m = inv.match(/(\d+)$/);
+                    if (m) {
+                        const num = parseInt(m[1], 10);
                         if (!isNaN(num) && num > maxNum) maxNum = num;
                     }
                 });
                 let newNum = maxNum + 1;
-                return `INV-${String(newNum).padStart(6, '0')}`;
+                let candidate = `INV-${year}-${String(newNum).padStart(5, '0')}`;
+                while (saleList.some(s => s.invoice_number === candidate)) {
+                    newNum++;
+                    candidate = `INV-${year}-${String(newNum).padStart(5, '0')}`;
+                }
+                return candidate;
             }
 
             const urlParams = new URLSearchParams(window.location.search);
@@ -109,6 +117,16 @@
                             spEl.add(new Option(targetSpName, targetSpVal || targetSpName, true, true));
                         }
                     }
+                    window._lockedSaleSalesperson = {
+                        id: spEl.value || sale.salesperson_id || '',
+                        name: targetSpName || sale.salesperson_name || ''
+                    };
+                    const canReassignSaleStaff = Boolean(window.ErpAuth && typeof window.ErpAuth.canAssignSalesExecutive === 'function' && window.ErpAuth.canAssignSalesExecutive());
+                    if (!canReassignSaleStaff) {
+                        spEl.disabled = true;
+                        spEl.style.backgroundColor = '#f1f5f9';
+                        spEl.title = 'Reassignment after creation is restricted to Super Admin (or delegated users).';
+                    }
                 }
 
                 // Look up matching vehicle record for any missing consignor/owner/purchase fields
@@ -169,12 +187,30 @@
                 setVal('customerNationality', sale.customer_nationality || 'Bahraini');
 
                 setVal('salePrice', sale.sale_price ?? sale.sold_price ?? '0.000');
-                setVal('taxableAmount', sale.taxable_amount ?? '150.000');
+                const taxEl = document.getElementById('taxableAmount');
+                if (taxEl) taxEl.dataset.manualOverride = '1';
+                setVal('taxableAmount', sale.taxable_amount ?? '0.000');
                 setVal('vatAmount', sale.vat_amount ?? '0.000');
-                setVal('ownershipTransferFee', sale.ownership_transfer_fee ?? '35.000');
+                setVal('ownershipTransferFee', sale.ownership_transfer_fee ?? '0.000');
                 setVal('agreedOwnerSec4', isPark ? resolvedOwnerAmt : resolvedPurchasePrice);
                 setVal('vehicleExpenses', sale.vehicle_expenses ?? sale.prep_expenses ?? '0.000');
+                if (sale.has_trade_in) {
+                    const hti = document.getElementById('hasTradeIn');
+                    if (hti) hti.checked = true;
+                    setVal('tradeInVehicleDetails', sale.trade_in_vehicle_details || '');
+                    setVal('tradeInPlate', sale.trade_in_plate || '');
+                    setVal('tradeInVin', sale.trade_in_vin || '');
+                    setVal('tradeInMileage', sale.trade_in_mileage || '');
+                    setVal('tradeInCondition', sale.trade_in_condition || 'Good');
+                    setVal('tradeInAllowance', sale.trade_in_allowance || '0.000');
+                }
                 setVal('paymentMode', sale.payment_mode || sale.payment_type || 'Benefit');
+                if (sale.finance_bank) setVal('financeBank', sale.finance_bank);
+                if (sale.finance_status) setVal('financeStatus', sale.finance_status);
+                if (sale.finance_approval_ref) setVal('financeApprovalRef', sale.finance_approval_ref);
+                if (sale.finance_down_payment !== undefined) setVal('financeDownPayment', sale.finance_down_payment);
+                if (sale.finance_tenure_months) setVal('financeTenureMonths', sale.finance_tenure_months);
+                if (sale.finance_monthly_emi !== undefined) setVal('financeMonthlyEmi', sale.finance_monthly_emi);
                 setVal('advanceReceived', sale.advance_received ?? '0.000');
                 setVal('deliveryIncharge', sale.delivery_incharge || '');
                 const delInEl = document.getElementById('deliveryIncharge');
@@ -361,11 +397,17 @@
                 saleEntry.invoice_number = document.getElementById('invoiceNumber')?.value || '';
                 saleEntry.sale_date = document.getElementById('saleDate')?.value || '';
 
-                // 2. Sales Executive
+                // 2. Sales Executive (preserve original on edit if user lacks reassignment delegation)
                 const spSelect = document.getElementById('salespersonSelect');
-                saleEntry.salesperson_id = spSelect?.value || '';
-                const spOpt = spSelect?.selectedOptions[0];
-                saleEntry.salesperson_name = (spOpt && spOpt.value) ? spOpt.textContent.split(' (')[0].trim() : '';
+                const canReassignSaleStaff = Boolean(window.ErpAuth && typeof window.ErpAuth.canAssignSalesExecutive === 'function' && window.ErpAuth.canAssignSalesExecutive());
+                if (editSaleId && !canReassignSaleStaff && window._lockedSaleSalesperson) {
+                    saleEntry.salesperson_id = window._lockedSaleSalesperson.id;
+                    saleEntry.salesperson_name = window._lockedSaleSalesperson.name;
+                } else {
+                    saleEntry.salesperson_id = spSelect?.value || '';
+                    const spOpt = spSelect?.selectedOptions[0];
+                    saleEntry.salesperson_name = (spOpt && spOpt.value) ? spOpt.textContent.split(' (')[0].trim() : '';
+                }
 
                 // 3. Scenario
                 saleEntry.sale_type = isParkScenarioSelected() ? 'park_and_sale' : 'own_vehicle_sale';
@@ -417,11 +459,29 @@
                 saleEntry.profit = totals.ourNetProfit;
                 saleEntry.net_profit = totals.ourNetProfit;
 
-                // 8. Payment & Status
+                // 7b. Part-Exchange / Trade-In & Auto Finance
+                const isTradeIn = Boolean(document.getElementById('hasTradeIn')?.checked);
+                saleEntry.has_trade_in = isTradeIn;
+                saleEntry.trade_in_vehicle_details = isTradeIn ? (document.getElementById('tradeInVehicleDetails')?.value?.trim() || '') : '';
+                saleEntry.trade_in_plate = isTradeIn ? (document.getElementById('tradeInPlate')?.value?.trim() || '') : '';
+                saleEntry.trade_in_vin = isTradeIn ? (document.getElementById('tradeInVin')?.value?.trim().toUpperCase() || '') : '';
+                saleEntry.trade_in_mileage = isTradeIn ? (parseInt(document.getElementById('tradeInMileage')?.value || '0', 10) || null) : null;
+                saleEntry.trade_in_condition = isTradeIn ? (document.getElementById('tradeInCondition')?.value || 'Good') : '';
+                saleEntry.trade_in_allowance = isTradeIn ? (parseFloat(document.getElementById('tradeInAllowance')?.value || 0) || 0) : 0;
+                saleEntry.trade_in_add_to_stock = isTradeIn ? Boolean(document.getElementById('tradeInAddToStock')?.checked) : false;
+
+                // 8. Payment, Auto Finance & Status
                 saleEntry.payment_mode = document.getElementById('paymentMode')?.value || 'Benefit';
+                const isLoanMode = saleEntry.payment_mode.toLowerCase() === 'loan';
+                saleEntry.finance_bank = isLoanMode ? (document.getElementById('financeBank')?.value || '') : '';
+                saleEntry.finance_status = isLoanMode ? (document.getElementById('financeStatus')?.value || 'Pending') : '';
+                saleEntry.finance_approval_ref = isLoanMode ? (document.getElementById('financeApprovalRef')?.value?.trim() || '') : '';
+                saleEntry.finance_down_payment = isLoanMode ? (parseFloat(document.getElementById('financeDownPayment')?.value || 0) || 0) : 0;
+                saleEntry.finance_tenure_months = isLoanMode ? (parseInt(document.getElementById('financeTenureMonths')?.value || '60', 10) || null) : null;
+                saleEntry.finance_monthly_emi = isLoanMode ? (parseFloat(document.getElementById('financeMonthlyEmi')?.value || 0) || 0) : 0;
                 saleEntry.receipt_type = document.getElementById('receiptTypeHidden')?.value || document.getElementById('receiptType')?.value || 'Advance';
                 saleEntry.status = document.getElementById('statusHidden')?.value || document.getElementById('status')?.value || 'pending';
-                saleEntry.payment_status = totals.balanceDue <= 0.001 ? 'Full Payment' : (totals.advance > 0 ? 'Partially Paid' : 'Pending');
+                saleEntry.payment_status = totals.balanceDue <= 0.001 ? 'Full Payment' : ((totals.advance > 0 || saleEntry.trade_in_allowance > 0) ? 'Partially Paid' : 'Pending');
 
                 // 9. Delivery Logistics
                 saleEntry.delivery_status = document.getElementById('deliveryStatus')?.value || 'pending';
@@ -576,12 +636,27 @@
 
                 const advanceRaw = document.getElementById('advanceReceived')?.value.trim();
                 const advanceVal = parseFloat(saleEntry.advance_received);
-                if (!advanceRaw || isNaN(advanceVal) || advanceVal <= 0) {
+                const tradeAllowanceVal = saleEntry.has_trade_in ? (parseFloat(saleEntry.trade_in_allowance) || 0) : 0;
+                const netPayableLimit = Math.max(0, (parseFloat(saleEntry.total_amount) || 0) - tradeAllowanceVal);
+
+                if (saleEntry.has_trade_in) {
+                    if (!saleEntry.trade_in_vehicle_details) {
+                        return showWarn('Trade-In Vehicle Required', 'Please enter Make / Model / Year for the part-exchange trade-in car.', 'tradeInVehicleDetails');
+                    }
+                    if (tradeAllowanceVal <= 0) {
+                        return showWarn('Trade-In Allowance Required', 'Please enter the agreed Trade-In Allowance (BHD).', 'tradeInAllowance');
+                    }
+                }
+                if (saleEntry.payment_mode === 'Loan' && !saleEntry.finance_bank) {
+                    return showWarn('Finance Bank Required', 'Please select the financing bank for Auto Financing / Loan.', 'financeBank');
+                }
+
+                if ((!advanceRaw || isNaN(advanceVal) || advanceVal <= 0) && tradeAllowanceVal <= 0 && saleEntry.payment_mode !== 'Loan') {
                     return showWarn('Advance Payment Required', 'Please enter the Advance Payment Received (BHD) or click the "Pay Full" button to record payment!', 'advanceReceived');
                 }
 
-                if (advanceVal > parseFloat(saleEntry.total_amount) + 0.001) {
-                    return showWarn('Invalid Payment Amount', `Advance payment (${advanceVal.toFixed(3)} BHD) cannot exceed Total Contract Value (${parseFloat(saleEntry.total_amount).toFixed(3)} BHD)!`, 'advanceReceived');
+                if (advanceVal > netPayableLimit + 0.001) {
+                    return showWarn('Invalid Payment Amount', `Advance payment (${advanceVal.toFixed(3)} BHD) cannot exceed Net Payable After Trade-In (${netPayableLimit.toFixed(3)} BHD)!`, 'advanceReceived');
                 }
 
                 if (!saleEntry.delivery_date) {
@@ -648,11 +723,31 @@
                 document.getElementById('pvTaxable').textContent = bhd(saleEntry.taxable_amount);
                 document.getElementById('pvVat').textContent = bhd(saleEntry.vat_amount);
                 document.getElementById('pvTransfer').textContent = bhd(saleEntry.ownership_transfer_fee);
+                const pvTradeRow = document.getElementById('pvTradeInRow');
+                const pvNetRow = document.getElementById('pvNetPayableRow');
+                if (saleEntry.has_trade_in && parseFloat(saleEntry.trade_in_allowance) > 0) {
+                    if (pvTradeRow) pvTradeRow.style.display = '';
+                    if (pvNetRow) pvNetRow.style.display = '';
+                    document.getElementById('pvTradeIn').textContent = `-${bhd(saleEntry.trade_in_allowance)} (${saleEntry.trade_in_vehicle_details})`;
+                    document.getElementById('pvNetPayable').textContent = bhd(Math.max(0, (parseFloat(saleEntry.total_amount) || 0) - (parseFloat(saleEntry.trade_in_allowance) || 0)));
+                } else {
+                    if (pvTradeRow) pvTradeRow.style.display = 'none';
+                    if (pvNetRow) pvNetRow.style.display = 'none';
+                }
                 document.getElementById('pvTotal').textContent = bhd(saleEntry.total_amount);
 
                 // Payment
                 document.getElementById('pvAdvance').textContent = bhd(saleEntry.advance_received);
                 document.getElementById('pvBalance').textContent = bhd(saleEntry.balance_due);
+                const pvFinRow = document.getElementById('pvFinanceRow');
+                if (pvFinRow) {
+                    if (saleEntry.payment_mode === 'Loan' && saleEntry.finance_bank) {
+                        pvFinRow.style.display = '';
+                        document.getElementById('pvFinanceSummary').textContent = `${saleEntry.finance_bank} (${saleEntry.finance_status || 'Pending'}) • EMI BHD ${parseFloat(saleEntry.finance_monthly_emi || 0).toFixed(3)} x ${saleEntry.finance_tenure_months || 60}m`;
+                    } else {
+                        pvFinRow.style.display = 'none';
+                    }
+                }
 
                 const rtMap = { 'Full': 'bg-success', 'Advance': 'bg-warning text-dark', 'Credit': 'bg-primary', 'Cheque': 'bg-secondary' };
                 const rt = saleEntry.receipt_type || 'Advance';
@@ -699,7 +794,18 @@
         }
 
         function renderDocumentHtml(sale, type) {
-            const titleMap = {
+            const isAr = (window.SaharaI18n && typeof window.SaharaI18n.isArabic === 'function')
+                ? window.SaharaI18n.isArabic()
+                : (localStorage.getItem('erp_lang') === 'ar');
+
+            const titleMap = isAr ? {
+                invoice: 'فاتورة بيع مركبة',
+                receipt: 'إيصال دفع رسمي',
+                delivery: 'مذكرة تسليم مركبة',
+                agreement: 'اتفاقية وعقد بيع مركبة',
+                condition: 'تقرير فحص حالة المركبة',
+                quotation: 'عرض سعر للتمويل البنكي'
+            } : {
                 invoice: 'Sales Invoice',
                 receipt: 'Payment Receipt',
                 delivery: 'Delivery Note',
@@ -708,9 +814,16 @@
                 quotation: 'Bank Loan Quotation'
             };
 
-            const title = titleMap[type] || 'Sales Document';
-            const date = new Date().toLocaleDateString();
-            const details = {
+            const title = titleMap[type] || (isAr ? 'مستند مبيعات' : 'Sales Document');
+            const date = new Date().toLocaleDateString('en-GB');
+            const details = isAr ? {
+                invoice: `رقم الفاتورة: ${sale.invoice_number}`,
+                receipt: `رقم الإيصال: ${sale.invoice_number.replace('INV', 'RCT')}`,
+                delivery: `مذكرة التسليم: ${sale.sale_id}`,
+                agreement: `مرجع الاتفاقية: ${sale.sale_id}`,
+                condition: `تقرير الحالة: ${sale.vehicle_stock_no}`,
+                quotation: `مرجع عرض التمويل: ${sale.invoice_number.replace('INV', 'LQ')}`
+            } : {
                 invoice: `Invoice Number: ${sale.invoice_number}`,
                 receipt: `Receipt Number: ${sale.invoice_number.replace('INV', 'RCT')}`,
                 delivery: `Delivery Note: ${sale.sale_id}`,
@@ -719,49 +832,52 @@
                 quotation: `Loan Quote Ref: ${sale.invoice_number.replace('INV', 'LQ')}`
             };
 
+            const amtFmt = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + (isAr ? ' د.ب' : ' BHD');
+            const tr = (txt) => (isAr && window.SaharaI18n && typeof window.SaharaI18n.t === 'function') ? window.SaharaI18n.t(txt) : txt;
+
             return `
-            <div style="font-family: Arial, sans-serif; padding: 20px;">
+            <div dir="${isAr ? 'rtl' : 'ltr'}" style="font-family: ${isAr ? '"Cairo", Tahoma, Arial, sans-serif' : 'Arial, sans-serif'}; padding: 20px; text-align: ${isAr ? 'right' : 'left'};">
                 <div style="text-align: center; margin-bottom: 25px;">
-                    <h2 style="margin: 0;">Sahara Motors</h2>
-                    <p style="margin: 0;">Sales Document Automation</p>
+                    <h2 style="margin: 0;">${isAr ? 'سيارات الصحراء ذ.م.م' : 'Sahara Motors'}</h2>
+                    <p style="margin: 0;">${isAr ? 'مملكة البحرين • سجل تجاري: 139456-3 • الضريبي: 220016566000002' : 'Sales Document Automation'}</p>
                     <h3 style="margin-top: 10px;">${title}</h3>
                 </div>
                 <div style="margin-bottom: 20px; font-size: 14px;">
-                    <strong>Date:</strong> ${date}<br>
+                    <strong>${isAr ? 'التاريخ:' : 'Date:'}</strong> <span dir="ltr">${date}</span><br>
                     <strong>${details[type] || ''}</strong>
                 </div>
                 <div style="margin-bottom: 20px;">
-                    <h4 style="margin-bottom: 10px;">Customer & Vehicle Details</h4>
+                    <h4 style="margin-bottom: 10px;">${isAr ? 'بيانات العميل والمركبة' : 'Customer & Vehicle Details'}</h4>
                     <table style="width:100%; border-collapse: collapse; font-size: 13px;">
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Customer</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.customer_name}</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Phone</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.customer_phone}</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Vehicle</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.vehicle_details}</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Stock No</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.vehicle_stock_no}</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Reg No</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.vehicle_reg_no}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'العميل' : 'Customer'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.customer_name}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'الهاتف' : 'Phone'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;" dir="ltr">${sale.customer_phone}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'المركبة' : 'Vehicle'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.vehicle_details}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'رقم المخزون' : 'Stock No'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;" dir="ltr">${sale.vehicle_stock_no}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'رقم اللوحة' : 'Reg No'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;" dir="ltr">${sale.vehicle_reg_no}</td></tr>
                     </table>
                 </div>
                 <div style="margin-bottom: 20px;">
-                    <h4 style="margin-bottom: 10px;">Sale & Payment Summary</h4>
+                    <h4 style="margin-bottom: 10px;">${isAr ? 'ملخص البيع والدفع' : 'Sale & Payment Summary'}</h4>
                     <table style="width:100%; border-collapse: collapse; font-size: 13px;">
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Taxable Margin</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.taxable_amount.toLocaleString('en-US', { minimumFractionDigits: 3 })} BHD</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Ownership Transfer Fee</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.ownership_transfer_fee.toLocaleString('en-US', { minimumFractionDigits: 3 })} BHD</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Sold Price</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.sale_price.toLocaleString('en-US', { minimumFractionDigits: 3 })} BHD</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Output VAT (10%)</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.vat_amount.toLocaleString('en-US', { minimumFractionDigits: 3 })} BHD</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Total Contract Value</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.total_amount.toLocaleString('en-US', { minimumFractionDigits: 3 })} BHD</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Payment Type</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.payment_type}</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Receipt Payment</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.receipt_type}</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Delivery Status</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.delivery_status}</td></tr>
-                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>Delivery Date</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${sale.delivery_date}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'الهامش الخاضع للضريبة' : 'Taxable Margin'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${amtFmt(sale.taxable_amount)}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'رسوم نقل الملكية' : 'Ownership Transfer Fee'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${amtFmt(sale.ownership_transfer_fee)}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'سعر البيع' : 'Sold Price'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${amtFmt(sale.sale_price)}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'ضريبة المخرجات (10%)' : 'Output VAT (10%)'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${amtFmt(sale.vat_amount)}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'إجمالي قيمة العقد' : 'Total Contract Value'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${amtFmt(sale.total_amount)}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'طريقة الدفع' : 'Payment Type'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${tr(sale.payment_type)}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'نوع الإيصال' : 'Receipt Payment'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${tr(sale.receipt_type)}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'حالة التسليم' : 'Delivery Status'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;">${tr(sale.delivery_status)}</td></tr>
+                        <tr><td style="padding: 6px; border: 1px solid #ddd;"><strong>${isAr ? 'تاريخ التسليم' : 'Delivery Date'}</strong></td><td style="padding: 6px; border: 1px solid #ddd;" dir="ltr">${sale.delivery_date}</td></tr>
                     </table>
                 </div>
                 <div style="margin-bottom: 20px;">
-                    <h4 style="margin-bottom: 10px;">Documentation</h4>
-                    <p style="margin: 0;">Policy Number: ${sale.policy_number}</p>
-                    <p style="margin: 0;">Policy Expiry: ${sale.policy_expiry_date}</p>
+                    <h4 style="margin-bottom: 10px;">${isAr ? 'المستندات والتأمين' : 'Documentation'}</h4>
+                    <p style="margin: 0;">${isAr ? 'رقم البوليصة:' : 'Policy Number:'} <span dir="ltr">${sale.policy_number}</span></p>
+                    <p style="margin: 0;">${isAr ? 'انتهاء البوليصة:' : 'Policy Expiry:'} <span dir="ltr">${sale.policy_expiry_date}</span></p>
                 </div>
                 <div style="margin-top: 30px; font-size: 14px; color: #555;">
-                    <p>Generated by Sahara Motors ERP.</p>
-                    <p>Remarks: ${sale.remarks}</p>
+                    <p>${isAr ? 'تم إنشاء المستند عبر نظام سيارات الصحراء ERP.' : 'Generated by Sahara Motors ERP.'}</p>
+                    <p>${isAr ? 'ملاحظات:' : 'Remarks:'} ${sale.remarks}</p>
                 </div>
             </div>
         `;
@@ -932,6 +1048,19 @@
                                     total_amount: updatedRecord.total_amount,
                                     advance_received: updatedRecord.advance_received,
                                     balance_due: updatedRecord.balance_due,
+                                    has_trade_in: Boolean(updatedRecord.has_trade_in),
+                                    trade_in_vehicle_details: updatedRecord.trade_in_vehicle_details || null,
+                                    trade_in_plate: updatedRecord.trade_in_plate || null,
+                                    trade_in_vin: updatedRecord.trade_in_vin || null,
+                                    trade_in_mileage: updatedRecord.trade_in_mileage || null,
+                                    trade_in_condition: updatedRecord.trade_in_condition || null,
+                                    trade_in_allowance: updatedRecord.trade_in_allowance || 0,
+                                    finance_bank: updatedRecord.finance_bank || null,
+                                    finance_status: updatedRecord.finance_status || null,
+                                    finance_approval_ref: updatedRecord.finance_approval_ref || null,
+                                    finance_down_payment: updatedRecord.finance_down_payment || 0,
+                                    finance_tenure_months: updatedRecord.finance_tenure_months || null,
+                                    finance_monthly_emi: updatedRecord.finance_monthly_emi || 0,
                                     payment_method: updatedRecord.payment_mode,
                                     payment_status: updatedRecord.payment_status || (updatedRecord.status === 'completed' ? 'Full Payment' : 'Pending Balance'),
                                     receipt_type: updatedRecord.receipt_type || 'Standard Tax Invoice',
@@ -987,9 +1116,24 @@
                                 salesperson_id:         spDb?.id || saleEntry.salesperson_db_id || null,
                                 sale_date:              saleEntry.sale_date,
                                 sold_price:             saleEntry.sale_price,
+                                taxable_amount:         saleEntry.taxable_amount,
                                 payment_method:         saleEntry.payment_mode || 'Bank Transfer',
                                 advance_received:       saleEntry.advance_received || 0,
                                 ownership_transfer_fee: saleEntry.ownership_transfer_fee || 0,
+                                has_trade_in:           Boolean(saleEntry.has_trade_in),
+                                trade_in_vehicle_details: saleEntry.trade_in_vehicle_details || null,
+                                trade_in_plate:         saleEntry.trade_in_plate || null,
+                                trade_in_vin:           saleEntry.trade_in_vin || null,
+                                trade_in_mileage:       saleEntry.trade_in_mileage || null,
+                                trade_in_condition:     saleEntry.trade_in_condition || null,
+                                trade_in_allowance:     saleEntry.trade_in_allowance || 0,
+                                trade_in_add_to_stock:  Boolean(saleEntry.trade_in_add_to_stock),
+                                finance_bank:           saleEntry.finance_bank || null,
+                                finance_status:         saleEntry.finance_status || null,
+                                finance_approval_ref:   saleEntry.finance_approval_ref || null,
+                                finance_down_payment:   saleEntry.finance_down_payment || 0,
+                                finance_tenure_months:  saleEntry.finance_tenure_months || null,
+                                finance_monthly_emi:    saleEntry.finance_monthly_emi || 0,
                                 receipt_type:           saleEntry.receipt_type || 'Standard Tax Invoice',
                                 status:                 saleEntry.status || 'completed',
                                 delivery_status:        saleEntry.delivery_status || 'Pending',

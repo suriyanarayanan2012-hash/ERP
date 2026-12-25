@@ -11,17 +11,14 @@
     <meta name="description" content="Sahara Motors ERP - Staff Details & Salary Information">
 
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
-
-    <!-- Sweet Alert & Notyf -->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+<!-- Sweet Alert & Notyf -->
     <link type="text/css" href="../vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
     <link type="text/css" href="../vendor/notyf/notyf.min.css" rel="stylesheet">
 
     <!-- Volt & Custom CSS -->
     <link type="text/css" href="../css/volt.css" rel="stylesheet">
-    <link type="text/css" href="../css/erp-custom.css" rel="stylesheet">
+    <link type="text/css" href="../css/erp-custom.css?v=20261223_21" rel="stylesheet">
 
     <!-- FontAwesome & Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -29,42 +26,18 @@
 
     <!-- Standardized Table & Header Modern Styling -->
     <link rel="stylesheet" href="../assets/css/modules/sale-split-view.css">
-
-    <style>
-        #sidebarMenu,
-        #sidebarMenu .sidebar-inner,
-        #sidebarMenu .simplebar-content,
-        #sidebarMenu .simplebar-content-wrapper {
-            overflow-x: hidden !important;
-        }
-
-        .clickable-staff-row {
-            cursor: pointer;
-            transition: background-color 0.15s ease;
-        }
-
-        .clickable-staff-row:hover {
-            background-color: #f8fafc !important;
-        }
-
-        .btn-cancel-red {
-            background-color: #dc2626 !important;
-            border-color: #dc2626 !important;
-            color: #ffffff !important;
-        }
-
-        .btn-cancel-red:hover {
-            background-color: #b91c1c !important;
-            border-color: #b91c1c !important;
-            color: #ffffff !important;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/pages/tables/salesperson-tables.css">
+    <link rel="shortcut icon" href="../assets/img/favicon/favicon.ico?v=20261224_1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png?v=20261224_1">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png?v=20261224_1">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon/apple-touch-icon.png?v=20261224_1">
+    <link rel="manifest" href="../assets/img/favicon/site.webmanifest?v=20261225_1">
 </head>
 
 <body>
     <!-- Common Shell Component (Mobile Nav & Deep Navy Sidebar) -->
     <div id="erp-sidebar-container"></div>
-    <script src="../assets/js/components/erp-shell-loader.js"></script>
+    <script src="../assets/js/components/erp-shell-loader.js?v=20261225_1"></script>
 
     <main class="content" style="background-color: #f1f6fd; min-height: 100vh; padding-left: 14px !important; padding-right: 14px !important; padding-top: 0 !important;">
         <!-- Top Modern Search & User Profile Bar -->
@@ -108,11 +81,14 @@
                         <span class="fw-bold text-dark" style="font-size: 13px;"><i class="bi bi-person-badge text-primary me-1"></i> Role:</span>
                         <select id="staffRoleFilter" class="form-select form-select-sm" style="border-radius: 8px; border-color: #e2e8f0; font-size: 13px; font-weight: 500; width: auto; min-width: 140px;">
                             <option value="all">All Roles</option>
+                            <option value="sales_any">All Sales Roles</option>
+                            <option value="Sales Executive">Sales Executive</option>
                             <option value="Sales Associate">Sales Associate</option>
                             <option value="Sales Manager">Sales Manager</option>
-                            <option value="Accountant">Accountant</option>
+                            <option value="Accountant">Accountant / Accounts</option>
                             <option value="Showroom Coordinator">Showroom Coordinator</option>
-                            <option value="Finance & Insurance Specialist">Finance &amp; Insurance</option>
+                            <option value="Admin">Admin / Super Admin</option>
+                            <option value="Mechanic">Mechanic / Driver</option>
                         </select>
                     </div>
                     <div class="d-flex align-items-center gap-2">
@@ -247,10 +223,24 @@
                                   sEmail.includes(searchTerm) || sRole.includes(searchTerm);
                 }
 
-                // Role filter
+                // Canonical Role Filter Normalization
                 var matchRole = true;
                 if (roleFilter !== 'all') {
-                    matchRole = (staff.role || '').toLowerCase() === roleFilter.toLowerCase();
+                    var rLow = (staff.role || '').toLowerCase().trim();
+                    var fLow = roleFilter.toLowerCase().trim();
+                    if (fLow === 'sales_any') {
+                        matchRole = rLow === 'sales' || rLow.includes('sale') || rLow.includes('associate') || rLow.includes('executive');
+                    } else if (fLow === 'sales executive' || fLow === 'sales associate') {
+                        matchRole = rLow === fLow || rLow === 'sales' || rLow === 'sales_exec';
+                    } else if (fLow === 'accountant') {
+                        matchRole = rLow === 'accountant' || rLow === 'accounts' || rLow.includes('account');
+                    } else if (fLow === 'admin') {
+                        matchRole = rLow === 'admin' || rLow === 'super_admin' || rLow === 'super admin';
+                    } else if (fLow === 'mechanic') {
+                        matchRole = rLow === 'mechanic' || rLow === 'driver';
+                    } else {
+                        matchRole = rLow === fLow;
+                    }
                 }
 
                 // Status filter
@@ -353,7 +343,21 @@
                     rowHtml += '<br><small class="text-secondary"><i class="fas fa-phone-square me-1"></i>Alt: ' + staff.alternate_contact + '</small>';
                 }
                 rowHtml += '</td>';
-                rowHtml += '<td><span class="badge bg-info bg-opacity-10 text-primary border border-info px-2 py-1 fw-bold">' + (staff.role || 'Staff') + '</span></td>';
+                var roleLabelMap = { 'sales': 'Sales Executive', 'sales_exec': 'Sales Executive', 'accounts': 'Accountant', 'super_admin': 'Super Admin', 'admin': 'Admin', 'mechanic': 'Mechanic', 'driver': 'Driver' };
+                var displayRole = roleLabelMap[(staff.role || '').toLowerCase()] || staff.role || 'Staff';
+                var rpDateRaw = staff.rp_expiry_date || staff.visa_expiry_date || '';
+                var rpStr = rpDateRaw ? String(rpDateRaw).slice(0, 10) : '';
+                var rpBadgeHtml = '';
+                if (rpStr) {
+                    var rpDiff = Math.ceil((new Date(rpStr) - new Date()) / 86400000);
+                    var rpFmt = (window.SaharaERP && window.SaharaERP.formatDateBahrain) ? window.SaharaERP.formatDateBahrain(rpStr) : rpStr;
+                    if (rpDiff < 0) {
+                        rpBadgeHtml = '<br><span class="badge bg-danger mt-1" style="font-size:10px;"><i class="fas fa-passport me-1"></i>RP Expired (' + rpFmt + ')</span>';
+                    } else if (rpDiff <= 30) {
+                        rpBadgeHtml = '<br><span class="badge bg-warning text-dark mt-1" style="font-size:10px;"><i class="fas fa-passport me-1"></i>RP Due in ' + rpDiff + 'd (' + rpFmt + ')</span>';
+                    }
+                }
+                rowHtml += '<td><span class="badge bg-info bg-opacity-10 text-primary border border-info px-2 py-1 fw-bold">' + displayRole + '</span>' + rpBadgeHtml + '</td>';
                 rowHtml += '<td class="text-end pe-2"><strong class="text-dark">BHD ' + (staff.basic_salary || 0).toLocaleString(undefined, {minimumFractionDigits: 3, maximumFractionDigits: 3}) + '</strong><br><small class="text-primary">SIO (Co. Paid): ' + (staff.sio_deduction || 0).toLocaleString(undefined, {minimumFractionDigits: 3, maximumFractionDigits: 3}) + '</small></td>';
                 rowHtml += '<td>' + commissionDisplay + '</td>';
                 rowHtml += '<td class="text-end pe-2"><strong class="text-dark font-monospace" style="font-size: 14px;">BHD ' + netSalary.toLocaleString(undefined, {minimumFractionDigits: 3, maximumFractionDigits: 3}) + '</strong></td>';
@@ -459,10 +463,11 @@
             var lines = [headers.map(csvEscape).join(',')];
 
             staffList.forEach(function (s) {
+                var maskedCpr = (window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(s.cpr, true) : (s.cpr || '');
                 lines.push([
                     s.staff_id || '',
                     s.name || '',
-                    s.cpr || '',
+                    maskedCpr === '-' ? '' : maskedCpr,
                     s.phone || '',
                     s.email || '',
                     s.address || '',
@@ -587,11 +592,11 @@
                             <p style="margin:3px 0;"><strong>Staff Name:</strong> ${staff.name}</p>
                             <p style="margin:3px 0;"><strong>Staff ID:</strong> <span style="font-family:monospace; color:#2563eb;">${staff.staff_id}</span></p>
                             <p style="margin:3px 0;"><strong>Designation / Role:</strong> ${staff.role || 'Sales Associate'}</p>
-                            <p style="margin:3px 0;"><strong>CPR / National ID:</strong> ${staff.cpr || '-'}</p>
+                            <p style="margin:3px 0;"><strong>CPR / National ID:</strong> ${(window.SaharaERP && window.SaharaERP.maskCpr) ? window.SaharaERP.maskCpr(staff.cpr, false) : (staff.cpr || '-')}</p>
                         </div>
                         <div>
                             <p style="margin:3px 0;"><strong>Bank Name:</strong> ${staff.bank_name || 'National Bank of Bahrain'}</p>
-                            <p style="margin:3px 0;"><strong>IBAN:</strong> <span style="font-family:monospace;">${staff.iban_number || 'N/A'}</span></p>
+                            <p style="margin:3px 0;"><strong>IBAN:</strong> <span style="font-family:monospace;">${(window.SaharaERP && window.SaharaERP.maskIban) ? window.SaharaERP.maskIban(staff.iban_number, false) : (staff.iban_number || 'N/A')}</span></p>
                             <p style="margin:3px 0;"><strong>Salary Due Date:</strong> ${salary.salary_due_date || '-'}</p>
                             <p style="margin:3px 0;"><strong>Cars Sold This Month:</strong> <span class="badge bg-primary">${salary.cars_sold_count || 0} Cars</span></p>
                         </div>
@@ -700,11 +705,16 @@
                 }
             }).then(function (result) {
                 if (result.isConfirmed) {
+                    var isArPrint = (window.SaharaI18n && window.SaharaI18n.isArabic()) || (localStorage.getItem('erp_lang') === 'ar');
                     var printWin = window.open('', '_blank', 'width=900,height=700');
                     if (!printWin) return;
-                    printWin.document.title = 'Payslip - ' + staff.name;
+                    printWin.document.title = (isArPrint ? 'قسيمة الراتب - ' : 'Payslip - ') + staff.name;
+                    if (printWin.document.documentElement) {
+                        printWin.document.documentElement.lang = isArPrint ? 'ar' : 'en';
+                        printWin.document.documentElement.dir = isArPrint ? 'rtl' : 'ltr';
+                    }
                     var style = printWin.document.createElement('style');
-                    style.textContent = '@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; padding: 20px; } table { width: 100%; border-collapse: collapse; } }';
+                    style.textContent = '@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; padding: 20px; direction: ' + (isArPrint ? 'rtl' : 'ltr') + '; text-align: ' + (isArPrint ? 'right' : 'left') + '; } table { width: 100%; border-collapse: collapse; } } body { font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; direction: ' + (isArPrint ? 'rtl' : 'ltr') + '; text-align: ' + (isArPrint ? 'right' : 'left') + '; }';
                     printWin.document.head.appendChild(style);
                     printWin.document.body.innerHTML = document.getElementById('printPayslipDossier').outerHTML;
                     setTimeout(function () {
